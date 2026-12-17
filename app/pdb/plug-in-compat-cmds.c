@@ -69,7 +69,7 @@ gimp_online_main_web_site_invoker (GimpProcedure         *procedure,
   gboolean success = TRUE;
   if (success)
     {
-      success = g_app_info_launch_default_for_uri ("https://www.gimp.org/", NULL, error);
+      success = g_app_info_launch_default_for_uri (PROJECT_URL, NULL, error);
     }
   return gimp_procedure_get_return_values (procedure, success,
                                            error ? *error : NULL);
@@ -103,7 +103,7 @@ gimp_online_bugs_features_invoker (GimpProcedure         *procedure,
   gboolean success = TRUE;
   if (success)
     {
-      success = g_app_info_launch_default_for_uri ("https://gitlab.gnome.org/GNOME/gimp/issues", NULL, error);
+      success = g_app_info_launch_default_for_uri (PACKAGE_BUGREPORT, NULL, error);
     }
   return gimp_procedure_get_return_values (procedure, success,
                                            error ? *error : NULL);
@@ -190,7 +190,7 @@ register_plug_in_compat_procs (GimpPDB *pdb)
                                "gimp-online-main-web-site");
   gimp_procedure_set_static_help (procedure,
                                   "Main Web Site",
-                                  "Bookmark to the GIMP web site\n"
+                                  "Bookmark to the GAIMP web site\n"
                                   "\n"
                                   "Deprecated: Use plug_in_web_browser() instead.",
                                   NULL);
@@ -246,7 +246,7 @@ register_plug_in_compat_procs (GimpPDB *pdb)
                                "gimp-online-bugs-features");
   gimp_procedure_set_static_help (procedure,
                                   "Bug Tracker",
-                                  "Bookmark to the bug tracker of GIMP\n"
+                                  "Bookmark to the bug tracker of GAIMP\n"
                                   "\n"
                                   "Deprecated: Use plug_in_web_browser() instead.",
                                   NULL);

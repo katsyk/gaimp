@@ -57,7 +57,7 @@ sub gimp_online_main_web_site {
     $blurb = 'Main Web Site';
 
     $help = <<'HELP';
-Bookmark to the GIMP web site
+Bookmark to the GAIMP web site
 HELP
 
     &std_pdb_misc;
@@ -73,7 +73,7 @@ HELP
     %invoke = (
 	code => <<'CODE'
 {
-  success = g_app_info_launch_default_for_uri ("https://www.gimp.org/", NULL, error);
+  success = g_app_info_launch_default_for_uri (PROJECT_URL, NULL, error);
 }
 CODE
     );
@@ -109,7 +109,7 @@ sub gimp_online_bugs_features {
     $blurb = 'Bug Tracker';
 
     $help = <<'HELP';
-Bookmark to the bug tracker of GIMP
+Bookmark to the bug tracker of GAIMP
 HELP
 
     &std_pdb_misc;
@@ -125,7 +125,7 @@ HELP
     %invoke = (
 	code => <<'CODE'
 {
-  success = g_app_info_launch_default_for_uri ("https://gitlab.gnome.org/GNOME/gimp/issues", NULL, error);
+  success = g_app_info_launch_default_for_uri (PACKAGE_BUGREPORT, NULL, error);
 }
 CODE
     );
