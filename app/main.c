@@ -183,7 +183,7 @@ static const GOptionEntry main_entries[] =
   {
     "new-instance", 'n', 0,
     G_OPTION_ARG_NONE, &new_instance,
-    N_("Start a new GIMP instance"), NULL
+    N_("Start a new GAIMP instance"), NULL
   },
   {
     "as-new", 'a', 0,
@@ -226,7 +226,7 @@ static const GOptionEntry main_entries[] =
   {
     "no-shm", 0, G_OPTION_FLAG_REVERSE,
     G_OPTION_ARG_NONE, &use_shm,
-    N_("Do not use shared memory between GIMP and plug-ins"), NULL
+    N_("Do not use shared memory between GAIMP and plug-ins"), NULL
   },
   {
     "no-cpu-accel", 0, G_OPTION_FLAG_REVERSE,
@@ -917,7 +917,7 @@ main (int    argc,
       else
         {
           g_print ("%s\n",
-                   _("GIMP could not initialize the graphical user interface.\n"
+                   _("GAIMP could not initialize the graphical user interface.\n"
                      "Make sure a proper setup for your display environment "
                      "exists."));
         }
@@ -1021,7 +1021,7 @@ main (int    argc,
 
           if (be_verbose)
             g_print ("%s\n",
-                     _("Another GIMP instance is already running."));
+                     _("Another GAIMP instance is already running."));
 
           if (batch_commands &&
               ! gimp_unique_batch_run (batch_interpreter, batch_commands))

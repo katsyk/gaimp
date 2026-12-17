@@ -157,7 +157,7 @@ html_create_procedure (GimpPlugIn  *plug_in,
       gimp_procedure_set_documentation (procedure,
                                         _("GIMP Table Magic"),
                                         _("Allows you to draw an HTML table "
-                                          "in GIMP. See help for more info."),
+                                          "in GAIMP. See help for more info."),
                                         name);
       gimp_procedure_set_attribution (procedure,
                                       "Daniel Dunbar",

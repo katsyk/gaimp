@@ -1562,7 +1562,7 @@ gimp_text_tool_editor_dialog (GimpTextTool *text_tool)
     (&text_tool->editor_dialog,
      gimp_text_options_editor_new (parent, tool->tool_info->gimp, options,
                                    menus_get_global_menu_factory (tool->tool_info->gimp),
-                                   _("GIMP Text Editor"),
+                                   _("GAIMP Text Editor"),
                                    text_tool->proxy, text_tool->buffer,
                                    xres, yres));
 

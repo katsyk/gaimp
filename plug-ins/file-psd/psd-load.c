@@ -6356,7 +6356,7 @@ load_dialog (const gchar *title,
                                             _("Compatibility Notice"),
                                             _("This PSD file contains features "
                                               "that\nare not yet fully supported "
-                                              "in GIMP:"));
+                                              "in GAIMP:"));
 
       title_label = gtk_label_new (NULL);
       gtk_label_set_markup (GTK_LABEL (title_label), title);

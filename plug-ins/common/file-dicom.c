@@ -584,7 +584,7 @@ load_image (GFile   *file,
                 {
                   g_debug ("Transfer syntax %s is not supported by GIMP.", (gchar *) value);
                   g_set_error (error, GIMP_PLUG_IN_ERROR, 0,
-                              _("Transfer syntax %s is not supported by GIMP."),
+                              _("Transfer syntax %s is not supported by GAIMP."),
                               (gchar *) value);
                   g_free (dicominfo);
                   fclose (dicom);
@@ -639,7 +639,7 @@ load_image (GFile   *file,
               if (! supported)
                 {
                   g_set_error (error, GIMP_PLUG_IN_ERROR, 0,
-                               _("%s is not supported by GIMP in combination "
+                               _("%s is not supported by GAIMP in combination "
                                  "with samples per pixel: %d"),
                                (gchar *) value, samples_per_pixel);
                   g_free (dicominfo);
@@ -722,7 +722,7 @@ load_image (GFile   *file,
   if ((bpp != 8) && (bpp != 16))
     {
       g_set_error (error, GIMP_PLUG_IN_ERROR, 0,
-                   _("'%s' has a bpp of %d which GIMP cannot handle."),
+                   _("'%s' has a bpp of %d which GAIMP cannot handle."),
                    gimp_file_get_utf8_name (file), bpp);
       g_free (pix_buf);
       g_free (dicominfo);
@@ -733,7 +733,7 @@ load_image (GFile   *file,
   if ((width > GIMP_MAX_IMAGE_SIZE) || (height > GIMP_MAX_IMAGE_SIZE))
     {
       g_set_error (error, GIMP_PLUG_IN_ERROR, 0,
-                   _("'%s' has a larger image size (%d x %d) than GIMP can handle."),
+                   _("'%s' has a larger image size (%d x %d) than GAIMP can handle."),
                    gimp_file_get_utf8_name (file), width, height);
       g_free (pix_buf);
       g_free (dicominfo);
@@ -744,7 +744,7 @@ load_image (GFile   *file,
   if (samples_per_pixel > 3 || samples_per_pixel < 1)
     {
       g_set_error (error, GIMP_PLUG_IN_ERROR, 0,
-                   _("'%s' has samples per pixel of %d which GIMP cannot handle."),
+                   _("'%s' has samples per pixel of %d which GAIMP cannot handle."),
                    gimp_file_get_utf8_name (file), samples_per_pixel);
       g_free (pix_buf);
       g_free (dicominfo);

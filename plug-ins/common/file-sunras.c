@@ -507,7 +507,7 @@ load_image (GFile   *file,
 
   if (sunhdr.l_ras_width > GIMP_MAX_IMAGE_SIZE)
     {
-      g_message (_("'%s':\nImage width is larger than GIMP can handle"),
+      g_message (_("'%s':\nImage width is larger than GAIMP can handle"),
                  gimp_file_get_utf8_name (file));
       fclose (ifp);
       return NULL;
@@ -523,7 +523,7 @@ load_image (GFile   *file,
 
   if (sunhdr.l_ras_height > GIMP_MAX_IMAGE_SIZE)
     {
-      g_message (_("'%s':\nImage height is larger than GIMP can handle"),
+      g_message (_("'%s':\nImage height is larger than GAIMP can handle"),
                  gimp_file_get_utf8_name (file));
       fclose (ifp);
       return NULL;
