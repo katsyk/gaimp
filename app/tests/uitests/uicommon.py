@@ -132,7 +132,7 @@ def gimp_session(gimp_exe, mutter_exe, extra_environment=None, install_input=Fal
     try:
         proc = session.launch([gimp_exe, "--new-instance"], extra_environment=env)
         try:
-            app = session.wait_for_app("gimp", timeout=120)
+            app = session.wait_for_app("io.github.katsyk.GAIMP", timeout=120)
         except HermeticSessionError as e:
             fail("gimp never registered on the a11y bus: %s" % e)
         yield session, app, proc
