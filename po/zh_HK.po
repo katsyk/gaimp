@@ -33,8 +33,8 @@ msgid "Create images and edit photographs"
 msgstr "建立圖像與編輯照片"
 
 #: ../app/about.h:23
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: ../app/about.h:30
@@ -108,8 +108,8 @@ msgid "Be more verbose"
 msgstr "顯示更多結果"
 
 #: ../app/main.c:163
-msgid "Start a new GIMP instance"
-msgstr "啟動新的 GIMP 實體"
+msgid "Start a new GAIMP instance"
+msgstr "啟動新的 GAIMP 實體"
 
 #: ../app/main.c:168
 msgid "Open images as new"
@@ -195,15 +195,15 @@ msgstr "[FILE|URI...]"
 
 #: ../app/main.c:405
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"GIMP 無法初始化圖形介面。\n"
+"GAIMP 無法初始化圖形介面。\n"
 "請確定你的圖形顯示環境設定無誤。"
 
 #: ../app/main.c:424
-msgid "Another GIMP instance is already running."
-msgstr "另一個 GIMP 實體已經在執行。"
+msgid "Another GAIMP instance is already running."
+msgstr "另一個 GAIMP 實體已經在執行。"
 
 #: ../app/main.c:494
 msgid "GIMP output. Type any character to close this window."
@@ -232,14 +232,14 @@ msgstr ""
 #: ../app/sanity.c:452
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
 "you didn't tell GLib about this. Please set the environment variable "
 "G_FILENAME_ENCODING."
 msgstr ""
-"含有 GIMP 個人組態檔的目錄的名稱無法轉換至 UTF-8：%s\n"
+"含有 GAIMP 個人組態檔的目錄的名稱無法轉換至 UTF-8：%s\n"
 "\n"
 "最可能的原因是，檔案系統使用了 UTF-8 以外的編碼作為檔案名稱，而且你沒有正確設"
 "定來通知 Glib。請設定環境變數 G_FILENAME_ENCODING。"
@@ -1340,8 +1340,8 @@ msgstr "每日提示(_T)"
 
 #: ../app/actions/dialogs-actions.c:259
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "顯示一些使用 GIMP 的有用提示"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "顯示一些使用 GAIMP 的有用提示"
 
 #: ../app/actions/dialogs-actions.c:264
 msgctxt "dialogs-action"
@@ -1350,8 +1350,8 @@ msgstr "關於(_A)"
 
 #: ../app/actions/dialogs-actions.c:265
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "關於 GIMP"
+msgid "About GAIMP"
+msgstr "關於 GAIMP"
 
 #: ../app/actions/dialogs-actions.c:328
 #: ../app/dialogs/preferences-dialog.c:1945 ../app/widgets/gimptoolbox.c:556
@@ -6132,10 +6132,10 @@ msgstr "選取區域周圍的虛線移動速度。本數值以亳秒表示 (時�
 
 #: ../app/config/gimprc-blurbs.h:221
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"如果用戶嘗試產生一個使用多於指定記憶體數量的圖片時，GIMP 會發出警告訊息提示用"
+"如果用戶嘗試產生一個使用多於指定記憶體數量的圖片時，GAIMP 會發出警告訊息提示用"
 "戶。"
 
 #: ../app/config/gimprc-blurbs.h:231
@@ -6189,11 +6189,11 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:278
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"指定 GIMP 應否產生圖層及色版的預覽圖。在圖層及色版對話盒中顯示預覽圖是一件好"
+"指定 GAIMP 應否產生圖層及色版的預覽圖。在圖層及色版對話盒中顯示預覽圖是一件好"
 "事，但如果開啟較大的圖片，會拖慢整體的運行速度。"
 
 #: ../app/config/gimprc-blurbs.h:283
@@ -6219,13 +6219,13 @@ msgid ""
 msgstr "如啟用本選項，當拉近或者拉遠圖片時，圖片視窗會自動調整尺寸。"
 
 #: ../app/config/gimprc-blurbs.h:298
-msgid "Let GIMP try to restore your last saved session on each startup."
-msgstr "讓 GIMP 在每次啟動時回復上次執行的情況。"
+msgid "Let GAIMP try to restore your last saved session on each startup."
+msgstr "讓 GAIMP 在每次啟動時回復上次執行的情況。"
 
 #: ../app/config/gimprc-blurbs.h:301
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
-msgstr "在 GIMP 結束前，記錄目前使用的工具、圖樣、色彩及筆刷。"
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
+msgstr "在 GAIMP 結束前，記錄目前使用的工具、圖樣、色彩及筆刷。"
 
 #: ../app/config/gimprc-blurbs.h:305
 msgid ""
@@ -6234,12 +6234,12 @@ msgid ""
 msgstr "在最近使用文件清單中永久保存所有開啟或儲存過的檔案。"
 
 #: ../app/config/gimprc-blurbs.h:309
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
-msgstr "當 GIMP 結束時儲存主要對話盒的位置及尺寸。"
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
+msgstr "當 GAIMP 結束時儲存主要對話盒的位置及尺寸。"
 
 #: ../app/config/gimprc-blurbs.h:312
-msgid "Save the tool options when GIMP exits."
-msgstr "當 GIMP 結束時儲存工具選項。"
+msgid "Save the tool options when GAIMP exits."
+msgstr "當 GAIMP 結束時儲存工具選項。"
 
 #: ../app/config/gimprc-blurbs.h:318
 msgid ""
@@ -6337,8 +6337,8 @@ msgid "Show a tooltip when the pointer hovers over an item."
 msgstr "當鼠標停在項目上時顯示工具提示。"
 
 #: ../app/config/gimprc-blurbs.h:370
-msgid "Use GIMP in a single-window mode."
-msgstr "使用 GIMP 在一個單一視窗模式。"
+msgid "Use GAIMP in a single-window mode."
+msgstr "使用 GAIMP 在一個單一視窗模式。"
 
 #: ../app/config/gimprc-blurbs.h:373
 msgid "Hide docks and other windows, leaving only image windows."
@@ -6350,15 +6350,15 @@ msgstr "當空白鍵在圖片視窗中按下時要做什麼。"
 
 #: ../app/config/gimprc-blurbs.h:379
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"指定交換檔的位置。GIMP 會使用平面區塊的方式分配記憶體。交換檔的用途是將這些區"
-"塊快速地寫入磁碟或者讀入記憶體。但是要注意，如果 GIMP 開啟了較大的圖片，這些"
+"指定交換檔的位置。GAIMP 會使用平面區塊的方式分配記憶體。交換檔的用途是將這些區"
+"塊快速地寫入磁碟或者讀入記憶體。但是要注意，如果 GAIMP 開啟了較大的圖片，這些"
 "交換檔可以變得很大。另外，如果交換檔目錄是在 NFS 伺服器中，速度可以變得很慢。"
 "基於以上的原因，最好將交換檔案目錄設定為“/tmp”。"
 
@@ -6375,22 +6375,22 @@ msgstr ""
 "這個選單項目的捷徑鍵。"
 
 #: ../app/config/gimprc-blurbs.h:395
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "當 GIMP 結束時儲存己修改的捷徑鍵。"
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "當 GAIMP 結束時儲存己修改的捷徑鍵。"
 
 #: ../app/config/gimprc-blurbs.h:398
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
-msgstr "當 GIMP 啟動時載入己修改的捷徑鍵。"
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
+msgstr "當 GAIMP 啟動時載入己修改的捷徑鍵。"
 
 #: ../app/config/gimprc-blurbs.h:401
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
-"指定存放暫存檔的目錄。當執行 GIMP 的時候，該目錄會出現一些檔案，其中大部份都"
-"會在 GIMP 結束後消失，但有可能有一些檔案會留下，因此該目錄最好是不可以分享給"
+"指定存放暫存檔的目錄。當執行 GAIMP 的時候，該目錄會出現一些檔案，其中大部份都"
+"會在 GAIMP 結束後消失，但有可能有一些檔案會留下，因此該目錄最好是不可以分享給"
 "其它使用者。"
 
 #: ../app/config/gimprc-blurbs.h:413
@@ -6406,12 +6406,12 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:420
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"當像素資料的總數超過這個限制時，GIMP 會開始將資料暫存於磁碟中。這樣會讓它變得"
+"當像素資料的總數超過這個限制時，GAIMP 會開始將資料暫存於磁碟中。這樣會讓它變得"
 "比較慢，但也讓我們可以處理無法完全載入記憶體中的大型圖片。如果你有很多記憶體"
 "(RAM)，你可能會把這個選項設為比較高的數值。"
 
@@ -6437,9 +6437,9 @@ msgstr "以棋盤格代表透明度時，指定棋盤格的尺寸。"
 
 #: ../app/config/gimprc-blurbs.h:444
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
-msgstr "如啟用本選項，GIMP 不會儲存沒有修改的圖片。"
+msgstr "如啟用本選項，GAIMP 不會儲存沒有修改的圖片。"
 
 #: ../app/config/gimprc-blurbs.h:448
 msgid ""
@@ -8939,10 +8939,10 @@ msgstr "你似乎以前曾使用過 GIMP %s。GIMP 現在將把你的使用者�
 #: ../app/core/gimp-user-install.c:165
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"這似乎是你第一次使用 GIMP。GIMP 現在將建立一個名為“%s”的資料夾並複製一些檔案"
+"這似乎是你第一次使用 GAIMP。GAIMP 現在將建立一個名為“%s”的資料夾並複製一些檔案"
 "進去。"
 
 #: ../app/core/gimp-user-install.c:317
@@ -8961,12 +8961,12 @@ msgid "Cannot create folder '%s': %s"
 msgstr "無法建立目錄‘%s’：%s"
 
 #: ../app/dialogs/about-dialog.c:115 ../app/gui/gui.c:493
-msgid "About GIMP"
-msgstr "關於 GIMP"
+msgid "About GAIMP"
+msgstr "關於 GAIMP"
 
 #: ../app/dialogs/about-dialog.c:124
-msgid "Visit the GIMP website"
-msgstr "訪問 GIMP 網站"
+msgid "Visit the GAIMP website"
+msgstr "訪問 GAIMP 網站"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -9112,8 +9112,8 @@ msgstr "前景/背景色彩"
 
 #: ../app/dialogs/dialogs-constructors.c:203 ../app/gui/gui.c:161
 #: ../app/gui/gui-message.c:149
-msgid "GIMP Message"
-msgstr "GIMP 訊息"
+msgid "GAIMP Message"
+msgstr "GAIMP 訊息"
 
 #: ../app/dialogs/fade-dialog.c:109
 #, c-format
@@ -9436,8 +9436,8 @@ msgid "Module Manager"
 msgstr "模組總管"
 
 #: ../app/dialogs/module-dialog.c:150
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "你必須重新啟動 GIMP 來讓更改生效。"
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "你必須重新啟動 GAIMP 來讓更改生效。"
 
 #: ../app/dialogs/module-dialog.c:191
 msgid "Module"
@@ -9606,14 +9606,14 @@ msgid "Do you really want to reset all preferences to default values?"
 msgstr "你是否確定要將所有偏好設定還原為預設值？"
 
 #: ../app/dialogs/preferences-dialog.c:355
-msgid "You will have to restart GIMP for the following changes to take effect:"
-msgstr "你必須重新啟動 GIMP 令以下的設定生效："
+msgid "You will have to restart GAIMP for the following changes to take effect:"
+msgstr "你必須重新啟動 GAIMP 令以下的設定生效："
 
 #: ../app/dialogs/preferences-dialog.c:537
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
-msgstr "下次啟動 GIMP 時會將所有捷徑鍵還原為預設值。"
+"start GAIMP."
+msgstr "下次啟動 GAIMP 時會將所有捷徑鍵還原為預設值。"
 
 #: ../app/dialogs/preferences-dialog.c:548
 msgid "Remove all Keyboard Shortcuts"
@@ -9626,20 +9626,20 @@ msgstr "你是否確定要移除所有選單的鍵盤捷徑鍵？"
 #: ../app/dialogs/preferences-dialog.c:611
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
-msgstr "下次啟動 GIMP 時會將所有視窗組態還原為預設值。"
+"GAIMP."
+msgstr "下次啟動 GAIMP 時會將所有視窗組態還原為預設值。"
 
 #: ../app/dialogs/preferences-dialog.c:646
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
-msgstr "下次啟動 GIMP 時會將所有輸入裝置的設定還原為預設值。"
+"start GAIMP."
+msgstr "下次啟動 GAIMP 時會將所有輸入裝置的設定還原為預設值。"
 
 #: ../app/dialogs/preferences-dialog.c:681
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
-msgstr "下次啟動 GIMP 時會將你的工具選項還原為預設值。"
+"GAIMP."
+msgstr "下次啟動 GAIMP 時會將你的工具選項還原為預設值。"
 
 #: ../app/dialogs/preferences-dialog.c:1267
 msgid "Show _menubar"
@@ -10439,16 +10439,16 @@ msgid "pixels/%a"
 msgstr "像素/%a"
 
 #: ../app/dialogs/quit-dialog.c:105
-msgid "Quit GIMP"
-msgstr "結束 GIMP"
+msgid "Quit GAIMP"
+msgstr "結束 GAIMP"
 
 #: ../app/dialogs/quit-dialog.c:105
 msgid "Close All Images"
 msgstr "關閉所有圖片"
 
 #: ../app/dialogs/quit-dialog.c:164
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "如果現在結束 GIMP，未儲存的部份將會失去。"
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "如果現在結束 GAIMP，未儲存的部份將會失去。"
 
 #: ../app/dialogs/quit-dialog.c:167
 msgid "If you close these images now, changes will be lost."
@@ -10526,12 +10526,12 @@ msgid "_Emulate brush dynamics"
 msgstr "模擬筆刷動態(_E)"
 
 #: ../app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
-msgstr " GIMP 提示檔是空的！"
+msgid "The GAIMP tips file is empty!"
+msgstr " GAIMP 提示檔是空的！"
 
 #: ../app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
-msgstr "GIMP 提示檔似乎不存在！"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "GAIMP 提示檔似乎不存在！"
 
 #: ../app/dialogs/tips-dialog.c:94
 #, c-format
@@ -10539,12 +10539,12 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "系統中應該有一個名稱為‘%s’的檔案存在。請檢查安裝程序是否正確無誤。"
 
 #: ../app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
-msgstr "無法正確分析 GIMP 提示檔內容！"
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "無法正確分析 GAIMP 提示檔內容！"
 
 #: ../app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "GIMP 小提示"
+msgid "GAIMP Tip of the Day"
+msgstr "GAIMP 小提示"
 
 #: ../app/dialogs/tips-dialog.c:134
 msgid "_Previous Tip"
@@ -10569,16 +10569,16 @@ msgid "tips-locale:C"
 msgstr "tips-locale:zh_TW"
 
 #: ../app/dialogs/user-install-dialog.c:84
-msgid "GIMP User Installation"
-msgstr "GIMP 使用者安裝程序"
+msgid "GAIMP User Installation"
+msgstr "GAIMP 使用者安裝程序"
 
 #: ../app/dialogs/user-install-dialog.c:93
 msgid "User installation failed!"
 msgstr "使用者安裝失敗！"
 
 #: ../app/dialogs/user-install-dialog.c:95
-msgid "The GIMP user installation failed; see the log for details."
-msgstr "GIMP 使用者安裝失敗；請看紀錄檔以取得詳細資訊。"
+msgid "The GAIMP user installation failed; see the log for details."
+msgstr "GAIMP 使用者安裝失敗；請看紀錄檔以取得詳細資訊。"
 
 #: ../app/dialogs/user-install-dialog.c:98
 msgid "Installation Log"
@@ -11039,12 +11039,12 @@ msgid "not a GIMP Levels file"
 msgstr "並非 GIMP 色階檔案"
 
 #: ../app/gegl/gimpoperationcagecoefcalc.c:68
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
 msgstr ""
 
 #: ../app/gegl/gimpoperationcagetransform.c:106
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
 
@@ -11064,8 +11064,8 @@ msgid "Documents"
 msgstr "文件"
 
 #: ../app/gui/splash.c:116
-msgid "GIMP Startup"
-msgstr "啟動 GIMP"
+msgid "GAIMP Startup"
+msgstr "啟動 GAIMP"
 
 #: ../app/paint/gimpairbrush.c:65 ../app/tools/gimpairbrushtool.c:55
 msgid "Airbrush"
@@ -11750,14 +11750,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "增效模組異常終止：“%s”\n"
 "(%s)\n"
 "\n"
-"已終止的增效模組可能會擾亂 GIMP 的內部狀態。為安全起見，你或許應該儲存圖片並"
-"重新啟動 GIMP。"
+"已終止的增效模組可能會擾亂 GAIMP 的內部狀態。為安全起見，你或許應該儲存圖片並"
+"重新啟動 GAIMP。"
 
 #: ../app/plug-in/gimppluginmanager.c:296
 msgid "Plug-In Interpreters"
@@ -14054,8 +14054,8 @@ msgstr ""
 "你可以編輯此圖層或以它的文字屬性建立一個新的文字圖層。"
 
 #: ../app/tools/gimptexttool-editor.c:1172
-msgid "GIMP Text Editor"
-msgstr "GIMP 文字編輯器"
+msgid "GAIMP Text Editor"
+msgstr "GAIMP 文字編輯器"
 
 #: ../app/tools/gimpthresholdtool.c:88
 msgid "Threshold Tool: Reduce image to two colors using a threshold"

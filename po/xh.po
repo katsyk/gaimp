@@ -31,8 +31,8 @@ msgid "Create images and edit photographs"
 msgstr "Dala kwaye uhlele imifanekiso okanye iifoto"
 
 #: ../app/about.h:23
-msgid "GIMP"
-msgstr "I-GIMP"
+msgid "GAIMP"
+msgstr "I-GAIMP"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: ../app/about.h:30
@@ -98,7 +98,7 @@ msgid "Be more verbose"
 msgstr ""
 
 #: ../app/main.c:163
-msgid "Start a new GIMP instance"
+msgid "Start a new GAIMP instance"
 msgstr ""
 
 #: ../app/main.c:168
@@ -212,15 +212,15 @@ msgstr ""
 
 #: ../app/main.c:405
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"I-GIMP ayikwazi ukuqala unxulumano nomsebenzisi oluzotyiweyo.\n"
+"I-GAIMP ayikwazi ukuqala unxulumano nomsebenzisi oluzotyiweyo.\n"
 "Qinisekisa ukuba umiselo lwenkqubo olululo lwemekho yakho yokubonakalisa "
 "lukho."
 
 #: ../app/main.c:424
-msgid "Another GIMP instance is already running."
+msgid "Another GAIMP instance is already running."
 msgstr ""
 
 #: ../app/main.c:494
@@ -251,14 +251,14 @@ msgstr ""
 #: ../app/sanity.c:452
 #, fuzzy, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
 "you didn't tell GLib about this. Please set the environment variable "
 "G_FILENAME_ENCODING."
 msgstr ""
-"Igama lovimba weefayili onomiselo lomsebenzisi we-GIMP alinako ukuguqulwa "
+"Igama lovimba weefayili onomiselo lomsebenzisi we-GAIMP alinako ukuguqulwa "
 "liye kwi-UTF-8: %s\n"
 "\n"
 "Kunokwenzeka ukuba inkqubo yakho yeefayile igcina iifayili kunxulumaniso "
@@ -1512,7 +1512,7 @@ msgstr "_Icebiso Losuku"
 
 #: ../app/actions/dialogs-actions.c:259
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
+msgid "Show some helpful tips on using GAIMP"
 msgstr ""
 
 #: ../app/actions/dialogs-actions.c:264
@@ -1524,8 +1524,8 @@ msgstr "_Malunga"
 #: ../app/actions/dialogs-actions.c:265
 #, fuzzy
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "Malunga ne-GIMP"
+msgid "About GAIMP"
+msgstr "Malunga ne-GAIMP"
 
 #: ../app/actions/dialogs-actions.c:328
 #: ../app/dialogs/preferences-dialog.c:1945 ../app/widgets/gimptoolbox.c:556
@@ -6958,10 +6958,10 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:221
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"I-GIMP iya kumlumkisa umsebenzisi ukuba kwenziwe inzame yokwakha umfanekiso "
+"I-GAIMP iya kumlumkisa umsebenzisi ukuba kwenziwe inzame yokwakha umfanekiso "
 "onokuthi uthathe uvimba wolwazi omkhulu kunobo bungakanani buchazwe apha."
 
 #: ../app/config/gimprc-blurbs.h:231
@@ -7024,11 +7024,11 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:278
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"Imisela ukuba ngaba i-GIMP imele yakhe okukuqale ujonge imaleko kunye "
+"Imisela ukuba ngaba i-GAIMP imele yakhe okukuqale ujonge imaleko kunye "
 "neziqhagamshelini na. Unxibelelwano lokokuqale ujonge imaleko "
 "neziqhagamshelanisi yinto ekumnandi ukuba nayo kodwa inokwenza izinto "
 "zihambe kancinci xa usebenza ngemifanekiso emikhulu."
@@ -7066,17 +7066,17 @@ msgstr ""
 "imifanekiso."
 
 #: ../app/config/gimprc-blurbs.h:298
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr ""
-"Vumela i-GIMP izame ukubuyisela iseshoni yakho yokugqibela egciniweyo ngalo "
+"Vumela i-GAIMP izame ukubuyisela iseshoni yakho yokugqibela egciniweyo ngalo "
 "lonke ixesha ivula."
 
 #: ../app/config/gimprc-blurbs.h:301
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr ""
 "Khumbula isixhobo, ipateni, umbala, kunye nebrashi esebenza ngoku kuzo zonke "
-"iiseshoni ze-GIMP."
+"iiseshoni ze-GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:305
 msgid ""
@@ -7086,14 +7086,14 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:309
 #, fuzzy
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
-"Gcina iindawo nobungakanani bonxibelelwano olungundoqo xa i-GIMP iphuma."
+"Gcina iindawo nobungakanani bonxibelelwano olungundoqo xa i-GAIMP iphuma."
 
 #: ../app/config/gimprc-blurbs.h:312
 #, fuzzy
-msgid "Save the tool options when GIMP exits."
-msgstr "Gcina izinqumlisi ze-keyboard ezitshintshiweyo xa i-GIMP iphuma."
+msgid "Save the tool options when GAIMP exits."
+msgstr "Gcina izinqumlisi ze-keyboard ezitshintshiweyo xa i-GAIMP iphuma."
 
 #: ../app/config/gimprc-blurbs.h:318
 msgid ""
@@ -7202,7 +7202,7 @@ msgid "Show a tooltip when the pointer hovers over an item."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:370
-msgid "Use GIMP in a single-window mode."
+msgid "Use GAIMP in a single-window mode."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:373
@@ -7216,9 +7216,9 @@ msgstr ""
 #: ../app/config/gimprc-blurbs.h:379
 #, fuzzy
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
@@ -7227,7 +7227,7 @@ msgstr ""
 "lwethayili esekelwe kuvimba wolwazi. Ifayili yotshintshiselwano isetyenziswa "
 "ukutshintshiselana ngeefayili ukuphuma nokungena kwidiski ngokukhawuleza "
 "nangokulula. Yiqaphele into yokuba ifayili yotshintshiselwano inokuba nkulu "
-"kakhulu ngokulula ukuba ngaba i-GIMP isetyenziswa nemifanekiso emikhulu. "
+"kakhulu ngokulula ukuba ngaba i-GAIMP isetyenziswa nemifanekiso emikhulu. "
 "Kananjalo, izinto zinokucotha ngohlobo olugqithisileyo ukuba ngaba ifayili "
 "yotshintshiselwano yakhiwe kuvimba weefayili omiswe phezu kwe-NFS. Ngezi "
 "zizathu ke, ingafuneka into yokuba ubeke ifayili yakho yotshintshiselwano "
@@ -7248,26 +7248,26 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:395
 #, fuzzy
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "Gcina izinqumlisi ze-keyboard ezitshintshiweyo xa i-GIMP iphuma."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "Gcina izinqumlisi ze-keyboard ezitshintshiweyo xa i-GAIMP iphuma."
 
 #: ../app/config/gimprc-blurbs.h:398
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
 msgstr ""
-"Buyisela izinqumlisi ze-keyboard ezigciniweyo ngalo lonke ixesha i-GIMP "
+"Buyisela izinqumlisi ze-keyboard ezigciniweyo ngalo lonke ixesha i-GAIMP "
 "ivula."
 
 #: ../app/config/gimprc-blurbs.h:401
 #, fuzzy
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
 "Imisela uvimba wefayili wokugcina wethutyana. Iifayili ziza kuvela apha "
-"ngalo lonke ixesha i-GIMP isebenza. Iifayili ezininzi ziya kuthi shwaka xa i-"
-"GIMP iphuma, kodwa ezinye zinokusala, ngoko ke kungangcono kakhulu xa lo "
+"ngalo lonke ixesha i-GAIMP isebenza. Iifayili ezininzi ziya kuthi shwaka xa i-"
+"GAIMP iphuma, kodwa ezinye zinokusala, ngoko ke kungangcono kakhulu xa lo "
 "vimba weefayili ingenakuba ngulowo kwabelwana ngaye nabanye abasebenzisi."
 
 #: ../app/config/gimprc-blurbs.h:413
@@ -7286,7 +7286,7 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:420
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
@@ -7319,10 +7319,10 @@ msgstr ""
 #: ../app/config/gimprc-blurbs.h:444
 #, fuzzy
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
-"Xa yenziwe ukuba isebenze, i-GIMP ayiyi kugcina ukuba akukho nto "
+"Xa yenziwe ukuba isebenze, i-GAIMP ayiyi kugcina ukuba akukho nto "
 "itshintshileyo kumfanekiso ukusukela ngexesha lokuwuvula."
 
 #: ../app/config/gimprc-blurbs.h:448
@@ -10209,7 +10209,7 @@ msgstr ""
 #: ../app/core/gimp-user-install.c:165
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
 
@@ -10230,11 +10230,11 @@ msgstr "Ayikwazi ukudala isiqulathi seefayili '%s': %s"
 
 #: ../app/dialogs/about-dialog.c:115 ../app/gui/gui.c:493
 #, fuzzy
-msgid "About GIMP"
-msgstr "Malunga ne-GIMP"
+msgid "About GAIMP"
+msgstr "Malunga ne-GAIMP"
 
 #: ../app/dialogs/about-dialog.c:124
-msgid "Visit the GIMP website"
+msgid "Visit the GAIMP website"
 msgstr ""
 
 #. Translators: insert your names here,
@@ -10385,8 +10385,8 @@ msgstr "Umbala we-FG/BG"
 
 #: ../app/dialogs/dialogs-constructors.c:203 ../app/gui/gui.c:161
 #: ../app/gui/gui-message.c:149
-msgid "GIMP Message"
-msgstr "Umyalezo we-GIMP"
+msgid "GAIMP Message"
+msgstr "Umyalezo we-GAIMP"
 
 #: ../app/dialogs/fade-dialog.c:109
 #, fuzzy, c-format
@@ -10729,9 +10729,9 @@ msgstr "uMphathi weModyuli"
 
 #: ../app/dialogs/module-dialog.c:150
 #, fuzzy
-msgid "You will have to restart GIMP for the changes to take effect."
+msgid "You will have to restart GAIMP for the changes to take effect."
 msgstr ""
-"Kuyakufuneka uyivule kwakhona i-GIMP ukuze utshintsho olulandelayo lwsenzeke:"
+"Kuyakufuneka uyivule kwakhona i-GAIMP ukuze utshintsho olulandelayo lwsenzeke:"
 
 #: ../app/dialogs/module-dialog.c:191
 #, fuzzy
@@ -10911,17 +10911,17 @@ msgstr ""
 "amiliselweyo?"
 
 #: ../app/dialogs/preferences-dialog.c:355
-msgid "You will have to restart GIMP for the following changes to take effect:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
 msgstr ""
-"Kuyakufuneka uyivule kwakhona i-GIMP ukuze utshintsho olulandelayo lwsenzeke:"
+"Kuyakufuneka uyivule kwakhona i-GAIMP ukuze utshintsho olulandelayo lwsenzeke:"
 
 #: ../app/dialogs/preferences-dialog.c:537
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Izinqumlisi zakho ze-keyboard ziyakuvula kwakhona ungazikhuphanga kumbane "
-"kumaxabiso okumiselwa kwixesha elizayo uqala i-GIMP."
+"kumaxabiso okumiselwa kwixesha elizayo uqala i-GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:548
 #, fuzzy
@@ -10938,27 +10938,27 @@ msgstr ""
 #: ../app/dialogs/preferences-dialog.c:611
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Ukumisela inkquboye-window kwakho kuyakuzivula kwakhona ungazikhuphanga "
-"kumbane kumaxabiso okumiselwa kwixa elizayo uqala i-GIMP."
+"kumbane kumaxabiso okumiselwa kwixa elizayo uqala i-GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:646
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Imimiselo yakho yesixhobo solwazi olungenisiweyo iyakuvula kwakhona "
-"unyayikhuphanga kumbane kumaxabiso okumiselwa kwixa elizayo uqala i-GIMP."
+"unyayikhuphanga kumbane kumaxabiso okumiselwa kwixa elizayo uqala i-GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:681
 #, fuzzy
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Ukumisela inkquboye-window kwakho kuyakuzivula kwakhona ungazikhuphanga "
-"kumbane kumaxabiso okumiselwa kwixa elizayo uqala i-GIMP."
+"kumbane kumaxabiso okumiselwa kwixa elizayo uqala i-GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:1267
 msgid "Show _menubar"
@@ -11811,8 +11811,8 @@ msgstr "ii-pixel/%a"
 
 #: ../app/dialogs/quit-dialog.c:105
 #, fuzzy
-msgid "Quit GIMP"
-msgstr "Phuma kwi-GIMP"
+msgid "Quit GAIMP"
+msgstr "Phuma kwi-GAIMP"
 
 #: ../app/dialogs/quit-dialog.c:105
 #, fuzzy
@@ -11820,8 +11820,8 @@ msgid "Close All Images"
 msgstr "Imifanekiso"
 
 #: ../app/dialogs/quit-dialog.c:164
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "Ukuba ngaba uyaphuma kwi-GIMP ngoku, olu tshintsho luya kulahleka."
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "Ukuba ngaba uyaphuma kwi-GAIMP ngoku, olu tshintsho luya kulahleka."
 
 #: ../app/dialogs/quit-dialog.c:167
 #, fuzzy
@@ -11908,13 +11908,13 @@ msgstr ""
 
 #: ../app/dialogs/tips-dialog.c:88
 #, fuzzy
-msgid "The GIMP tips file is empty!"
-msgstr "<b>Ifayili yamacebo ye-GIMP khange yahluleke ngokwezijungqe!</b>"
+msgid "The GAIMP tips file is empty!"
+msgstr "<b>Ifayili yamacebo ye-GAIMP khange yahluleke ngokwezijungqe!</b>"
 
 #: ../app/dialogs/tips-dialog.c:92
 #, fuzzy
-msgid "The GIMP tips file appears to be missing!"
-msgstr "<b>Kubonakala ngathi ifayili yakho yamacebo ye-GIMP ilahlekile!</b>"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "<b>Kubonakala ngathi ifayili yakho yamacebo ye-GAIMP ilahlekile!</b>"
 
 #: ../app/dialogs/tips-dialog.c:94
 #, c-format
@@ -11925,12 +11925,12 @@ msgstr ""
 
 #: ../app/dialogs/tips-dialog.c:100
 #, fuzzy
-msgid "The GIMP tips file could not be parsed!"
-msgstr "<b>Ifayili yamacebo ye-GIMP khange yahluleke ngokwezijungqe!</b>"
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "<b>Ifayili yamacebo ye-GAIMP khange yahluleke ngokwezijungqe!</b>"
 
 #: ../app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "Icebo loSuku lwe-GIMP"
+msgid "GAIMP Tip of the Day"
+msgstr "Icebo loSuku lwe-GAIMP"
 
 #: ../app/dialogs/tips-dialog.c:134
 #, fuzzy
@@ -11957,8 +11957,8 @@ msgid "tips-locale:C"
 msgstr "amacebo-bonisa:C"
 
 #: ../app/dialogs/user-install-dialog.c:84
-msgid "GIMP User Installation"
-msgstr "Useko ziXhobo loMsebenzisi we-GIMP"
+msgid "GAIMP User Installation"
+msgstr "Useko ziXhobo loMsebenzisi we-GAIMP"
 
 #: ../app/dialogs/user-install-dialog.c:93
 #, fuzzy
@@ -11966,7 +11966,7 @@ msgid "User installation failed!"
 msgstr "Useko zixhobo lwengxelo yokwenzekileyo yomsebenzisi"
 
 #: ../app/dialogs/user-install-dialog.c:95
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr ""
 
 #: ../app/dialogs/user-install-dialog.c:98
@@ -12452,12 +12452,12 @@ msgid "not a GIMP Levels file"
 msgstr "Ayiyofayili eqhelekileyo"
 
 #: ../app/gegl/gimpoperationcagecoefcalc.c:68
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
 msgstr ""
 
 #: ../app/gegl/gimpoperationcagetransform.c:106
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
 
@@ -12477,8 +12477,8 @@ msgid "Documents"
 msgstr "Amaxwebhu"
 
 #: ../app/gui/splash.c:116
-msgid "GIMP Startup"
-msgstr "Ukuvula i-GIMP"
+msgid "GAIMP Startup"
+msgstr "Ukuvula i-GAIMP"
 
 #: ../app/paint/gimpairbrush.c:65 ../app/tools/gimpairbrushtool.c:55
 msgid "Airbrush"
@@ -13184,14 +13184,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "Ungeniso lonakele: \"%s\"\n"
 "(%s)\n"
 "\n"
-"Ungeniso olufayo mhlawumbi lonakalise ubume bangaphakathio be-GIMP. "
-"Unokufuna ukugcina imifanekiso yakho uze uphinde uqale i-GIMP ukuze ube "
+"Ungeniso olufayo mhlawumbi lonakalise ubume bangaphakathio be-GAIMP. "
+"Unokufuna ukugcina imifanekiso yakho uze uphinde uqale i-GAIMP ukuze ube "
 "secaleni elikhuselekileyo."
 
 #: ../app/plug-in/gimppluginmanager.c:296
@@ -15653,8 +15653,8 @@ msgstr ""
 "zombhalo."
 
 #: ../app/tools/gimptexttool-editor.c:1172
-msgid "GIMP Text Editor"
-msgstr "uMhleli woMbhalo we-GIMP"
+msgid "GAIMP Text Editor"
+msgstr "uMhleli woMbhalo we-GAIMP"
 
 #: ../app/tools/gimpthresholdtool.c:88
 #, fuzzy

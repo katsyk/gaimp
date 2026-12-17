@@ -20,20 +20,20 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
 "Anda bisa mendapatkan bantuan yang sesuai-konteks untuk kebanyakan fitur "
-"GIMP dengan cara menekan tombol F1 kapan saja. Hal ini juga berfungsi dalam "
+"GAIMP dengan cara menekan tombol F1 kapan saja. Hal ini juga berfungsi dalam "
 "menu."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"GIMP menggunakan lapisan untuk mengelola gambar Anda. Anggap saja sebagai "
+"GAIMP menggunakan lapisan untuk mengelola gambar Anda. Anggap saja sebagai "
 "setumpuk slide atau filter, sehingga Anda dapat melihatnya sebagai gabungan "
 "isinya."
 
@@ -105,11 +105,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"Anda dapat menyeret dan meletakkan banyak hal dalam GIMP. Sebagai contoh, "
+"Anda dapat menyeret dan meletakkan banyak hal dalam GAIMP. Sebagai contoh, "
 "menyeret warna dari kotak alat atau dari palet warna lalu meletakkannya ke "
 "dalam gambar akan mengisi pilihan saat ini dengan warna tersebut."
 
@@ -154,11 +154,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or "
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or "
 "<tt>.bz2</tt>, if you have bzip2 installed) to the filename and your image "
 "will be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"GIMP mendukung kompresi gzip saat pengoperasian. Tambahkan saja <tt>.gz</tt> "
+"GAIMP mendukung kompresi gzip saat pengoperasian. Tambahkan saja <tt>.gz</tt> "
 "(atau <tt>.bz2</tt>, jika Anda sudah menginstal bzip2) ke nama berkas, dan "
 "gambar Anda akan disimpan sebagai berkas terkompresi. Tentu saja pemuatan "
 "gambar terkompresi juga berfungsi."

@@ -722,12 +722,12 @@ msgid "Crop with aspect"
 msgstr "Исечи од око"
 
 #: ../libgimpbase/gimpbaseenums.c:909
-msgid "Internal GIMP procedure"
-msgstr "Внатрешна GIMP процедура"
+msgid "Internal GAIMP procedure"
+msgstr "Внатрешна GAIMP процедура"
 
 #: ../libgimpbase/gimpbaseenums.c:910
-msgid "GIMP Plug-In"
-msgstr "GIMP додаток"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP додаток"
 
 #: ../libgimpbase/gimpbaseenums.c:911
 msgid "GIMP Extension"
@@ -778,11 +778,11 @@ msgstr "Профил на бои на вашиот (примарен) монит
 
 #: ../libgimpconfig/gimpcolorconfig.c:46
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Кога е овозможено, GIMP ќе проба да го користи профилот за приказ на бои од "
+"Кога е овозможено, GAIMP ќе проба да го користи профилот за приказ на бои од "
 "системот за прозорци. Конфигурираниот профил на боја од мониторот тогаш се "
 "користи како резерва."
 
@@ -1868,11 +1868,11 @@ msgid "MIDI Events"
 msgstr "MIDI настани"
 
 #: ../modules/controller-midi.c:426
-msgid "GIMP"
+msgid "GAIMP"
 msgstr "Гимп"
 
 #: ../modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr "Гимп MIDI контролер на настани"
 
 # bug: plural-forms

@@ -316,7 +316,7 @@ class PythonConsole (Gimp.PlugIn):
                                            Gimp.PDBProcType.PLUGIN,
                                            run, None)
             procedure.set_menu_label(_("Python _Console"))
-            procedure.set_documentation(_("Interactive GIMP Python interpreter"),
+            procedure.set_documentation(_("Interactive GAIMP Python interpreter"),
                                         _("Type in commands and see results"),
                                         "")
             procedure.set_attribution("James Henstridge",

@@ -257,8 +257,8 @@ msgid "Python _Console"
 msgstr "_Konsol Python"
 
 #: ../plug-ins/python/python-console/python-console.py:281
-msgid "Interactive GIMP Python interpreter"
-msgstr "Penerjemah Python GIMP Interaktif"
+msgid "Interactive GAIMP Python interpreter"
+msgstr "Penerjemah Python GAIMP Interaktif"
 
 #: ../plug-ins/python/spyro-plus.py:60
 msgid "Spyro Layer"

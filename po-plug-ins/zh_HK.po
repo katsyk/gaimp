@@ -436,8 +436,8 @@ msgid "Optimizing animation"
 msgstr "最佳化動畫"
 
 #: ../plug-ins/common/animation-play.c:167
-msgid "Preview a GIMP layer-based animation"
-msgstr "預覽 GIMP 以圖層為基礎的動畫 "
+msgid "Preview a GAIMP layer-based animation"
+msgstr "預覽 GAIMP 以圖層為基礎的動畫 "
 
 #: ../plug-ins/common/animation-play.c:172
 msgid "_Playback..."
@@ -3988,8 +3988,8 @@ msgid "Invalid X resolution."
 msgstr "字型解像度"
 
 #: ../plug-ins/common/file-pnm.c:554
-msgid "Image width is larger than GIMP can handle."
-msgstr "圖片闊度大於 GIMP 可以處理的範圍。"
+msgid "Image width is larger than GAIMP can handle."
+msgstr "圖片闊度大於 GAIMP 可以處理的範圍。"
 
 #: ../plug-ins/common/file-pnm.c:561
 #, fuzzy
@@ -3997,8 +3997,8 @@ msgid "Invalid Y resolution."
 msgstr "字型解像度"
 
 #: ../plug-ins/common/file-pnm.c:563
-msgid "Image height is larger than GIMP can handle."
-msgstr "圖片高度大於 GIMP 可以處理的範圍。"
+msgid "Image height is larger than GAIMP can handle."
+msgstr "圖片高度大於 GAIMP 可以處理的範圍。"
 
 #: ../plug-ins/common/file-pnm.c:575
 #, fuzzy
@@ -4369,7 +4369,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 
 #: ../plug-ins/common/file-sunras.c:472 ../plug-ins/common/file-xbm.c:840
@@ -4387,7 +4387,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 
 #: ../plug-ins/common/file-sunras.c:518
@@ -7742,7 +7742,7 @@ msgstr "已儲存"
 
 #: ../plug-ins/common/unit-editor.c:93
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
 
@@ -7818,8 +7818,8 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "使用目前選取的單位為範本，建立一個新的單位"
 
 #: ../plug-ins/common/unit-editor.c:144
-msgid "Create or alter units used in GIMP"
-msgstr "建立或改變使用在 GIMP 中的長度單位"
+msgid "Create or alter units used in GAIMP"
+msgstr "建立或改變使用在 GAIMP 中的長度單位"
 
 #: ../plug-ins/common/unit-editor.c:149
 msgid "U_nits"
@@ -8934,8 +8934,8 @@ msgid ""
 msgstr "無法以「%s」模式儲存圖層。可能是 PSD 檔案格式或儲存插件不支援，使用正常的模式代替。"
 
 #: ../plug-ins/file-psd/psd-save.c:633
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "錯誤：不能將 GIMP 基本圖片類型轉換為 PSD 模式"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "錯誤：不能將 GAIMP 基本圖片類型轉換為 PSD 模式"
 
 #: ../plug-ins/file-psd/psd-save.c:1607
 #, c-format
@@ -11831,8 +11831,8 @@ msgid "Grid Settings..."
 msgstr "格線設定..."
 
 #: ../plug-ins/imagemap/imap_menu.c:193
-msgid "Use GIMP Guides..."
-msgstr "使用 Gimp 參考線... "
+msgid "Use GAIMP Guides..."
+msgstr "使用 Gaimp 參考線... "
 
 #: ../plug-ins/imagemap/imap_menu.c:195
 msgid "Create Guides..."

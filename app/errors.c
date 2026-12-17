@@ -98,7 +98,7 @@ errors_init (Gimp               *gimp,
   g_return_if_fail (full_prog_name == NULL);
 
 #ifdef GIMP_UNSTABLE
-  g_printerr ("This is a development version of GIMP.  "
+  g_printerr ("This is a development version of GAIMP.  "
               "Debug messages may appear here.\n\n");
 #endif /* GIMP_UNSTABLE */
 
@@ -473,7 +473,7 @@ gimp_eek (const gchar *reason,
       wchar_t *utf16 = g_utf8_to_utf16 (utf8, -1, NULL, NULL, NULL);
 
       MessageBoxW (NULL, utf16 ? utf16 : L"Generic error",
-                   L"GIMP", MB_OK | MB_ICONERROR);
+                   L"GAIMP", MB_OK | MB_ICONERROR);
 
       g_free (utf16);
       g_free (utf8);

@@ -690,11 +690,11 @@ msgid "Crop with aspect"
 msgstr "आकारलाई काँटछाँट गर्नुहोस्"
 
 #: ../libgimpbase/gimpbaseenums.c:881
-msgid "Internal GIMP procedure"
+msgid "Internal GAIMP procedure"
 msgstr "आन्तरिक गिम्प कार्यविधि"
 
 #: ../libgimpbase/gimpbaseenums.c:882
-msgid "GIMP Plug-In"
+msgid "GAIMP Plug-In"
 msgstr "गिम्प प्लगइन"
 
 #: ../libgimpbase/gimpbaseenums.c:883
@@ -772,7 +772,7 @@ msgstr "तपाईँको (प्राथमिक) मोनिटरक�
 
 #: ../libgimpconfig/gimpcolorconfig.c:44
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
@@ -1785,9 +1785,9 @@ msgid "MIDI Events"
 msgstr "MIDI घटनाहरू"
 
 #: ../modules/controller_midi.c:454
-msgid "GIMP"
+msgid "GAIMP"
 msgstr "गिम्प"
 
 #: ../modules/controller_midi.c:456
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr "गिम्प MIDI आगत नियन्त्रक"

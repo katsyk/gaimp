@@ -34,7 +34,7 @@ msgid "Create images and edit photographs"
 msgstr "གཟུགས་བརྙན་ཚུ་ གསར་བསྐྲུན་འབད་ནི་དང་ དཔར་ཚུ་ཞུན་དག་འབད།"
 
 #: ../app/about.h:23
-msgid "GIMP"
+msgid "GAIMP"
 msgstr "ཇི་ཨིའ་ཨེམ་པི།"
 
 #. The year of the last commit (UTC) will be inserted into this string.
@@ -112,7 +112,7 @@ msgid "Be more verbose"
 msgstr "ཧེང་བཀལ་སྦེ་རང་ཚད་བརྒལ་སྦེ་སྡོད།"
 
 #: ../app/main.c:163
-msgid "Start a new GIMP instance"
+msgid "Start a new GAIMP instance"
 msgstr "ཇི་ཨའི་ཨེམ་པི་དུས་སྐབས་གསརཔ་ཅིག་འགོ་བཙུགས།"
 
 #: ../app/main.c:168
@@ -201,14 +201,14 @@ msgstr "[FILE|URI...]"
 
 #: ../app/main.c:405
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
 "ཇི་ཨའི་ཨེམ་པི་གིས་ ཚད་རིས་ལག་ལེན་འཐབ་མི་ ངོས་འདྲ་བ་འགོ་བྱེད་འབད་མི་ཚུགས།\n"
 "བཀྲམ་སྟོན་མཐའ་འཁོར་ཡོདཔ་ བཟོ་ནིའི་དོན་ལུ་ གཞི་སྒྲིག་ཚུལ་ལྡན་ཡོདཔ་ངེས་ཏིག་བཟོ།"
 
 #: ../app/main.c:424
-msgid "Another GIMP instance is already running."
+msgid "Another GAIMP instance is already running."
 msgstr "གཞན་ཇི་ཨའི་ཨེམ་པི་དུས་སྐབས་འདི་ཧེ་མ་ལས་གཡོག་བཀོལ་དོ།"
 
 #: ../app/main.c:494
@@ -239,7 +239,7 @@ msgstr ""
 #: ../app/sanity.c:452
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
@@ -1501,7 +1501,7 @@ msgstr "གཟའ་གི་ཕན་བསླབ།(_T)"
 
 #: ../app/actions/dialogs-actions.c:259
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
+msgid "Show some helpful tips on using GAIMP"
 msgstr ""
 
 #: ../app/actions/dialogs-actions.c:264
@@ -1513,7 +1513,7 @@ msgstr "སྐོར་ལས།(_A)"
 #: ../app/actions/dialogs-actions.c:265
 #, fuzzy
 msgctxt "dialogs-action"
-msgid "About GIMP"
+msgid "About GAIMP"
 msgstr "ཇི་ཨའི་ཨེམ་པི་ སྤང་།"
 
 #: ../app/actions/dialogs-actions.c:328
@@ -6993,7 +6993,7 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:221
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
 "གཟུགས་བརྙན་གསར་བསྐྲུན་ འབད་ནིའི་དཔའ་བཅམ་སྟེ་ གསལ་བཀོད་འབད་ཚར་མི་ཚད་ ལས་ལྷག་སྟེ་ དྲན་ཚད་ལེ་ཤ་"
@@ -7057,7 +7057,7 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:278
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
@@ -7094,14 +7094,14 @@ msgstr ""
 "བརྙན་སྒོ་སྒྲིག་དེ་ཡང་ རང་བཞིན་གྱིས་ ཁོ་རའི་ཚད་ ལོག་བསྒྱུར་བཅོས་འབད་འོང་།"
 
 #: ../app/config/gimprc-blurbs.h:298
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr ""
 "  ཁྱོད་ཀྱི་མཇུག་མམ་གྱི་བསྲུང་བཞག་འབད་བཞག་མི་ ལཱ་ཡུན་དེ་ འགོ་བཙུགས་རེ་རེའི་གུར་ ལོག་སྲོག་འཇོག་འབད་ནི་"
 "ལུ ཇི་ཨའི་ཨེམ་པི་གིས་ འབད་རྩོལ་བསྐྱེད་བཅུག་ད།"
 
 #: ../app/config/gimprc-blurbs.h:301
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr "ཇི་ཨའི་ཨེམ་པི་གི ལཱ་ཡུན་ཡོངས་ལུ་ ད་ལྟོའི་ལག་ཆས་ དཔེ་གཞི་ ཚོས་གཞི་ དང་པྱིར་ཚུ་ སེམས་ཁར་བཞག།"
 
 #: ../app/config/gimprc-blurbs.h:305
@@ -7114,11 +7114,11 @@ msgstr ""
 "ཁ་བསྐོང་རྐྱབས།"
 
 #: ../app/config/gimprc-blurbs.h:309
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr "ཇི་ཨའི་ཨེམ་པི་ ཕྱིར་འཐོནམད་ལུ ཌའི་ལོགསི་ངོ་མ་གི་ གནས་ས་དང་ ཚད་ཚུ་ སྲུང་བཞག་འབད།"
 
 #: ../app/config/gimprc-blurbs.h:312
-msgid "Save the tool options when GIMP exits."
+msgid "Save the tool options when GAIMP exits."
 msgstr "ཇི་ཨའི་ཨེམ་པི་ ཕྱིར་འཐོནམ་ད་ལུ ལག་ཆས་འདམ་ཁ་དེ་ སྲུང་བཞག་འབད།"
 
 #: ../app/config/gimprc-blurbs.h:318
@@ -7223,7 +7223,7 @@ msgid "Show a tooltip when the pointer hovers over an item."
 msgstr "དཔག་བྱེད་དེ་གིས་རྣམ་གྲངས་ལས་ཕར་ཚུར་འབད་སྡོདཔ་ད་  ལག་ཆས་ཕན་བསླབ་ཅིག་སྟོནམ་ཨིན།"
 
 #: ../app/config/gimprc-blurbs.h:370
-msgid "Use GIMP in a single-window mode."
+msgid "Use GAIMP in a single-window mode."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:373
@@ -7236,9 +7236,9 @@ msgstr "བར་སྟོང་ཕྲ་རིང་འདི་གཟུགས
 
 #: ../app/config/gimprc-blurbs.h:379
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
@@ -7265,11 +7265,11 @@ msgstr ""
 "འབད་ཚུགས།"
 
 #: ../app/config/gimprc-blurbs.h:395
-msgid "Save changed keyboard shortcuts when GIMP exits."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
 msgstr "ཇི་ཨའི་ཨེམ་པི་ ཕྱིར་དོནམད་ལུ་ བསྒྱུར་བཅོས་འབད་ཚར་མི་ ལྡེ་སྒྲོམ་ མགྱོགས་ཐབས་ཚུ་ སྲུང་བཞག་འབད།"
 
 #: ../app/config/gimprc-blurbs.h:398
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
 msgstr ""
 "སྲུང་བཞག་འབད་ཚར་མི་ ལྡེ་སྒྲོམ་ མགྱོགས་ཐབས་ཚུ་ ཇི་ཨའི་ཨེམ་པི་ རེ་རེའི་འགོ་བཙུགས་ཀྱི་སྐབས་ ལོག་གསོག་འཇོག་"
 "འབདཝ་ཨིན།"
@@ -7277,7 +7277,7 @@ msgstr ""
 #: ../app/config/gimprc-blurbs.h:401
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
@@ -7301,7 +7301,7 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:420
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
@@ -7335,7 +7335,7 @@ msgstr "དྭངས་གསལ་ཅན་ བཀྲམ་སྟོན་འ�
 
 #: ../app/config/gimprc-blurbs.h:444
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
 "ལྕོགས་གྲུབ་ཅན་བཟོ་ཚར་བཞིནམ་ལས་ གཟུགས་བརྙན་ ཧེ་མ་ཁ་ཕྱེ་བཞིནམ་ལས་ཚུར་ བསྒྱུར་བཅོས་མ་འབད་མི་ཨིན་པ་"
@@ -10179,7 +10179,7 @@ msgstr ""
 #: ../app/core/gimp-user-install.c:165
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
 "ཇི་ཨེམ་པི་འདི་ཁྱོད་ཀྱིས་མགོ་དང་པ་ལག་ལེན་འཐབ་དོ་བཟུམ་འབྱུངམ་མས།  ཇི་ཨའི་ཨེམ་པི་འདི་གིས་  སྣོད་འཛིན་"
@@ -10202,11 +10202,11 @@ msgstr "སྣོད་འཛིན་  '%s': %s གསར་བསྐྲུན�
 
 #: ../app/dialogs/about-dialog.c:115 ../app/gui/gui.c:493
 #, fuzzy
-msgid "About GIMP"
+msgid "About GAIMP"
 msgstr "ཇི་ཨའི་ཨེམ་པི་ སྤང་།"
 
 #: ../app/dialogs/about-dialog.c:124
-msgid "Visit the GIMP website"
+msgid "Visit the GAIMP website"
 msgstr "ཇི་ཨའི་ཨེམ་པི་ ཝེབ་ས་ཁོངས་དེ བལྟ་སྤྱོད་འབད།"
 
 #. Translators: insert your names here,
@@ -10349,7 +10349,7 @@ msgstr "ཨེཕི/བི་ཇི་ཚོད་གཞི།"
 
 #: ../app/dialogs/dialogs-constructors.c:203 ../app/gui/gui.c:161
 #: ../app/gui/gui-message.c:149
-msgid "GIMP Message"
+msgid "GAIMP Message"
 msgstr "ཇི་ཨའི་ཨེམ་པི འཕྲིན་དོན།"
 
 #: ../app/dialogs/fade-dialog.c:109
@@ -10682,7 +10682,7 @@ msgstr "ཚད་གཞི འཛིན་སྐྱོང་པ།"
 
 #: ../app/dialogs/module-dialog.c:150
 #, fuzzy
-msgid "You will have to restart GIMP for the changes to take effect."
+msgid "You will have to restart GAIMP for the changes to take effect."
 msgstr ""
 "འོག་གི་བསྒྱུར་བཅོས་ཚུ་ ནུས་པ་ཅན་སྦེ་ བཟོ་ནིའི་དོན་ལུ་ ཁྱོད་ཀྱིས་ ཇི་ཨའི་ཨེམ་པི་དེ་ ལོག་འགོ་བཙུགས་གོ "
 
@@ -10854,14 +10854,14 @@ msgid "Do you really want to reset all preferences to default values?"
 msgstr "ཁྱོད་ཀྱི་ གདའ་གདམ་ཚུ་ཆ་མཉམ་སྔོན་སྒྲིག་གནས་གོང་ལུ་སླར་སྒྲིག་འབད་ནི་ཨིན་ན?"
 
 #: ../app/dialogs/preferences-dialog.c:355
-msgid "You will have to restart GIMP for the following changes to take effect:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
 msgstr ""
 "འོག་གི་བསྒྱུར་བཅོས་ཚུ་ ནུས་པ་ཅན་སྦེ་ བཟོ་ནིའི་དོན་ལུ་ ཁྱོད་ཀྱིས་ ཇི་ཨའི་ཨེམ་པི་དེ་ ལོག་འགོ་བཙུགས་གོ "
 
 #: ../app/dialogs/preferences-dialog.c:537
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "ཤུལ་མམ་གྱི་སྐབས་ལུ་ ཁྱོད་ཀྱིས་ ཇི་ཨའི་ཇེམ་པི་ འགོ་བཙུགསཔ་ད་ལུ་ ཁྱོད་ཀྱི་ ལྡེ་སྒྲོམ་མགྱོགས་ཐབས་དེ་  སྔོན་སྒྲིག་"
 "གནས་གོང་ནང་ལུ་ བསྐྱར་སྒྲིག་འབད་འོང་།"
@@ -10877,7 +10877,7 @@ msgstr "ཁྱོད་ཀྱིས་ དཀར་ཆག་ཆ་མཉམ་�
 #: ../app/dialogs/preferences-dialog.c:611
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "ཤུལ་མམ་གྱི་སྐབས་ལུ་ ཁྱོད་ཀྱིས་ ཇི་ཨའི་ཇེམ་པི་ འགོ་བཙུགསཔ་ད་ལུ་ ཁྱོད་ཀྱི་སྒོ་སྒྲིག་ གཞི་སྒྲིག་དེ་ སྔོན་སྒྲིག་གནས་"
 "གོང་ལུ་ བསྐྱར་སྒྲིག་འབད་འོང་།"
@@ -10885,7 +10885,7 @@ msgstr ""
 #: ../app/dialogs/preferences-dialog.c:646
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "ཤུལ་མམ་གྱི་སྐབས་ལུ་ ཁྱོད་ཀྱིས་ ཇི་ཨའི་ཇེམ་པི་ འགོ་བཙུགསཔ་ད་ལུ་ ཁྱོད་ཀྱི་ ཨིན་པུཊི་ ཐབས་འཕྲུལ་སྒྲིག་སྟངས་"
 "དེ་ སྔོན་སྒྲིག་གནས་གོང་ལུ བསྐྱར་སྒྲིག་འབད་འོང་།"
@@ -10893,7 +10893,7 @@ msgstr ""
 #: ../app/dialogs/preferences-dialog.c:681
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "ཤུལ་མམ་གྱི་སྐབས་ལུ་ ཁྱོད་ཀྱིས་ ཇི་ཨའི་ཇེམ་པི་ འགོ་བཙུགསཔ་ད་ལུ་ ཁྱོད་ཀྱི་ ལག་ཆས་འདམ་ཁ་དེ་ སྔོན་སྒྲིག་"
 "གནས་གོང་ལུ་ བསྐྱར་སྒྲིག་འབད་འོང་།"
@@ -11705,7 +11705,7 @@ msgid "pixels/%a"
 msgstr "པིག་སེལསི /%a"
 
 #: ../app/dialogs/quit-dialog.c:105
-msgid "Quit GIMP"
+msgid "Quit GAIMP"
 msgstr "ཇི་ཨའི་ཨེམ་པི་ སྤང་།"
 
 #: ../app/dialogs/quit-dialog.c:105
@@ -11713,7 +11713,7 @@ msgid "Close All Images"
 msgstr "གཟུགས་བརྙན་ ཆ་མཉམ་ ཁ་བསྡམས།"
 
 #: ../app/dialogs/quit-dialog.c:164
-msgid "If you quit GIMP now, these changes will be lost."
+msgid "If you quit GAIMP now, these changes will be lost."
 msgstr "ཁྱཽད་ཀྱིས་ ཇི་ཨའི་ཨེམ་པི་ ད་ལྟོ་ སྤང་བཞག་པ་ཅིན་ འ་ནི་ བསྒྱུར་བཅོས་ཚུ་ བརླག་སྟོར་གཏང་འོང་།"
 
 #: ../app/dialogs/quit-dialog.c:167
@@ -11796,12 +11796,12 @@ msgstr ""
 
 #: ../app/dialogs/tips-dialog.c:88
 #, fuzzy
-msgid "The GIMP tips file is empty!"
+msgid "The GAIMP tips file is empty!"
 msgstr "ཇི་ཨའི་ཨེམ་པི་ ཕན་བསླབ་ཡིག་སྣོད་དེ་ མིང་དཔྱད་འབད་མི་ཚུགས!"
 
 #: ../app/dialogs/tips-dialog.c:92
 #, fuzzy
-msgid "The GIMP tips file appears to be missing!"
+msgid "The GAIMP tips file appears to be missing!"
 msgstr "ཁྱོད་རའི་ ཇི་ཨའི་ཨེམ་པི་ ཕན་བསླབ་ཡིག་སྣོད་ བརླག་སྟོར་ཞུགས་ཡོདཔ་སྦེ་བྱུངམ་མས!"
 
 #: ../app/dialogs/tips-dialog.c:94
@@ -11810,11 +11810,11 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "ཕར་ལུ ཡིག་སྣོད་%s'་ཟེར་མི་ཅིག་འོ་གོ ཁྱོད་ཀྱི་ གཞི་བཙུགས་དེ་ ཞིབ་དྤྱད་འབད་གནང་།"
 
 #: ../app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
+msgid "The GAIMP tips file could not be parsed!"
 msgstr "ཇི་ཨའི་ཨེམ་པི་ ཕན་བསླབ་ཡིག་སྣོད་དེ་ མིང་དཔྱད་འབད་མི་ཚུགས!"
 
 #: ../app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
+msgid "GAIMP Tip of the Day"
 msgstr "ཉིནམ་དེ་གི་ ཇི་ཨའི་ཨེམ་པི་ ཕན་བསླབ།"
 
 #: ../app/dialogs/tips-dialog.c:134
@@ -11840,7 +11840,7 @@ msgid "tips-locale:C"
 msgstr "ཕན་བསླབ-གནས་ཁོངས:སི།"
 
 #: ../app/dialogs/user-install-dialog.c:84
-msgid "GIMP User Installation"
+msgid "GAIMP User Installation"
 msgstr "ཇི་ཨའི་ཨེམ་པི་ ལག་ལེན་པའི་ གཞི་བཙུགས།"
 
 #: ../app/dialogs/user-install-dialog.c:93
@@ -11848,7 +11848,7 @@ msgid "User installation failed!"
 msgstr "ལག་ལེན་པའི་གཞི་བཙུགས་འདི་འཐུས་ཤོར་འབྱུང་ནུག!"
 
 #: ../app/dialogs/user-install-dialog.c:95
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr ""
 "ཇི་ཨའི་ཨེམ་པི་ལག་ལེན་པའི་གཞི་བཙུགས་འབད་ནི་འདི་འཐུས་ཤོར་འབྱུང་ནུག; རྒྱས་བཤད་ཀྱི་དོན་ལུ་  དྲན་དེབ་འདི་"
 "བལྟ་ད།"
@@ -12322,12 +12322,12 @@ msgid "not a GIMP Levels file"
 msgstr "ཇི་ཨའི་ཨེམ་པི་གནས་རིམ་ཡིག་སྣོད་མེན།"
 
 #: ../app/gegl/gimpoperationcagecoefcalc.c:68
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
 msgstr ""
 
 #: ../app/gegl/gimpoperationcagetransform.c:106
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
 
@@ -12347,7 +12347,7 @@ msgid "Documents"
 msgstr "ཡིག་ཆ་།"
 
 #: ../app/gui/splash.c:116
-msgid "GIMP Startup"
+msgid "GAIMP Startup"
 msgstr "ཇི་ཨའི་ཨེམ་པི་གི་ འགོ་བཙུགས།"
 
 #: ../app/paint/gimpairbrush.c:65 ../app/tools/gimpairbrushtool.c:55
@@ -13064,8 +13064,8 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "པ་ལག་ཨིན་ བརྡབ་འཁྲུག་འབད་ནུག:\"%s\"\n"
 "(%s)\n"
@@ -15435,7 +15435,7 @@ msgstr ""
 "གསརཔ་ གསར་བསྐྲུན་འབད་གོ"
 
 #: ../app/tools/gimptexttool-editor.c:1172
-msgid "GIMP Text Editor"
+msgid "GAIMP Text Editor"
 msgstr "ཇི་ཨའི་ཨེམ་པི་ ཚིག་ཡིག་ ཞུན་དག་པ།/"
 
 #: ../app/tools/gimpthresholdtool.c:88

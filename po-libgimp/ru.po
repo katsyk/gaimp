@@ -265,8 +265,8 @@ msgid "Background"
 msgstr "Фон"
 
 #: libgimp/gimpimagemetadata-save.c:796 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:273 libgimp/gimpvectorloadprocedure.c:448
 #, c-format
@@ -1379,19 +1379,19 @@ msgstr "Постепенная"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Внутренняя процедура GIMP"
+msgid "Internal GAIMP procedure"
+msgstr "Внутренняя процедура GAIMP"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "Модуль GIMP"
+msgid "GAIMP Plug-In"
+msgstr "Модуль GAIMP"
 
 #: libgimpbase/gimpbaseenums.c:1257
 #, fuzzy
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "Модуль GIMP"
+msgid "GAIMP Persistent Plug-In"
+msgstr "Модуль GAIMP"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1892,11 +1892,11 @@ msgstr "Цветовой профиль (основного) монитора."
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Если профиль указан, GIMP попытается получить цветовой профиль монитора от "
+"Если профиль указан, GAIMP попытается получить цветовой профиль монитора от "
 "оконной системы. Указанный выше профиль монитора в таком случае используется "
 "для отката."
 
@@ -3114,7 +3114,7 @@ msgid "MIDI Events"
 msgstr "MIDI-события"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr "Контроллер входящих MIDI-событий"
 
 #: modules/display-filter-aces-rrt.c:84

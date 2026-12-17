@@ -406,8 +406,8 @@ msgid "_Playback..."
 msgstr "_Прайграць…"
 
 #: plug-ins/common/animation-play.c:341
-msgid "Preview a GIMP layer-based animation"
-msgstr "Прагляд анімацыі з слаёў GIMP"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Прагляд анімацыі з слаёў GAIMP"
 
 #: plug-ins/common/animation-play.c:376
 #, c-format
@@ -3038,19 +3038,19 @@ msgstr ""
 #| msgid ""
 #| "Aggressive RLE\n"
 #| "(not supported by SGI)"
-msgid "Transfer syntax %s is not supported by GIMP."
+msgid "Transfer syntax %s is not supported by GAIMP."
 msgstr ""
 "Агрэсіўны RLE\n"
 "(не падтрымліваецца SGI)"
 
 #: plug-ins/common/file-dicom.c:629
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
 msgstr ""
 
 #: plug-ins/common/file-dicom.c:712
 #, c-format
-msgid "'%s' has a bpp of %d which GIMP cannot handle."
+msgid "'%s' has a bpp of %d which GAIMP cannot handle."
 msgstr ""
 
 #: plug-ins/common/file-dicom.c:723 plug-ins/file-fits/fits.c:484
@@ -3058,14 +3058,14 @@ msgstr ""
 #| msgid ""
 #| "'%s':\n"
 #| "Image width is larger than GIMP can handle"
-msgid "'%s' has a larger image size (%d x %d) than GIMP can handle."
+msgid "'%s' has a larger image size (%d x %d) than GAIMP can handle."
 msgstr ""
 "'%s':\n"
-"Шырыня відарыса большая, чым GIMP можа апрацаваць"
+"Шырыня відарыса большая, чым GAIMP можа апрацаваць"
 
 #: plug-ins/common/file-dicom.c:734
 #, c-format
-msgid "'%s' has samples per pixel of %d which GIMP cannot handle."
+msgid "'%s' has samples per pixel of %d which GAIMP cannot handle."
 msgstr ""
 
 #: plug-ins/common/file-dicom.c:745
@@ -3610,7 +3610,7 @@ msgstr ""
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 
 #: plug-ins/common/file-gif-load.c:1498
@@ -4044,9 +4044,9 @@ msgid "GIMP Table Magic"
 msgstr "Магія табліц GIMP"
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
-"Дазваляе намаляваць табліцу HTML у GIMP. Глядзіце даведку, каб атрымаць "
+"Дазваляе намаляваць табліцу HTML у GAIMP. Глядзіце даведку, каб атрымаць "
 "больш інфармацыі."
 
 #: plug-ins/common/file-html-table.c:180
@@ -4581,7 +4581,7 @@ msgstr ""
 
 #: plug-ins/common/file-lnk.c:128
 msgid ""
-"Opens a .lnk file and if it points to an image, it asks GIMP to open the "
+"Opens a .lnk file and if it points to an image, it asks GAIMP to open the "
 "linked image."
 msgstr ""
 
@@ -5672,16 +5672,16 @@ msgid "Invalid X resolution."
 msgstr "Недапушчальная раздзяляльнасць па X."
 
 #: plug-ins/common/file-pnm.c:763 plug-ins/common/file-pnm.c:937
-msgid "Image width is larger than GIMP can handle."
-msgstr "Шырыня відарыса большая, чым GIMP можа апрацаваць."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Шырыня відарыса большая, чым GAIMP можа апрацаваць."
 
 #: plug-ins/common/file-pnm.c:770
 msgid "Invalid Y resolution."
 msgstr "Недапушчальная раздзяляльнасць па Y."
 
 #: plug-ins/common/file-pnm.c:772
-msgid "Image height is larger than GIMP can handle."
-msgstr "Вышыня відарыса большая, чым GIMP можа апрацаваць."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Вышыня відарыса большая, чым GAIMP можа апрацаваць."
 
 #: plug-ins/common/file-pnm.c:786
 msgid "Bogus scale factor."
@@ -6915,10 +6915,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"Шырыня відарыса большая, чым GIMP можа апрацаваць"
+"Шырыня відарыса большая, чым GAIMP можа апрацаваць"
 
 #: plug-ins/common/file-sunras.c:519 plug-ins/common/file-xbm.c:833
 #: plug-ins/common/file-xwd.c:586
@@ -6935,10 +6935,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"Вышыня відарыса большая, чым GIMP можа апрацаваць"
+"Вышыня відарыса большая, чым GAIMP можа апрацаваць"
 
 #: plug-ins/common/file-sunras.c:563
 msgid "This image depth is not supported"
@@ -8623,7 +8623,7 @@ msgstr "Нелінейны фільтр на ўсе выпадкі жыцця"
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
 
@@ -9572,10 +9572,10 @@ msgstr "Захавана"
 
 #: plug-ins/common/unit-editor.c:113
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Азначэнне адзінкі будзе захавана перад выхадам з GIMP, толькі калі гэтая "
+"Азначэнне адзінкі будзе захавана перад выхадам з GAIMP, толькі калі гэтая "
 "калонка задзейнічана."
 
 #: plug-ins/common/unit-editor.c:115
@@ -9631,8 +9631,8 @@ msgid "U_nits"
 msgstr "_Адзінкі вымярэння"
 
 #: plug-ins/common/unit-editor.c:179
-msgid "Create or alter units used in GIMP"
-msgstr "Стварыць або змяніць адзінкі вымярэння, якія выкарыстоўваюцца ў GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Стварыць або змяніць адзінкі вымярэння, якія выкарыстоўваюцца ў GAIMP"
 
 #: plug-ins/common/unit-editor.c:231 plug-ins/common/unit-editor.c:253
 msgid "Unit Editor"
@@ -10126,12 +10126,12 @@ msgstr "Параметры _сумяшчальнасці"
 #| "file."
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Некаторыя праграмы не могуць чытаць відарысы BMP, якія ўтрымліваюць звесткі "
-"аб прасторы колераў. GIMP зазвычай запісвае гэтыя звесткі. Калі задзейнічаць "
-"гэты параметр, то GIMP не будзе пісаць у файл звесткі аб прасторы колераў."
+"аб прасторы колераў. GAIMP зазвычай запісвае гэтыя звесткі. Калі задзейнічаць "
+"гэты параметр, то GAIMP не будзе пісаць у файл звесткі аб прасторы колераў."
 
 #: plug-ins/file-bmp/bmp-load.c:169
 msgid "Bad colormap"
@@ -11606,8 +11606,8 @@ msgid ""
 msgstr ""
 
 #: plug-ins/file-psd/psd-export.c:586
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Памылка: немагчыма пераўтварыць асноўны тып відарыса GIMP у рэжым PSD"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Памылка: немагчыма пераўтварыць асноўны тып відарыса GAIMP у рэжым PSD"
 
 #: plug-ins/file-psd/psd-export.c:2459 plug-ins/file-psd/psd-export.c:2629
 #, c-format
@@ -11859,10 +11859,10 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:6332
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 "Гэты файл PSD змяшчае функцыі,\n"
-"якія GIMP падтрымлівае не цалкам:"
+"якія GAIMP падтрымлівае не цалкам:"
 
 #: plug-ins/file-psd/psd-util.c:1128
 #, fuzzy, c-format
@@ -11926,7 +11926,7 @@ msgstr "Экспартуе файлы ў фармаце"
 #: plug-ins/file-psd/psd.c:230
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) native PSD format. These "
-"files may be of any image type supported by GIMP, with or without layers, "
+"files may be of any image type supported by GAIMP, with or without layers, "
 "layer masks, aux channels and guides."
 msgstr ""
 
@@ -11942,7 +11942,7 @@ msgstr "Экспартуе файлы ў фармаце "
 #: plug-ins/file-psd/psd.c:251
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) Large native PSB format. "
-"These files may be of any image type supported by GIMP, with or without "
+"These files may be of any image type supported by GAIMP, with or without "
 "layers, layer masks, aux channels and guides."
 msgstr ""
 
@@ -12119,7 +12119,7 @@ msgstr "Raw Arriflex ARI"
 msgid ""
 "There is no RAW loader installed to open '%s' files.\n"
 "\n"
-"GIMP currently supports these RAW loaders:\n"
+"GAIMP currently supports these RAW loaders:\n"
 "- darktable (https://www.darktable.org/), at least 5.6\n"
 "- RawTherapee (https://rawtherapee.com/), at least 5.2\n"
 "- ART (https://artraweditor.github.io/)\n"
@@ -12992,7 +12992,7 @@ msgstr ""
 msgid ""
 "Shows a list of all GEGL operations, their details and what parameters they "
 "are configured with. The list contains operations provided by GEGL itself, "
-"GIMP and plug-ins loaded by GEGL."
+"GAIMP and plug-ins loaded by GEGL."
 msgstr ""
 
 #: plug-ins/flame/flame.c:179
@@ -15373,8 +15373,8 @@ msgstr "Змяніць аб'ект"
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:253
 #, fuzzy
 #| msgid "Use GIMP Guides..."
-msgid "Use GIMP Guides"
-msgstr "Выкарыстоўваць накіравальныя GIMP…"
+msgid "Use GAIMP Guides"
+msgstr "Выкарыстоўваць накіравальныя GAIMP…"
 
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:159
 msgid "Al_ternate"
@@ -16057,8 +16057,8 @@ msgid "Grid Settings..."
 msgstr "Налады сеткі…"
 
 #: plug-ins/imagemap/imap-menu.ui.in:199
-msgid "Use GIMP Guides..."
-msgstr "Выкарыстоўваць накіравальныя GIMP…"
+msgid "Use GAIMP Guides..."
+msgstr "Выкарыстоўваць накіравальныя GAIMP…"
 
 #: plug-ins/imagemap/imap-menu.ui.in:203 plug-ins/imagemap/imap-menu.ui.in:289
 msgid "Create Guides..."

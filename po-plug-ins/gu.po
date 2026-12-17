@@ -7288,9 +7288,9 @@ msgstr "સંગ્રહાયેલ"
 
 #: ../plug-ins/common/uniteditor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
-msgstr "એકમ વ્યાખ્યા માત્ર GIMP બંધ થાય તે પહેલાં જ સંગ્રહાય છે જો આ સ્તંભ ચકાસાયેલ હોય."
+msgstr "એકમ વ્યાખ્યા માત્ર GAIMP બંધ થાય તે પહેલાં જ સંગ્રહાય છે જો આ સ્તંભ ચકાસાયેલ હોય."
 
 #: ../plug-ins/common/uniteditor.c:96
 msgid "ID"

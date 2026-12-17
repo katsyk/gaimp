@@ -26,7 +26,7 @@ msgstr ""
 "X-Poedit-SourceCharset: utf-8\n"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:15
-msgid "The GIMP team"
+msgid "The GAIMP team"
 msgstr ""
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:16 desktop/gimp.desktop.in.in:4
@@ -59,10 +59,10 @@ msgstr ""
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:29
 msgid ""
-"GIMP is expandable and extensible. It is designed to be augmented with plug-"
+"GAIMP is expandable and extensible. It is designed to be augmented with plug-"
 "ins and extensions to do just about anything. The advanced scripting "
 "interface allows everything from the simplest task to the most complex image "
-"manipulation procedures to be easily scripted. GIMP is available for Linux, "
+"manipulation procedures to be easily scripted. GAIMP is available for Linux, "
 "Microsoft Windows and macOS."
 msgstr ""
 
@@ -103,11 +103,11 @@ msgstr "బొమ్మలను సృష్టించు మరియు చ
 #. original acronym too, though you may add translated version of the
 #. name when relevant (it's OK if a localization has more keywords).
 #: desktop/gimp.desktop.in.in:13
-msgid "GIMP;graphic;design;illustration;painting;"
+msgid "GAIMP;GIMP;graphic;design;illustration;painting;"
 msgstr ""
 
 #: app/about.h:22
-msgid "GIMP"
+msgid "GAIMP"
 msgstr "గింప్"
 
 #. The year of the last commit (UTC) will be inserted into this string.
@@ -141,18 +141,18 @@ msgstr ""
 #| "You should have received a copy of the GNU General Public License along "
 #| "with GIMP.  If not, see https://www.gnu.org/licenses/."
 msgid ""
-"GIMP is free software: you can redistribute it and/or modify it under the "
+"GAIMP is free software: you can redistribute it and/or modify it under the "
 "terms of the GNU General Public License as published by the Free Software "
 "Foundation; either version 3 of the License, or (at your option) any later "
 "version.\n"
 "\n"
-"GIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
+"GAIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
 "FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more "
 "details.\n"
 "\n"
 "You should have received a copy of the GNU General Public License along with "
-"GIMP. If not, see: https://www.gnu.org/licenses/"
+"GAIMP. If not, see: https://www.gnu.org/licenses/"
 msgstr ""
 "గింప్ ఒక స్వేచ్ఛా సాఫ్ట్‍వేర్: దీనిని మీరు ఫ్రీ సాఫ్ట్‍వేర్ ఫౌండేషన్ ప్రచురించిన  గ్నూ జనరల్ పబ్లిక్ లైసెన్స్ "
 "రూపాంతరం౩, లేదా (మీ ఇష్టాన్ని బట్టి) ఏదైనా తరువాత రూపాంతరపు నిబంధనలకు అనుగుణంగా  పునఃపంపిణీ "
@@ -173,13 +173,13 @@ msgstr ""
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:547
 msgid ""
-"GIMP is now running as a background process. You can quit anytime with Ctrl-"
+"GAIMP is now running as a background process. You can quit anytime with Ctrl-"
 "C (SIGINT)."
 msgstr ""
 
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:550
-msgid "If you wanted to quit immediately instead, call GIMP with --quit."
+msgid "If you wanted to quit immediately instead, call GAIMP with --quit."
 msgstr ""
 
 #: app/gimp-update.c:424
@@ -233,7 +233,7 @@ msgid "Be more verbose"
 msgstr "మరింత సవివరంగా చూపించు"
 
 #: app/main.c:179
-msgid "Start a new GIMP instance"
+msgid "Start a new GAIMP instance"
 msgstr "ఒక కొత్త గింప్ అవతారాన్ని ప్రారంభించు"
 
 #: app/main.c:184
@@ -259,7 +259,7 @@ msgstr "ఆరంభ తెరను చూపించవద్దు"
 #: app/main.c:222
 #, fuzzy
 #| msgid "Do not use shared memory between GIMP and plugins"
-msgid "Do not use shared memory between GIMP and plug-ins"
+msgid "Do not use shared memory between GAIMP and plug-ins"
 msgstr "గింప్ మరియు  చొప్పింతల మధ్య ఉమ్మడి జ్ఞప్తిని ఉపయోగించవద్దు"
 
 #: app/main.c:227
@@ -334,14 +334,14 @@ msgstr "[FILE|URI...]"
 
 #: app/main.c:800
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
 "చిత్రరూప వాడుకరి అంతరవర్తిని గింప్ ఆరంభించలేకపోయింది.\n"
 "మీ ప్రదర్శిత పర్యావరణం కోసం సరైన ఏర్పాటు ఉన్నదో లేదో చూసుకోండి."
 
 #: app/main.c:866
-msgid "Another GIMP instance is already running."
+msgid "Another GAIMP instance is already running."
 msgstr "వేరొక గింప్ ప్రక్రియ ఇప్పటికే నడుస్తూంది."
 
 #: app/main.c:949
@@ -363,7 +363,7 @@ msgstr ""
 #: app/sanity.c:565
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
@@ -3704,7 +3704,7 @@ msgstr "నేటి చిట్కా (_T)"
 
 #: app/actions/dialogs-actions.c:344
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
+msgid "Show some helpful tips on using GAIMP"
 msgstr "గింప్ ద్వారా కొన్ని ఉపయోగకర చిట్కాలను చూపించు"
 
 #: app/actions/dialogs-actions.c:349
@@ -3714,12 +3714,12 @@ msgstr ""
 
 #: app/actions/dialogs-actions.c:351
 msgctxt "dialogs-action"
-msgid "Show information on running GIMP release"
+msgid "Show information on running GAIMP release"
 msgstr ""
 
 #: app/actions/dialogs-actions.c:357 app/actions/dialogs-actions.c:362
 msgctxt "dialogs-action"
-msgid "About GIMP"
+msgid "About GAIMP"
 msgstr "గింప్ గురించి"
 
 #: app/actions/dialogs-actions.c:359
@@ -12035,7 +12035,7 @@ msgstr ""
 #: app/actions/window-commands.c:88
 msgid ""
 "Experimental multi-display stuff!\n"
-"Click OK and have fun crashing GIMP..."
+"Click OK and have fun crashing GAIMP..."
 msgstr ""
 
 #: app/actions/window-commands.c:92
@@ -12125,7 +12125,7 @@ msgstr "ఏక-కిటికీ రీతి"
 #| msgctxt "windows-action"
 #| msgid "When enabled GIMP is in a single-window mode."
 msgctxt "windows-action"
-msgid "When enabled, GIMP is in a single-window mode."
+msgid "When enabled, GAIMP is in a single-window mode."
 msgstr "చేతనం చేస్తే గింప్ ఏక కిటికీ రీతిలో ఉంటుంది. "
 
 #: app/actions/windows-actions.c:145
@@ -12566,7 +12566,7 @@ msgid "The comment for the last known release."
 msgstr ""
 
 #: app/config/gimprc-blurbs.h:30
-msgid "Show a welcome dialog when GIMP starts."
+msgid "Show a welcome dialog when GAIMP starts."
 msgstr ""
 
 #: app/config/gimprc-blurbs.h:40
@@ -12587,7 +12587,7 @@ msgstr "బొమ్మ చుట్టూ ఉన్న ప్రాంతాన
 
 #: app/config/gimprc-blurbs.h:51
 msgid ""
-"Check for availability of GIMP updates through background internet queries."
+"Check for availability of GAIMP updates through background internet queries."
 msgstr ""
 
 #: app/config/gimprc-blurbs.h:54
@@ -12850,7 +12850,7 @@ msgid ""
 msgstr ""
 
 #: app/config/gimprc-blurbs.h:307
-msgid "The version of GIMP config files."
+msgid "The version of GAIMP config files."
 msgstr ""
 
 #: app/config/gimprc-blurbs.h:310
@@ -12875,7 +12875,7 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:323
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
 "ఇక్కడ నిర్దేశించిన విలువ కంటే ఎక్కువ జ్ఞప్తితో బొమ్మను సృష్టించ ప్రయత్నిస్తే గింప్ వాడుకరిని హెచ్చరిస్తుంది."
@@ -12931,12 +12931,12 @@ msgstr "బొమ్మ కిటికీ కుడి దిగువ మూ�
 #: app/config/gimprc-blurbs.h:362
 #, fuzzy
 #| msgid "Sets how many processors GIMP should try to use simultaneously."
-msgid "Sets how many threads GIMP should use for operations that support it."
+msgid "Sets how many threads GAIMP should use for operations that support it."
 msgstr "ఏకకాలం ఎన్ని ప్రవర్తకాలను గింప్ వాడటానికి ప్రయత్నించాలి?"
 
 #: app/config/gimprc-blurbs.h:384
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
@@ -12946,7 +12946,7 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:389
 msgid ""
-"Sets whether GIMP should create previews of layer groups. Layer group "
+"Sets whether GAIMP should create previews of layer groups. Layer group "
 "previews are more expensive than ordinary layer previews."
 msgstr ""
 
@@ -12982,18 +12982,18 @@ msgid ""
 msgstr "చేతనం చేసినప్పుడు, అవరూపనలకు అనుగుణంగా బొమ్మ కిటికీ పరిమాణం మారుతుంది. "
 
 #: app/config/gimprc-blurbs.h:410
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr "ప్రతి ఆరంభంలోనూ గింపు చివరిసారిగా భద్రపరచిన సభను పునఃస్థాపనానికి ప్రయత్నించనీ."
 
 #: app/config/gimprc-blurbs.h:413
 msgid ""
-"When enabled, GIMP will try to restore windows on the monitor they were open "
+"When enabled, GAIMP will try to restore windows on the monitor they were open "
 "before.  When disabled, windows will appear on the currently used monitor."
 msgstr ""
 
 #: app/config/gimprc-blurbs.h:418
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr "ప్రస్తుత పనిముట్టు, సరళి, రంగు మరియు కుంచెలను గింపు సభల మధ్య గుర్తుంచుకో."
 
 #: app/config/gimprc-blurbs.h:422
@@ -13009,11 +13009,11 @@ msgid ""
 msgstr "ఇటీవలి దస్త్రాల జాబితాలో అన్ని తెరిచిన మరియు భద్రపరచిన దస్త్రాల జాబితా శాస్వతంగా ఉంచు"
 
 #: app/config/gimprc-blurbs.h:431
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr "గింపు నిష్క్రమించునప్పుడు ప్రధాన సంవాదాల స్థితులను మరియు పరిమాణానలను భద్రపరుచు."
 
 #: app/config/gimprc-blurbs.h:434
-msgid "Save the tool options when GIMP exits."
+msgid "Save the tool options when GAIMP exits."
 msgstr "గుంపు నిష్క్రమించునప్పుడు పనిముట్టు ఐచ్చికాలను భద్రపరుచు."
 
 #: app/config/gimprc-blurbs.h:440
@@ -13132,7 +13132,7 @@ msgstr ""
 "దీన్ని అటుఇటు చెయ్యవచ్చు."
 
 #: app/config/gimprc-blurbs.h:499
-msgid "Use GIMP in a single-window mode."
+msgid "Use GAIMP in a single-window mode."
 msgstr "ఏక కిటికీ స్థితిలో గింపుని వాడు."
 
 #: app/config/gimprc-blurbs.h:502
@@ -13175,9 +13175,9 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:526
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
@@ -13197,17 +13197,17 @@ msgstr ""
 "మార్చవచ్చు."
 
 #: app/config/gimprc-blurbs.h:539
-msgid "Save changed keyboard shortcuts when GIMP exits."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
 msgstr "గింపు నిష్క్రమించినప్పుడు మార్చిన కీబోర్డు అడ్డుదారులను భద్రపరుచు."
 
 #: app/config/gimprc-blurbs.h:542
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
 msgstr "భద్రపరిచిన కీబోర్డు అడ్డదారులని  గింపు ప్రారంభించే ప్రతిసారి పునఃస్థాపనం చేయి."
 
 #: app/config/gimprc-blurbs.h:545
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
@@ -13479,7 +13479,7 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:733
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
@@ -13507,7 +13507,7 @@ msgstr "పనిముట్లపెట్టెలో ప్రస్తు�
 #: app/config/gimprc-blurbs.h:751
 #, fuzzy
 #| msgid "Show the currently active image in the toolbox."
-msgid "Show the GIMP mascot at the top of the toolbox."
+msgid "Show the GAIMP mascot at the top of the toolbox."
 msgstr "పనిముట్లపెట్టెలో ప్రస్తుతపు క్రియాశీల బొమ్మను చూపు."
 
 #: app/config/gimprc-blurbs.h:754
@@ -13532,7 +13532,7 @@ msgstr "పారదర్శకతను చూపటానికి ఉపయ�
 
 #: app/config/gimprc-blurbs.h:768
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr "చేతనం చేసినప్పుడు, తెరిచిన తరువాత ఎటువంటి మార్పులకు లోనవ్వని బొమ్మను గింపు భద్రపరచదు."
 
@@ -13914,7 +13914,7 @@ msgstr ""
 
 #: app/core/core-enums.c:478
 msgctxt "debug-policy"
-msgid "Never debug GIMP"
+msgid "Never debug GAIMP"
 msgstr ""
 
 #: app/core/core-enums.c:564
@@ -15205,14 +15205,14 @@ msgstr "వ్రాయటంలో దోషం '%s': %s"
 #| "It seems you have used GIMP %s before.  GIMP will now migrate your user "
 #| "settings to '%s'."
 msgid ""
-"It seems you have used GIMP %d.%d before.  GIMP will now migrate your user "
+"It seems you have used GIMP %d.%d before.  GAIMP will now migrate your user "
 "settings to '%s'."
 msgstr "మీరు %s గింపు గతంలో వాడినట్టున్నారు. ఇప్పుడు గింపు మీ ఐచ్చికాలను %s కు వలసపంపుతుంది."
 
 #: app/core/gimp-user-install.c:241
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
 "మీరు గింపు మొదటిసారి వాడుతున్నట్టున్నారు. గింపు ఇప్పుడు %s పేరుతో ఒక సంచయాన్ని సృష్టించి కొన్ని "
@@ -17303,7 +17303,7 @@ msgstr "చెల్లని ఖాళీ వర్ణఫలకం పేరు
 
 #: app/core/gimppalette-load.c:739
 #, c-format
-msgid "GIMP only supports version 1 ACB palettes"
+msgid "GAIMP only supports version 1 ACB palettes"
 msgstr ""
 
 #: app/core/gimppalette-load.c:747
@@ -18001,11 +18001,11 @@ msgid "%s (revision %d)"
 msgstr "%s సంచిక %s"
 
 #: app/dialogs/about-dialog.c:167
-msgid "About GIMP"
+msgid "About GAIMP"
 msgstr "గింపు గురించి"
 
 #: app/dialogs/about-dialog.c:176
-msgid "Visit the GIMP website"
+msgid "Visit the GAIMP website"
 msgstr "గింపు జాలపుట సందర్శించండి"
 
 #. Translators: insert your names here,
@@ -18455,13 +18455,13 @@ msgstr "జాబితా నుండి  మరియు డిస్క్ �
 
 #: app/dialogs/dialogs-constructors.c:238 app/gui/gui.c:189
 #: app/gui/gui-message.c:268
-msgid "GIMP Message"
+msgid "GAIMP Message"
 msgstr "గింపు సందేశం"
 
 #: app/dialogs/dialogs-constructors.c:247
 #, fuzzy
 #| msgid "Debug"
-msgid "GIMP Debug"
+msgid "GAIMP Debug"
 msgstr "దోషాన్వేషణ"
 
 #: app/dialogs/dialogs.c:320
@@ -19150,7 +19150,7 @@ msgid "_Refresh"
 msgstr "కుంచెలను తాజాపరుచు (_R)"
 
 #: app/dialogs/module-dialog.c:132
-msgid "You will have to restart GIMP for the changes to take effect."
+msgid "You will have to restart GAIMP for the changes to take effect."
 msgstr "మార్పులు ప్రభావితం అవ్వటానికి మీరు గింపును మరళా మొదలుపెట్టాలి."
 
 #: app/dialogs/module-dialog.c:293
@@ -19316,13 +19316,13 @@ msgid "Do you really want to reset all preferences to default values?"
 msgstr "అన్ని ప్రాధాన్యతలను అప్రమేయ విలువలకు నిజంగా తిరిగి అమర్చాలని అనుకొంటున్నారా?"
 
 #: app/dialogs/preferences-dialog.c:312 app/dialogs/welcome-dialog.c:428
-msgid "You will have to restart GIMP for the following changes to take effect:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
 msgstr "ఈ దిగువనున్న మార్పులు ప్రభావం చూపించాలంటే మీరు గింప్‌ను పునఃప్రారంభించాలి:"
 
 #: app/dialogs/preferences-dialog.c:597
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "గింపును తరువాతి ప్రారంభించినపుడు మీ కీబోర్డు అడ్డుదారులు అప్రమేయ విలువలకు తిరిగి అమర్చబడతాయి."
 
@@ -19337,20 +19337,20 @@ msgstr "అన్ని కీబోర్డు అడ్డుదారుల�
 #: app/dialogs/preferences-dialog.c:671
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr "గింపును తరువాతి ప్రారంభించినపుడు మీ కిటికీల స్థానాస్థానాలు అప్రమేయ విలువలకు తిరిగి అమర్చబడతాయి."
 
 #: app/dialogs/preferences-dialog.c:706
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "గింపును తరువాతి ప్రారంభించినపుడు మీ ఇన్‌పుట్ పరికరం విలువలు అప్రమేయ విలువలకు తిరిగి అమర్చబడతాయి."
 
 #: app/dialogs/preferences-dialog.c:786
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "మీరు గింపు తరువాత ప్రారంభించినప్పుడు పనిముట్టు ఐచ్చికాలను అప్రమేయ విలువలకు తిరిగి అమర్చుతున్నాము "
 
@@ -19539,7 +19539,7 @@ msgstr "దోషాన్వేషణ"
 
 #: app/dialogs/preferences-dialog.c:1310
 msgid ""
-"We hope you will never need these settings, but as all software, GIMP has "
+"We hope you will never need these settings, but as all software, GAIMP has "
 "bugs, and crashes can occur. If it happens, you can help us by reporting "
 "bugs."
 msgstr ""
@@ -19813,7 +19813,7 @@ msgstr "వెనుతలం"
 
 #: app/dialogs/preferences-dialog.c:1652
 msgid ""
-"These features are unfinished, buggy and may crash GIMP. It is unadvised to "
+"These features are unfinished, buggy and may crash GAIMP. It is unadvised to "
 "use them unless you really know what you are doing or you intend to "
 "contribute patches."
 msgstr ""
@@ -20132,7 +20132,7 @@ msgid "Appearance"
 msgstr "స్వరూపం"
 
 #: app/dialogs/preferences-dialog.c:2278
-msgid "Show GIMP _logo (drag-and-drop target)"
+msgid "Show GAIMP _logo (drag-and-drop target)"
 msgstr ""
 
 #: app/dialogs/preferences-dialog.c:2282
@@ -20836,7 +20836,7 @@ msgstr ""
 
 #: app/dialogs/preferences-dialog.c:3127
 msgid ""
-"GIMP will try to convince your system not to decorate image windows. If it "
+"GAIMP will try to convince your system not to decorate image windows. If it "
 "doesn't work properly on your system (i.e. you get 2 title bars), please "
 "report."
 msgstr ""
@@ -21320,7 +21320,7 @@ msgid "pixels/%a"
 msgstr "చిణువులు /%a"
 
 #: app/dialogs/quit-dialog.c:144
-msgid "Quit GIMP"
+msgid "Quit GAIMP"
 msgstr "గింపు నుండి నిష్క్రమించు"
 
 #: app/dialogs/quit-dialog.c:144
@@ -21328,8 +21328,8 @@ msgid "Close All Images"
 msgstr "అన్ని బొమ్మలను మూసివేయి"
 
 #: app/dialogs/quit-dialog.c:222
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "ఇప్పుడు GIMP వదిలేస్తే, ఈ మార్పులన్నీ పోతాయి."
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "ఇప్పుడు GAIMP వదిలేస్తే, ఈ మార్పులన్నీ పోతాయి."
 
 #: app/dialogs/quit-dialog.c:225
 msgid "If you close these images now, changes will be lost."
@@ -21534,11 +21534,11 @@ msgid "_Emulate brush dynamics"
 msgstr "కుంచె గతికలను అనుసరించు(_E)"
 
 #: app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
+msgid "The GAIMP tips file is empty!"
 msgstr "గింపు చిట్కాల దస్త్రం ఖాళీగావుంది!"
 
 #: app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
+msgid "The GAIMP tips file appears to be missing!"
 msgstr "గింపు చిట్కాల దస్త్రం లేనట్టుంది!"
 
 #: app/dialogs/tips-dialog.c:94
@@ -21547,11 +21547,11 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "%s పేరుతో ఒక దస్త్రం ఉండాలి. మీ ప్రతిష్టని సరిచూడండి."
 
 #: app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
+msgid "The GAIMP tips file could not be parsed!"
 msgstr "గింప్ చిట్కాల దస్త్ర ముదింపు వీలవలేదు."
 
 #: app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
+msgid "GAIMP Tip of the Day"
 msgstr "గింపు ఈరోజు చిట్కా"
 
 #: app/dialogs/tips-dialog.c:135
@@ -21577,7 +21577,7 @@ msgid "tips-locale:C"
 msgstr "స్థానిక-సూచన:te-IN"
 
 #: app/dialogs/user-install-dialog.c:86
-msgid "GIMP User Installation"
+msgid "GAIMP User Installation"
 msgstr "గింప్ వాడుకరి స్థాపన"
 
 #: app/dialogs/user-install-dialog.c:95
@@ -21585,7 +21585,7 @@ msgid "User installation failed!"
 msgstr "వాడుకరి స్థాపన విఫలమైంది!"
 
 #: app/dialogs/user-install-dialog.c:97
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr "గింపు ప్రతిష్ట విఫలమైంది; వివరాలకు లాగ్ దస్త్రం చూడు"
 
 #: app/dialogs/user-install-dialog.c:100
@@ -21654,7 +21654,7 @@ msgstr "అంశ దృశ్యత"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:200
 #, c-format
-msgid "Welcome to GIMP %s"
+msgid "Welcome to GAIMP %s"
 msgstr ""
 
 #: app/dialogs/welcome-dialog.c:249 app/dialogs/welcome-dialog.c:250
@@ -21686,20 +21686,20 @@ msgstr ""
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:491
 #, c-format
-msgid "You installed GIMP %s"
+msgid "You installed GAIMP %s"
 msgstr ""
 
 #. Welcome message: left
 #: app/dialogs/welcome-dialog.c:505
 msgid ""
-"GIMP is Free Software for image authoring and manipulation.\n"
+"GAIMP is Free Software for image authoring and manipulation.\n"
 "Want to know more?"
 msgstr ""
 
 #: app/dialogs/welcome-dialog.c:536
 #, fuzzy
 #| msgid "Visit the GIMP website"
-msgid "GIMP website"
+msgid "GAIMP website"
 msgstr "గింపు జాలపుట సందర్శించండి"
 
 #: app/dialogs/welcome-dialog.c:540
@@ -21717,7 +21717,7 @@ msgstr ""
 #. Welcome message: right
 #: app/dialogs/welcome-dialog.c:553
 msgid ""
-"GIMP is Community Software under the GNU general public license v3.\n"
+"GAIMP is Community Software under the GNU general public license v3.\n"
 "Want to contribute?"
 msgstr ""
 
@@ -21812,7 +21812,7 @@ msgstr ""
 
 #: app/dialogs/welcome-dialog.c:856
 msgid ""
-"As any application, GIMP is not bug-free, so reporting bugs that you "
+"As any application, GAIMP is not bug-free, so reporting bugs that you "
 "encounter is very important to the development."
 msgstr ""
 
@@ -24145,12 +24145,12 @@ msgid "Adjust brightness and contrast"
 msgstr "ప్రకాశాన్ని మరియు వ్యత్యాసాన్ని సవరించు"
 
 #: app/operations/gimpoperationcagecoefcalc.c:69
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
 msgstr "గింపు పంజర పనిముట్టు కోసం బఫరు గుణకాల సమితిని లెక్కించు"
 
 #: app/operations/gimpoperationcagetransform.c:104
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr "గింపు పంజర పనిముట్టు కోసం బఫరు గుణక సమితిని అక్షముల బఫరుకు మార్చు"
 
@@ -24364,7 +24364,7 @@ msgid "_Recover"
 msgstr ""
 
 #: app/gui/gui.c:344
-msgid "Eeek! It looks like GIMP recovered from a crash!"
+msgid "Eeek! It looks like GAIMP recovered from a crash!"
 msgstr ""
 
 #. TRANSLATORS: even if English singular form does
@@ -24390,7 +24390,7 @@ msgid "Documents"
 msgstr "పత్రాలు"
 
 #: app/gui/splash.c:203
-msgid "GIMP Startup"
+msgid "GAIMP Startup"
 msgstr "గింపు ప్రారంభం"
 
 #: app/gui/themes.c:518
@@ -25875,8 +25875,8 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "చొప్పింత కూలింది: \"%s\"\n"
 "(%s)\n"
@@ -28756,7 +28756,7 @@ msgstr "క్రియాశీల పొర యొక్క చిణువు
 #: app/tools/gimpmybrushtool.c:79
 #, fuzzy
 #| msgid "Paintbrush Tool: Paint smooth strokes using a brush"
-msgid "MyPaint Brush Tool: Use MyPaint brushes in GIMP"
+msgid "MyPaint Brush Tool: Use MyPaint brushes in GAIMP"
 msgstr "చిత్రణ కుంచె పనిముట్టు : కుంచె ఉపయోగించి నునుపు అఘాతాలు చిత్రించు"
 
 #: app/tools/gimpmybrushtool.c:80
@@ -29762,7 +29762,7 @@ msgid "Exactly one path must be selected."
 msgstr ""
 
 #: app/tools/gimptexttool-editor.c:1476
-msgid "GIMP Text Editor"
+msgid "GAIMP Text Editor"
 msgstr "గింప్ పాఠ్య కూర్పకం"
 
 #: app/tools/gimpthresholdtool.c:95
@@ -31336,7 +31336,7 @@ msgstr ""
 
 #: app/widgets/gimpcriticaldialog.c:255 app/widgets/gimpcriticaldialog.c:664
 msgid ""
-"To help us improve GIMP, you can report the bug with these simple steps:"
+"To help us improve GAIMP, you can report the bug with these simple steps:"
 msgstr ""
 
 #: app/widgets/gimpcriticaldialog.c:257 app/widgets/gimpcriticaldialog.c:666
@@ -31369,8 +31369,8 @@ msgstr ""
 
 #: app/widgets/gimpcriticaldialog.c:265
 msgid ""
-"This error may have left GIMP in an inconsistent state. It is advised to "
-"save your work and restart GIMP."
+"This error may have left GAIMP in an inconsistent state. It is advised to "
+"save your work and restart GAIMP."
 msgstr ""
 
 #: app/widgets/gimpcriticaldialog.c:270
@@ -31452,13 +31452,13 @@ msgstr "'%s' నుండి బాటలను దిగుమతించు�
 
 #: app/widgets/gimpcriticaldialog.c:630
 #, c-format
-msgid "GIMP crashed with a fatal error: %s"
+msgid "GAIMP crashed with a fatal error: %s"
 msgstr ""
 
 #. First error. Let's just display it.
 #: app/widgets/gimpcriticaldialog.c:637
 #, c-format
-msgid "GIMP encountered an error: %s"
+msgid "GAIMP encountered an error: %s"
 msgstr ""
 
 #. Let's not display all errors. They will be in the bug report
@@ -31466,11 +31466,11 @@ msgstr ""
 #.
 #: app/widgets/gimpcriticaldialog.c:645
 #, c-format
-msgid "GIMP encountered several critical errors!"
+msgid "GAIMP encountered several critical errors!"
 msgstr ""
 
 #: app/widgets/gimpcriticaldialog.c:697
-msgid "_Restart GIMP"
+msgid "_Restart GAIMP"
 msgstr ""
 
 #: app/widgets/gimpdashboard.c:473 app/widgets/gimpdashboard.c:525
@@ -33914,7 +33914,7 @@ msgid "Error writing XCF: unsupported BPC when writing pixel: %d"
 msgstr ""
 
 #: app-tools/gimp-debug-tool.c:119
-msgid "GIMP Crash Debug"
+msgid "GAIMP Crash Debug"
 msgstr ""
 
 #: menus/brush-editor-menu.ui:6

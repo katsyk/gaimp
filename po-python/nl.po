@@ -613,8 +613,8 @@ msgid "Python _Console"
 msgstr "Python-opdra_chtregel"
 
 #: plug-ins/python/python-console/python-console.py:319
-msgid "Interactive GIMP Python interpreter"
-msgstr "Interactieve GIMP-Python- interpreter"
+msgid "Interactive GAIMP Python interpreter"
+msgstr "Interactieve GAIMP-Python- interpreter"
 
 #: plug-ins/python/python-console/python-console.py:320
 msgid "Type in commands and see results"

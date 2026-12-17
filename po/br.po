@@ -30,8 +30,8 @@ msgid "Create images and edit photographs"
 msgstr "Krouiñ hag embann skeudennoù pe luc'hskeudennoù"
 
 #: ../app/about.h:23
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: ../app/about.h:30
@@ -106,8 +106,8 @@ msgid "Be more verbose"
 msgstr "Bezañ munutaet gwelloc'h"
 
 #: ../app/main.c:163
-msgid "Start a new GIMP instance"
-msgstr "Kregiñ un eriol GIMP nevez"
+msgid "Start a new GAIMP instance"
+msgstr "Kregiñ un eriol GAIMP nevez"
 
 #: ../app/main.c:168
 msgid "Open images as new"
@@ -197,15 +197,15 @@ msgstr "[FILE|URI...]"
 
 #: ../app/main.c:405
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"GIMP n'eo ket evit deraouekaat ketal kevregat an arveriad.\n"
+"GAIMP n'eo ket evit deraouekaat ketal kevregat an arveriad.\n"
 "Kit da wiriañ ez eus hedrevnadurioù reizh anezho evit hoc'h amva skrammañ."
 
 #: ../app/main.c:424
-msgid "Another GIMP instance is already running."
-msgstr "Un eriol all eus GIMP zo war arver endeo."
+msgid "Another GAIMP instance is already running."
+msgstr "Un eriol all eus GAIMP zo war arver endeo."
 
 #: ../app/main.c:494
 msgid "GIMP output. Type any character to close this window."
@@ -235,14 +235,14 @@ msgstr ""
 #: ../app/sanity.c:452
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
 "you didn't tell GLib about this. Please set the environment variable "
 "G_FILENAME_ENCODING."
 msgstr ""
-"Anv ar c'havlec'hiad oc'h enderc'hel kefluniadur an arveriad eus GIMP n'hall "
+"Anv ar c'havlec'hiad oc'h enderc'hel kefluniadur an arveriad eus GAIMP n'hall "
 "ket bezañ amdroet da UTF-8 : %s\n"
 "\n"
 "Morvat e vez kadavet ar restroù gant ho reizhiad restroù dre un enrinegañ "
@@ -1344,8 +1344,8 @@ msgstr "_Tun an Deiz"
 
 #: ../app/actions/dialogs-actions.c:259
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "Diskouez tunioù talvoudus a-zivout arver GIMP"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "Diskouez tunioù talvoudus a-zivout arver GAIMP"
 
 #: ../app/actions/dialogs-actions.c:264
 msgctxt "dialogs-action"
@@ -1354,8 +1354,8 @@ msgstr "Diw_ar-benn"
 
 #: ../app/actions/dialogs-actions.c:265
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "A-zivout GIMP"
+msgid "About GAIMP"
+msgstr "A-zivout GAIMP"
 
 #: ../app/actions/dialogs-actions.c:328
 #: ../app/dialogs/preferences-dialog.c:1945 ../app/widgets/gimptoolbox.c:556
@@ -6159,10 +6159,10 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:221
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"Evezhiet e vo an arveriad gant GIMP mar bez klasket krouiñ ur skeudenn he "
+"Evezhiet e vo an arveriad gant GAIMP mar bez klasket krouiñ ur skeudenn he "
 "ment vrasoc'h eget ar vent despizet amañ."
 
 #: ../app/config/gimprc-blurbs.h:231
@@ -6222,7 +6222,7 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:278
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
@@ -6259,17 +6259,17 @@ msgstr ""
 "arveret ar zoum brassaat pe vihanaat."
 
 #: ../app/config/gimprc-blurbs.h:298
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr ""
-"Leuskel GIMP da glask assav, gant pep loc'hadur, hoc'h estez diwezhañ "
+"Leuskel GAIMP da glask assav, gant pep loc'hadur, hoc'h estez diwezhañ "
 "enrollet."
 
 #: ../app/config/gimprc-blurbs.h:301
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr ""
 "Derc'hel soñj er benveg, liv, broust hag er goustur bremanel a-hed an "
-"estezioù GIMP disheñvel."
+"estezioù GAIMP disheñvel."
 
 #: ../app/config/gimprc-blurbs.h:305
 msgid ""
@@ -6280,14 +6280,14 @@ msgstr ""
 "roll an teulioù nevesañ."
 
 #: ../app/config/gimprc-blurbs.h:309
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
 "Enrollañ lec'hiadur ha mentoù ar boestadoù emziviz pennañ a-raok kuitaat "
-"GIMP."
+"GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:312
-msgid "Save the tool options when GIMP exits."
-msgstr "Enrollañ dibarzhioù ar binvioù a-raok kuitaat GIMP."
+msgid "Save the tool options when GAIMP exits."
+msgstr "Enrollañ dibarzhioù ar binvioù a-raok kuitaat GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:318
 msgid ""
@@ -6396,8 +6396,8 @@ msgid "Show a tooltip when the pointer hovers over an item."
 msgstr "Diskouez un tun pa dremen ar poenter dreist un ergorenn."
 
 #: ../app/config/gimprc-blurbs.h:370
-msgid "Use GIMP in a single-window mode."
-msgstr "Arverañ GIMP en ur mod dre brenestr eeun."
+msgid "Use GAIMP in a single-window mode."
+msgstr "Arverañ GAIMP en ur mod dre brenestr eeun."
 
 #: ../app/config/gimprc-blurbs.h:373
 msgid "Hide docks and other windows, leaving only image windows."
@@ -6412,18 +6412,18 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:379
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
 "Arventannañ a ra lec'hiadur ar restr kevamsaviñ. Ur steuñv dezrannañ evit ar "
-"vemor dre vloc'had a vez arveret gant GIMP. Evit kevamsaviñ aes ar "
+"vemor dre vloc'had a vez arveret gant GAIMP. Evit kevamsaviñ aes ar "
 "bloc'hadoù etre ar gantenn hag ar vemor e vez arveret ar restr kevamsaviñ. "
 "Ret eo deoc'h mirout en ho soñj e vez bras kenañ ar restr-mañ mar bez "
-"labouret gant skeudennoù o mentoù bras. Ouzhpenn-se e vez gorrek kenañ GIMP "
+"labouret gant skeudennoù o mentoù bras. Ouzhpenn-se e vez gorrek kenañ GAIMP "
 "mar bez krouet ar restr kevamsaviñ war ar rouedad (NFS, Samba, h.a.). Dre an "
 "abegoù-mañ e vez erbedet deoc'h lakaat ho restr kevamsaviñ e \\\"/tmp\"."
 
@@ -6441,23 +6441,23 @@ msgstr ""
 "ergorenn al lañser war ussked."
 
 #: ../app/config/gimprc-blurbs.h:395
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "Enrollañ ar berradennoù klavier daskemmet a-raok kuitaat GIMP."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "Enrollañ ar berradennoù klavier daskemmet a-raok kuitaat GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:398
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
-msgstr "Assav ar berradennoù klavier enrollet bewech ma loc'h GIMP."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
+msgstr "Assav ar berradennoù klavier enrollet bewech ma loc'h GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:401
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
 "Arventennañ a ra ar c'havlec'hiad kadaviñ padennek. Restroù a yay war-wel "
-"ennañ e-pad ma vo GIMP o vont en-dro. An darnvuiañ eus ar restroù a vo "
-"dilamet pa vo kuitaet GIMP, restroù zo, avat, a chomo ennañ. Gwell e vefe, "
+"ennañ e-pad ma vo GAIMP o vont en-dro. An darnvuiañ eus ar restroù a vo "
+"dilamet pa vo kuitaet GAIMP, restroù zo, avat, a chomo ennañ. Gwell e vefe, "
 "neuze, na vefe ket rannet ar c'havlec'hiad-mañ gant arveriaded all."
 
 #: ../app/config/gimprc-blurbs.h:413
@@ -6475,13 +6475,13 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:420
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
 "Ur wech ma yay kementad a bikselioù dreist ar vevenn-mañ e vo kroget gant "
-"GIMP da gevamsaviñ karelladurioù d'ar gantenn galet. Difonnusoc'h eo, reiñ a "
+"GAIMP da gevamsaviñ karelladurioù d'ar gantenn galet. Difonnusoc'h eo, reiñ a "
 "ra tu avat da labourat gant skeudennoù a vefe re vras a-hend-all. Mar bez "
 "kalz RAM ganeoc'h e vo arventennet ar vevenn-mañ kalz uheloc'h."
 
@@ -6511,10 +6511,10 @@ msgstr "Arventennañ a ra ment an damer arveret evit skrammañ an treuzweluster.
 
 #: ../app/config/gimprc-blurbs.h:444
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
-"Mar bez gweredekaet ne vo ket enrollet ur skeudenn gant GIMP ma n'eo ket bet "
+"Mar bez gweredekaet ne vo ket enrollet ur skeudenn gant GAIMP ma n'eo ket bet "
 "daskemmet abaoe ma 'z eo bet digoret."
 
 #: ../app/config/gimprc-blurbs.h:448
@@ -9041,11 +9041,11 @@ msgstr ""
 #: ../app/core/gimp-user-install.c:165
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"Evit ar wech kentañ emaoc'h oc'h arverañ GIMP. Krouet e vo un teuliad anvet "
-"'%s' gant GIMP hag eilet e vo restroù zo e-barzh."
+"Evit ar wech kentañ emaoc'h oc'h arverañ GAIMP. Krouet e vo un teuliad anvet "
+"'%s' gant GAIMP hag eilet e vo restroù zo e-barzh."
 
 #: ../app/core/gimp-user-install.c:317
 #, c-format
@@ -9063,12 +9063,12 @@ msgid "Cannot create folder '%s': %s"
 msgstr "N'haller ket krouiñ ar renkell '%s' : %s"
 
 #: ../app/dialogs/about-dialog.c:115 ../app/gui/gui.c:493
-msgid "About GIMP"
-msgstr "A-zivout GIMP"
+msgid "About GAIMP"
+msgstr "A-zivout GAIMP"
 
 #: ../app/dialogs/about-dialog.c:124
-msgid "Visit the GIMP website"
-msgstr "Kit da welet lec'hienn GIMP"
+msgid "Visit the GAIMP website"
+msgstr "Kit da welet lec'hienn GAIMP"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -9211,8 +9211,8 @@ msgstr "Liv RV/DV"
 
 #: ../app/dialogs/dialogs-constructors.c:203 ../app/gui/gui.c:161
 #: ../app/gui/gui-message.c:149
-msgid "GIMP Message"
-msgstr "Kemennadenn a-berzh GIMP"
+msgid "GAIMP Message"
+msgstr "Kemennadenn a-berzh GAIMP"
 
 #: ../app/dialogs/fade-dialog.c:109
 #, c-format
@@ -9545,8 +9545,8 @@ msgid "Module Manager"
 msgstr "Ardoer molladoù"
 
 #: ../app/dialogs/module-dialog.c:150
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "Ret e vo deoc'h adloc'hañ GIMP a-benn ma vo efedus ar c'hemmoù."
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "Ret e vo deoc'h adloc'hañ GAIMP a-benn ma vo efedus ar c'hemmoù."
 
 #: ../app/dialogs/module-dialog.c:191
 msgid "Module"
@@ -9717,16 +9717,16 @@ msgstr ""
 "dre ziouer ?"
 
 #: ../app/dialogs/preferences-dialog.c:355
-msgid "You will have to restart GIMP for the following changes to take effect:"
-msgstr "Ret eo deoc'h adloc'hañ GIMP a-benn ma vo efedus ar c'hemmoù-mañ :"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
+msgstr "Ret eo deoc'h adloc'hañ GAIMP a-benn ma vo efedus ar c'hemmoù-mañ :"
 
 #: ../app/dialogs/preferences-dialog.c:537
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Adderaouekaet e vo ho perradennoù klavier gant ar gwerzhioù dre ziouer ar "
-"wech kentañ ma vo adloc'het GIMP."
+"wech kentañ ma vo adloc'het GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:548
 msgid "Remove all Keyboard Shortcuts"
@@ -9741,26 +9741,26 @@ msgstr ""
 #: ../app/dialogs/preferences-dialog.c:611
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Adderaouekaet e vo ho kefluniadurioù prenestroù gant ar gwerzhioù dre ziouer "
-"ar wech kentañ ma vo adloc'het GIMP."
+"ar wech kentañ ma vo adloc'het GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:646
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Adderaouekaet e vo ho trobarzhelloù enankañ gant ar gwerzhioù dre ziouer ar "
-"wech kentañ ma vo adloc'het GIMP."
+"wech kentañ ma vo adloc'het GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:681
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Adderaouekaet e vo ho tibarzhioù binvioù gant ar gwerzhioù dre ziouer ar "
-"wech kentañ ma vo adloc'het GIMP."
+"wech kentañ ma vo adloc'het GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:1267
 msgid "Show _menubar"
@@ -10559,16 +10559,16 @@ msgid "pixels/%a"
 msgstr "a bikselioù/%a"
 
 #: ../app/dialogs/quit-dialog.c:105
-msgid "Quit GIMP"
-msgstr "Kuitaat GIMP"
+msgid "Quit GAIMP"
+msgstr "Kuitaat GAIMP"
 
 #: ../app/dialogs/quit-dialog.c:105
 msgid "Close All Images"
 msgstr "Serriñ an holl skeudennoù"
 
 #: ../app/dialogs/quit-dialog.c:164
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "Mar bez kuitaet GIMP bremañ e vo kollet an holl zaskemmadurioù."
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "Mar bez kuitaet GAIMP bremañ e vo kollet an holl zaskemmadurioù."
 
 #: ../app/dialogs/quit-dialog.c:167
 msgid "If you close these images now, changes will be lost."
@@ -10647,12 +10647,12 @@ msgid "_Emulate brush dynamics"
 msgstr "K_endarvanañ un dialusk broust"
 
 #: ../app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
-msgstr "Goullo eo restr tunioù GIMP !"
+msgid "The GAIMP tips file is empty!"
+msgstr "Goullo eo restr tunioù GAIMP !"
 
 #: ../app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
-msgstr "Restr tunioù GIMP a hañval bezañ ezvezañt !"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "Restr tunioù GAIMP a hañval bezañ ezvezañt !"
 
 #: ../app/dialogs/tips-dialog.c:94
 #, c-format
@@ -10660,12 +10660,12 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "Ur restr anvet '%s' a zlefe bezañ amañ. Gwiriit ho staliadur."
 
 #: ../app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
+msgid "The GAIMP tips file could not be parsed!"
 msgstr "N'hall ket bezañ dezrannet reizh ar restr tunioù !"
 
 #: ../app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "Tun an deiz evit GIMP"
+msgid "GAIMP Tip of the Day"
+msgstr "Tun an deiz evit GAIMP"
 
 #: ../app/dialogs/tips-dialog.c:134
 msgid "_Previous Tip"
@@ -10690,15 +10690,15 @@ msgid "tips-locale:C"
 msgstr "tips-locale:br"
 
 #: ../app/dialogs/user-install-dialog.c:84
-msgid "GIMP User Installation"
-msgstr "Staliadur GIMP an arveriad"
+msgid "GAIMP User Installation"
+msgstr "Staliadur GAIMP an arveriad"
 
 #: ../app/dialogs/user-install-dialog.c:93
 msgid "User installation failed!"
 msgstr "C'hwitadenn war staliadur an arveriad !"
 
 #: ../app/dialogs/user-install-dialog.c:95
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr ""
 "C'hwitadenn war staliadur an arveriad ; lennit ar c'herzhlevr evit gouzout "
 "hiroc'h."
@@ -11167,15 +11167,15 @@ msgid "not a GIMP Levels file"
 msgstr "ket ur restr Liveoù mod GIMP"
 
 #: ../app/gegl/gimpoperationcagecoefcalc.c:68
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
-msgstr "Riñvañ ur skurzer gwezhiaderioù evit benveg Kael GIMP"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
+msgstr "Riñvañ ur skurzer gwezhiaderioù evit benveg Kael GAIMP"
 
 #: ../app/gegl/gimpoperationcagetransform.c:106
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
-"Amdreiñ ur skurzer gwezhiaderioù d'ur skurzer daveennoù evit benveg Kael GIMP"
+"Amdreiñ ur skurzer gwezhiaderioù d'ur skurzer daveennoù evit benveg Kael GAIMP"
 
 #: ../app/gegl/gimpoperationcagetransform.c:128
 msgid "Fill with plain color"
@@ -11192,8 +11192,8 @@ msgid "Documents"
 msgstr "Teulioù"
 
 #: ../app/gui/splash.c:116
-msgid "GIMP Startup"
-msgstr "Loc'hadur eus GIMP"
+msgid "GAIMP Startup"
+msgstr "Loc'hadur eus GAIMP"
 
 #: ../app/paint/gimpairbrush.c:65 ../app/tools/gimpairbrushtool.c:55
 msgid "Airbrush"
@@ -11904,14 +11904,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "Sac'het eo an enlugellad :  \"%s\"\n"
 "(%s)\n"
 "\n"
-"Stad diabarzh GIMP zo bet gwastet gant an enlugellad. Enrollit ho skeudenn "
-"hag adloc'hit GIMP a-benn ma vo diarvar a-fet stabilded."
+"Stad diabarzh GAIMP zo bet gwastet gant an enlugellad. Enrollit ho skeudenn "
+"hag adloc'hit GAIMP a-benn ma vo diarvar a-fet stabilded."
 
 #: ../app/plug-in/gimppluginmanager.c:296
 msgid "Plug-In Interpreters"
@@ -14220,8 +14220,8 @@ msgstr ""
 "vez graet."
 
 #: ../app/tools/gimptexttool-editor.c:1172
-msgid "GIMP Text Editor"
-msgstr "Embanner testennoù GIMP"
+msgid "GAIMP Text Editor"
+msgstr "Embanner testennoù GAIMP"
 
 #: ../app/tools/gimpthresholdtool.c:88
 msgid "Threshold Tool: Reduce image to two colors using a threshold"

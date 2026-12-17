@@ -265,8 +265,8 @@ msgid "Background"
 msgstr "Arrière-plan"
 
 #: ../libgimp/gimpimagemetadata-save.c:643 ../modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: ../libgimp/gimppaletteselectbutton.c:136
 msgid "Palette Selection"
@@ -1227,13 +1227,13 @@ msgstr "Incrémentiel"
 
 #: ../libgimpbase/gimpbaseenums.c:1249
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Procédure interne de GIMP"
+msgid "Internal GAIMP procedure"
+msgstr "Procédure interne de GAIMP"
 
 #: ../libgimpbase/gimpbaseenums.c:1250
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "Greffon de GIMP"
+msgid "GAIMP Plug-In"
+msgstr "Greffon de GAIMP"
 
 #: ../libgimpbase/gimpbaseenums.c:1251
 msgctxt "pdb-proc-type"
@@ -1706,11 +1706,11 @@ msgstr "Le profil colorimétrique de votre moniteur (primaire)."
 
 #: ../libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Si activé, GIMP va essayer d’utiliser le profil colorimétrique d’affichage "
+"Si activé, GAIMP va essayer d’utiliser le profil colorimétrique d’affichage "
 "du gestionnaire de fenêtres. Le profil moniteur configuré est alors utilisé "
 "en secours."
 
@@ -2848,8 +2848,8 @@ msgid "MIDI Events"
 msgstr "Évènements MIDI"
 
 #: ../modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "Contrôleur d’entrée GIMP MIDI"
+msgid "GAIMP MIDI Input Controller"
+msgstr "Contrôleur d’entrée GAIMP MIDI"
 
 #: ../modules/display-filter-aces-rrt.c:84
 msgid ""

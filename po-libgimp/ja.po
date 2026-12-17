@@ -263,8 +263,8 @@ msgid "Background"
 msgstr "背景"
 
 #: libgimp/gimpimagemetadata-save.c:867 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:276 libgimp/gimpvectorloadprocedure.c:448
 #, c-format
@@ -1400,18 +1400,18 @@ msgstr "増加"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "内部 GIMP プロシージャー"
+msgid "Internal GAIMP procedure"
+msgstr "内部 GAIMP プロシージャー"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMP プラグイン"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP プラグイン"
 
 #: libgimpbase/gimpbaseenums.c:1257
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "GIMP 永続プラグイン"
+msgid "GAIMP Persistent Plug-In"
+msgstr "GAIMP 永続プラグイン"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1938,7 +1938,7 @@ msgstr "(メイン) モニターのプロファイルを指定します。"
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
@@ -3158,8 +3158,8 @@ msgid "MIDI Events"
 msgstr "MIDI イベント"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "GIMP MIDI 入力コントローラー"
+msgid "GAIMP MIDI Input Controller"
+msgstr "GAIMP MIDI 入力コントローラー"
 
 #: modules/display-filter-aces-rrt.c:84
 msgid ""

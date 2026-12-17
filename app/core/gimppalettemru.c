@@ -158,7 +158,7 @@ gimp_palette_mru_save (GimpPaletteMru *mru,
 
   writer = gimp_config_writer_new_from_file (file,
                                              TRUE,
-                                             "GIMP colorrc\n\n"
+                                             "GAIMP colorrc\n\n"
                                              "This file holds a list of "
                                              "recently used colors.",
                                              NULL);

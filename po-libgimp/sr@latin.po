@@ -248,8 +248,8 @@ msgid "Background"
 msgstr "Pozadina"
 
 #: ../libgimp/gimpimagemetadata-save.c:371 ../modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "Gimp"
+msgid "GAIMP"
+msgstr "Gaimp"
 
 #: ../libgimp/gimppaletteselectbutton.c:136
 msgid "Palette Selection"
@@ -1216,13 +1216,13 @@ msgstr "Rastuće"
 
 #: ../libgimpbase/gimpbaseenums.c:1249
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Unutrašnja Gimpova procedura"
+msgid "Internal GAIMP procedure"
+msgstr "Unutrašnja Gaimpova procedura"
 
 #: ../libgimpbase/gimpbaseenums.c:1250
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "Gimpov dodatak"
+msgid "GAIMP Plug-In"
+msgstr "Gaimpov dodatak"
 
 #: ../libgimpbase/gimpbaseenums.c:1251
 msgctxt "pdb-proc-type"
@@ -1701,11 +1701,11 @@ msgstr "Profil boja za vaš (primarni) monitor."
 
 #: ../libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Ukoliko uključite ovu mogućnost, Gimp će pokušati sa prikaže profil boje iz "
+"Ukoliko uključite ovu mogućnost, Gaimp će pokušati sa prikaže profil boje iz "
 "upravnika prozorima.  Podešeni profil monitora se tada koristi ukoliko ova "
 "mogućnost omane."
 
@@ -2851,8 +2851,8 @@ msgid "MIDI Events"
 msgstr "MIDI događaji"
 
 #: ../modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "Gimpov ulazni MIDI upravljač"
+msgid "GAIMP MIDI Input Controller"
+msgstr "Gaimpov ulazni MIDI upravljač"
 
 #: ../modules/display-filter-aces-rrt.c:84
 msgid ""

@@ -36,6 +36,13 @@
 #include "gimp-intl.h"
 
 
+/* GAIMP accepts extensions written for GIMP (which extend and require
+ * "org.gimp.GIMP") as well as extensions written for GAIMP itself
+ * (GIMP_APPLICATION_ID).
+ */
+#define GIMP_UPSTREAM_APPLICATION_ID "org.gimp.GIMP"
+
+
 enum
 {
   PROP_0,
@@ -450,7 +457,9 @@ gimp_extension_load (GimpExtension  *extension,
 
   extends = as_component_get_extends (component);
   if (success &&
-      ! g_ptr_array_find_with_equal_func (extends, "org.gimp.GIMP",
+      ! g_ptr_array_find_with_equal_func (extends, GIMP_UPSTREAM_APPLICATION_ID,
+                                          g_str_equal, NULL) &&
+      ! g_ptr_array_find_with_equal_func (extends, GIMP_APPLICATION_ID,
                                           g_str_equal, NULL))
     {
       /* Properly setting the <extends> will allow extensions to be
@@ -513,7 +522,8 @@ gimp_extension_load (GimpExtension  *extension,
           AsRelation *relation = g_ptr_array_index(relations, i);
 
           if (as_relation_get_item_kind(relation) == AS_RELATION_ITEM_KIND_ID &&
-              g_strcmp0(as_relation_get_value_str(relation), "org.gimp.GIMP") == 0)
+              (g_strcmp0 (as_relation_get_value_str (relation), GIMP_UPSTREAM_APPLICATION_ID) == 0 ||
+               g_strcmp0 (as_relation_get_value_str (relation), GIMP_APPLICATION_ID) == 0))
             {
               has_require = TRUE;
 

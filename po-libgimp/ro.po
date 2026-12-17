@@ -253,8 +253,8 @@ msgid "Background"
 msgstr "Fundal"
 
 #: libgimp/gimpimagemetadata-save.c:770 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:273 libgimp/gimpvectorloadprocedure.c:445
 #, c-format
@@ -1385,18 +1385,18 @@ msgstr "Incremental"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Procedură internă GIMP"
+msgid "Internal GAIMP procedure"
+msgstr "Procedură internă GAIMP"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "Plug-in GIMP"
+msgid "GAIMP Plug-In"
+msgstr "Plug-in GAIMP"
 
 #: libgimpbase/gimpbaseenums.c:1257
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "Plug-in GIMP persistent"
+msgid "GAIMP Persistent Plug-In"
+msgstr "Plug-in GAIMP persistent"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1902,11 +1902,11 @@ msgstr "Profilul de culoare al monitorului (primar)."
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Când opțiunea este activată, GIMP va încerca să folosească profilul de "
+"Când opțiunea este activată, GAIMP va încerca să folosească profilul de "
 "culoare de afișare din sistemul de ferestre. Profilul de monitor configurat "
 "va fi folosit atunci doar ca rezervă."
 
@@ -3155,8 +3155,8 @@ msgid "MIDI Events"
 msgstr "Evenimente MIDI"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "Controler de intrare GIMP MIDI"
+msgid "GAIMP MIDI Input Controller"
+msgstr "Controler de intrare GAIMP MIDI"
 
 #: modules/display-filter-aces-rrt.c:84
 msgid ""

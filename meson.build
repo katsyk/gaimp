@@ -9,9 +9,12 @@ project('gimp',
   ],
 )
 
-project_url = 'https://www.gimp.org'
+# GAIMP is a fork of GIMP. Its home page and bug tracker are on GitHub;
+# GAIMP bugs must never be sent to the upstream GIMP tracker.
+project_url = 'https://github.com/katsyk/gaimp'
+# Upstream GIMP's GitLab, only used to link upstream merge-request builds.
 gitlab_url  = 'https://gitlab.gnome.org/GNOME/gimp'
-project_url_issues = 'https://www.gimp.org/bugs/' #see Infrastructure/gimp-web@d6d0559d
+project_url_issues = 'https://github.com/katsyk/gaimp/issues'
 
 conf = configuration_data()
 
@@ -20,7 +23,7 @@ warnings = []
 ################################################################################
 # Project info
 
-prettyname = 'GIMP'
+prettyname = 'GAIMP'
 full_name  = 'GNU Image Manipulation Program'
 
 # General version
@@ -81,15 +84,22 @@ so_version = '@0@.@1@.@2@'.format(lt_current - lt_age, lt_age, lt_revision)
 darwin_versions = [lt_current + 1, '@0@.@1@'.format(lt_current + 1, lt_revision)]
 
 
-gimp_command  = 'gimp-' + gimp_app_version
+# The executables are named after GAIMP so that GAIMP can be installed
+# next to a real GIMP. The meson project stays 'gimp' because it feeds
+# the libgimp, pkg-config and plug-in install paths (plug-in API).
+gimp_command  = 'gaimp-' + gimp_app_version
 
 exec_ver  = '-' + gimp_app_version
 
-gimpconsole_exe_name = 'gimp-console' + exec_ver
-gimpmain_exe_name    = 'gimp' + exec_ver
+gimpconsole_exe_name = 'gaimp-console' + exec_ver
+gimpmain_exe_name    = 'gaimp' + exec_ver
+
+# Application ID. It is also the desktop file name, the AppStream id and
+# the program name (Wayland app_id / X11 WM_CLASS), so all of them match.
+gimp_app_id = 'io.github.katsyk.GAIMP'
 
 # A specific desktop name to fix window icon under Wayland
-gimp_desktop_name = 'gimp'
+gimp_desktop_name = gimp_app_id
 
 gettext_package= 'gimp@0@@1@'.format(api_version_major, api_version_minor)
 conf.set_quoted('GETTEXT_PACKAGE', gettext_package)
@@ -1413,14 +1423,9 @@ if get_option('check-update') == 'yes'
 elif get_option('check-update') == 'no'
   check_update = false
 else # == 'platform-default'
-  if platform_windows or platform_osx
-    check_update = true
-  else
-    # Other packages usually have their own update system (software
-    # repositories on Linux and other *BSDs for instance) so we
-    # shouldn't notify about new versions, at least not as a default.
-    check_update = false
-  endif
+  # The update check queries GIMP's release feed (gimp.org), which says
+  # nothing about GAIMP releases, so it is off by default everywhere.
+  check_update = false
 endif
 conf.set('CHECK_UPDATE', check_update)
 
@@ -1684,6 +1689,7 @@ conf.set_quoted('PACKAGE_NAME',   meson.project_name())
 conf.set_quoted('PACKAGE_STRING', package_string)
 conf.set_quoted('GIMP_COMMAND',   gimp_command)
 conf.set_quoted('GIMP_DESKTOP_NAME', gimp_desktop_name)
+conf.set_quoted('GIMP_APPLICATION_ID', gimp_app_id)
 
 # Versions
 conf.set_quoted('GIMP_APP_VERSION_STRING',gimp_app_version)
@@ -1698,11 +1704,12 @@ conf.set_quoted('GIMP_PKGCONFIG_VERSION', gimp_api_version)
 
 # Directories
 
-# Possibly change default gimpdir from $XDG_CONFIG_HOME/GIMP/gimp_user_version
+# Possibly change default gimpdir from $XDG_CONFIG_HOME/GAIMP/gimp_user_version
 gimpdir = get_option('gimpdir')
 if gimpdir == ''
-  # Default value
-  gimpdir = meson.project_name().to_upper()
+  # Default value. Not derived from meson.project_name() (which stays
+  # 'gimp') so that GAIMP never shares its configuration with GIMP.
+  gimpdir = prettyname
 endif
 
 project_subdir = meson.project_name() / gimp_api_version
@@ -1715,6 +1722,9 @@ localedir      = get_option('datadir') / 'locale'
 conf.set_quoted('PREFIX',          prefix)
 conf.set_quoted('EXEC_PREFIX',     prefix)
 conf.set_quoted('GIMPDIR',         gimpdir)
+# Per-user cache folder name ($XDG_CACHE_HOME/gaimp/3.x), kept apart from
+# GIMP's $XDG_CACHE_HOME/gimp/3.x.
+conf.set_quoted('GIMP_CACHE_NAME', prettyname.to_lower())
 conf.set_quoted('GIMPSYSCONFDIR',  prefix / gimpsysconfdir)
 conf.set_quoted('GIMPDATADIR',     prefix / gimpdatadir)
 conf.set_quoted('GIMPPLUGINDIR',   prefix / gimpplugindir)
@@ -1887,6 +1897,7 @@ if bug_report_url == ''
   bug_report_url = project_url_issues
 endif
 conf.set_quoted('PACKAGE_BUGREPORT', project_url_issues)
+conf.set_quoted('PROJECT_URL', project_url)
 conf.set_quoted('BUG_REPORT_URL', bug_report_url)
 
 # Unlike the BUG_REPORT_URL which may be some more generic link, let's
@@ -2154,7 +2165,7 @@ endif
 
 pkgconfig.generate(libgimp,
   filebase: 'gimp-' + gimp_api_version,
-  name: prettyname,
+  name: 'GIMP',
   description: 'GIMP Library',
   version: gimp_version,
   requires: [
@@ -2340,7 +2351,7 @@ endif
 
 if bug_report_url == project_url_issues
   message('''
-    NOTE: if you plan on packaging GIMP for distribution, it is recommended
+    NOTE: if you plan on packaging GAIMP for distribution, it is recommended
     to override the bug report URL with option:
       -Dbug-report-url=https://example.com/
     so that you can filter packaging bugs from core bugs before reporting upstream.

@@ -575,7 +575,7 @@ load_image (GFile   *file,
       xwdhdr.l_bytes_per_line > GIMP_MAX_IMAGE_SIZE * 3)
     {
       g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_FAILED,
-                   _("'%s':\nImage width is larger than GIMP can handle"),
+                   _("'%s':\nImage width is larger than GAIMP can handle"),
                    gimp_file_get_utf8_name (file));
       goto out;
     }
@@ -591,7 +591,7 @@ load_image (GFile   *file,
   if (xwdhdr.l_pixmap_height > GIMP_MAX_IMAGE_SIZE)
     {
       g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_FAILED,
-                   _("'%s':\nImage height is larger than GIMP can handle"),
+                   _("'%s':\nImage height is larger than GAIMP can handle"),
                    gimp_file_get_utf8_name (file));
       goto out;
     }

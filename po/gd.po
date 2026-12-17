@@ -78,8 +78,8 @@ msgid "Create images and edit photographs"
 msgstr "Cruthaich dealbhan is deasaich dealbhan camara"
 
 #: ../app/about.h:23
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: ../app/about.h:30
@@ -146,8 +146,8 @@ msgid "Be more verbose"
 msgstr "Bi nas briathraiche"
 
 #: ../app/main.c:165
-msgid "Start a new GIMP instance"
-msgstr "Tòisich air ionstans ùr de GIMP"
+msgid "Start a new GAIMP instance"
+msgstr "Tòisich air ionstans ùr de GAIMP"
 
 #: ../app/main.c:170
 msgid "Open images as new"
@@ -240,17 +240,17 @@ msgstr "[FILE|URI...]"
 
 #: ../app/main.c:420
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"Cha b' urrainn dha GIMP eadar-aghaidh ghrafaigeach a' chleachdaichea "
+"Cha b' urrainn dha GAIMP eadar-aghaidh ghrafaigeach a' chleachdaichea "
 "thòiseachadh.\n"
 "Dèan cinnteach gu bheil gun deach na h-uidheaman-taisbeanaidh agad a "
 "shuidheachadh mar bu chòir."
 
 #: ../app/main.c:439
-msgid "Another GIMP instance is already running."
-msgstr "Tha ionstans eile de GIMP a' ruith mu thràth."
+msgid "Another GAIMP instance is already running."
+msgstr "Tha ionstans eile de GAIMP a' ruith mu thràth."
 
 #: ../app/main.c:524
 msgid "GIMP output. Type any character to close this window."
@@ -282,14 +282,14 @@ msgstr ""
 #: ../app/sanity.c:619
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
 "you didn't tell GLib about this. Please set the environment variable "
 "G_FILENAME_ENCODING."
 msgstr ""
-"Chan urrainn dhuinn am pasgan sa bheil rèiteachadh a' chleachdaiche GIMP "
+"Chan urrainn dhuinn am pasgan sa bheil rèiteachadh a' chleachdaiche GAIMP "
 "iompachadh 'na UTF-8: %s\n"
 "\n"
 "Tha teans gu bheil an siostam fhaidhlichean agad a' stòradh faidhlichean ann "
@@ -1401,13 +1401,13 @@ msgstr "_Gliocas an latha"
 
 #: ../app/actions/dialogs-actions.c:257
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "Seall grunn ghliocasan cuideachail mu dhèidhinn GIMP"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "Seall grunn ghliocasan cuideachail mu dhèidhinn GAIMP"
 
 #: ../app/actions/dialogs-actions.c:263 ../app/actions/dialogs-actions.c:270
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "Mu dhèidhinn GIMP"
+msgid "About GAIMP"
+msgstr "Mu dhèidhinn GAIMP"
 
 #: ../app/actions/dialogs-actions.c:265
 #, fuzzy
@@ -6665,8 +6665,8 @@ msgstr "Modh aon-uinneagach"
 
 #: ../app/actions/windows-actions.c:130
 msgctxt "windows-action"
-msgid "When enabled, GIMP is in a single-window mode."
-msgstr "Ma bhios seo an comas, nochdaidh GIMP san aon uinneag."
+msgid "When enabled, GAIMP is in a single-window mode."
+msgstr "Ma bhios seo an comas, nochdaidh GAIMP san aon uinneag."
 
 #: ../app/actions/windows-actions.c:139
 msgctxt "windows-tabs-position-action"
@@ -7043,10 +7043,10 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:218
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"Bheir GIMP rabhadh dhan chleachdaiche ma dh'fheuchas e ri dealbh a "
+"Bheir GAIMP rabhadh dhan chleachdaiche ma dh'fheuchas e ri dealbh a "
 "chruthachadh a dh'fheumadh barrachd cuimhne na tha air a shònrachadh an-seo."
 
 #: ../app/config/gimprc-blurbs.h:228
@@ -7109,11 +7109,11 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:275
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"Suidhichidh seo an cruthaich GIMP ro-shealladh de bhreathan is seanailean. "
+"Suidhichidh seo an cruthaich GAIMP ro-shealladh de bhreathan is seanailean. "
 "Tha ro-shealladh ann an còmhradh nam breathan is seanailean snasail ach "
 "faodaidh gun cuir seo dàil air obrachaidhean nuair a bhios dealbh mòr agad."
 
@@ -7146,23 +7146,23 @@ msgstr ""
 "obrachail nuair a shùmar a-steach is a-mach air dealbhan."
 
 #: ../app/config/gimprc-blurbs.h:295
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr ""
-"Thoir cead dha GIMP feuchainn ris an seisean mu dheireadh a shàbhail thu "
+"Thoir cead dha GAIMP feuchainn ris an seisean mu dheireadh a shàbhail thu "
 "aiseag gach turas a thòisicheas e."
 
 #: ../app/config/gimprc-blurbs.h:298
 msgid ""
-"When enabled, GIMP will try to restore windows on the monitor they were open "
+"When enabled, GAIMP will try to restore windows on the monitor they were open "
 "before.  When disabled, windows will appear on the currently used monitor."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:303
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr ""
 "Cuimhnich an t-inneal, am pàtran, an dath agus na bruisean làithreach "
-"thairis air seiseanan GIMP."
+"thairis air seiseanan GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:307
 msgid ""
@@ -7173,13 +7173,13 @@ msgstr ""
 "liosta nan sgrìobhainnean o chionn goirid."
 
 #: ../app/config/gimprc-blurbs.h:311
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
-"Sàbhail ionadan is meudan nam prìomh-chòmhraidhean nuair a dhùineas GIMP."
+"Sàbhail ionadan is meudan nam prìomh-chòmhraidhean nuair a dhùineas GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:314
-msgid "Save the tool options when GIMP exits."
-msgstr "Sàbhail roghainnean an inneil nuair a dhùineas GIMP."
+msgid "Save the tool options when GAIMP exits."
+msgstr "Sàbhail roghainnean an inneil nuair a dhùineas GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:320
 #, fuzzy
@@ -7298,8 +7298,8 @@ msgid "Show a tooltip when the pointer hovers over an item."
 msgstr "Seall gliocas-sgrìn nuair a dh'fhanas an tomhaire os cionn rud."
 
 #: ../app/config/gimprc-blurbs.h:372
-msgid "Use GIMP in a single-window mode."
-msgstr "Cleachd GIMP sa mhodh aon-uinneagach."
+msgid "Use GAIMP in a single-window mode."
+msgstr "Cleachd GAIMP sa mhodh aon-uinneagach."
 
 #: ../app/config/gimprc-blurbs.h:375
 msgid "Hide docks and other windows, leaving only image windows."
@@ -7324,18 +7324,18 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:387
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"Suidhichidh seo ionad an fhaidhle suaipidh. Tha GIMP a' cleachdadh sgeama "
+"Suidhichidh seo ionad an fhaidhle suaipidh. Tha GAIMP a' cleachdadh sgeama "
 "riarachadh cuimhne a-rèir leacagan. Thèid am faidhle suaipidh a chleachdadh "
 "airson 's gun gabh leacagan a ghluasad dhan diosga o uaithe gu luath 's gun "
 "duilgheadas. Thoir an air gum fàs am faidhle suaipidh mòr gu luath ma "
-"dh'obraicheas tu air dealbhan mòra ann an GIMP. Cuideachd, faodaidh gun dig "
+"dh'obraicheas tu air dealbhan mòra ann an GAIMP. Cuideachd, faodaidh gun dig "
 "dàil mhòr mhòr air cùisean ma chaidh am faidhle suaipidh a chruthachadh air "
 "pasgan a chaidh a mhunntachadh slighe NFS. Leis a sin, dh'fhaoidte gum b' "
 "fheairrde dhut am faidhle suaipidh a chur ann an \"/tmp\"."
@@ -7354,27 +7354,27 @@ msgstr ""
 "chlàir-thaice comharraichte."
 
 #: ../app/config/gimprc-blurbs.h:403
-msgid "Save changed keyboard shortcuts when GIMP exits."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
 msgstr ""
 "Sàbhail ath-ghoiridean a' mheur-chlàir a chaidh atharrachadh nuair a "
-"dhùineas GIMP."
+"dhùineas GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:406
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
 msgstr ""
 "Aisig ath-ghoiridean a' mheur-chlàir a chaidh a shàbhaladh gach turas a "
-"thòisicheas GIMP."
+"thòisicheas GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:409
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
 "Suidhichidh seo pasgan an stòrais shealaich. Nochdaidh faidhlichean an-seo "
-"fhad 's a bhios tu a' ruith GIMP. Falbhaidh cuid mhòr dhe na faidhlichean "
-"seo nuair a dhùineas GIMP ach tha teans gum fan cuid dhiubh ann agus leis a "
+"fhad 's a bhios tu a' ruith GAIMP. Falbhaidh cuid mhòr dhe na faidhlichean "
+"seo nuair a dhùineas GAIMP ach tha teans gum fan cuid dhiubh ann agus leis a "
 "sin, chan fheairrde dhut am pasgan seo a cho-roinneadh le cleachdaichean "
 "eile."
 
@@ -7393,12 +7393,12 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:428
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"Ma thèid àireamh nam piogsailean thairis air a' chrìoch seo, tòisichidh GIMP "
+"Ma thèid àireamh nam piogsailean thairis air a' chrìoch seo, tòisichidh GAIMP "
 "air leacagan a shuaipeadh dhan diosga. Bidh seo mòran nas slaodaiche ach "
 "leis a sin, is urrainn dhut obrachadh air dealbhan a bhiodh tuilleadh 's mòr "
 "mu choinneamh na cuimhne agad. Ma tha mòran RAM agad, faodaidh gum b' "
@@ -7433,10 +7433,10 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:452
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
-"Ma bhios seo an comas, cha sàbhail GIMP dealbh mur an deach atharrachadh on "
+"Ma bhios seo an comas, cha sàbhail GAIMP dealbh mur an deach atharrachadh on "
 "a chaidh fhosgladh."
 
 #: ../app/config/gimprc-blurbs.h:456
@@ -8500,10 +8500,10 @@ msgstr ""
 #: ../app/core/gimp-user-install.c:213
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"Tha coltas nach do chleachd thu GIMP roimhe. Cruthaichidh GIMP pasgan a-nis "
+"Tha coltas nach do chleachd thu GAIMP roimhe. Cruthaichidh GAIMP pasgan a-nis "
 "air a bhios \"%s\" agus cuiridh e lethbhreacan de ghrunn fhaidhlichean dha."
 
 #: ../app/core/gimp-user-install.c:412
@@ -10097,12 +10097,12 @@ msgid "percent"
 msgstr "ceudad"
 
 #: ../app/dialogs/about-dialog.c:115
-msgid "About GIMP"
-msgstr "Mu dhèidhinn GIMP"
+msgid "About GAIMP"
+msgstr "Mu dhèidhinn GAIMP"
 
 #: ../app/dialogs/about-dialog.c:124
-msgid "Visit the GIMP website"
-msgstr "Tadhail air làrach-lìn GIMP"
+msgid "Visit the GAIMP website"
+msgstr "Tadhail air làrach-lìn GAIMP"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -10230,8 +10230,8 @@ msgstr ""
 
 #: ../app/dialogs/dialogs-constructors.c:213 ../app/gui/gui.c:165
 #: ../app/gui/gui-message.c:157
-msgid "GIMP Message"
-msgstr "Teachdaireachd GIMP"
+msgid "GAIMP Message"
+msgstr "Teachdaireachd GAIMP"
 
 #: ../app/dialogs/dialogs.c:311
 msgid "Devices"
@@ -10645,8 +10645,8 @@ msgid "Module Manager"
 msgstr "Manaidsear nam mòidealan"
 
 #: ../app/dialogs/module-dialog.c:151
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "Feumaidh tu GIMP ath-thòiseachadh mus bi na h-atharraichean an sàs."
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "Feumaidh tu GAIMP ath-thòiseachadh mus bi na h-atharraichean an sàs."
 
 #: ../app/dialogs/module-dialog.c:192
 msgid "Module"
@@ -10817,17 +10817,17 @@ msgstr ""
 "A bheil thu cinnteach gu bheil thu airson na bun-roghainnean uile aiseag?"
 
 #: ../app/dialogs/preferences-dialog.c:355
-msgid "You will have to restart GIMP for the following changes to take effect:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
 msgstr ""
-"Feumaidh tu GIMP ath-thòiseachadh mus bi na h-atharraichean a leanas an sàs:"
+"Feumaidh tu GAIMP ath-thòiseachadh mus bi na h-atharraichean a leanas an sàs:"
 
 #: ../app/dialogs/preferences-dialog.c:541
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Thèid ath-ghoiridean a' mheur-chlàir agad ath-shuidheachadh gu na luachan "
-"bunaiteach an ath-thuras a thòisicheas tu GIMP."
+"bunaiteach an ath-thuras a thòisicheas tu GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:552
 msgid "Remove all Keyboard Shortcuts"
@@ -10842,26 +10842,26 @@ msgstr ""
 #: ../app/dialogs/preferences-dialog.c:615
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Thèid suidheachadh nan uinneagan agad ath-shuidheachadh gu na luachan "
-"bunaiteach an ath-thuras a thòisicheas tu GIMP."
+"bunaiteach an ath-thuras a thòisicheas tu GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:650
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Thèid roghainnean nan uidheaman ion-chuir agad ath-shuidheachadh gu na "
-"luachan bunaiteach an ath-thuras a thòisicheas tu GIMP."
+"luachan bunaiteach an ath-thuras a thòisicheas tu GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:692
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Thèid roghainnean nan innealan agad ath-shuidheachadh gu na luachan "
-"bunaiteach an ath-thuras a thòisicheas tu GIMP."
+"bunaiteach an ath-thuras a thòisicheas tu GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:1077
 msgid "Show _menubar"
@@ -11767,16 +11767,16 @@ msgid "pixels/%a"
 msgstr "piogsailean/%a"
 
 #: ../app/dialogs/quit-dialog.c:144
-msgid "Quit GIMP"
-msgstr "Fàg GIMP"
+msgid "Quit GAIMP"
+msgstr "Fàg GAIMP"
 
 #: ../app/dialogs/quit-dialog.c:144
 msgid "Close All Images"
 msgstr "Dùin a h-uile dealbh"
 
 #: ../app/dialogs/quit-dialog.c:212
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "Ma dh'fhàgas tu GIMP an-dràsta, caillidh tu na h-atharraichean seo."
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "Ma dh'fhàgas tu GAIMP an-dràsta, caillidh tu na h-atharraichean seo."
 
 #: ../app/dialogs/quit-dialog.c:215
 msgid "If you close these images now, changes will be lost."
@@ -11897,12 +11897,12 @@ msgid "_Emulate brush dynamics"
 msgstr "_Aithris air dinimigeachdan nam bruisean"
 
 #: ../app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
-msgstr "Tha faidhle nan gliocasan GIMP falamh!"
+msgid "The GAIMP tips file is empty!"
+msgstr "Tha faidhle nan gliocasan GAIMP falamh!"
 
 #: ../app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
-msgstr "Tha coltas gu bheil faidhle nan gliocasan GIMP a dhìth!"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "Tha coltas gu bheil faidhle nan gliocasan GAIMP a dhìth!"
 
 #: ../app/dialogs/tips-dialog.c:94
 #, c-format
@@ -11912,12 +11912,12 @@ msgstr ""
 "stàladh agad."
 
 #: ../app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
-msgstr "Cha b' urrainn dhuinn faidhle nan gliocasan GIMP a pharsadh!"
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "Cha b' urrainn dhuinn faidhle nan gliocasan GAIMP a pharsadh!"
 
 #: ../app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "Gliocas GIMP an latha"
+msgid "GAIMP Tip of the Day"
+msgstr "Gliocas GAIMP an latha"
 
 #: ../app/dialogs/tips-dialog.c:134
 msgid "_Previous Tip"
@@ -11942,17 +11942,17 @@ msgid "tips-locale:C"
 msgstr "tips-locale:gd"
 
 #: ../app/dialogs/user-install-dialog.c:85
-msgid "GIMP User Installation"
-msgstr "Stàladh cleachdaiche GIMP"
+msgid "GAIMP User Installation"
+msgstr "Stàladh cleachdaiche GAIMP"
 
 #: ../app/dialogs/user-install-dialog.c:94
 msgid "User installation failed!"
 msgstr "Dh'fhàillig an stàladh cleachdaiche!"
 
 #: ../app/dialogs/user-install-dialog.c:96
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr ""
-"Dh'fhàillig stàladh cleachdaiche GIMP; thoir sùil air an loga airson mion-"
+"Dh'fhàillig stàladh cleachdaiche GAIMP; thoir sùil air an loga airson mion-"
 "fhiosrachadh."
 
 #: ../app/dialogs/user-install-dialog.c:99
@@ -12639,18 +12639,18 @@ msgid "Writing levels file failed: "
 msgstr ""
 
 #: ../app/operations/gimpoperationcagecoefcalc.c:69
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
 msgstr ""
 "Coimpiutaich seata de bhufairean cho-èifeachdan airson inneal na cèidse aig "
-"GIMP"
+"GAIMP"
 
 #: ../app/operations/gimpoperationcagetransform.c:106
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
 "Iompaich seata de bhufairean co-èifeachd 'na bhufair co-chomharran airson "
-"inneal cèidse GIMP"
+"inneal cèidse GAIMP"
 
 #: ../app/operations/gimpoperationcagetransform.c:128
 msgid "Fill with plain color"
@@ -12701,8 +12701,8 @@ msgid "Documents"
 msgstr "Sgrìobhainnean"
 
 #: ../app/gui/splash.c:118
-msgid "GIMP Startup"
-msgstr "Tòiseachadh GIMP"
+msgid "GAIMP Startup"
+msgstr "Tòiseachadh GAIMP"
 
 #: ../app/paint/gimpairbrush.c:66 ../app/tools/gimpairbrushtool.c:55
 msgid "Airbrush"
@@ -13736,14 +13736,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "Thuislich plugan: \"%s\"\n"
 "(%s)\n"
 "\n"
-"Dh'fhaoidte gun do rinn am plugan staid inntearnail GIMP nuair a bhàsaich e. "
-"'S dòcha gum b' fheairrde dhut na dealbhan agad a shàbhaladh is GIMP a "
+"Dh'fhaoidte gun do rinn am plugan staid inntearnail GAIMP nuair a bhàsaich e. "
+"'S dòcha gum b' fheairrde dhut na dealbhan agad a shàbhaladh is GAIMP a "
 "thòiseachadh às ùr."
 
 #: ../app/plug-in/gimpplugin-message.c:486
@@ -16366,8 +16366,8 @@ msgstr ""
 "de bhuadhan an teacsa."
 
 #: ../app/tools/gimptexttool-editor.c:1237
-msgid "GIMP Text Editor"
-msgstr "Deasaiche teacsa GIMP"
+msgid "GAIMP Text Editor"
+msgstr "Deasaiche teacsa GAIMP"
 
 #: ../app/tools/gimpthresholdtool.c:89
 msgid "Threshold Tool: Reduce image to two colors using a threshold"

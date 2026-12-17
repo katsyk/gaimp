@@ -1130,12 +1130,12 @@ msgstr "वाढीव"
 
 #: ../libgimpbase/gimpbaseenums.c:1385
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
+msgid "Internal GAIMP procedure"
 msgstr "अंतर्गत गिम्प प्रक्रिया"
 
 #: ../libgimpbase/gimpbaseenums.c:1386
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
+msgid "GAIMP Plug-In"
 msgstr "गिम्प मध्ये-जोडा"
 
 #: ../libgimpbase/gimpbaseenums.c:1387
@@ -1562,7 +1562,7 @@ msgstr "आपल्या (प्राथमिक) पडद्याचा �
 
 #: ../libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
@@ -2764,11 +2764,11 @@ msgid "MIDI Events"
 msgstr "एमआयडीआय कार्यक्रम"
 
 #: ../modules/controller-midi.c:426
-msgid "GIMP"
+msgid "GAIMP"
 msgstr "गिम्प"
 
 #: ../modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr "गिम्प एमआयडीआय इनपुट नियंत्रक"
 
 #: ../modules/display-filter-clip-warning.c:120

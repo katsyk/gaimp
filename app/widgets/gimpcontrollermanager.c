@@ -240,7 +240,7 @@ void
 gimp_controller_manager_save (GimpControllerManager *self)
 {
   const gchar *header =
-    "GIMP controllerrc\n"
+    "GAIMP controllerrc\n"
     "\n"
     "This file will be entirely rewritten each time you exit.";
   const gchar *footer =

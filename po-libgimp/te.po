@@ -817,12 +817,12 @@ msgstr ""
 
 #: ../libgimpbase/gimpbaseenums.c:935
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
+msgid "Internal GAIMP procedure"
 msgstr "అంతర్గత గింప్ పద్ధతి"
 
 #: ../libgimpbase/gimpbaseenums.c:936
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
+msgid "GAIMP Plug-In"
 msgstr "గింప్ చొప్పింత"
 
 #: ../libgimpbase/gimpbaseenums.c:937
@@ -909,7 +909,7 @@ msgstr ""
 
 #: ../libgimpconfig/gimpcolorconfig.c:56
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
@@ -1924,11 +1924,11 @@ msgid "MIDI Events"
 msgstr "MIDI ఘటనలు"
 
 #: ../modules/controller-midi.c:425
-msgid "GIMP"
+msgid "GAIMP"
 msgstr "గింప్"
 
 #: ../modules/controller-midi.c:427
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr "గింప్ మిడి ఇన్‌పుట్ నియంత్రకం"
 
 #: ../modules/display-filter-color-blind.c:67

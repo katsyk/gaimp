@@ -5713,7 +5713,7 @@ add_clipping_group (GimpImage  *image,
    * composition mode in a different manner than PS. */
   IFDBG(2) g_debug ("Creating a layer group to handle PS transparency clipping correctly.");
 
-  clipping_group = GIMP_LAYER (gimp_group_layer_new (image, "Group added by GIMP"));
+  clipping_group = GIMP_LAYER (gimp_group_layer_new (image, "Group added by GAIMP"));
 
   gimp_layer_set_blend_space (clipping_group, GIMP_LAYER_COLOR_SPACE_RGB_PERCEPTUAL);
   gimp_layer_set_composite_space (clipping_group, GIMP_LAYER_COLOR_SPACE_RGB_PERCEPTUAL);
@@ -6356,7 +6356,7 @@ load_dialog (const gchar *title,
                                             _("Compatibility Notice"),
                                             _("This PSD file contains features "
                                               "that\nare not yet fully supported "
-                                              "in GIMP:"));
+                                              "in GAIMP:"));
 
       title_label = gtk_label_new (NULL);
       gtk_label_set_markup (GTK_LABEL (title_label), title);

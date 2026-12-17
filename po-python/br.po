@@ -289,8 +289,8 @@ msgid "Save Python-Fu Console Output"
 msgstr "Enrollañ ec'hankad penel Python-Fu"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:216
-msgid "Interactive GIMP Python interpreter"
-msgstr "Jubenner etrewezhiat Python evit GIMP"
+msgid "Interactive GAIMP Python interpreter"
+msgstr "Jubenner etrewezhiat Python evit GAIMP"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:221
 msgid "_Console"

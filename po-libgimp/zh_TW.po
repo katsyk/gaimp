@@ -253,8 +253,8 @@ msgid "Background"
 msgstr "背景"
 
 #: libgimp/gimpimagemetadata-save.c:796 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:276 libgimp/gimpvectorloadprocedure.c:448
 #, c-format
@@ -1370,18 +1370,18 @@ msgstr "漸進"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "內部 GIMP 處理程序"
+msgid "Internal GAIMP procedure"
+msgstr "內部 GAIMP 處理程序"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMP 外掛插件"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP 外掛插件"
 
 #: libgimpbase/gimpbaseenums.c:1257
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "GIMP 永住外掛插件"
+msgid "GAIMP Persistent Plug-In"
+msgstr "GAIMP 永住外掛插件"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1906,11 +1906,11 @@ msgstr "您螢幕（主要）的色彩描述檔。"
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"當啟用時，GIMP 會嘗試使用視窗管理系統提供的顯示器色彩描述檔。至於組態所設定的"
+"當啟用時，GAIMP 會嘗試使用視窗管理系統提供的顯示器色彩描述檔。至於組態所設定的"
 "螢幕描述檔，僅只作為後備使用。"
 
 #: libgimpconfig/gimpcolorconfig.c:63
@@ -3094,8 +3094,8 @@ msgid "MIDI Events"
 msgstr "MIDI 事件"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "GIMP MIDI 輸入控制器"
+msgid "GAIMP MIDI Input Controller"
+msgstr "GAIMP MIDI 輸入控制器"
 
 #: modules/display-filter-aces-rrt.c:84
 msgid ""

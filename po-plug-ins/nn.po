@@ -419,8 +419,8 @@ msgid "_Playback..."
 msgstr "_Spel av …"
 
 #: plug-ins/common/animation-play.c:341
-msgid "Preview a GIMP layer-based animation"
-msgstr "Førehandsvis ein GIMP lagbasert animasjon"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Førehandsvis ein GAIMP lagbasert animasjon"
 
 #: plug-ins/common/animation-play.c:375
 #, c-format
@@ -3003,29 +3003,29 @@ msgstr ""
 
 #: plug-ins/common/file-dicom.c:571
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "Overføringssyntaksen %s er ikkje støtta av GIMP."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "Overføringssyntaksen %s er ikkje støtta av GAIMP."
 
 #: plug-ins/common/file-dicom.c:626
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
-msgstr "%s vert ikkje støtta av GIMP i kombinasjon med prøver per piksel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
+msgstr "%s vert ikkje støtta av GAIMP i kombinasjon med prøver per piksel: %d"
 
 #: plug-ins/common/file-dicom.c:709
 #, c-format
-msgid "'%s' has a bpp of %d which GIMP cannot handle."
-msgstr "«%s» har ein bpp på %d som GIMP ikkje kan handsama."
+msgid "'%s' has a bpp of %d which GAIMP cannot handle."
+msgstr "«%s» har ein bpp på %d som GAIMP ikkje kan handsama."
 
 #: plug-ins/common/file-dicom.c:720 plug-ins/file-fits/fits.c:484
 #, c-format
-msgid "'%s' has a larger image size (%d x %d) than GIMP can handle."
+msgid "'%s' has a larger image size (%d x %d) than GAIMP can handle."
 msgstr ""
-"«%s» har ein storleik (%d × %d) som er større enn det GIMP kan handsama."
+"«%s» har ein storleik (%d × %d) som er større enn det GAIMP kan handsama."
 
 #: plug-ins/common/file-dicom.c:731
 #, c-format
-msgid "'%s' has samples per pixel of %d which GIMP cannot handle."
-msgstr "«%s» har %d prøver per piksel som GIMP ikkje kan handsama."
+msgid "'%s' has samples per pixel of %d which GAIMP cannot handle."
+msgstr "«%s» har %d prøver per piksel som GAIMP ikkje kan handsama."
 
 #: plug-ins/common/file-dicom.c:745
 #, c-format
@@ -3534,10 +3534,10 @@ msgstr "Ukjend samansett type %d. %s"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 "Kan ikkje handsama RGB-rammer som ikkje er alfa.\n"
-"Send inn ein feilrapport på https://gitlab.gnome.org/GNOME/gimp/issues"
+"Send inn ein feilrapport på https://github.com/katsyk/gaimp/issues"
 
 #: plug-ins/common/file-gif-load.c:1496
 msgid "Too much compressed data, ignoring extra..."
@@ -3930,9 +3930,9 @@ msgid "GIMP Table Magic"
 msgstr "GIMP tabellmagi"
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
-"Gjer at du kan laga ein HTML-tabell i GIMP. Sjå hjelpesidene for meir info."
+"Gjer at du kan laga ein HTML-tabell i GAIMP. Sjå hjelpesidene for meir info."
 
 #: plug-ins/common/file-html-table.c:180
 msgid "Use c_aption"
@@ -4432,10 +4432,10 @@ msgstr "Følj ei lenkje til eit bilete i ei .link-fil"
 
 #: plug-ins/common/file-lnk.c:128
 msgid ""
-"Opens a .lnk file and if it points to an image, it asks GIMP to open the "
+"Opens a .lnk file and if it points to an image, it asks GAIMP to open the "
 "linked image."
 msgstr ""
-"Opnar ei -link-fil, og viss ho peikar til eit bilete vil det spørja GIMP om "
+"Opnar ei -link-fil, og viss ho peikar til eit bilete vil det spørja GAIMP om "
 "å opna biletet."
 
 #: plug-ins/common/file-lnk.c:210 plug-ins/common/file-lnk.c:225
@@ -5477,16 +5477,16 @@ msgid "Invalid X resolution."
 msgstr "Ugyldig X-oppløysing."
 
 #: plug-ins/common/file-pnm.c:765 plug-ins/common/file-pnm.c:939
-msgid "Image width is larger than GIMP can handle."
-msgstr "Biletet er breiare enn det GIMP kan handsama."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Biletet er breiare enn det GAIMP kan handsama."
 
 #: plug-ins/common/file-pnm.c:772
 msgid "Invalid Y resolution."
 msgstr "Ugyldig X-oppløysing."
 
 #: plug-ins/common/file-pnm.c:774
-msgid "Image height is larger than GIMP can handle."
-msgstr "Biletet er høgare enn det GIMP kan handsama."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Biletet er høgare enn det GAIMP kan handsama."
 
 #: plug-ins/common/file-pnm.c:788
 msgid "Bogus scale factor."
@@ -6599,10 +6599,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"Biletbreidda er større enn det GIMP kan handsama"
+"Biletbreidda er større enn det GAIMP kan handsama"
 
 #: plug-ins/common/file-sunras.c:518 plug-ins/common/file-xbm.c:833
 #: plug-ins/common/file-xwd.c:586
@@ -6619,10 +6619,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"Bilethøgda er større enn det GIMP kan handsama"
+"Bilethøgda er større enn det GAIMP kan handsama"
 
 #: plug-ins/common/file-sunras.c:562
 msgid "This image depth is not supported"
@@ -8110,10 +8110,10 @@ msgstr "Ulineært alt mogleg filter"
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
-"Dette er pnmnlfilt i GIMP-forkledning. Sjå handboka for pnmnlfilt for "
+"Dette er pnmnlfilt i GAIMP-forkledning. Sjå handboka for pnmnlfilt for "
 "detaljar."
 
 #: plug-ins/common/nl-filter.c:173
@@ -8998,11 +8998,11 @@ msgstr "Lagra"
 
 #: plug-ins/common/unit-editor.c:113
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
 "Dersom denne er avmerka, vil einingsdefinisjonen verta lagra når du "
-"avsluttar GIMP."
+"avsluttar GAIMP."
 
 #: plug-ins/common/unit-editor.c:115
 msgid "The name to be used to identify this unit in the graphical interface"
@@ -9057,8 +9057,8 @@ msgid "U_nits"
 msgstr "Einingar"
 
 #: plug-ins/common/unit-editor.c:179
-msgid "Create or alter units used in GIMP"
-msgstr "Opprett eller endra einingar brukte i GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Opprett eller endra einingar brukte i GAIMP"
 
 #: plug-ins/common/unit-editor.c:231 plug-ins/common/unit-editor.c:253
 msgid "Unit Editor"
@@ -9493,12 +9493,12 @@ msgstr "Kompabilitet"
 #: plug-ins/file-bmp/bmp-export.c:1053
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Ein del program kan ikkje lesa BMP-bilete som inneheld informasjon om "
-"fargerommet. GIMP skriv som standard informasjon om fargerommet. Dersom du "
-"slår av denne innstillinga, vil GIMP ikkje skriva informasjon om fargerommet "
+"fargerommet. GAIMP skriv som standard informasjon om fargerommet. Dersom du "
+"slår av denne innstillinga, vil GAIMP ikkje skriva informasjon om fargerommet "
 "til biletfila."
 
 #: plug-ins/file-bmp/bmp-load.c:169
@@ -10843,8 +10843,8 @@ msgstr ""
 "(Photoshop)"
 
 #: plug-ins/file-psd/psd-export.c:586
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Feil: Kan ikkje omforma GIMP bilettype til PSD-modus"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Feil: Kan ikkje omforma GAIMP bilettype til PSD-modus"
 
 #: plug-ins/file-psd/psd-export.c:2459 plug-ins/file-psd/psd-export.c:2629
 #, c-format
@@ -11092,10 +11092,10 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:6332
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 "Denne PSD-fila inneheld funksjonar som\n"
-"ennå ikkje er fullt ut støtta i GIMP:"
+"ennå ikkje er fullt ut støtta i GAIMP:"
 
 #: plug-ins/file-psd/psd-util.c:1128
 #, c-format
@@ -11157,11 +11157,11 @@ msgstr "Eksporterer filer i Photoshop (TM) PSD-filformatet"
 #: plug-ins/file-psd/psd.c:230
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) native PSD format. These "
-"files may be of any image type supported by GIMP, with or without layers, "
+"files may be of any image type supported by GAIMP, with or without layers, "
 "layer masks, aux channels and guides."
 msgstr ""
 "Dette programtillegget eksporterar filer i Adobe Photoshop (TM) sitt eige "
-"PSD-format. Desse filene kan vera alle bilettypane GIMP har støtte for, med "
+"PSD-format. Desse filene kan vera alle bilettypane GAIMP har støtte for, med "
 "eller utan lag, lagmasker, tilleggskanalar og hjelpelinjer."
 
 #: plug-ins/file-psd/psd.c:244 plug-ins/file-psd/psd.c:246
@@ -11175,11 +11175,11 @@ msgstr "Eksporterer filer i Photoshop (TM) Large PSB-filformatet"
 #: plug-ins/file-psd/psd.c:251
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) Large native PSB format. "
-"These files may be of any image type supported by GIMP, with or without "
+"These files may be of any image type supported by GAIMP, with or without "
 "layers, layer masks, aux channels and guides."
 msgstr ""
 "Dette programtillegget eksporterer filer i Adobe Photoshop (TM) Large sitt "
-"eige PSB-format. Desse filene kan vera alle bilettypane GIMP har støtte for, "
+"eige PSB-format. Desse filene kan vera alle bilettypane GAIMP har støtte for, "
 "med eller utan lag, lagmasker, tilleggskanalar og hjelpelinjer."
 
 #: plug-ins/file-psd/psd.c:279
@@ -11466,7 +11466,7 @@ msgstr "Raw Arriflex ARI"
 msgid ""
 "There is no RAW loader installed to open '%s' files.\n"
 "\n"
-"GIMP currently supports these RAW loaders:\n"
+"GAIMP currently supports these RAW loaders:\n"
 "- darktable (https://www.darktable.org/), at least 5.6\n"
 "- RawTherapee (https://rawtherapee.com/), at least 5.2\n"
 "- ART (https://artraweditor.github.io/)\n"
@@ -11475,7 +11475,7 @@ msgid ""
 msgstr ""
 "Set er ikkje installert lastar for RAW-filer for å opna «%s»-filer.\n"
 "\n"
-"GIMP støttar for tida desse RAW-lastarane:\n"
+"GAIMP støttar for tida desse RAW-lastarane:\n"
 "– darktable (https://www.darktable.org/), at least 5.6\n"
 "– RawTherapee (https://rawtherapee.com/), at least 5.2\n"
 "– ART (https://artraweditor.github.io/)\n"
@@ -12323,11 +12323,11 @@ msgstr "Vis informasjon om tilgjengelege GEGL-operasjonar (dvs. filter)."
 msgid ""
 "Shows a list of all GEGL operations, their details and what parameters they "
 "are configured with. The list contains operations provided by GEGL itself, "
-"GIMP and plug-ins loaded by GEGL."
+"GAIMP and plug-ins loaded by GEGL."
 msgstr ""
 "Viser ei liste over alle GEGL -operasjonane, detaljane deira og kva "
 "parameter dei er sett opp med. Lista inneheld operasjonar leverte av GEGL, "
-"GIMP og programtillegg lasta av GEGL."
+"GAIMP og programtillegg lasta av GEGL."
 
 #: plug-ins/flame/flame.c:179
 msgid "_Flame..."
@@ -14589,8 +14589,8 @@ msgstr "Rediger objekt"
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:116
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:146
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:253
-msgid "Use GIMP Guides"
-msgstr "Bruk GIMP-hjelpelinjer"
+msgid "Use GAIMP Guides"
+msgstr "Bruk GAIMP-hjelpelinjer"
 
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:159
 msgid "Al_ternate"
@@ -15259,7 +15259,7 @@ msgid "Grid Settings..."
 msgstr "Innstillingar for rutenettet …"
 
 #: plug-ins/imagemap/imap-menu.ui.in:199
-msgid "Use GIMP Guides..."
+msgid "Use GAIMP Guides..."
 msgstr "Bruk hjelpelinjer …"
 
 #: plug-ins/imagemap/imap-menu.ui.in:203 plug-ins/imagemap/imap-menu.ui.in:289

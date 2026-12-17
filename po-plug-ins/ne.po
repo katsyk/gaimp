@@ -1938,7 +1938,7 @@ msgid "_Use the (invisible) bottom layer as the base"
 msgstr "आधारको रूपमा (नदेखिने) तल्लो तह प्रयोग गर्नुहोस्"
 
 #: ../plug-ins/common/animationplay.c:163
-msgid "Preview a GIMP layer-based animation"
+msgid "Preview a GAIMP layer-based animation"
 msgstr "एउटा गिम्प तह आधारित एनिमेशन पूर्वावलोकन"
 
 #: ../plug-ins/common/animationplay.c:168
@@ -6180,7 +6180,7 @@ msgid "Invalid X resolution."
 msgstr "अवैध X रिजोल्युसन ।"
 
 #: ../plug-ins/common/pnm.c:540
-msgid "Image width is larger than GIMP can handle."
+msgid "Image width is larger than GAIMP can handle."
 msgstr "छवि चौडा गिम्पले ह्यान्डल गर्न सक्ने भन्दा ठूलो छ ।"
 
 #: ../plug-ins/common/pnm.c:547
@@ -6188,7 +6188,7 @@ msgid "Invalid Y resolution."
 msgstr "अवैध Y रिजोल्युसन ।"
 
 #: ../plug-ins/common/pnm.c:549
-msgid "Image height is larger than GIMP can handle."
+msgid "Image height is larger than GAIMP can handle."
 msgstr "छवि उचाइ गिम्पले ह्यान्डल गर्न सक्ने भन्दा ठूलो छ ।"
 
 #: ../plug-ins/common/pnm.c:561
@@ -6580,7 +6580,7 @@ msgstr ""
 "मोड प्रयोग गर्दै ।"
 
 #: ../plug-ins/common/psd-save.c:608
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr "त्रुटि: गिम्प आधारित प्रकारको छविलाई PSD मोडमा रूपान्तरण गर्न सकिँदैन"
 
 #: ../plug-ins/common/psd-save.c:1525
@@ -7764,7 +7764,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
 "छवि चौडा गिम्पले ह्यान्डल गर्न सक्ने भन्दा ठूला छन्"
@@ -7784,7 +7784,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
 "छवि उचाइ गिम्पले ह्यान्डल गर्न सक्ने भन्दा ठूला छन्"
@@ -8124,7 +8124,7 @@ msgstr "बचत गरियो"
 
 #: ../plug-ins/common/uniteditor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr "यदि यो स्तम्भ जाँचिएको छ भने एकाइ परिभाषा गिम्प बन्द हुनु भन्दा अगाडि मात्र बचत गरिन्छ।"
 
@@ -8203,7 +8203,7 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "टेम्प्लेटको रूपमा हालै चयन गरिको एकाइसँग नयाँ इकाइ सिर्जना गर्नुहोस्।"
 
 #: ../plug-ins/common/uniteditor.c:145
-msgid "Create or alter units used in GIMP"
+msgid "Create or alter units used in GAIMP"
 msgstr "गिम्प मा प्रयोग हुने सिर्जना वा बदल्नुहोस्"
 
 #: ../plug-ins/common/uniteditor.c:150
@@ -11077,7 +11077,7 @@ msgid "Grid Settings..."
 msgstr "ग्रिड सेटिङ..."
 
 #: ../plug-ins/imagemap/imap_menu.c:194
-msgid "Use GIMP Guides..."
+msgid "Use GAIMP Guides..."
 msgstr "गिम्प मार्गदर्शक प्रयोग गर्नुहोस्..."
 
 #: ../plug-ins/imagemap/imap_menu.c:196

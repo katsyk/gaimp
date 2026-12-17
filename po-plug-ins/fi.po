@@ -427,8 +427,8 @@ msgid "_Playback..."
 msgstr "_Toisto..."
 
 #: plug-ins/common/animation-play.c:341
-msgid "Preview a GIMP layer-based animation"
-msgstr "Gimpin tasoanimaation esikatselu"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Gaimpin tasoanimaation esikatselu"
 
 #: plug-ins/common/animation-play.c:376
 #, c-format
@@ -3144,29 +3144,29 @@ msgstr ""
 #| msgid ""
 #| "Aggressive RLE\n"
 #| "(not supported by SGI)"
-msgid "Transfer syntax %s is not supported by GIMP."
+msgid "Transfer syntax %s is not supported by GAIMP."
 msgstr ""
 "Aggressiivinen RLE\n"
 "(ei SGI:n tukema)"
 
 #: plug-ins/common/file-dicom.c:625
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
 msgstr ""
 
 #: plug-ins/common/file-dicom.c:708
 #, c-format
-msgid "'%s' has a bpp of %d which GIMP cannot handle."
+msgid "'%s' has a bpp of %d which GAIMP cannot handle."
 msgstr ""
 
 #: plug-ins/common/file-dicom.c:719
 #, c-format
-msgid "'%s' has a larger image size (%d x %d) than GIMP can handle."
+msgid "'%s' has a larger image size (%d x %d) than GAIMP can handle."
 msgstr ""
 
 #: plug-ins/common/file-dicom.c:730
 #, c-format
-msgid "'%s' has samples per pixel of %d which GIMP cannot handle."
+msgid "'%s' has samples per pixel of %d which GAIMP cannot handle."
 msgstr ""
 
 #: plug-ins/common/file-dicom.c:741
@@ -3652,7 +3652,7 @@ msgstr "Pakkausmuoto"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 
 #: plug-ins/common/file-gif-load.c:1498
@@ -4094,7 +4094,7 @@ msgid "GIMP Table Magic"
 msgstr ""
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
 
 #: plug-ins/common/file-html-table.c:180
@@ -4637,7 +4637,7 @@ msgstr ""
 
 #: plug-ins/common/file-lnk.c:128
 msgid ""
-"Opens a .lnk file and if it points to an image, it asks GIMP to open the "
+"Opens a .lnk file and if it points to an image, it asks GAIMP to open the "
 "linked image."
 msgstr ""
 
@@ -5750,7 +5750,7 @@ msgid "Invalid X resolution."
 msgstr "Virheellinen X-tarkkuus."
 
 #: plug-ins/common/file-pnm.c:763 plug-ins/common/file-pnm.c:937
-msgid "Image width is larger than GIMP can handle."
+msgid "Image width is larger than GAIMP can handle."
 msgstr ""
 
 #: plug-ins/common/file-pnm.c:770
@@ -5758,7 +5758,7 @@ msgid "Invalid Y resolution."
 msgstr "Virheellinen Y-tarkkuus."
 
 #: plug-ins/common/file-pnm.c:772
-msgid "Image height is larger than GIMP can handle."
+msgid "Image height is larger than GAIMP can handle."
 msgstr ""
 
 #: plug-ins/common/file-pnm.c:786
@@ -6958,7 +6958,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 
 #: plug-ins/common/file-sunras.c:517 plug-ins/common/file-xbm.c:829
@@ -6974,7 +6974,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 
 #: plug-ins/common/file-sunras.c:561
@@ -8583,7 +8583,7 @@ msgstr "Epälineaarinen yleiskäyttöinen suodatin"
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
 
@@ -9562,7 +9562,7 @@ msgstr "Tallennettu"
 
 #: plug-ins/common/unit-editor.c:112
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr "Määritelmä tallennetaan vain, jos tässä sarakkeessa on rasti."
 
@@ -9623,7 +9623,7 @@ msgid "U_nits"
 msgstr "_Yksiköt"
 
 #: plug-ins/common/unit-editor.c:175
-msgid "Create or alter units used in GIMP"
+msgid "Create or alter units used in GAIMP"
 msgstr ""
 
 #: plug-ins/common/unit-editor.c:222 plug-ins/common/unit-editor.c:241
@@ -10273,8 +10273,8 @@ msgstr "Taulukon asetukset"
 #: plug-ins/file-bmp/bmp-export.c:1066
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 
 #: plug-ins/file-bmp/bmp-load.c:169
@@ -11645,7 +11645,7 @@ msgid "Use restart mar_kers"
 msgstr "Käytä _uudelleenaloitusmerkkejä"
 
 #: plug-ins/file-psd/psd-export.c:536
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr ""
 
 #: plug-ins/file-psd/psd-export.c:2271
@@ -11871,7 +11871,7 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:3992
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 
 #: plug-ins/file-psd/psd-util.c:199
@@ -12932,7 +12932,7 @@ msgstr ""
 msgid ""
 "Shows a list of all GEGL operations, their details and what parameters they "
 "are configured with. The list contains operations provided by GEGL itself, "
-"GIMP and plug-ins loaded by GEGL."
+"GAIMP and plug-ins loaded by GEGL."
 msgstr ""
 
 #: plug-ins/flame/flame.c:179
@@ -15397,8 +15397,8 @@ msgstr "Muokkaa objekti"
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:253
 #, fuzzy
 #| msgid "Use GIMP Guides..."
-msgid "Use GIMP Guides"
-msgstr "Käytä Gimpin-apulinjoja..."
+msgid "Use GAIMP Guides"
+msgstr "Käytä Gaimpin-apulinjoja..."
 
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:159
 msgid "Al_ternate"
@@ -16087,8 +16087,8 @@ msgid "Grid Settings..."
 msgstr "Apuviivaston asetukset..."
 
 #: plug-ins/imagemap/imap-menu.ui:202
-msgid "Use GIMP Guides..."
-msgstr "Käytä Gimpin-apulinjoja..."
+msgid "Use GAIMP Guides..."
+msgstr "Käytä Gaimpin-apulinjoja..."
 
 #: plug-ins/imagemap/imap-menu.ui:206 plug-ins/imagemap/imap-menu.ui:292
 msgid "Create Guides..."

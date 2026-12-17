@@ -26,7 +26,7 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
 "F1 を押すと、いつでもその機能のヘルプを呼び出すことができるんだ。これはメ"
@@ -34,11 +34,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"GIMP ではレイヤーというものを使って画像をまとめているんだ。まぁ、アニメで使わ"
+"GAIMP ではレイヤーというものを使って画像をまとめているんだ。まぁ、アニメで使わ"
 "れるセル画を何枚か積み重ねたものを見ているようなものだと思ってくれればいい。"
 
 #: data/tips/gimp-tips.xml.in:31
@@ -112,11 +112,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"ウィンドウに GIMP の色々なものをドラッグ・アンド・ドロップすることができる"
+"ウィンドウに GAIMP の色々なものをドラッグ・アンド・ドロップすることができる"
 "よ。例えばツールボックスやカラーパレットから色アイコンをドラッグして画像ウィ"
 "ンドウにドロップすると、その色で画像や選択範囲が塗りつぶされるんだ。"
 
@@ -162,11 +162,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or "
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or "
 "<tt>.bz2</tt>, if you have bzip2 installed) to the filename and your image "
 "will be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"GIMP は自動 gzip 圧縮をサポートしているよ。単に拡張子 <tt>.gz</tt> (bzip2 が"
+"GAIMP は自動 gzip 圧縮をサポートしているよ。単に拡張子 <tt>.gz</tt> (bzip2 が"
 "ある時には <tt>.bz2</tt> の方がいいかな) を付けるだけで、自動的に圧縮されるよ"
 "うになってるんだ。もちろん、読み込む時にも自動で展開されるよ。"
 

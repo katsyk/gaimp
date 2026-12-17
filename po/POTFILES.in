@@ -1,8 +1,8 @@
 # Files from the Gimp distribution which have already been
 # marked to allow runtime translation of messages
 
-desktop/org.gimp.GIMP.appdata.xml.in.in.in
-desktop/gimp.desktop.in.in
+desktop/io.github.katsyk.GAIMP.metainfo.xml.in.in.in
+desktop/io.github.katsyk.GAIMP.desktop.in.in
 
 app/about.h
 app/app.c

@@ -7549,7 +7549,7 @@ msgstr "i-Seed:"
 
 #: ../plug-ins/common/uniteditor.c:92
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
 

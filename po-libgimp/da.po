@@ -265,8 +265,8 @@ msgid "Background"
 msgstr "Baggrund"
 
 #: libgimp/gimpimagemetadata-save.c:796 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:276 libgimp/gimpvectorloadprocedure.c:448
 #, c-format
@@ -1408,18 +1408,18 @@ msgstr "Trinvis"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Intern GIMP-procedure"
+msgid "Internal GAIMP procedure"
+msgstr "Intern GAIMP-procedure"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMP-udvidelsesmodul"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP-udvidelsesmodul"
 
 #: libgimpbase/gimpbaseenums.c:1257
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "Persistent GIMP-udvidelsesmodul"
+msgid "GAIMP Persistent Plug-In"
+msgstr "Persistent GAIMP-udvidelsesmodul"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1951,11 +1951,11 @@ msgstr "Farveprofilen for den (primære) skærm."
 # vinduessystemet til grafiske miljø (GUI)
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Hvis aktiveret vil GIMP forsøge at bruge farveprofilen for skærmen fra "
+"Hvis aktiveret vil GAIMP forsøge at bruge farveprofilen for skærmen fra "
 "vinduessystemet. Den konfigurerede skærmprofil bliver så kun brugt som "
 "nødplan."
 
@@ -3179,8 +3179,8 @@ msgid "MIDI Events"
 msgstr "MIDI-hændelser"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "GIMP MIDI-inputstyreenhed"
+msgid "GAIMP MIDI Input Controller"
+msgstr "GAIMP MIDI-inputstyreenhed"
 
 # https://en.wikipedia.org/wiki/Academy_Color_Encoding_System
 #: modules/display-filter-aces-rrt.c:84

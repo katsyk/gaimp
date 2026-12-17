@@ -90,7 +90,7 @@ console_total_append_welcome (GtkTextBuffer *self)
       NULL,       "\n",
       "emphasis", "Copyright (c) Dimitrios Souflis",
       NULL,       "\n",
-      "emphasis", N_("Scripting GIMP in the Scheme language"),
+      "emphasis", N_("Scripting GAIMP in the Scheme language"),
       NULL,       "\n"
     };
 

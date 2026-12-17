@@ -62,7 +62,7 @@ msgid "Image Editor"
 msgstr "ਚਿੱਤਰ ਐਡੀਟਰ"
 
 #: ../app/about.h:23
-msgid "GIMP"
+msgid "GAIMP"
 msgstr "ਜੈਮਪ"
 
 #. The year of the last commit (UTC) will be inserted into this string.
@@ -95,18 +95,18 @@ msgstr ""
 #| "You should have received a copy of the GNU General Public License along "
 #| "with GIMP.  If not, see https://www.gnu.org/licenses/."
 msgid ""
-"GIMP is free software: you can redistribute it and/or modify it under the "
+"GAIMP is free software: you can redistribute it and/or modify it under the "
 "terms of the GNU General Public License as published by the Free Software "
 "Foundation; either version 3 of the License, or (at your option) any later "
 "version.\n"
 "\n"
-"GIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
+"GAIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
 "FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more "
 "details.\n"
 "\n"
 "You should have received a copy of the GNU General Public License along with "
-"GIMP. If not, see: https://www.gnu.org/licenses/"
+"GAIMP. If not, see: https://www.gnu.org/licenses/"
 msgstr ""
 "ਜੈਮਪ ਇਕ ਮੁਫਤ/ਮੁਕਤ ਸਾਫਟਵੇਅਰ ਹੈ: ਤੁਸੀਂ ਇਸ ਨੂੰ ਗਨੂ ਜਰਨਲ ਪਬਲਿਕ ਲਾਈਸੈਂਸ, ਜਿਸ ਨੂੰ"
 " ਫਰੀ ਸਾਫਟਵੇਅਰ "
@@ -137,7 +137,7 @@ msgid "Be more verbose"
 msgstr "ਹੋਰ ਵਧੇਰੇ ਜਾਣਕਾਰੀ ਦਿਓ"
 
 #: ../app/main.c:176
-msgid "Start a new GIMP instance"
+msgid "Start a new GAIMP instance"
 msgstr "ਇੱਕ ਨਵਾਂ ਜੈਮਪ ਇੰਸਟਾਨਸ ਚਲਾਓ"
 
 #: ../app/main.c:181
@@ -228,14 +228,14 @@ msgstr "[FILE|URI...]"
 
 #: ../app/main.c:510
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
 "ਜੈਮਪ ਗਰਾਫਿਕਲ ਯੂਜਰ ਇੰਟਰਫੇਸ਼ ਸ਼ੁਰੂ ਨਹੀਂ ਕਰ ਸਕਿਆ ਹੈ।\n"
 "ਜਾਂਚ ਲਵੋ ਕਿ ਤੁਹਾਡਾ ਡਿਸਪਲੇਅ ਇੰਵਾਇਰਨਮਿੰਟ ਠੀਕ ਸੈੱਟਅੱਪ ਕੀਤਾ ਹੈ।"
 
 #: ../app/main.c:529
-msgid "Another GIMP instance is already running."
+msgid "Another GAIMP instance is already running."
 msgstr "ਹੋਰ ਜੈਮਪ ਇੰਸਟਾਂਸ ਪਹਿਲਾਂ ਹੀ ਚੱਲ ਰਿਹਾ ਹੈ।"
 
 #: ../app/main.c:617
@@ -267,7 +267,7 @@ msgstr ""
 #: ../app/sanity.c:627
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
@@ -1471,12 +1471,12 @@ msgstr "ਅੱਜ ਦਾ ਇਸ਼ਾਰਾ(_T)"
 
 #: ../app/actions/dialogs-actions.c:269
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
+msgid "Show some helpful tips on using GAIMP"
 msgstr "ਜੈਮਪ ਦੀ ਵਰਤੋਂ ਲਈ ਮੱਦਦਗਾਰ ਟਿੱਪ ਵੇਖੋ"
 
 #: ../app/actions/dialogs-actions.c:275 ../app/actions/dialogs-actions.c:282
 msgctxt "dialogs-action"
-msgid "About GIMP"
+msgid "About GAIMP"
 msgstr "ਜੈਮਪ ਬਾਰੇ"
 
 #: ../app/actions/dialogs-actions.c:277
@@ -7510,7 +7510,7 @@ msgstr "ਇੱਕਲੀ-ਵਿੰਡੋ ਮੋਡ"
 #| msgctxt "windows-action"
 #| msgid "When enabled GIMP is in a single-window mode."
 msgctxt "windows-action"
-msgid "When enabled, GIMP is in a single-window mode."
+msgid "When enabled, GAIMP is in a single-window mode."
 msgstr "ਜਦੋਂ ਜੈਮਪ ਦਾ ਇੱਕਲੀ ਵਿੰਡੋ ਮੋਡ ਚਾਲੂ ਹੋਵੇ।"
 
 #: ../app/actions/windows-actions.c:139
@@ -7877,7 +7877,7 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:206
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
 "ਜੈਮਪ ਯੂਜ਼ਰ ਨੂੰ ਚੇਤਵਾਨੀ ਦੇਵੇਗਾ, ਜਦੋ ਕਿ ਚਿੱਤਰ ਜੋ ਕਿ ਬਣਾਉਣਾ ਹੈ, ਦਿੱਤੀ ਮੈਮੋਰੀ"
@@ -7926,7 +7926,7 @@ msgstr "ਸੈੱਟ ਕਰੋ ਕਿ ਜੈਮਪ ਇੱਕੋ ਸਮੇਂ ਕ
 
 #: ../app/config/gimprc-blurbs.h:261
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
@@ -7971,19 +7971,19 @@ msgstr ""
 " ਲਵੇਗੀ।"
 
 #: ../app/config/gimprc-blurbs.h:283
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr ""
 "ਜੈਮਪ ਨੂੰ ਆਪਣੇ ਅਖੀਰੀ ਸੰਭਾਲੇ ਸ਼ੈਸ਼ਨ ਨੂੰ ਸ਼ੁਰੂ ਵੇਲੇ ਮੁੜ-ਸਟੋਰ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿਉ।"
 
 #: ../app/config/gimprc-blurbs.h:286
 msgid ""
-"When enabled, GIMP will try to restore windows on the monitor they were open "
+"When enabled, GAIMP will try to restore windows on the monitor they were open "
 "before.  When disabled, windows will appear on the currently used monitor."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:291
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr "ਜੈਮਪ ਸ਼ੈਸ਼ਨ ਦੌਰਾਨ ਮੌਜੂਦਾ ਟੂਲ, ਪੈਟਰਨ, ਰੰਗ ਅਤੇ ਬੁਰਸ਼ ਵਗੈਰਾ ਨੂੰ ਯਾਦ ਰੱਖੋ।"
 
 #: ../app/config/gimprc-blurbs.h:295
@@ -7995,12 +7995,12 @@ msgstr ""
 " ਉੱਤੇ ਰੱਖੋ।"
 
 #: ../app/config/gimprc-blurbs.h:299
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
 "ਜਦੋਂ ਵੀ ਜੈਮਪ ਬੰਦ ਹੋਵੇ ਤਾਂ, ਮੁੱਖ ਡਾਈਲਗਾਂ ਦਾ ਅਕਾਰ ਅਤੇ ਸਥਿਤੀਆਂ ਨੂੰ ਸੰਭਾਲੋ।"
 
 #: ../app/config/gimprc-blurbs.h:302
-msgid "Save the tool options when GIMP exits."
+msgid "Save the tool options when GAIMP exits."
 msgstr "ਜਦੋਂ ਜੈਮਪ ਬੰਦ ਹੋਵੇ ਤਾਂ ਟੂਲ ਚੋਣ ਸੰਭਾਲੋ।"
 
 #: ../app/config/gimprc-blurbs.h:308
@@ -8114,7 +8114,7 @@ msgid "Show a tooltip when the pointer hovers over an item."
 msgstr "ਜਦੋਂ ਇੱਕ ਆਈਟਮ ਦੇ ਉੱਤੇ ਪੁਆਇੰਟਰ ਆਵੇ ਤਾਂ ਟੂਲ-ਟਿੱਪ ਵੇਖਾਓ।"
 
 #: ../app/config/gimprc-blurbs.h:360
-msgid "Use GIMP in a single-window mode."
+msgid "Use GAIMP in a single-window mode."
 msgstr "ਜੈਮਪ ਨੂੰ ਇੱਕਲੀ ਵਿੰਡੋ 'ਚ ਵਰਤੋਂ।"
 
 #: ../app/config/gimprc-blurbs.h:363
@@ -8150,9 +8150,9 @@ msgstr "ਕੀ ਕਰਨਾ ਹੈ, ਜਦੋਂ ਚਿੱਤਰ ਵਿੰਡੋ
 
 #: ../app/config/gimprc-blurbs.h:384
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
@@ -8181,17 +8181,17 @@ msgstr ""
 "ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਬਦਲ ਸਕਦੇ ਹੋ।"
 
 #: ../app/config/gimprc-blurbs.h:400
-msgid "Save changed keyboard shortcuts when GIMP exits."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
 msgstr "ਜਦੋ ਵੀ ਜੈਮਪ ਬੰਦ ਹੋਵੇ ਤਾਂ, ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੋ।"
 
 #: ../app/config/gimprc-blurbs.h:403
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
 msgstr "ਹਰੇਕ ਜੈਮਪ ਸ਼ੁਰੂ ਕਰਨ ਸਮੇਂ ਸੰਭਾਲੇ ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਮੁੜ-ਸਟੋਰ ਕਰੋ।"
 
 #: ../app/config/gimprc-blurbs.h:406
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
@@ -8216,7 +8216,7 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:431
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
@@ -8244,7 +8244,7 @@ msgstr "ਪਾਰਦਰਸ਼ਤਾ ਵੇਖਾਉਣ ਲਈ ਡੱਬੀਦਾ
 
 #: ../app/config/gimprc-blurbs.h:455
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
 "ਜਦੋਂ ਯੋਗ ਕੀਤਾ ਤਾਂ ਜੈਮਪ ਉਸ ਨੂੰ ਚਿੱਤਰ ਨੂੰ ਸੰਭਾਲੇਗਾ ਨਹੀਂ, ਜਿਸ ਵਿੱਚ ਖੋਲ੍ਹਣ ਉਪਰੰਤ"
@@ -9350,7 +9350,7 @@ msgstr ""
 #: ../app/core/gimp-user-install.c:214
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
 "ਇੰਝ ਜਾਪਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਜੈਮਪ ਪਹਿਲੀਂ ਵਾਰ ਵਰਤ ਰਹੇ ਹੋ। ਜੈਮਪ ਹੁਣ '%s' ਨਾਂ ਦਾ ਫੋਲਡਰ"
@@ -11417,11 +11417,11 @@ msgid "percent"
 msgstr "ਫੀ-ਸਦੀ"
 
 #: ../app/dialogs/about-dialog.c:117
-msgid "About GIMP"
+msgid "About GAIMP"
 msgstr "ਜੈਮਪ ਬਾਰੇ"
 
 #: ../app/dialogs/about-dialog.c:126
-msgid "Visit the GIMP website"
+msgid "Visit the GAIMP website"
 msgstr "ਜੈਮਪ ਵੈੱਬਸਾਇਟ ਵੇਖੋ"
 
 #. Translators: insert your names here,
@@ -11743,7 +11743,7 @@ msgstr "ਕੀ ਤੁਸੀਂ '%s' ਨੂੰ ਲਿਸਟ ਵਿੱਚੋਂ �
 
 #: ../app/dialogs/dialogs-constructors.c:214 ../app/gui/gui.c:166
 #: ../app/gui/gui-message.c:157
-msgid "GIMP Message"
+msgid "GAIMP Message"
 msgstr "ਜੈਮਪ ਸੁਨੇਹਾ"
 
 #: ../app/dialogs/dialogs.c:311
@@ -12164,7 +12164,7 @@ msgid "Module Manager"
 msgstr "ਮੋਡੀਊਲ ਮੈਨੇਜਰ"
 
 #: ../app/dialogs/module-dialog.c:151
-msgid "You will have to restart GIMP for the changes to take effect."
+msgid "You will have to restart GAIMP for the changes to take effect."
 msgstr "ਹੇਠ ਦਿੱਤੇ ਬਦਲਾਅ ਲਾਗੂ ਕਰਨ ਲਈ ਤੁਹਾਨੂੰ ਜੈਮਪ ਮੁੜ-ਚਾਲੂ ਕਰਨਾ ਪਵੇਗਾ।"
 
 #: ../app/dialogs/module-dialog.c:192
@@ -12337,13 +12337,13 @@ msgid "Do you really want to reset all preferences to default values?"
 msgstr "ਕੀ ਤੁਸੀਂ ਸਭ ਪਸੰਦਾਂ ਨੂੰ ਉਹਨਾਂ ਦੇ ਡਿਫਾਲਟ ਮੁੱਲਾਂ ਲਈ ਸੈੱਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?"
 
 #: ../app/dialogs/preferences-dialog.c:356
-msgid "You will have to restart GIMP for the following changes to take effect:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
 msgstr "ਹੇਠ ਦਿੱਤੇ ਬਦਲਾਅ ਲਾਗੂ ਕਰਨ ਲਈ ਤੁਹਾਨੂੰ ਜੈਮਪ ਮੁੜ-ਚਾਲੂ ਕਰਨਾ ਪਵੇਗਾ।"
 
 #: ../app/dialogs/preferences-dialog.c:542
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "ਜਦੋਂ ਤੁਸੀਂ ਅਗਲੀ ਵਾਰ ਜੈਮਪ ਚਲਾਉਗੇ ਤਾਂ ਤੁਹਾਡੇ ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਡਿਫਾਲਟ ਮੁੱਲਾਂ ਲਈ"
 " ਰੀ-ਸੈੱਟ ਕਰ ਦਿੱਤੇ "
@@ -12360,7 +12360,7 @@ msgstr "ਕੀ ਤੁਸੀਂ ਸਭ ਮੇਨੂ ਤੋਂ ਕੀ-ਬੋਰਡ
 #: ../app/dialogs/preferences-dialog.c:616
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "ਤੁਹਾਡੇ ਵਿੰਡੋ ਸੈੱਟਅੱਪ ਨੂੰ ਤੁਹਾਡੇ ਅਗਲੇ ਵਾਰ ਜੈਮਪ ਚਾਲੂ ਕਰਨ ਸਮੇਂ ਡਿਫਾਲਟ ਮੁੱਲਾਂ ਲਈ"
 " ਮੁੜ-ਸੈੱਟ ਕਰ ਦਿੱਤਾ "
@@ -12369,7 +12369,7 @@ msgstr ""
 #: ../app/dialogs/preferences-dialog.c:651
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "ਤੁਹਾਡੀਆਂ ਇੰਪੁੱਟ ਸੈਟਿੰਗਾਂ ਨੂੰ ਤੁਹਾਡੇ ਅਗਲੇ ਵਾਰ ਜੈਮਪ ਚਾਲੂ ਕਰਨ ਸਮੇਂ ਡਿਫਾਲਟ ਮੁੱਲਾਂ"
 " ਲਈ ਮੁੜ-ਸੈੱਟ ਕਰ ਦਿੱਤਾ "
@@ -12378,7 +12378,7 @@ msgstr ""
 #: ../app/dialogs/preferences-dialog.c:693
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "ਤੁਹਾਡੀਆਂ ਟੂਲ ਚੋਣਾਂ ਨੂੰ ਤੁਹਾਡੇ ਅਗਲੇ ਵਾਰ ਜੈਮਪ ਚਾਲੂ ਕਰਨ ਸਮੇਂ ਡਿਫਾਲਟ ਮੁੱਲਾਂ ਲਈ"
 " ਮੁੜ-ਸੈੱਟ ਕਰ ਦਿੱਤਾ "
@@ -13430,7 +13430,7 @@ msgid "pixels/%a"
 msgstr "ਪਿਕਸਲ/%a"
 
 #: ../app/dialogs/quit-dialog.c:144
-msgid "Quit GIMP"
+msgid "Quit GAIMP"
 msgstr "ਜੈਮਪ ਬੰਦ ਕਰੋ"
 
 #: ../app/dialogs/quit-dialog.c:144
@@ -13438,7 +13438,7 @@ msgid "Close All Images"
 msgstr "ਸਭ ਚਿੱਤਰ ਬੰਦ ਕਰੋ"
 
 #: ../app/dialogs/quit-dialog.c:212
-msgid "If you quit GIMP now, these changes will be lost."
+msgid "If you quit GAIMP now, these changes will be lost."
 msgstr "ਜੇਕਰ ਤੁਸੀਂ ਜੈਮਪ ਨੂੰ ਹੁਣੇ ਬੰਦ ਕਰ ਦਿੱਤਾ, ਇਹ ਤਬਦੀਲੀਆਂ ਖਤਮ ਹੋ ਜਾਣਗੀਆਂ।"
 
 #: ../app/dialogs/quit-dialog.c:215
@@ -13548,11 +13548,11 @@ msgid "_Emulate brush dynamics"
 msgstr ""
 
 #: ../app/dialogs/tips-dialog.c:99
-msgid "The GIMP tips file is empty!"
+msgid "The GAIMP tips file is empty!"
 msgstr "ਜੈਮਪ ਟਿੱਪ ਫਾਇਲ ਖਾਲੀ ਹੈ!"
 
 #: ../app/dialogs/tips-dialog.c:103
-msgid "The GIMP tips file appears to be missing!"
+msgid "The GAIMP tips file appears to be missing!"
 msgstr "ਤੁਹਾਡਾ ਜੈਮਪ ਟਿੱਪ ਫਾਇਲ ਗੁੰਮ ਜਾਪਦੀ ਹੈ!"
 
 #: ../app/dialogs/tips-dialog.c:105
@@ -13561,11 +13561,11 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "'%s' ਨਾਂ ਦੀ ਫਾਇਲ ਹੋਣੀ ਚਾਹੀਦੀ ਸੀ। ਆਪਣੀ ਇੰਸਟਾਲੇਸ਼ਨ ਵੇਖੋ ਜੀ।"
 
 #: ../app/dialogs/tips-dialog.c:111
-msgid "The GIMP tips file could not be parsed!"
+msgid "The GAIMP tips file could not be parsed!"
 msgstr "ਜੈਮਪ ਟਿੱਪ ਫਾਇਲ ਨੂੰ ਪਾਰਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ!"
 
 #: ../app/dialogs/tips-dialog.c:139
-msgid "GIMP Tip of the Day"
+msgid "GAIMP Tip of the Day"
 msgstr "ਜੈਮਪ ਅੱਜ ਦਾ ਟਿੱਪ"
 
 #: ../app/dialogs/tips-dialog.c:145
@@ -13591,7 +13591,7 @@ msgid "tips-locale:C"
 msgstr "tips-locale:pa"
 
 #: ../app/dialogs/user-install-dialog.c:85
-msgid "GIMP User Installation"
+msgid "GAIMP User Installation"
 msgstr "ਜੈਮਪ ਯੂਜ਼ਰ ਇੰਸਟਾਲੇਸ਼ਨ"
 
 #: ../app/dialogs/user-install-dialog.c:94
@@ -13599,7 +13599,7 @@ msgid "User installation failed!"
 msgstr "ਯੂਜ਼ਰ ਇੰਸਟਾਲੇਸ਼ਨ ਫੇਲ੍ਹ ਹੋਈ!"
 
 #: ../app/dialogs/user-install-dialog.c:96
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr "ਜੈਮਪ ਇੰਸਟਾਲੇਸ਼ਨ ਫੇਲ੍ਹ ਹੋਈ ਹੈ; ਵਧੇਰੇ ਜਾਣਕਾਰੀ ਲਈ ਲਾਗ ਵੇਖੋ।"
 
 #: ../app/dialogs/user-install-dialog.c:99
@@ -14261,12 +14261,12 @@ msgid "Writing levels file failed: "
 msgstr ""
 
 #: ../app/operations/gimpoperationcagecoefcalc.c:69
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
 msgstr ""
 
 #: ../app/operations/gimpoperationcagetransform.c:105
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
 
@@ -14347,7 +14347,7 @@ msgid "Documents"
 msgstr "ਦਸਤਾਵੇਜ਼"
 
 #: ../app/gui/splash.c:115
-msgid "GIMP Startup"
+msgid "GAIMP Startup"
 msgstr "ਜੈਮਪ ਸਟਾਰਟਅੱਪ"
 
 #: ../app/paint/gimpairbrush.c:68 ../app/tools/gimpairbrushtool.c:55
@@ -15757,8 +15757,8 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "ਪਲੱਗਇਨ ਕਰੈਸ਼ ਹੋਈ: \"%s\"\n"
 "%s\n"
@@ -17650,7 +17650,7 @@ msgstr "ਐਕਟਿਵ ਮਾਰਗ ਲਾਕ ਹੈ"
 #: ../app/tools/gimpmybrushtool.c:74
 #, fuzzy
 #| msgid "Paintbrush Tool: Paint smooth strokes using a brush"
-msgid "MyPaint Brush Tool: Use MyPaint brushes in GIMP"
+msgid "MyPaint Brush Tool: Use MyPaint brushes in GAIMP"
 msgstr "ਪੇਂਟ-ਬੁਰਸ਼ ਟੂਲ: ਇੱਕ ਬਰਸ਼ ਦੀ ਵਰਤੋਂ ਪੇਂਟ ਸਮੂਥ ਸਟਰੋਕ ਕਰੋ।"
 
 #: ../app/tools/gimpmybrushtool.c:75
@@ -18393,7 +18393,7 @@ msgstr ""
 " ਹੋ। \t"
 
 #: ../app/tools/gimptexttool-editor.c:1297
-msgid "GIMP Text Editor"
+msgid "GAIMP Text Editor"
 msgstr "ਜੈਮਪ ਟੈਕਸਟ ਐਡੀਟਰ"
 
 #: ../app/tools/gimpthresholdtool.c:91

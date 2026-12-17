@@ -24,19 +24,19 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
-"Çoğu GIMP özelliği için herhangi bir anda F1 tuşuna basarak içeriğe duyarlı "
+"Çoğu GAIMP özelliği için herhangi bir anda F1 tuşuna basarak içeriğe duyarlı "
 "yardımı alabilirsin. Bu da menülerin içinde çalışır."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"GIMP görüntünüzü düzenlemeniz için katmanlar kullanır. Bunları içinden "
+"GAIMP görüntünüzü düzenlemeniz için katmanlar kullanır. Bunları içinden "
 "baktığınızda içeriklerinin birleşimi olarak gördüğünüz süzgeçler yığını "
 "olarak düşünün."
 
@@ -108,11 +108,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"GIMP'de birçok şeye sürükle ve bırak yapabilirsin. Mesela, araç çubuğundan "
+"GAIMP'de birçok şeye sürükle ve bırak yapabilirsin. Mesela, araç çubuğundan "
 "veya renk paletinden bir rengi sürüklemek ve onu bir görüntünün içine "
 "bırakmak var olan görüntüyü veya seçimi bu renkle doldurur."
 
@@ -157,11 +157,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"GIMP, uçuşta gzip sıkıştırmasını destekler. Sadece (eğer bzip2 kurulmuşsa) "
+"GAIMP, uçuşta gzip sıkıştırmasını destekler. Sadece (eğer bzip2 kurulmuşsa) "
 "dosya adına veya sıkıştırıp kaydedilecek görüntüye <tt>.gz</tt> (veya <tt>."
 "bz2</tt>) ekle. Tabii ki yüklenen sıkıştırılmış görüntüler de çalışır."
 

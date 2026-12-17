@@ -17,12 +17,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../data/tips/gimp-tips.xml.in.h:1
-msgid "You can get context-sensitive help for most of GIMP's features by pressing the F1 key at any time. This also works inside the menus."
-msgstr "Ur skoazell gizidik gant ar c'hemparzh zo hegerz evit tost holl geweriusterioù GIMP dre bouezañ war ar stokell F1 ne vern pegoulz. El lañserioù ez a en-dro ivez."
+msgid "You can get context-sensitive help for most of GAIMP's features by pressing the F1 key at any time. This also works inside the menus."
+msgstr "Ur skoazell gizidik gant ar c'hemparzh zo hegerz evit tost holl geweriusterioù GAIMP dre bouezañ war ar stokell F1 ne vern pegoulz. El lañserioù ez a en-dro ivez."
 
 #: ../data/tips/gimp-tips.xml.in.h:2
-msgid "GIMP uses layers to let you organize your image. Think of them as a stack of slides or filters, such that looking through them you see a composite of their contents."
-msgstr "Treuzfollennoù a vez arveret gant GIMP a-benn o skoazellañ da gempenn ho skeudennoù. O gwelit evel ur berniad treyonennoù pe siloù dre ma vefe gwelet ur skeudenn savet gant ho parzhioù drezo."
+msgid "GAIMP uses layers to let you organize your image. Think of them as a stack of slides or filters, such that looking through them you see a composite of their contents."
+msgstr "Treuzfollennoù a vez arveret gant GAIMP a-benn o skoazellañ da gempenn ho skeudennoù. O gwelit evel ur berniad treyonennoù pe siloù dre ma vefe gwelet ur skeudenn savet gant ho parzhioù drezo."
 
 #: ../data/tips/gimp-tips.xml.in.h:3
 msgid "You can perform many layer operations by right-clicking on the text label of a layer in the Layers dialog."
@@ -54,8 +54,8 @@ msgid "You can adjust or move a selection by using <tt>Alt</tt>-drag. If this ma
 msgstr "Dre arverañ <tt>Alt</tt>-riklañ e vez kengeidet pe dilec'hiet un diuzad. Mar bez dilec'hiet ar prenestr gant an ober-mañ e talv ez eo arveret ar stokell <tt>Alt</tt> gant hoc'h ardoer endeo. An darn vrasañ eus an ardoerioù a c'hall bezañ kefluniet evit leuskel a-gostez ar stokell <tt>Alt</tt>pe evit arverañ ar stokell <tt>Dreist</tt>  (pe \"Siell Windows\") kentoc'h."
 
 #: ../data/tips/gimp-tips.xml.in.h:9
-msgid "You can drag and drop many things in GIMP. For example, dragging a color from the toolbox or from a color palette and dropping it into an image will fill the current selection with that color."
-msgstr "Kalz traoù a vez paket ha kiklet e-barzh GIMP. Da skouer, riklañ ul liv diwar ar voestad binvioù pe ziwar ul livaoueg hag he lakaat war ur skeudenn a leunio ar an diuzad bremanel gant al liv-mañ."
+msgid "You can drag and drop many things in GAIMP. For example, dragging a color from the toolbox or from a color palette and dropping it into an image will fill the current selection with that color."
+msgstr "Kalz traoù a vez paket ha kiklet e-barzh GAIMP. Da skouer, riklañ ul liv diwar ar voestad binvioù pe ziwar ul livaoueg hag he lakaat war ur skeudenn a leunio ar an diuzad bremanel gant al liv-mañ."
 
 #: ../data/tips/gimp-tips.xml.in.h:10
 msgid "You can use the middle mouse button to pan around the image (or optionally hold <tt>Spacebar</tt> while you move the mouse)."
@@ -74,7 +74,7 @@ msgid "A floating selection must be anchored to a new layer or to the last activ
 msgstr "Ret eo d'un diuzad war neuñv bezañ eoriet ouzh un dreuzfollenn nevez pe ouzh an dreuzfollenn oberiant diwezhañ a-raok ma vo graet gwezhiadurioù all war ar skeudenn. Klikañ war an afelloù 'Treuzfollenn nevez' pe 'Eoriañ an dreuzfollenn' e boestad emziviz an treuzfollennoù, pe arverañ al lañser evit ober heñvel."
 
 #: ../data/tips/gimp-tips.xml.in.h:14
-msgid "GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>.bz2</tt>, if you have bzip2 installed) to the filename and your image will be saved compressed. Of course loading compressed images works too."
+msgid "GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>.bz2</tt>, if you have bzip2 installed) to the filename and your image will be saved compressed. Of course loading compressed images works too."
 msgstr "Skoret eo ar c'hoazhañ gzip diwar nij. Ouzhpennañ an askouezhadenn <tt>.gz</tt> (pe <tt>.bz2</tt> mard eo bet staliet bzip2) da anv ho restr ha koazhet ha gweredet e vo ho skeudenn. Evel just, kargañ skeudennoù koazhet a ya mat kaer en-dro ivez."
 
 #: ../data/tips/gimp-tips.xml.in.h:15

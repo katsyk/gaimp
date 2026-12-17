@@ -28,8 +28,8 @@ msgstr ""
 "X-Generator: Lokalize 25.12.3\n"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:15
-msgid "The GIMP team"
-msgstr "A GIMP csapata"
+msgid "The GAIMP team"
+msgstr "A GAIMP csapata"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:16 desktop/gimp.desktop.in.in:4
 #: app/about.h:25
@@ -77,17 +77,17 @@ msgstr ""
 #| "image manipulation procedures to be easily scripted. GIMP is available "
 #| "for Linux, Microsoft Windows and OS X."
 msgid ""
-"GIMP is expandable and extensible. It is designed to be augmented with plug-"
+"GAIMP is expandable and extensible. It is designed to be augmented with plug-"
 "ins and extensions to do just about anything. The advanced scripting "
 "interface allows everything from the simplest task to the most complex image "
-"manipulation procedures to be easily scripted. GIMP is available for Linux, "
+"manipulation procedures to be easily scripted. GAIMP is available for Linux, "
 "Microsoft Windows and macOS."
 msgstr ""
-"A GIMP kiegészíthető és bővíthető. Úgy tervezték, hogy bővítményekkel és "
+"A GAIMP kiegészíthető és bővíthető. Úgy tervezték, hogy bővítményekkel és "
 "kiegészítőkkel bővíthető legyen, amelyekkel szinte minden meg lehet tenni. A "
 "speciális parancsfájlfelület lehetővé tesz mindent a legegyszerűbb "
 "feladatoktól kezdve a legösszetettebb képmanipulációs eljárásokig, mindezt "
-"egyszerű parancsfájlokkal. A GIMP elérhető Linux, Microsoft Windows és macOS "
+"egyszerű parancsfájlokkal. A GAIMP elérhető Linux, Microsoft Windows és macOS "
 "rendszerekre is."
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:47
@@ -121,8 +121,8 @@ msgstr ""
 "Liam (CC0)"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:67 app/about.h:22
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:68
 #| msgctxt "export-file-type"
@@ -145,8 +145,8 @@ msgstr "Képek létrehozása és fotók szerkesztése"
 #. original acronym too, though you may add translated version of the
 #. name when relevant (it's OK if a localization has more keywords).
 #: desktop/gimp.desktop.in.in:13
-msgid "GIMP;graphic;design;illustration;painting;"
-msgstr "GIMP;grafika;dizájn;tervezés;illusztráció;festés;"
+msgid "GAIMP;GIMP;graphic;design;illustration;painting;"
+msgstr "GAIMP;GIMP;grafika;dizájn;tervezés;illusztráció;festés;"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: app/about.h:29
@@ -165,29 +165,29 @@ msgstr ""
 #.
 #: app/about.h:38
 msgid ""
-"GIMP is free software: you can redistribute it and/or modify it under the "
+"GAIMP is free software: you can redistribute it and/or modify it under the "
 "terms of the GNU General Public License as published by the Free Software "
 "Foundation; either version 3 of the License, or (at your option) any later "
 "version.\n"
 "\n"
-"GIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
+"GAIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
 "FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more "
 "details.\n"
 "\n"
 "You should have received a copy of the GNU General Public License along with "
-"GIMP. If not, see: https://www.gnu.org/licenses/"
+"GAIMP. If not, see: https://www.gnu.org/licenses/"
 msgstr ""
-"A GIMP szabad szoftver: terjeszthető illetve módosítható a Free Software "
+"A GAIMP szabad szoftver: terjeszthető illetve módosítható a Free Software "
 "Foundation által kiadott GNU General Public License dokumentumában leírtak; "
 "akár a licenc 3-as, akár (tetszőleges) későbbi változata szerint.\n"
 "\n"
-"A GIMP abban a reményben kerül közreadásra, hogy hasznos lesz, de minden "
+"A GAIMP abban a reményben kerül közreadásra, hogy hasznos lesz, de minden "
 "egyéb GARANCIA NÉLKÜL, az ELADHATÓSÁGRA vagy VALAMELY CÉLRA VALÓ "
 "ALKALMAZHATÓSÁGRA való származtatott garanciát is beleértve. További "
 "részleteket a GNU General Public License tartalmaz.\n"
 "\n"
-"A felhasználónak a GIMP-pel együtt meg kell kapnia a GNU General Public "
+"A felhasználónak a GAIMP-pel együtt meg kell kapnia a GNU General Public "
 "License egy példányát; ha mégsem kapta meg, akkor tekintse meg itt: https://"
 "www.gnu.org/licenses/"
 
@@ -199,16 +199,16 @@ msgstr "INFO"
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:571
 msgid ""
-"GIMP is now running as a background process. You can quit anytime with Ctrl-"
+"GAIMP is now running as a background process. You can quit anytime with Ctrl-"
 "C (SIGINT)."
 msgstr ""
-"A GIMP most háttérfolyamatként fut. Ctrl+C-vel bármikor kiléphet (SIGINT)."
+"A GAIMP most háttérfolyamatként fut. Ctrl+C-vel bármikor kiléphet (SIGINT)."
 
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:574
-msgid "If you wanted to quit immediately instead, call GIMP with --quit."
+msgid "If you wanted to quit immediately instead, call GAIMP with --quit."
 msgstr ""
-"Ha ehelyett azonnal ki akart lépni, akkor hívja meg a GIMP-et a --quit "
+"Ha ehelyett azonnal ki akart lépni, akkor hívja meg a GAIMP-et a --quit "
 "kapcsolóval."
 
 #: app/gimp-update.c:424
@@ -264,8 +264,8 @@ msgid "Be more verbose"
 msgstr "Több részlet megjelenítése"
 
 #: app/main.c:179
-msgid "Start a new GIMP instance"
-msgstr "Új GIMP-példány indítása"
+msgid "Start a new GAIMP instance"
+msgstr "Új GAIMP-példány indítása"
 
 #: app/main.c:184
 msgid "Open images as new"
@@ -288,8 +288,8 @@ msgid "Do not show a splash screen"
 msgstr "Nem jeleníti meg az üdvözlőképernyőt"
 
 #: app/main.c:222
-msgid "Do not use shared memory between GIMP and plug-ins"
-msgstr "Nem osztja meg a GIMP a bővítményekkel a memóriát"
+msgid "Do not use shared memory between GAIMP and plug-ins"
+msgstr "Nem osztja meg a GAIMP a bővítményekkel a memóriát"
 
 #: app/main.c:227
 msgid "Do not use special CPU acceleration functions"
@@ -364,15 +364,15 @@ msgstr "[FÁJL|URI…]"
 
 #: app/main.c:862
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
 "A program nem tudta előkészíteni a grafikus felületet.\n"
 "Ellenőrizze, hogy helyesen van-e beállítva a megjelenítési környezet."
 
 #: app/main.c:966
-msgid "Another GIMP instance is already running."
-msgstr "Már fut egy másik GIMP-példány."
+msgid "Another GAIMP instance is already running."
+msgstr "Már fut egy másik GAIMP-példány."
 
 #: app/main.c:1050
 #, c-format
@@ -393,14 +393,14 @@ msgstr ""
 #: app/sanity.c:565
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
 "you didn't tell GLib about this. Please set the environment variable "
 "G_FILENAME_ENCODING."
 msgstr ""
-"A GIMP felhasználói beállításait tartalmazó könyvtár neve nem konvertálható "
+"A GAIMP felhasználói beállításait tartalmazó könyvtár neve nem konvertálható "
 "UTF-8 formátumra: %s\n"
 "\n"
 "Valószínűleg a fájlrendszer nem UTF-8 formátumban tárolja a fájlneveket, és "
@@ -3188,8 +3188,8 @@ msgstr "_A nap tippje"
 
 #: app/actions/dialogs-actions.c:348
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "Tippek megjelenítése a GIMP használatáról"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "Tippek megjelenítése a GAIMP használatáról"
 
 #: app/actions/dialogs-actions.c:353
 msgctxt "dialogs-action"
@@ -3198,13 +3198,13 @@ msgstr "Üdvözlő párbeszédablak"
 
 #: app/actions/dialogs-actions.c:355
 msgctxt "dialogs-action"
-msgid "Show information on running GIMP release"
-msgstr "Információk megjelenítése a futó GIMP kiadásról"
+msgid "Show information on running GAIMP release"
+msgstr "Információk megjelenítése a futó GAIMP kiadásról"
 
 #: app/actions/dialogs-actions.c:361 app/actions/dialogs-actions.c:366
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "A GIMP névjegye"
+msgid "About GAIMP"
+msgstr "A GAIMP névjegye"
 
 #: app/actions/dialogs-actions.c:363
 msgctxt "dialogs-action"
@@ -5676,8 +5676,8 @@ msgstr "_Fő webhely"
 #: app/actions/help-actions.c:55
 #| msgid "Visit the GIMP website"
 msgctxt "help-action"
-msgid "Bookmark to the GIMP web site"
-msgstr "Könyvjelző a GIMP webhelyéhez"
+msgid "Bookmark to the GAIMP web site"
+msgstr "Könyvjelző a GAIMP webhelyéhez"
 
 #: app/actions/help-actions.c:60
 #| msgctxt "help-action"
@@ -5699,8 +5699,8 @@ msgstr "_Hibajelentések"
 
 #: app/actions/help-actions.c:67
 msgctxt "help-action"
-msgid "Bookmark to the bug tracker of GIMP"
-msgstr "Könyvjelző a GIMP hibakövetőjéhez"
+msgid "Bookmark to the bug tracker of GAIMP"
+msgstr "Könyvjelző a GAIMP hibakövetőjéhez"
 
 #: app/actions/help-actions.c:72
 msgctxt "help-action"
@@ -10425,10 +10425,10 @@ msgstr "_OK"
 #: app/actions/window-commands.c:88
 msgid ""
 "Experimental multi-display stuff!\n"
-"Click OK and have fun crashing GIMP..."
+"Click OK and have fun crashing GAIMP..."
 msgstr ""
 "Kísérleti, több kijelzős dolgok!\n"
-"Kattintson az OK gombra, és élvezze a GIMP összeomlását…"
+"Kattintson az OK gombra, és élvezze a GAIMP összeomlását…"
 
 #: app/actions/window-commands.c:92
 msgid "Please enter the name of the new display:"
@@ -10494,8 +10494,8 @@ msgstr "Egyablakos _mód"
 
 #: app/actions/windows-actions.c:145
 msgctxt "windows-action"
-msgid "When enabled, GIMP is in a single-window mode."
-msgstr "Ha be van kapcsolva, akkor a GIMP egyablakos módban van."
+msgid "When enabled, GAIMP is in a single-window mode."
+msgstr "Ha be van kapcsolva, akkor a GAIMP egyablakos módban van."
 
 #: app/actions/windows-actions.c:154
 msgctxt "windows-tabs-position-action"
@@ -10854,8 +10854,8 @@ msgid "The comment for the last known release."
 msgstr "A legutóbbi ismert kiadási megjegyzése."
 
 #: app/config/gimprc-blurbs.h:30
-msgid "Show a welcome dialog when GIMP starts."
-msgstr "Üdvözlő párbeszédablak megjelenítése a GIMP indulásakor."
+msgid "Show a welcome dialog when GAIMP starts."
+msgstr "Üdvözlő párbeszédablak megjelenítése a GAIMP indulásakor."
 
 #: app/config/gimprc-blurbs.h:40
 msgid ""
@@ -10879,9 +10879,9 @@ msgstr "Megadja, hogyan nézzen ki a kép körül levő terület."
 
 #: app/config/gimprc-blurbs.h:51
 msgid ""
-"Check for availability of GIMP updates through background internet queries."
+"Check for availability of GAIMP updates through background internet queries."
 msgstr ""
-"GIMP frissítések elérhetőségének ellenőrzése háttérben történő internetes "
+"GAIMP frissítések elérhetőségének ellenőrzése háttérben történő internetes "
 "lekérésekkel."
 
 #: app/config/gimprc-blurbs.h:54
@@ -11173,8 +11173,8 @@ msgstr ""
 "A GIMP legutóbbi ismert kiadási verziója, a hivatalos weboldalról lekérdezve."
 
 #: app/config/gimprc-blurbs.h:307
-msgid "The version of GIMP config files."
-msgstr "A GIMP konfigurációs fájljainak verziója."
+msgid "The version of GAIMP config files."
+msgstr "A GAIMP konfigurációs fájljainak verziója."
 
 #: app/config/gimprc-blurbs.h:310
 msgid "How many recently opened image filenames to keep on the File menu."
@@ -11198,7 +11198,7 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:323
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
 "A program figyelmeztetni fogja a felhasználót, ha olyan képet kísérel meg "
@@ -11253,25 +11253,25 @@ msgstr ""
 "meg."
 
 #: app/config/gimprc-blurbs.h:362
-msgid "Sets how many threads GIMP should use for operations that support it."
-msgstr "Megadja, hogy a GIMP hány szálat próbáljon egyidejűleg használni."
+msgid "Sets how many threads GAIMP should use for operations that support it."
+msgstr "Megadja, hogy a GAIMP hány szálat próbáljon egyidejűleg használni."
 
 #: app/config/gimprc-blurbs.h:384
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"Megadja, hogy létrehozzon-e előnézeteket a GIMP a rétegekről és a "
+"Megadja, hogy létrehozzon-e előnézeteket a GAIMP a rétegekről és a "
 "csatornákról. A rétegek és a csatornák párbeszédablakában megjelenő "
 "előnézetek hasznosak, de nagy képek esetében lelassíthatják a működést."
 
 #: app/config/gimprc-blurbs.h:389
 msgid ""
-"Sets whether GIMP should create previews of layer groups. Layer group "
+"Sets whether GAIMP should create previews of layer groups. Layer group "
 "previews are more expensive than ordinary layer previews."
 msgstr ""
-"Megadja, hogy létrehozzon-e előnézeteket a GIMP a rétegcsoportokról. A "
+"Megadja, hogy létrehozzon-e előnézeteket a GAIMP a rétegcsoportokról. A "
 "rétegcsoport előnézetek költségesebbek, mint a közönséges réteg előnézetek."
 
 #: app/config/gimprc-blurbs.h:393
@@ -11306,23 +11306,23 @@ msgstr ""
 "többablakos módban érvényesül."
 
 #: app/config/gimprc-blurbs.h:410
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr ""
 "A legutóbbi mentett munkafolyamat visszaállítása a program minden "
 "indításakor."
 
 #: app/config/gimprc-blurbs.h:413
 msgid ""
-"When enabled, GIMP will try to restore windows on the monitor they were open "
+"When enabled, GAIMP will try to restore windows on the monitor they were open "
 "before.  When disabled, windows will appear on the currently used monitor."
 msgstr ""
-"Ha be van kapcsolva, akkor a GIMP megpróbálja azon a kijelzőn helyreállítani "
+"Ha be van kapcsolva, akkor a GAIMP megpróbálja azon a kijelzőn helyreállítani "
 "az ablakokat, ahol előtte nyitva voltak. Ha ki van kapcsolva, akkor az "
 "ablakok a jelenleg használt kijelzőn jelennek meg."
 
 #: app/config/gimprc-blurbs.h:418
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr ""
 "Az aktuális eszköz, minta, szín és ecset megőrzése a programból való "
 "kilépéskor."
@@ -11345,14 +11345,14 @@ msgstr ""
 "dokumentumelőzményekben."
 
 #: app/config/gimprc-blurbs.h:431
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
-"A fő párbeszédablakok pozíciójának és méretének mentése a GIMP-ből történő "
+"A fő párbeszédablakok pozíciójának és méretének mentése a GAIMP-ből történő "
 "kilépéskor."
 
 #: app/config/gimprc-blurbs.h:434
-msgid "Save the tool options when GIMP exits."
-msgstr "Az eszközbeállítások mentése a GIMP-ből történő kilépéskor."
+msgid "Save the tool options when GAIMP exits."
+msgstr "Az eszközbeállítások mentése a GAIMP-ből történő kilépéskor."
 
 #: app/config/gimprc-blurbs.h:440
 msgid ""
@@ -11471,8 +11471,8 @@ msgstr ""
 "Átállítható a „Nézet->Mintapontok megjelenítése” funkcióval is."
 
 #: app/config/gimprc-blurbs.h:499
-msgid "Use GIMP in a single-window mode."
-msgstr "A GIMP egyablakos módban működjön."
+msgid "Use GAIMP in a single-window mode."
+msgstr "A GAIMP egyablakos módban működjön."
 
 #: app/config/gimprc-blurbs.h:502
 msgid "Hide docks and other windows, leaving only image windows."
@@ -11509,14 +11509,14 @@ msgstr "A cserefájlban tárolt csempeadatokhoz használt tömörítési módsze
 
 #: app/config/gimprc-blurbs.h:526
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"Megadja a cserefájl helyét. A GIMP egy képrészletekre épülő memóriafoglalási "
+"Megadja a cserefájl helyét. A GAIMP egy képrészletekre épülő memóriafoglalási "
 "módszert használ, a képrészleteket szükség esetén kiírja a cserefájlba "
 "illetve visszaolvassa onnan. Nagy képek feldolgozása esetén a cserefájl "
 "mérete erősen megnőhet. Ha a cserefájl elérése NFS-en keresztül történik, "
@@ -11533,22 +11533,22 @@ msgstr ""
 "billentyűkombinációt)."
 
 #: app/config/gimprc-blurbs.h:539
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "Megváltozott gyorsbillentyűk mentése a GIMP-ből történő kilépéskor."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "Megváltozott gyorsbillentyűk mentése a GAIMP-ből történő kilépéskor."
 
 #: app/config/gimprc-blurbs.h:542
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
 msgstr ""
-"Lementett gyorsbillentyűk visszaállítása a GIMP minden egyes indulásakor."
+"Lementett gyorsbillentyűk visszaállítása a GAIMP minden egyes indulásakor."
 
 #: app/config/gimprc-blurbs.h:545
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
-"Megadja az átmeneti adatok könyvtárát. A GIMP működése közben fájlok fognak "
+"Megadja az átmeneti adatok könyvtárát. A GAIMP működése közben fájlok fognak "
 "megjelenni ezen a helyen. A legtöbb fájl törlésre kerül a programból való "
 "kilépéskor, de valószínű, hogy bizonyos fájlok megmaradnak. Nem érdemes "
 "tehát olyan könyvtárt választani, amelyet több felhasználó is használhat."
@@ -11898,12 +11898,12 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:733
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"Ha a képpont-adatok mennyisége meghaladja ezt a korlátot, akkor a GIMP "
+"Ha a képpont-adatok mennyisége meghaladja ezt a korlátot, akkor a GAIMP "
 "elkezdi kitenni lemezre a képrészleteket. Ez a tárolási módszer lényegesen "
 "lassabb, de lehetővé teszi olyan képek feldolgozását is, amelyek egyébként "
 "nem férnének be a memóriába. Ha nagyobb méretű memória van a gépben, akkor "
@@ -11926,8 +11926,8 @@ msgid "Show the currently active image in the toolbox."
 msgstr "A jelenleg aktív kép megjelenítése az eszköztárban."
 
 #: app/config/gimprc-blurbs.h:751
-msgid "Show the GIMP mascot at the top of the toolbox."
-msgstr "A GIMP kabala megjelenítése az eszköztár tetején."
+msgid "Show the GAIMP mascot at the top of the toolbox."
+msgstr "A GAIMP kabala megjelenítése az eszköztár tetején."
 
 #: app/config/gimprc-blurbs.h:754
 msgid ""
@@ -11955,10 +11955,10 @@ msgstr "Megadja az átlátszóságot ábrázoló négyzetháló négyzeteinek m�
 
 #: app/config/gimprc-blurbs.h:768
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
-"Ha be van kapcsolva, akkor a GIMP nem végez mentést olyan kép esetében, "
+"Ha be van kapcsolva, akkor a GAIMP nem végez mentést olyan kép esetében, "
 "amely nem volt módosítva a (kép) megnyitása óta."
 
 #: app/config/gimprc-blurbs.h:772
@@ -12294,8 +12294,8 @@ msgstr "Csak az összeomlások hibakeresése"
 
 #: app/core/core-enums.c:478
 msgctxt "debug-policy"
-msgid "Never debug GIMP"
-msgstr "Sose keressen hibát a GIMP-ben"
+msgid "Never debug GAIMP"
+msgstr "Sose keressen hibát a GAIMP-ben"
 
 #: app/core/core-enums.c:564
 msgctxt "dynamics-output-type"
@@ -13430,19 +13430,19 @@ msgstr "Hiba a(z) „%s” bezárásakor: %s"
 #| "It seems you have used GIMP %s before.  GIMP will now migrate your user "
 #| "settings to '%s'."
 msgid ""
-"It seems you have used GIMP %d.%d before.  GIMP will now migrate your user "
+"It seems you have used GIMP %d.%d before.  GAIMP will now migrate your user "
 "settings to '%s'."
 msgstr ""
-"Úgy tűnik, hogy korábban a GIMP %d.%d verzióját használta. A GIMP "
+"Úgy tűnik, hogy korábban a GIMP %d.%d verzióját használta. A GAIMP "
 "átköltözteti a felhasználói beállításait ide: „%s”."
 
 #: app/core/gimp-user-install.c:245
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"Úgy tűnik, először használja a GIMP programot. A GIMP létrehoz egy „%s” nevű "
+"Úgy tűnik, először használja a GAIMP programot. A GAIMP létrehoz egy „%s” nevű "
 "mappát, amelybe ez után belemásol néhány fájlt."
 
 #: app/core/gimp-user-install.c:607
@@ -15389,8 +15389,8 @@ msgstr "Az ACB-paletta verziója érvénytelen."
 
 #: app/core/gimppalette-load.c:750
 #, c-format
-msgid "GIMP only supports version 1 ACB palettes"
-msgstr "A GIMP csak az 1-es verziójú ACB-palettákat támogatja"
+msgid "GAIMP only supports version 1 ACB palettes"
+msgstr "A GAIMP csak az 1-es verziójú ACB-palettákat támogatja"
 
 #: app/core/gimppalette-load.c:758
 #, c-format
@@ -15992,12 +15992,12 @@ msgid "%s (revision %d)"
 msgstr "%s (revízió: %d)"
 
 #: app/dialogs/about-dialog.c:271
-msgid "About GIMP"
-msgstr "A GIMP névjegye"
+msgid "About GAIMP"
+msgstr "A GAIMP névjegye"
 
 #: app/dialogs/about-dialog.c:280
-msgid "Visit the GIMP website"
-msgstr "A GIMP weblapjának megtekintése"
+msgid "Visit the GAIMP website"
+msgstr "A GAIMP weblapjának megtekintése"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -16411,12 +16411,12 @@ msgstr "Biztos, hogy törölni kívánja ezt: „%s” a listáról és a lemezr
 
 #: app/dialogs/dialogs-constructors.c:238 app/gui/gui.c:189
 #: app/gui/gui-message.c:268
-msgid "GIMP Message"
-msgstr "GIMP-üzenet"
+msgid "GAIMP Message"
+msgstr "GAIMP-üzenet"
 
 #: app/dialogs/dialogs-constructors.c:247
-msgid "GIMP Debug"
-msgstr "GIMP hibakeresés"
+msgid "GAIMP Debug"
+msgstr "GAIMP hibakeresés"
 
 #: app/dialogs/dialogs.c:320
 msgid "Devices"
@@ -17022,8 +17022,8 @@ msgid "_Refresh"
 msgstr "_Frissítés"
 
 #: app/dialogs/module-dialog.c:135
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "A változtatások érvénybe léptetéséhez újra kell indítania a GIMP-et."
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "A változtatások érvénybe léptetéséhez újra kell indítania a GAIMP-et."
 
 #: app/dialogs/module-dialog.c:300
 msgid "Only in memory"
@@ -17183,17 +17183,17 @@ msgstr ""
 "értékekre?"
 
 #: app/dialogs/preferences-dialog.c:305 app/dialogs/welcome-dialog.c:428
-msgid "You will have to restart GIMP for the following changes to take effect:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
 msgstr ""
-"A következő változtatások érvénybe léptetéséhez újra kell indítania a GIMP-"
+"A következő változtatások érvénybe léptetéséhez újra kell indítania a GAIMP-"
 "et:"
 
 #: app/dialogs/preferences-dialog.c:590
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
-"A gyorsbillentyűk vissza lesznek állítva az alapértelmezett értékekre a GIMP "
+"A gyorsbillentyűk vissza lesznek állítva az alapértelmezett értékekre a GAIMP "
 "következő indításakor."
 
 #: app/dialogs/preferences-dialog.c:601
@@ -17208,26 +17208,26 @@ msgstr ""
 #: app/dialogs/preferences-dialog.c:664
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Az ablakbeállítások vissza lesznek állítva az alapértelmezett értékekre a "
-"GIMP következő indításakor."
+"GAIMP következő indításakor."
 
 #: app/dialogs/preferences-dialog.c:699
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "A beviteli eszközök beállításai vissza lesznek állítva az alapértelmezett "
-"értékekre a GIMP következő indításakor."
+"értékekre a GAIMP következő indításakor."
 
 #: app/dialogs/preferences-dialog.c:779
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Az eszközbeállítások vissza lesznek állítva az alapértelmezett értékekre a "
-"GIMP következő indításakor."
+"GAIMP következő indításakor."
 
 #: app/dialogs/preferences-dialog.c:831 app/dialogs/preferences-dialog.c:2785
 msgid "There's a local installation of the user manual."
@@ -17385,12 +17385,12 @@ msgstr "Hibakeresés"
 
 #: app/dialogs/preferences-dialog.c:1319
 msgid ""
-"We hope you will never need these settings, but as all software, GIMP has "
+"We hope you will never need these settings, but as all software, GAIMP has "
 "bugs, and crashes can occur. If it happens, you can help us by reporting "
 "bugs."
 msgstr ""
 "Reméljük hogy sosem lesz szüksége ezekre a beállításokra, de ahogy minden "
-"szoftvernél, a GIMP-nél is vannak hibák, és összeomlások is történhetnek. Ha "
+"szoftvernél, a GAIMP-nél is vannak hibák, és összeomlások is történhetnek. Ha "
 "ez történik, akkor segíthet nekünk a hibák jelentésével."
 
 #: app/dialogs/preferences-dialog.c:1328
@@ -17621,11 +17621,11 @@ msgstr "Játszótér"
 
 #: app/dialogs/preferences-dialog.c:1707
 msgid ""
-"These features are unfinished, buggy and may crash GIMP. It is unadvised to "
+"These features are unfinished, buggy and may crash GAIMP. It is unadvised to "
 "use them unless you really know what you are doing or you intend to "
 "contribute patches."
 msgstr ""
-"Ezek a funkciók befejezetlenek, hibásak és a GIMP összeomlását okozhatják. "
+"Ezek a funkciók befejezetlenek, hibásak és a GAIMP összeomlását okozhatják. "
 "Nem ajánlatos használni őket, hacsak nem biztos a dolgában, vagy javításokat "
 "szeretne beküldeni."
 
@@ -17913,8 +17913,8 @@ msgid "Appearance"
 msgstr "Megjelenés"
 
 #: app/dialogs/preferences-dialog.c:2356
-msgid "Show GIMP _logo (drag-and-drop target)"
-msgstr "GIMP _logó megjelenítése (fogd és vidd cél)"
+msgid "Show GAIMP _logo (drag-and-drop target)"
+msgstr "GAIMP _logó megjelenítése (fogd és vidd cél)"
 
 #: app/dialogs/preferences-dialog.c:2360
 msgid "Show _foreground & background color"
@@ -18434,11 +18434,11 @@ msgstr "Menü és címsáv összevonása"
 
 #: app/dialogs/preferences-dialog.c:3170
 msgid ""
-"GIMP will try to convince your system not to decorate image windows. If it "
+"GAIMP will try to convince your system not to decorate image windows. If it "
 "doesn't work properly on your system (i.e. you get 2 title bars), please "
 "report."
 msgstr ""
-"A GIMP megkéri a rendszert, hogy ne dekorálja a képablakokat. Ha ez nem "
+"A GAIMP megkéri a rendszert, hogy ne dekorálja a képablakokat. Ha ez nem "
 "működik helyesen a rendszerén (tehát ha két címsávja van), akkor jelentse be."
 
 #: app/dialogs/preferences-dialog.c:3180
@@ -18856,16 +18856,16 @@ msgid "pixels/%a"
 msgstr "képpont/%a"
 
 #: app/dialogs/quit-dialog.c:144
-msgid "Quit GIMP"
-msgstr "Kilépés a GIMP-ből"
+msgid "Quit GAIMP"
+msgstr "Kilépés a GAIMP-ből"
 
 #: app/dialogs/quit-dialog.c:144
 msgid "Close All Images"
 msgstr "Az összes kép bezárása"
 
 #: app/dialogs/quit-dialog.c:222
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "Ha kilép a GIMP-ből, akkor ezek a változások el fognak veszni."
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "Ha kilép a GAIMP-ből, akkor ezek a változások el fognak veszni."
 
 # %s: időszakasz (például 10 másodperc)
 #: app/dialogs/quit-dialog.c:225
@@ -19051,12 +19051,12 @@ msgid "_Emulate brush dynamics"
 msgstr "_Ecsetdinamika emulálása"
 
 #: app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
-msgstr "A GIMP-tippfájl üres."
+msgid "The GAIMP tips file is empty!"
+msgstr "A GAIMP-tippfájl üres."
 
 #: app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
-msgstr "A GIMP-tippfájl úgy tűnik, hogy hiányzik."
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "A GAIMP-tippfájl úgy tűnik, hogy hiányzik."
 
 #: app/dialogs/tips-dialog.c:94
 #, c-format
@@ -19064,12 +19064,12 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "Léteznie kellene egy „%s” nevű fájlnak. Ellenőrizze a telepítését."
 
 #: app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
-msgstr "A GIMP-tippfájlt nem lehet feldolgozni."
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "A GAIMP-tippfájlt nem lehet feldolgozni."
 
 #: app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "GIMP: A nap tippje"
+msgid "GAIMP Tip of the Day"
+msgstr "GAIMP: A nap tippje"
 
 #: app/dialogs/tips-dialog.c:135
 msgid "_Previous Tip"
@@ -19094,17 +19094,17 @@ msgid "tips-locale:C"
 msgstr "tips-locale:hu"
 
 #: app/dialogs/user-install-dialog.c:86
-msgid "GIMP User Installation"
-msgstr "GIMP felhasználói telepítés"
+msgid "GAIMP User Installation"
+msgstr "GAIMP felhasználói telepítés"
 
 #: app/dialogs/user-install-dialog.c:95
 msgid "User installation failed!"
 msgstr "A felhasználói telepítés nem sikerült."
 
 #: app/dialogs/user-install-dialog.c:97
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr ""
-"A GIMP felhasználói telepítése nem sikerült; részletek a naplóban láthatók."
+"A GAIMP felhasználói telepítése nem sikerült; részletek a naplóban láthatók."
 
 #: app/dialogs/user-install-dialog.c:100
 msgid "Installation Log"
@@ -19158,8 +19158,8 @@ msgstr "Útvonal _láthatóságának zárolása"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:200
 #, c-format
-msgid "Welcome to GIMP %s"
-msgstr "Üdvözli a GIMP %s"
+msgid "Welcome to GAIMP %s"
+msgstr "Üdvözli a GAIMP %s"
 
 #: app/dialogs/welcome-dialog.c:249 app/dialogs/welcome-dialog.c:250
 msgid "Welcome"
@@ -19185,21 +19185,21 @@ msgstr "Kiadási megjegyzések"
 #: app/dialogs/welcome-dialog.c:491
 #, c-format
 #| msgid "You installed GIMP %s!"
-msgid "You installed GIMP %s"
-msgstr "A GIMP %s telepítésre került"
+msgid "You installed GAIMP %s"
+msgstr "A GAIMP %s telepítésre került"
 
 #. Welcome message: left
 #: app/dialogs/welcome-dialog.c:505
 msgid ""
-"GIMP is Free Software for image authoring and manipulation.\n"
+"GAIMP is Free Software for image authoring and manipulation.\n"
 "Want to know more?"
 msgstr ""
-"A GIMP szabad szoftver képkészítéshez és -szerkesztéshez.\n"
+"A GAIMP szabad szoftver képkészítéshez és -szerkesztéshez.\n"
 "Szeretne többet tudni?"
 
 #: app/dialogs/welcome-dialog.c:536
-msgid "GIMP website"
-msgstr "A GIMP weboldala"
+msgid "GAIMP website"
+msgstr "A GAIMP weboldala"
 
 #: app/dialogs/welcome-dialog.c:540
 msgid "Documentation"
@@ -19215,10 +19215,10 @@ msgstr "Közösségi oktatóanyagok"
 #. Welcome message: right
 #: app/dialogs/welcome-dialog.c:553
 msgid ""
-"GIMP is Community Software under the GNU general public license v3.\n"
+"GAIMP is Community Software under the GNU general public license v3.\n"
 "Want to contribute?"
 msgstr ""
-"A GIMP egy közösségi szoftver, GNU GPLv3 licenc alatt.\n"
+"A GAIMP egy közösségi szoftver, GNU GPLv3 licenc alatt.\n"
 "Szeretne közreműködni?"
 
 #: app/dialogs/welcome-dialog.c:578
@@ -19292,10 +19292,10 @@ msgstr "Hibák jelentése"
 
 #: app/dialogs/welcome-dialog.c:858
 msgid ""
-"As any application, GIMP is not bug-free, so reporting bugs that you "
+"As any application, GAIMP is not bug-free, so reporting bugs that you "
 "encounter is very important to the development."
 msgstr ""
-"Mint minden alkalmazás, a GIMP sem hibamentes, így a talált hibák jelentése "
+"Mint minden alkalmazás, a GAIMP sem hibamentes, így a talált hibák jelentése "
 "nagyon fontos a fejlesztés szempontjából."
 
 #: app/dialogs/welcome-dialog.c:871 app/dialogs/welcome-dialog.c:881
@@ -21232,15 +21232,15 @@ msgid "Adjust brightness and contrast"
 msgstr "Fényerő és kontraszt beállítása"
 
 #: app/operations/gimpoperationcagecoefcalc.c:69
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
-msgstr "Együttható-tárolók számítása a GIMP ketrec eszköz számára"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
+msgstr "Együttható-tárolók számítása a GAIMP ketrec eszköz számára"
 
 #: app/operations/gimpoperationcagetransform.c:104
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
-"Együttható-tárolók átalakítása koordinátatárolóvá a GIMP ketrec eszköz "
+"Együttható-tárolók átalakítása koordinátatárolóvá a GAIMP ketrec eszköz "
 "számára"
 
 #: app/operations/gimpoperationcagetransform.c:129
@@ -21426,8 +21426,8 @@ msgid "_Recover"
 msgstr "_Helyreállítás"
 
 #: app/gui/gui.c:350
-msgid "Eeek! It looks like GIMP recovered from a crash!"
-msgstr "Jaj! Úgy tűnik, a GIMP összeomlás után állt helyre."
+msgid "Eeek! It looks like GAIMP recovered from a crash!"
+msgstr "Jaj! Úgy tűnik, a GAIMP összeomlás után állt helyre."
 
 #. TRANSLATORS: even if English singular form does
 #. * not use %d, you can use %d for translation in
@@ -21454,8 +21454,8 @@ msgid "Documents"
 msgstr "Dokumentumok"
 
 #: app/gui/splash.c:203
-msgid "GIMP Startup"
-msgstr "A GIMP indítása"
+msgid "GAIMP Startup"
+msgstr "A GAIMP indítása"
 
 #: app/gui/splash.c:371
 #| msgctxt "image-action"
@@ -22820,14 +22820,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "A bővítmény összeomlott: „%s”\n"
 "(%s)\n"
 "\n"
-"A bővítmény halálakor összekuszálhatta a GIMP belső állapotát. A biztonság "
-"kedvéért mentse el a képeit, és indítsa újra a GIMP-et."
+"A bővítmény halálakor összekuszálhatta a GAIMP belső állapotát. A biztonság "
+"kedvéért mentse el a képeit, és indítsa újra a GAIMP-et."
 
 #: app/plug-in/gimpplugin-message.c:478
 #, c-format
@@ -25327,8 +25327,8 @@ msgid "A selected channel's position or pixels are locked."
 msgstr "Egy kijelölt csatorna pozíciója vagy képpontjai zárolva vannak."
 
 #: app/tools/gimpmybrushtool.c:79
-msgid "MyPaint Brush Tool: Use MyPaint brushes in GIMP"
-msgstr "MyPaint ecseteszköz: MyPaint ecsetek használata a GIMP programban"
+msgid "MyPaint Brush Tool: Use MyPaint brushes in GAIMP"
+msgstr "MyPaint ecseteszköz: MyPaint ecsetek használata a GAIMP programban"
 
 #: app/tools/gimpmybrushtool.c:80
 msgid "M_yPaint Brush"
@@ -26228,8 +26228,8 @@ msgid "Exactly one path must be selected."
 msgstr "Pontosan egy útvonalat kell kijelölni."
 
 #: app/tools/gimptexttool-editor.c:1492
-msgid "GIMP Text Editor"
-msgstr "GIMP szövegszerkesztő"
+msgid "GAIMP Text Editor"
+msgstr "GAIMP szövegszerkesztő"
 
 #: app/tools/gimpthresholdtool.c:95
 msgid "_Threshold..."
@@ -27606,9 +27606,9 @@ msgstr "Egy nem támogatott verziót futtat."
 
 #: app/widgets/gimpcriticaldialog.c:255 app/widgets/gimpcriticaldialog.c:664
 msgid ""
-"To help us improve GIMP, you can report the bug with these simple steps:"
+"To help us improve GAIMP, you can report the bug with these simple steps:"
 msgstr ""
-"Hogy segítsen a GIMP tökéletesítésében, ezekkel az egyszerű lépésekkel "
+"Hogy segítsen a GAIMP tökéletesítésében, ezekkel az egyszerű lépésekkel "
 "jelentheti a hibákat:"
 
 #: app/widgets/gimpcriticaldialog.c:257 app/widgets/gimpcriticaldialog.c:666
@@ -27637,11 +27637,11 @@ msgstr ""
 
 #: app/widgets/gimpcriticaldialog.c:265
 msgid ""
-"This error may have left GIMP in an inconsistent state. It is advised to "
-"save your work and restart GIMP."
+"This error may have left GAIMP in an inconsistent state. It is advised to "
+"save your work and restart GAIMP."
 msgstr ""
-"Ez a hiba lehet hogy a GIMP-et inkonzisztens állapotban hagyta. Javasolt "
-"hogy mentse a munkáját, és indítsa újra a GIMP-et."
+"Ez a hiba lehet hogy a GAIMP-et inkonzisztens állapotban hagyta. Javasolt "
+"hogy mentse a munkáját, és indítsa újra a GAIMP-et."
 
 #: app/widgets/gimpcriticaldialog.c:270
 msgid ""
@@ -27722,26 +27722,26 @@ msgstr "A(z) „%s” megnyitása meghiúsult: %s"
 
 #: app/widgets/gimpcriticaldialog.c:630
 #, c-format
-msgid "GIMP crashed with a fatal error: %s"
-msgstr "A GIMP végzetes hibával omlott össze: %s"
+msgid "GAIMP crashed with a fatal error: %s"
+msgstr "A GAIMP végzetes hibával omlott össze: %s"
 
 #. First error. Let's just display it.
 #: app/widgets/gimpcriticaldialog.c:637
 #, c-format
-msgid "GIMP encountered an error: %s"
-msgstr "A GIMP hibába futott: %s"
+msgid "GAIMP encountered an error: %s"
+msgstr "A GAIMP hibába futott: %s"
 
 #. Let's not display all errors. They will be in the bug report
 #. * part anyway.
 #.
 #: app/widgets/gimpcriticaldialog.c:645
 #, c-format
-msgid "GIMP encountered several critical errors!"
-msgstr "A GIMP több kritikus hibába futott."
+msgid "GAIMP encountered several critical errors!"
+msgstr "A GAIMP több kritikus hibába futott."
 
 #: app/widgets/gimpcriticaldialog.c:697
-msgid "_Restart GIMP"
-msgstr "A GIMP új_raindítása"
+msgid "_Restart GAIMP"
+msgstr "A GAIMP új_raindítása"
 
 #: app/widgets/gimpdashboard.c:473 app/widgets/gimpdashboard.c:525
 msgctxt "dashboard-variable"
@@ -29856,8 +29856,8 @@ msgid "Error writing XCF: unsupported BPC when writing pixel: %d"
 msgstr "Hiba az XCF írásakor: nem támogatott BPC a képpont írásakor: %d"
 
 #: app-tools/gimp-debug-tool.c:119
-msgid "GIMP Crash Debug"
-msgstr "GIMP összeomlási hibakeresés"
+msgid "GAIMP Crash Debug"
+msgstr "GAIMP összeomlási hibakeresés"
 
 #: menus/brush-editor-menu.ui:6
 msgctxt "brush-editor-action"

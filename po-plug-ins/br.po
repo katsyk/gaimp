@@ -431,8 +431,8 @@ msgid "Optimizing animation"
 msgstr "O wellekaat ar bliverezh"
 
 #: ../plug-ins/common/animation-play.c:169
-msgid "Preview a GIMP layer-based animation"
-msgstr "Alberz ur bliverezh GIMP diazezet war treuzfollennoù"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Alberz ur bliverezh GAIMP diazezet war treuzfollennoù"
 
 #: ../plug-ins/common/animation-play.c:174
 msgid "_Playback..."
@@ -4190,16 +4190,16 @@ msgid "Invalid X resolution."
 msgstr "Diarunusted X didalvoudek."
 
 #: ../plug-ins/common/file-pnm.c:555
-msgid "Image width is larger than GIMP can handle."
-msgstr "Brasoc'h eo led ar skeudenn eget ar pezh a vez dornataet gant GIMP."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Brasoc'h eo led ar skeudenn eget ar pezh a vez dornataet gant GAIMP."
 
 #: ../plug-ins/common/file-pnm.c:562
 msgid "Invalid Y resolution."
 msgstr "Diarunusted Y didalvoudek."
 
 #: ../plug-ins/common/file-pnm.c:564
-msgid "Image height is larger than GIMP can handle."
-msgstr "Brasoc'h eo sav ar skeudenn eget pezh a vez dornataet gant GIMP."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Brasoc'h eo sav ar skeudenn eget pezh a vez dornataet gant GAIMP."
 
 #: ../plug-ins/common/file-pnm.c:574
 msgid "Unsupported maximum value."
@@ -4566,10 +4566,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s' :\n"
-"brasoc'h eo led ar skeudenn eget pezh a vez dornataet gant GIMP"
+"brasoc'h eo led ar skeudenn eget pezh a vez dornataet gant GAIMP"
 
 #: ../plug-ins/common/file-sunras.c:473
 #: ../plug-ins/common/file-xbm.c:841
@@ -4588,10 +4588,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s'\n"
-"Brasoc'h eo sav ar skeudenn eget ar pezh a vez dornataet gant GIMP."
+"Brasoc'h eo sav ar skeudenn eget ar pezh a vez dornataet gant GAIMP."
 
 #: ../plug-ins/common/file-sunras.c:520
 msgid "This image depth is not supported"
@@ -7959,8 +7959,8 @@ msgid "Saved"
 msgstr "Enrollet"
 
 #: ../plug-ins/common/unit-editor.c:94
-msgid "A unit definition will only be saved before GIMP exits if this column is checked."
-msgstr "Enrollet e vo un despizadur unanenn pa vo kuitaet GIMP mar bez kevasket ar bann-mañ hepken."
+msgid "A unit definition will only be saved before GAIMP exits if this column is checked."
+msgstr "Enrollet e vo un despizadur unanenn pa vo kuitaet GAIMP mar bez kevasket ar bann-mañ hepken."
 
 #: ../plug-ins/common/unit-editor.c:96
 msgid "ID"
@@ -8027,8 +8027,8 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "Krouiñ un unanenn nevez gant an unanenn vremanel evel skouer"
 
 #: ../plug-ins/common/unit-editor.c:145
-msgid "Create or alter units used in GIMP"
-msgstr "Krouiñ pe gemmañ an unanennoù arveret e GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Krouiñ pe gemmañ an unanennoù arveret e GAIMP"
 
 #: ../plug-ins/common/unit-editor.c:150
 msgid "U_nits"
@@ -9241,8 +9241,8 @@ msgid "Unable to save layer with mode '%s'.  Either the PSD file format or the s
 msgstr "N'haller ket enrollañ an dreuzfollenn he mod '%s'. Ar mentrezh restr PSD pe an enlugellad enrollañ ne skor ket an dra-se, grit gant ar mod reizh kentoc'h."
 
 #: ../plug-ins/file-psd/psd-save.c:634
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Fazi : n'haller ket amdreiñ ar rizh skeudenn diazez mod GIMP da vod PSD"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Fazi : n'haller ket amdreiñ ar rizh skeudenn diazez mod GAIMP da vod PSD"
 
 #: ../plug-ins/file-psd/psd-save.c:1622
 #, c-format
@@ -12147,8 +12147,8 @@ msgid "Grid Settings..."
 msgstr "Arventennoù ar gael..."
 
 #: ../plug-ins/imagemap/imap_menu.c:193
-msgid "Use GIMP Guides..."
-msgstr "Arverañ dealfoù GIMP..."
+msgid "Use GAIMP Guides..."
+msgstr "Arverañ dealfoù GAIMP..."
 
 #: ../plug-ins/imagemap/imap_menu.c:195
 msgid "Create Guides..."

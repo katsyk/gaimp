@@ -452,7 +452,7 @@ msgid "Optimizing animation"
 msgstr "Оптимизирам Анимација"
 
 #: ../plug-ins/common/animation-play.c:163
-msgid "Preview a GIMP layer-based animation"
+msgid "Preview a GAIMP layer-based animation"
 msgstr "Преглед на анимациите базирани на слоеви во ГИМП"
 
 #: ../plug-ins/common/animation-play.c:168
@@ -4121,16 +4121,16 @@ msgid "Invalid X resolution."
 msgstr "Погрешна Х резолуција."
 
 #: ../plug-ins/common/file-pnm.c:554
-msgid "Image width is larger than GIMP can handle."
-msgstr "Големината на сликата е преголема за GIMP"
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Големината на сликата е преголема за GAIMP"
 
 #: ../plug-ins/common/file-pnm.c:561
 msgid "Invalid Y resolution."
 msgstr "Погрешна Y резолуција."
 
 #: ../plug-ins/common/file-pnm.c:563
-msgid "Image height is larger than GIMP can handle."
-msgstr "Височината на сликата е преголема за GIMP"
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Височината на сликата е преголема за GAIMP"
 
 #: ../plug-ins/common/file-pnm.c:575
 msgid "Unsupported maximum value."
@@ -4495,10 +4495,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"Ширината на сликата е преголема за GIMP"
+"Ширината на сликата е преголема за GAIMP"
 
 #: ../plug-ins/common/file-sunras.c:472 ../plug-ins/common/file-xbm.c:841
 #: ../plug-ins/common/file-xwd.c:506
@@ -4515,10 +4515,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"Висината на сликата е преголема за GIMP"
+"Висината на сликата е преголема за GAIMP"
 
 #: ../plug-ins/common/file-sunras.c:518
 msgid "This image depth is not supported"
@@ -7874,7 +7874,7 @@ msgstr "Зачувано"
 
 #: ../plug-ins/common/unit-editor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
 "Дефиницијата на единицата ќе биде зачувана само ако е штиклирано ова поле "
@@ -7957,8 +7957,8 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "Направи нова единица со тековно избраната како шаблон."
 
 #: ../plug-ins/common/unit-editor.c:145
-msgid "Create or alter units used in GIMP"
-msgstr "Создади променети единици користени во GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Создади променети единици користени во GAIMP"
 
 #: ../plug-ins/common/unit-editor.c:150
 msgid "U_nits"
@@ -9014,7 +9014,7 @@ msgstr ""
 "тоа. "
 
 #: ../plug-ins/file-psd/psd-save.c:623
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr ""
 "Грешка: Не можам да го претворам основниот тип на слика на ГИМП во PSD режим"
 
@@ -11983,7 +11983,7 @@ msgstr "Подесувања на мрежата..."
 
 #
 #: ../plug-ins/imagemap/imap_menu.c:194
-msgid "Use GIMP Guides..."
+msgid "Use GAIMP Guides..."
 msgstr "Користи Гимп водичи"
 
 #: ../plug-ins/imagemap/imap_menu.c:196

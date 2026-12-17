@@ -257,8 +257,8 @@ msgid "Background"
 msgstr "Fons"
 
 #: libgimp/gimpimagemetadata-save.c:773 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:271 libgimp/gimpvectorloadprocedure.c:445
 #, c-format
@@ -1374,20 +1374,20 @@ msgstr "Papildinošs"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Iekšējā GIMP procedūra"
+msgid "Internal GAIMP procedure"
+msgstr "Iekšējā GAIMP procedūra"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMP spraudnis"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP spraudnis"
 
 #: libgimpbase/gimpbaseenums.c:1257
 #| msgctxt "pdb-proc-type"
 #| msgid "GIMP Plug-In"
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "GIMP pastāvīgais spraudnis"
+msgid "GAIMP Persistent Plug-In"
+msgstr "GAIMP pastāvīgais spraudnis"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1889,11 +1889,11 @@ msgstr "Jūsu (galvenā) ekrāna krāsu profils."
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Kad ieslēgts, GIMP mēģinās izmantot krāsu profilu no logu sistēmas. "
+"Kad ieslēgts, GAIMP mēģinās izmantot krāsu profilu no logu sistēmas. "
 "Konfigurētais monitora profils tiks izmantots tikai kā rezerves variants."
 
 #: libgimpconfig/gimpcolorconfig.c:63
@@ -3103,8 +3103,8 @@ msgid "MIDI Events"
 msgstr "MIDI notikumi"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "GIMP MIDI ievades kontrolieris"
+msgid "GAIMP MIDI Input Controller"
+msgstr "GAIMP MIDI ievades kontrolieris"
 
 #: modules/display-filter-aces-rrt.c:84
 msgid ""

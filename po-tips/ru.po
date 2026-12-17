@@ -20,19 +20,19 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
-"Контекстную помощь для большинства функций и пунктов меню GIMP можно вызвать "
+"Контекстную помощь для большинства функций и пунктов меню GAIMP можно вызвать "
 "клавишей F1."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"Для создания сложного изображения в GIMP используются слои. Чтобы понять, "
+"Для создания сложного изображения в GAIMP используются слои. Чтобы понять, "
 "что это такое, представьте себе стопку картинок, нарисованных на прозрачной "
 "пленке, так что при просмотре они видны все сразу."
 
@@ -107,11 +107,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"В GIMP можно перетаскивать мышкой многие элементы. Например, если перетащить "
+"В GAIMP можно перетаскивать мышкой многие элементы. Например, если перетащить "
 "цвет с панели инструментов или из палитры на изображение, то изображение или "
 "его выделенная область будет залито этим цветом."
 
@@ -159,11 +159,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"В GIMP поддерживается архивирование gzip «на лету». Добавьте <tt>.gz</tt> "
+"В GAIMP поддерживается архивирование gzip «на лету». Добавьте <tt>.gz</tt> "
 "(или <tt>.bz2</tt>) к имени файла, и изображение будет сохранено сжатым. "
 "Заархивированные изображения можно открывать точно так же, как обычные."
 

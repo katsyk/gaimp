@@ -22,19 +22,19 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
-"您可以在任何時候，按下 F1 鍵來瀏覽 GIMP 大多數功能的相關說明文件；即使在選單"
+"您可以在任何時候，按下 F1 鍵來瀏覽 GAIMP 大多數功能的相關說明文件；即使在選單"
 "中也同樣可以使用。"
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"GIMP 使用圖層來整理影像編排。您可以將圖層想像成一疊投影片或一層層的濾鏡，將它"
+"GAIMP 使用圖層來整理影像編排。您可以將圖層想像成一疊投影片或一層層的濾鏡，將它"
 "們重疊後可以看到整合在一起的畫面。"
 
 #: data/tips/gimp-tips.xml.in:31
@@ -102,11 +102,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"GIMP 中有很多項目都可以拖放。舉例來說，從工具箱或調色盤中將顏色拖曳出來，並在"
+"GAIMP 中有很多項目都可以拖放。舉例來說，從工具箱或調色盤中將顏色拖曳出來，並在"
 "影像上放開，能讓目前的選取區域填滿該顏色。"
 
 #: data/tips/gimp-tips.xml.in:89
@@ -148,11 +148,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"GIMP 支援 gzip 隨即壓縮功能。只要在檔名加上 <tt>.gz</tt>（或是在有安裝 bzip2 "
+"GAIMP 支援 gzip 隨即壓縮功能。只要在檔名加上 <tt>.gz</tt>（或是在有安裝 bzip2 "
 "的情況下使用 <tt>.bz2</tt>），影像就會以壓縮狀態儲存。當然也可以直接打開壓縮"
 "的影像圖檔。"
 

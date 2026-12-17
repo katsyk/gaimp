@@ -155,12 +155,12 @@ msgstr "Editor d'imatges"
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
 #: ../desktop/gimp.desktop.in.in.h:5
-msgid "GIMP;graphic;design;illustration;painting;"
-msgstr "GIMP;gràfic;disseny;il·lustració;pintura;"
+msgid "GAIMP;GIMP;graphic;design;illustration;painting;"
+msgstr "GAIMP;GIMP;gràfic;disseny;il·lustració;pintura;"
 
 #: ../app/about.h:23
-msgid "GIMP"
-msgstr "El GIMP"
+msgid "GAIMP"
+msgstr "El GAIMP"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: ../app/about.h:30
@@ -178,17 +178,17 @@ msgstr ""
 #. * Cf. bug 762282.
 #: ../app/about.h:39
 msgid ""
-"GIMP is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 3 of the License, or (at your option) any later version.\n"
+"GAIMP is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 3 of the License, or (at your option) any later version.\n"
 "\n"
-"GIMP is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.\n"
+"GAIMP is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.\n"
 "\n"
-"You should have received a copy of the GNU General Public License along with GIMP. If not, see: https://www.gnu.org/licenses/"
+"You should have received a copy of the GNU General Public License along with GAIMP. If not, see: https://www.gnu.org/licenses/"
 msgstr ""
-"El GIMP és programari lliure; podeu distribuir-lo i/o modificar-lo sota els termes de la llicència GNU General Public License tal com està publicada per la Free Software Foundation; ja siga la versió 3 de la llicència, o bé (si ho preferiu) qualsevol versió posterior.\n"
+"El GAIMP és programari lliure; podeu distribuir-lo i/o modificar-lo sota els termes de la llicència GNU General Public License tal com està publicada per la Free Software Foundation; ja siga la versió 3 de la llicència, o bé (si ho preferiu) qualsevol versió posterior.\n"
 "\n"
-"El GIMP es distribueix amb la voluntat què puga ser útil, però SENSE CAP GARANTIA, ni tan sols les garanties implícites MERCANTILS o ESPECÍFIQUES PER A UN PROPÒSIT DETERMINAT. Si voleu més informació, vegeu la llicència GNU General Public License.\n"
+"El GAIMP es distribueix amb la voluntat què puga ser útil, però SENSE CAP GARANTIA, ni tan sols les garanties implícites MERCANTILS o ESPECÍFIQUES PER A UN PROPÒSIT DETERMINAT. Si voleu més informació, vegeu la llicència GNU General Public License.\n"
 "\n"
-"Heu d'haver rebut una còpia de la llicència GNU General Public License juntament amb el GIMP; si no és així, consulteu <https://www.gnu.org/licenses/licenses.ca.html>."
+"Heu d'haver rebut una còpia de la llicència GNU General Public License juntament amb el GAIMP; si no és així, consulteu <https://www.gnu.org/licenses/licenses.ca.html>."
 
 #: ../app/gimp-version.c:66 ../app/gimp-version.c:164
 #, c-format
@@ -213,8 +213,8 @@ msgid "Be more verbose"
 msgstr "Escriu més informació"
 
 #: ../app/main.c:170
-msgid "Start a new GIMP instance"
-msgstr "Inicia una nova instància del GIMP"
+msgid "Start a new GAIMP instance"
+msgstr "Inicia una nova instància del GAIMP"
 
 #: ../app/main.c:175
 msgid "Open images as new"
@@ -237,8 +237,8 @@ msgid "Do not show a splash screen"
 msgstr "No mostres la pantalla de presentació"
 
 #: ../app/main.c:200
-msgid "Do not use shared memory between GIMP and plug-ins"
-msgstr "No utilitzes la memòria compartida entre el GIMP i els seus connectors"
+msgid "Do not use shared memory between GAIMP and plug-ins"
+msgstr "No utilitzes la memòria compartida entre el GAIMP i els seus connectors"
 
 #: ../app/main.c:205
 msgid "Do not use special CPU acceleration functions"
@@ -308,16 +308,16 @@ msgstr "[Fitxer|URI...]"
 
 #: ../app/main.c:477
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"El GIMP no ha pogut inicialitzar la interfície gràfica d'usuari.\n"
+"El GAIMP no ha pogut inicialitzar la interfície gràfica d'usuari.\n"
 "Assegureu-vos que el vostre entorn de visualització està configurat "
 "adequadament."
 
 #: ../app/main.c:496
-msgid "Another GIMP instance is already running."
-msgstr "Ja s'està executant una altra instància del GIMP."
+msgid "Another GAIMP instance is already running."
+msgstr "Ja s'està executant una altra instància del GAIMP."
 
 #: ../app/main.c:586
 msgid "GIMP output. Type any character to close this window."
@@ -348,11 +348,11 @@ msgstr ""
 #: ../app/sanity.c:581
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be converted to UTF-8: %s\n"
+"The name of the directory holding the GAIMP user configuration cannot be converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and you didn't tell GLib about this. Please set the environment variable G_FILENAME_ENCODING."
 msgstr ""
-"No s'ha pogut convertir a UTF-8 el nom de la carpeta on es troben els fitxers de configuració d'usuari del GIMP: %s\n"
+"No s'ha pogut convertir a UTF-8 el nom de la carpeta on es troben els fitxers de configuració d'usuari del GAIMP: %s\n"
 "\n"
 "És possible que el sistema de fitxers els emmagatzeme en una codificació diferent d'UTF-8, i la GLib no n'està al corrent. Cal que establiu la variable d'entorn G_FILENAME_ENCODING."
 
@@ -2887,13 +2887,13 @@ msgstr "_Consell del dia"
 
 #: ../app/actions/dialogs-actions.c:275
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "Mostra alguns consells útils sobre el GIMP"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "Mostra alguns consells útils sobre el GAIMP"
 
 #: ../app/actions/dialogs-actions.c:281 ../app/actions/dialogs-actions.c:288
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "Quant al GIMP"
+msgid "About GAIMP"
+msgstr "Quant al GAIMP"
 
 #: ../app/actions/dialogs-actions.c:283
 msgctxt "dialogs-action"
@@ -9803,8 +9803,8 @@ msgstr "Mode de finestra única"
 
 #: ../app/actions/windows-actions.c:131
 msgctxt "windows-action"
-msgid "When enabled, GIMP is in a single-window mode."
-msgstr "Si està activat el GIMP està en el mode de finestra única."
+msgid "When enabled, GAIMP is in a single-window mode."
+msgstr "Si està activat el GAIMP està en el mode de finestra única."
 
 #: ../app/actions/windows-actions.c:140
 msgctxt "windows-tabs-position-action"
@@ -10282,10 +10282,10 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:238
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"El GIMP avisarà l'usuari si es vol crear una imatge que ocupe més memòria "
+"El GAIMP avisarà l'usuari si es vol crear una imatge que ocupe més memòria "
 "que la que s'especifica ací."
 
 #: ../app/config/gimprc-blurbs.h:248
@@ -10326,18 +10326,18 @@ msgstr ""
 "inferior dret de la finestra de la imatge."
 
 #: ../app/config/gimprc-blurbs.h:271
-msgid "Sets how many threads GIMP should use for operations that support it."
+msgid "Sets how many threads GAIMP should use for operations that support it."
 msgstr ""
 "Defineix quants fils (d'aplicació) ha d'intentar utilitzar simultàniament el "
-"GIMP."
+"GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:293
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in"
+"Sets whether GAIMP should create previews of layers and channels. Previews in"
 " the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"Defineix si el GIMP crearà previsualitzacions de capes i canals. És útil "
+"Defineix si el GAIMP crearà previsualitzacions de capes i canals. És útil "
 "tindre previsualitzacions al diàleg de capes i canals, però la velocitat pot "
 "minvar quan es treballe amb imatges grans."
 
@@ -10374,22 +10374,22 @@ msgstr ""
 "en el mode multifinestra."
 
 #: ../app/config/gimprc-blurbs.h:315
-msgid "Let GIMP try to restore your last saved session on each startup."
-msgstr "Permet al GIMP restaurar la darrera sessió guardada en cada inici."
+msgid "Let GAIMP try to restore your last saved session on each startup."
+msgstr "Permet al GAIMP restaurar la darrera sessió guardada en cada inici."
 
 #: ../app/config/gimprc-blurbs.h:318
 msgid ""
-"When enabled, GIMP will try to restore windows on the monitor they were open"
+"When enabled, GAIMP will try to restore windows on the monitor they were open"
 " before.  When disabled, windows will appear on the currently used monitor."
 msgstr ""
-"Quan està habilitat, el GIMP intentarà restaurar les finestres al monitor on "
+"Quan està habilitat, el GAIMP intentarà restaurar les finestres al monitor on "
 "s'havien obert prèviament. Quan està inhabilitat, les finestres apareixeran "
 "al monitor que s'utilitza actualment."
 
 #: ../app/config/gimprc-blurbs.h:323
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
-msgstr "Recorda l'eina actual, patró, color i pinzell entre sessions del GIMP."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
+msgstr "Recorda l'eina actual, patró, color i pinzell entre sessions del GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:327
 msgid ""
@@ -10409,13 +10409,13 @@ msgstr ""
 "llista de fitxers recents."
 
 #: ../app/config/gimprc-blurbs.h:336
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
-"Guarda les posicions i les mides dels diàlegs principals quan el GIMP isca."
+"Guarda les posicions i les mides dels diàlegs principals quan el GAIMP isca."
 
 #: ../app/config/gimprc-blurbs.h:339
-msgid "Save the tool options when GIMP exits."
-msgstr "Guarda les opcions de l'eina quan el GIMP isca."
+msgid "Save the tool options when GAIMP exits."
+msgstr "Guarda les opcions de l'eina quan el GAIMP isca."
 
 #: ../app/config/gimprc-blurbs.h:345
 msgid ""
@@ -10521,8 +10521,8 @@ msgstr ""
 "Mostra una ajuda contextual quan el ratolí passe per damunt d'un element."
 
 #: ../app/config/gimprc-blurbs.h:397
-msgid "Use GIMP in a single-window mode."
-msgstr "Utilitza el GIMP en una única finestra."
+msgid "Use GAIMP in a single-window mode."
+msgstr "Utilitza el GAIMP en una única finestra."
 
 #: ../app/config/gimprc-blurbs.h:400
 msgid "Hide docks and other windows, leaving only image windows."
@@ -10556,18 +10556,18 @@ msgstr "Què s'ha de fer quan es prem la barra d'espai en una imatge."
 
 #: ../app/config/gimprc-blurbs.h:421
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it"
 " may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"Defineix la ubicació del fitxer d'intercanvi. El GIMP utilitza un esquema de"
+"Defineix la ubicació del fitxer d'intercanvi. El GAIMP utilitza un esquema de"
 " memòria paginada. El fitxer d'intercanvi s'utilitza per a intercanviar les "
 "pàgines de memòria amb el disc d'una manera ràpida i senzilla. Quan trieu la"
 " ubicació tingueu en compte que el fitxer d'intercanvi pot créixer molt si "
-"editeu imatges grans amb el GIMP. També, si el fitxer d'intercanvi es troba "
+"editeu imatges grans amb el GAIMP. També, si el fitxer d'intercanvi es troba "
 "en un sistema NFS tot pot anar molt lent. Per això, el millor lloc per al "
 "fitxer d'intercanvi és la carpeta local «/tmp»."
 
@@ -10585,22 +10585,22 @@ msgstr ""
 "menú està ressaltat."
 
 #: ../app/config/gimprc-blurbs.h:437
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "Guarda els canvis de les dreceres de teclat quan el GIMP isca."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "Guarda els canvis de les dreceres de teclat quan el GAIMP isca."
 
 #: ../app/config/gimprc-blurbs.h:440
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
-msgstr "Restaura les dreceres de teclat guardades a cada inici del GIMP."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
+msgstr "Restaura les dreceres de teclat guardades a cada inici del GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:443
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some"
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some"
 " files are likely to remain, so it is best if this folder not be one that is"
 " shared by other users."
 msgstr ""
 "Defineix la carpeta temporal. Els fitxers s'aniran creant ací durant la "
-"sessió del GIMP. La majoria de fitxers s'esborren quan el GIMP acaba, però "
+"sessió del GAIMP. La majoria de fitxers s'esborren quan el GAIMP acaba, però "
 "d'altres hi segueixen sent, així doncs és millor que aquesta carpeta no es "
 "compartisca amb altres usuaris."
 
@@ -10869,12 +10869,12 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:606
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"Quan el nombre de píxels supera aquest límit, el GIMP començarà a "
+"Quan el nombre de píxels supera aquest límit, el GAIMP començarà a "
 "intercanviar memòria amb el disc. Això és molt més lent però permet "
 "treballar en imatges que no caben a la memòria. Si teniu molta memòria RAM, "
 "podeu augmentar aquest valor."
@@ -10906,10 +10906,10 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:630
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
-"Si es marca l'opció, el GIMP no guardarà la imatge si no s'hi ha fet cap "
+"Si es marca l'opció, el GAIMP no guardarà la imatge si no s'hi ha fet cap "
 "modificació."
 
 #: ../app/config/gimprc-blurbs.h:634
@@ -11886,10 +11886,10 @@ msgstr ""
 #: ../app/core/gimp-user-install.c:221
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create"
+"It appears that you are using GAIMP for the first time.  GAIMP will now create"
 " a folder named '%s' and copy some files to it."
 msgstr ""
-"Sembla ser que esteu utilitzant el GIMP per primera vegada. El GIMP crearà "
+"Sembla ser que esteu utilitzant el GAIMP per primera vegada. El GAIMP crearà "
 "una carpeta anomenada «%s» on copiarà els seus fitxers."
 
 #: ../app/core/gimp-user-install.c:420
@@ -13899,12 +13899,12 @@ msgid "percent"
 msgstr "percentatge"
 
 #: ../app/dialogs/about-dialog.c:115
-msgid "About GIMP"
-msgstr "Quant al GIMP"
+msgid "About GAIMP"
+msgstr "Quant al GAIMP"
 
 #: ../app/dialogs/about-dialog.c:124
-msgid "Visit the GIMP website"
-msgstr "Visiteu el web del GIMP"
+msgid "Visit the GAIMP website"
+msgstr "Visiteu el web del GAIMP"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -14168,12 +14168,12 @@ msgstr "Esteu segur que voleu suprimir «%s» de la llista i del disc?"
 
 #: ../app/dialogs/dialogs-constructors.c:216 ../app/gui/gui.c:190
 #: ../app/gui/gui-message.c:233
-msgid "GIMP Message"
-msgstr "Missatge del GIMP"
+msgid "GAIMP Message"
+msgstr "Missatge del GAIMP"
 
 #: ../app/dialogs/dialogs-constructors.c:225
-msgid "GIMP Debug"
-msgstr "Depuració del GIMP"
+msgid "GAIMP Debug"
+msgstr "Depuració del GAIMP"
 
 #: ../app/dialogs/dialogs.c:314
 msgid "Devices"
@@ -14661,8 +14661,8 @@ msgid "_Refresh"
 msgstr "_Actualitza"
 
 #: ../app/dialogs/module-dialog.c:153
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "Cal que reinicieu el GIMP perquè els canvis tinguen efecte."
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "Cal que reinicieu el GAIMP perquè els canvis tinguen efecte."
 
 #: ../app/dialogs/module-dialog.c:194
 msgid "Module"
@@ -14844,16 +14844,16 @@ msgstr ""
 
 #: ../app/dialogs/preferences-dialog.c:382
 msgid ""
-"You will have to restart GIMP for the following changes to take effect:"
-msgstr "Cal que reinicieu el GIMP perquè els canvis següents tinguen efecte:"
+"You will have to restart GAIMP for the following changes to take effect:"
+msgstr "Cal que reinicieu el GAIMP perquè els canvis següents tinguen efecte:"
 
 #: ../app/dialogs/preferences-dialog.c:620
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Les dreceres de teclat per defecte es recuperaran la propera vegada que "
-"inicieu el GIMP."
+"inicieu el GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:631
 msgid "Remove all Keyboard Shortcuts"
@@ -14866,26 +14866,26 @@ msgstr "Voleu eliminar totes les dreceres del teclat de tots els menús?"
 #: ../app/dialogs/preferences-dialog.c:694
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "La configuració de la finestra recuperarà els valors per defecte la propera "
-"vegada que inicieu el GIMP."
+"vegada que inicieu el GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:729
 msgid ""
 "Your input device settings will be reset to default values the next time you"
-" start GIMP."
+" start GAIMP."
 msgstr ""
 "Els paràmetres del dispositiu d'entrada recuperaran els valors per defecte "
-"la propera vegada que inicieu el GIMP."
+"la propera vegada que inicieu el GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:771
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Les opcions de l'eina recuperaran els valors per defecte la propera vegada "
-"que inicieu el GIMP."
+"que inicieu el GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:823
 #: ../app/dialogs/preferences-dialog.c:2479
@@ -15036,12 +15036,12 @@ msgstr "Depuració"
 
 #: ../app/dialogs/preferences-dialog.c:1248
 msgid ""
-"We hope you will never need these settings, but as all software, GIMP has "
+"We hope you will never need these settings, but as all software, GAIMP has "
 "bugs, and crashes can occur. If it happens, you can help us by reporting "
 "bugs."
 msgstr ""
 "Esperem que no necessiteu mai aquests paràmetres, però com passa amb tot el "
-"programari, el GIMP té errors i poden ocórrer fallades. Si això passa, ens "
+"programari, el GAIMP té errors i poden ocórrer fallades. Si això passa, ens "
 "podeu ajudar enviant-nos un informe d'error."
 
 #: ../app/dialogs/preferences-dialog.c:1257
@@ -15442,8 +15442,8 @@ msgid "Appearance"
 msgstr "Aparença"
 
 #: ../app/dialogs/preferences-dialog.c:2074
-msgid "Show GIMP _logo (drag-and-drop target)"
-msgstr "Mostra el _logotip del GIMP (objectiu per a arrossega i deixa anar)"
+msgid "Show GAIMP _logo (drag-and-drop target)"
+msgstr "Mostra el _logotip del GAIMP (objectiu per a arrossega i deixa anar)"
 
 #: ../app/dialogs/preferences-dialog.c:2078
 msgid "Show _foreground & background color"
@@ -16264,16 +16264,16 @@ msgid "pixels/%a"
 msgstr "píxels/%a"
 
 #: ../app/dialogs/quit-dialog.c:164
-msgid "Quit GIMP"
-msgstr "Ix del GIMP"
+msgid "Quit GAIMP"
+msgstr "Ix del GAIMP"
 
 #: ../app/dialogs/quit-dialog.c:164
 msgid "Close All Images"
 msgstr "Tanca totes les imatges"
 
 #: ../app/dialogs/quit-dialog.c:256
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "Si eixiu ara del GIMP, es perdran els canvis."
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "Si eixiu ara del GAIMP, es perdran els canvis."
 
 #: ../app/dialogs/quit-dialog.c:259
 msgid "If you close these images now, changes will be lost."
@@ -16413,12 +16413,12 @@ msgid "_Emulate brush dynamics"
 msgstr "_Emula la dinàmica del pinzell"
 
 #: ../app/dialogs/tips-dialog.c:99
-msgid "The GIMP tips file is empty!"
-msgstr "El fitxer de consells del GIMP és buit."
+msgid "The GAIMP tips file is empty!"
+msgstr "El fitxer de consells del GAIMP és buit."
 
 #: ../app/dialogs/tips-dialog.c:103
-msgid "The GIMP tips file appears to be missing!"
-msgstr "No s'ha pogut trobar el fitxer de consells del GIMP."
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "No s'ha pogut trobar el fitxer de consells del GAIMP."
 
 #: ../app/dialogs/tips-dialog.c:105
 #, c-format
@@ -16427,12 +16427,12 @@ msgstr ""
 "Hi ha d'haver un fitxer anomenat «%s». Comproveu la vostra instal·lació."
 
 #: ../app/dialogs/tips-dialog.c:111
-msgid "The GIMP tips file could not be parsed!"
-msgstr "El fitxer de consells del GIMP no s'ha pogut llegir correctament."
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "El fitxer de consells del GAIMP no s'ha pogut llegir correctament."
 
 #: ../app/dialogs/tips-dialog.c:139
-msgid "GIMP Tip of the Day"
-msgstr "Consell del dia del GIMP"
+msgid "GAIMP Tip of the Day"
+msgstr "Consell del dia del GAIMP"
 
 #: ../app/dialogs/tips-dialog.c:145
 msgid "_Previous Tip"
@@ -16460,17 +16460,17 @@ msgid "tips-locale:C"
 msgstr "tips-locale:ca"
 
 #: ../app/dialogs/user-install-dialog.c:85
-msgid "GIMP User Installation"
-msgstr "Instal·lació d'usuari del GIMP"
+msgid "GAIMP User Installation"
+msgstr "Instal·lació d'usuari del GAIMP"
 
 #: ../app/dialogs/user-install-dialog.c:94
 msgid "User installation failed!"
 msgstr "Ha fallat la instal·lació personalitzada"
 
 #: ../app/dialogs/user-install-dialog.c:96
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr ""
-"La instal·lació personalitzada del GIMP ha fallat; trobareu els detalls en "
+"La instal·lació personalitzada del GAIMP ha fallat; trobareu els detalls en "
 "el fitxer de registre."
 
 #: ../app/dialogs/user-install-dialog.c:99
@@ -18055,18 +18055,18 @@ msgid "Adjust brightness and contrast"
 msgstr "Ajusta la brillantor i el contrast"
 
 #: ../app/operations/gimpoperationcagecoefcalc.c:69
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
 msgstr ""
 "Calcula el conjunt de coeficients per a l'eina Transformació de la regió del "
-"GIMP"
+"GAIMP"
 
 #: ../app/operations/gimpoperationcagetransform.c:105
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage"
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage"
 " tool"
 msgstr ""
 "Converteix un conjunt de coeficients en un conjunt de coordenades útils per "
-"a l'eina Transformació de la regió del GIMP."
+"a l'eina Transformació de la regió del GAIMP."
 
 #: ../app/operations/gimpoperationcagetransform.c:131
 msgid "Fill with plain color"
@@ -18159,8 +18159,8 @@ msgid "Documents"
 msgstr "Documents"
 
 #: ../app/gui/splash.c:128
-msgid "GIMP Startup"
-msgstr "Inici del GIMP"
+msgid "GAIMP Startup"
+msgstr "Inici del GAIMP"
 
 #: ../app/paint/gimpairbrush.c:68 ../app/tools/gimpairbrushtool.c:55
 msgid "Airbrush"
@@ -19466,12 +19466,12 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "El connector ha fallat: «%s»\n"
 "(%s)\n"
 "\n"
-"El connector que ha fallat pot haver fet malbé l'estat intern del GIMP. Heu de guardar les imatges i tornar a iniciar el GIMP per a treballar amb seguretat."
+"El connector que ha fallat pot haver fet malbé l'estat intern del GAIMP. Heu de guardar les imatges i tornar a iniciar el GAIMP per a treballar amb seguretat."
 
 #: ../app/plug-in/gimpplugin-message.c:486
 #, c-format
@@ -21499,8 +21499,8 @@ msgid "The active channel's position is locked."
 msgstr "La posició del canal actiu està bloquejada."
 
 #: ../app/tools/gimpmybrushtool.c:74
-msgid "MyPaint Brush Tool: Use MyPaint brushes in GIMP"
-msgstr "Eina Pinzells del MyPaint: utilitza pinzells del MyPaint al GIMP"
+msgid "MyPaint Brush Tool: Use MyPaint brushes in GAIMP"
+msgstr "Eina Pinzells del MyPaint: utilitza pinzells del MyPaint al GAIMP"
 
 #: ../app/tools/gimpmybrushtool.c:75
 msgid "M_yPaint Brush"
@@ -22198,8 +22198,8 @@ msgstr ""
 "Podeu editar la capa o crear-ne una de nova amb els mateixos atributs."
 
 #: ../app/tools/gimptexttool-editor.c:1292
-msgid "GIMP Text Editor"
-msgstr "Editor de text del GIMP"
+msgid "GAIMP Text Editor"
+msgstr "Editor de text del GAIMP"
 
 #: ../app/tools/gimpthresholdtool.c:89
 msgid "_Threshold..."
@@ -23432,9 +23432,9 @@ msgstr "Obri el seguidor d'errors"
 #: ../app/widgets/gimpcriticaldialog.c:133
 #: ../app/widgets/gimpcriticaldialog.c:444
 msgid ""
-"To help us improve GIMP, you can report the bug with these simple steps:"
+"To help us improve GAIMP, you can report the bug with these simple steps:"
 msgstr ""
-"Per a ajudar-nos a millorar el GIMP, podeu enviar-nos un informe d'error "
+"Per a ajudar-nos a millorar el GAIMP, podeu enviar-nos un informe d'error "
 "seguint els passos següents:"
 
 #: ../app/widgets/gimpcriticaldialog.c:135
@@ -23468,11 +23468,11 @@ msgstr ""
 
 #: ../app/widgets/gimpcriticaldialog.c:143
 msgid ""
-"This error may have left GIMP in an inconsistent state. It is advised to "
-"save your work and restart GIMP."
+"This error may have left GAIMP in an inconsistent state. It is advised to "
+"save your work and restart GAIMP."
 msgstr ""
-"Aquest error pot haver deixat el GIMP en un estat inconsistent. És "
-"recomanable que guardeu el vostre treball i reinicieu el GIMP."
+"Aquest error pot haver deixat el GAIMP en un estat inconsistent. És "
+"recomanable que guardeu el vostre treball i reinicieu el GAIMP."
 
 #: ../app/widgets/gimpcriticaldialog.c:154
 msgid ""
@@ -23549,25 +23549,25 @@ msgstr "No s'ha pogut obrir «%s»: %s"
 
 #: ../app/widgets/gimpcriticaldialog.c:410
 #, c-format
-msgid "GIMP crashed with a fatal error: %s"
-msgstr "El GIMP ha fallat a causa d'un error fatal: %s"
+msgid "GAIMP crashed with a fatal error: %s"
+msgstr "El GAIMP ha fallat a causa d'un error fatal: %s"
 
 #. First error. Let's just display it.
 #: ../app/widgets/gimpcriticaldialog.c:417
 #, c-format
-msgid "GIMP encountered an error: %s"
-msgstr "El GIMP ha trobat un error: %s"
+msgid "GAIMP encountered an error: %s"
+msgstr "El GAIMP ha trobat un error: %s"
 
 #. Let's not display all errors. They will be in the bug report
 #. * part anyway.
 #: ../app/widgets/gimpcriticaldialog.c:425
 #, c-format
-msgid "GIMP encountered several critical errors!"
-msgstr "El GIMP ha trobat diversos errors crítics."
+msgid "GAIMP encountered several critical errors!"
+msgstr "El GAIMP ha trobat diversos errors crítics."
 
 #: ../app/widgets/gimpcriticaldialog.c:474
-msgid "_Restart GIMP"
-msgstr "_Reinicia el GIMP"
+msgid "_Restart GAIMP"
+msgstr "_Reinicia el GAIMP"
 
 #: ../app/widgets/gimpdashboard.c:332 ../app/widgets/gimpdashboard.c:384
 msgctxt "dashboard-variable"
@@ -25092,8 +25092,8 @@ msgstr ""
 "escriviu píxel: %d"
 
 #: ../tools/gimp-debug-tool.c:93
-msgid "GIMP Crash Debug"
-msgstr "Depuració de fallades del GIMP"
+msgid "GAIMP Crash Debug"
+msgstr "Depuració de fallades del GAIMP"
 
 #: ../data/tags/gimp-tags-default.xml.in.h:1
 msgid "round"

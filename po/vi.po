@@ -22,8 +22,8 @@ msgstr ""
 "X-Generator: Gtranslator 48.0\n"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:15
-msgid "The GIMP team"
-msgstr "Nhóm GIMP"
+msgid "The GAIMP team"
+msgstr "Nhóm GAIMP"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:16 desktop/gimp.desktop.in.in:4
 #: app/about.h:25
@@ -56,16 +56,16 @@ msgstr ""
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:29
 msgid ""
-"GIMP is expandable and extensible. It is designed to be augmented with plug-"
+"GAIMP is expandable and extensible. It is designed to be augmented with plug-"
 "ins and extensions to do just about anything. The advanced scripting "
 "interface allows everything from the simplest task to the most complex image "
-"manipulation procedures to be easily scripted. GIMP is available for Linux, "
+"manipulation procedures to be easily scripted. GAIMP is available for Linux, "
 "Microsoft Windows and macOS."
 msgstr ""
-"GIMP có thể mở rộng và tùy biến. Nó được thiết kế để được bổ xung bằng các "
+"GAIMP có thể mở rộng và tùy biến. Nó được thiết kế để được bổ xung bằng các "
 "trình cắm và tiện ích mở rộng để làm bất cứ điều gì. Giao diện lập trình "
 "kịch bản nâng cao cho phép mọi thứ từ nhiệm vụ đơn giản nhất đến các quy "
-"trình thao tác hình ảnh phức tạp nhất dễ dàng được lên kịch bản. GIMP có sẵn "
+"trình thao tác hình ảnh phức tạp nhất dễ dàng được lên kịch bản. GAIMP có sẵn "
 "cho Linux, Microsoft Windows và OS X."
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:47
@@ -99,8 +99,8 @@ msgstr ""
 "(CC0)"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:67 app/about.h:22
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:68
 msgid "Photoshop"
@@ -121,9 +121,9 @@ msgstr "Tạo và chỉnh sửa ảnh"
 #. original acronym too, though you may add translated version of the
 #. name when relevant (it's OK if a localization has more keywords).
 #: desktop/gimp.desktop.in.in:13
-msgid "GIMP;graphic;design;illustration;painting;"
+msgid "GAIMP;GIMP;graphic;design;illustration;painting;"
 msgstr ""
-"GIMP;graphic;design;illustration;painting;đồ họa;do hoa;thiết kế;thiet "
+"GAIMP;GIMP;graphic;design;illustration;painting;đồ họa;do hoa;thiết kế;thiet "
 "ke;vẽ;ve;minh họa;minh hoa;hội họa;hoi hoa;"
 
 #. The year of the last commit (UTC) will be inserted into this string.
@@ -143,18 +143,18 @@ msgstr ""
 #.
 #: app/about.h:38
 msgid ""
-"GIMP is free software: you can redistribute it and/or modify it under the "
+"GAIMP is free software: you can redistribute it and/or modify it under the "
 "terms of the GNU General Public License as published by the Free Software "
 "Foundation; either version 3 of the License, or (at your option) any later "
 "version.\n"
 "\n"
-"GIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
+"GAIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
 "FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more "
 "details.\n"
 "\n"
 "You should have received a copy of the GNU General Public License along with "
-"GIMP. If not, see: https://www.gnu.org/licenses/"
+"GAIMP. If not, see: https://www.gnu.org/licenses/"
 msgstr ""
 "Chương trình này là phần mềm tự do; bạn có thể phát hành lại nó và/hoặc sửa "
 "đổi nó với điều kiện của Giấy Phép Công Cộng GNU như được xuất bản bởi Tổ "
@@ -176,17 +176,17 @@ msgstr "THÔNGTIN"
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:547
 msgid ""
-"GIMP is now running as a background process. You can quit anytime with Ctrl-"
+"GAIMP is now running as a background process. You can quit anytime with Ctrl-"
 "C (SIGINT)."
 msgstr ""
-"GIMP hiện đang chạy dưới dạng tiến trình nền. Bạn có thể thoát khỏi chương "
+"GAIMP hiện đang chạy dưới dạng tiến trình nền. Bạn có thể thoát khỏi chương "
 "trình bất cứ lúc nào bằng phím tắt Ctrl-C (SIGINT)."
 
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:550
-msgid "If you wanted to quit immediately instead, call GIMP with --quit."
+msgid "If you wanted to quit immediately instead, call GAIMP with --quit."
 msgstr ""
-"Nếu bạn muốn thoát ngay lập tức, hãy khởi chạy GIMP với tùy chọn --quit."
+"Nếu bạn muốn thoát ngay lập tức, hãy khởi chạy GAIMP với tùy chọn --quit."
 
 #: app/gimp-update.c:424
 msgid "Perhaps you are missing GIO backends and need to install GVFS?"
@@ -241,8 +241,8 @@ msgid "Be more verbose"
 msgstr "Xuất chi tiết"
 
 #: app/main.c:179
-msgid "Start a new GIMP instance"
-msgstr "Mở cửa sổ GIMP mới"
+msgid "Start a new GAIMP instance"
+msgstr "Mở cửa sổ GAIMP mới"
 
 #: app/main.c:184
 msgid "Open images as new"
@@ -265,8 +265,8 @@ msgid "Do not show a splash screen"
 msgstr "Không hiển thị cửa sổ khởi chạy"
 
 #: app/main.c:222
-msgid "Do not use shared memory between GIMP and plug-ins"
-msgstr "Không dùng bộ nhớ chia sẻ giữa GIMP và các thành phần bổ sung"
+msgid "Do not use shared memory between GAIMP and plug-ins"
+msgstr "Không dùng bộ nhớ chia sẻ giữa GAIMP và các thành phần bổ sung"
 
 #: app/main.c:227
 msgid "Do not use special CPU acceleration functions"
@@ -348,15 +348,15 @@ msgstr "[TẬP_TIN|URI…]"
 
 #: app/main.c:850
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"GIMP không thể khởi tạo giao diện người dùng đồ họa.\n"
+"GAIMP không thể khởi tạo giao diện người dùng đồ họa.\n"
 "Hãy đảm bảo cài đặt đúng cho môi trường hiển thị đang có."
 
 #: app/main.c:919
-msgid "Another GIMP instance is already running."
-msgstr "Một cửa sổ GIMP khác đang chạy."
+msgid "Another GAIMP instance is already running."
+msgstr "Một cửa sổ GAIMP khác đang chạy."
 
 #: app/main.c:1002
 #, c-format
@@ -379,7 +379,7 @@ msgstr ""
 #: app/sanity.c:565
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
@@ -387,7 +387,7 @@ msgid ""
 "G_FILENAME_ENCODING."
 msgstr ""
 "Không thể chuyển đổi sang bộ ký tự UTF-8 tên thư mục chứa cấu hình người "
-"dùng GIMP: %s\n"
+"dùng GAIMP: %s\n"
 "\n"
 "Rất có thể vì hệ thống tập tin bạn cất giữ tập tin bằng một bộ ký tự khác "
 "với UTF-8, và bạn chưa báo GLib như thế. Hãy đặt biến môi trường "
@@ -3161,8 +3161,8 @@ msgstr "_Mẹo vặt hữu dụng"
 
 #: app/actions/dialogs-actions.c:344
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "Hiển thị một số mẹo hữu dụng khi sử dụng GIMP"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "Hiển thị một số mẹo hữu dụng khi sử dụng GAIMP"
 
 #: app/actions/dialogs-actions.c:349
 msgctxt "dialogs-action"
@@ -3171,13 +3171,13 @@ msgstr "Hộp thoại chào mừng"
 
 #: app/actions/dialogs-actions.c:351
 msgctxt "dialogs-action"
-msgid "Show information on running GIMP release"
-msgstr "Hiển thị thông tin về bản phát hành GIMP đang chạy"
+msgid "Show information on running GAIMP release"
+msgstr "Hiển thị thông tin về bản phát hành GAIMP đang chạy"
 
 #: app/actions/dialogs-actions.c:357 app/actions/dialogs-actions.c:362
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "Giới thiệu về GIMP"
+msgid "About GAIMP"
+msgstr "Giới thiệu về GAIMP"
 
 #: app/actions/dialogs-actions.c:359
 msgctxt "dialogs-action"
@@ -5623,8 +5623,8 @@ msgstr "_Trang chủ"
 
 #: app/actions/help-actions.c:55
 msgctxt "help-action"
-msgid "Bookmark to the GIMP web site"
-msgstr "Đánh dấu địa chỉ trang web GIMP"
+msgid "Bookmark to the GAIMP web site"
+msgstr "Đánh dấu địa chỉ trang web GAIMP"
 
 #: app/actions/help-actions.c:60
 msgctxt "help-action"
@@ -5643,8 +5643,8 @@ msgstr "_Báo cáo lỗi"
 
 #: app/actions/help-actions.c:67
 msgctxt "help-action"
-msgid "Bookmark to the bug tracker of GIMP"
-msgstr "Đánh dấu địa chỉ theo dõi lỗi của GIMP"
+msgid "Bookmark to the bug tracker of GAIMP"
+msgstr "Đánh dấu địa chỉ theo dõi lỗi của GAIMP"
 
 #: app/actions/help-actions.c:72
 msgctxt "help-action"
@@ -10271,10 +10271,10 @@ msgstr "Đồn_g ý"
 #: app/actions/window-commands.c:88
 msgid ""
 "Experimental multi-display stuff!\n"
-"Click OK and have fun crashing GIMP..."
+"Click OK and have fun crashing GAIMP..."
 msgstr ""
 "Công cụ đa màn hình thử nghiệm!\n"
-"Nhấp vào OK và tận hưởng GIMP đổ vỡ..."
+"Nhấp vào OK và tận hưởng GAIMP đổ vỡ..."
 
 #: app/actions/window-commands.c:92
 msgid "Please enter the name of the new display:"
@@ -10339,8 +10339,8 @@ msgstr "Chế độ cửa sổ đơ_n"
 
 #: app/actions/windows-actions.c:136
 msgctxt "windows-action"
-msgid "When enabled, GIMP is in a single-window mode."
-msgstr "Khi được chọn, GIMP ở trong chế độ cửa sổ đơn."
+msgid "When enabled, GAIMP is in a single-window mode."
+msgstr "Khi được chọn, GAIMP ở trong chế độ cửa sổ đơn."
 
 #: app/actions/windows-actions.c:145
 msgctxt "windows-tabs-position-action"
@@ -10693,8 +10693,8 @@ msgid "The comment for the last known release."
 msgstr "Các ghi chú cho bản phát hành cuối cùng đã biết."
 
 #: app/config/gimprc-blurbs.h:30
-msgid "Show a welcome dialog when GIMP starts."
-msgstr "Hiển thị bảng chào mừng mỗi lần khởi chạy GIMP."
+msgid "Show a welcome dialog when GAIMP starts."
+msgstr "Hiển thị bảng chào mừng mỗi lần khởi chạy GAIMP."
 
 #: app/config/gimprc-blurbs.h:40
 msgid ""
@@ -10715,9 +10715,9 @@ msgstr "Xác định vẽ vùng quanh ảnh như thế nào."
 
 #: app/config/gimprc-blurbs.h:51
 msgid ""
-"Check for availability of GIMP updates through background internet queries."
+"Check for availability of GAIMP updates through background internet queries."
 msgstr ""
-"Kiểm tra các bản cập nhật GIMP sẵn có qua các truy vấn internet chạy dưới "
+"Kiểm tra các bản cập nhật GAIMP sẵn có qua các truy vấn internet chạy dưới "
 "nền."
 
 #: app/config/gimprc-blurbs.h:54
@@ -10990,8 +10990,8 @@ msgstr ""
 "tin điện tử chính thức."
 
 #: app/config/gimprc-blurbs.h:307
-msgid "The version of GIMP config files."
-msgstr "Phiên bản của tập tin cấu hình GIMP."
+msgid "The version of GAIMP config files."
+msgstr "Phiên bản của tập tin cấu hình GAIMP."
 
 #: app/config/gimprc-blurbs.h:310
 msgid "How many recently opened image filenames to keep on the File menu."
@@ -11017,10 +11017,10 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:323
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"Trình GIMP sẽ cảnh báo người dùng nếu cố tạo một ảnh sẽ chiếm nhiều bộ nhớ "
+"Trình GAIMP sẽ cảnh báo người dùng nếu cố tạo một ảnh sẽ chiếm nhiều bộ nhớ "
 "hơn kích thước được xác định vào đây."
 
 #: app/config/gimprc-blurbs.h:327
@@ -11066,27 +11066,27 @@ msgstr ""
 "cửa sổ ảnh."
 
 #: app/config/gimprc-blurbs.h:362
-msgid "Sets how many threads GIMP should use for operations that support it."
+msgid "Sets how many threads GAIMP should use for operations that support it."
 msgstr ""
-"Đặt số lượng tuyến trình đồng thời mà GIMP nên thử dùng cho các thao tác mà "
+"Đặt số lượng tuyến trình đồng thời mà GAIMP nên thử dùng cho các thao tác mà "
 "nó hỗ trợ."
 
 #: app/config/gimprc-blurbs.h:384
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"Tùy chọn này đặt nếu GIMP nên tạo khung xem trước lớp và kênh hay không. "
+"Tùy chọn này đặt nếu GAIMP nên tạo khung xem trước lớp và kênh hay không. "
 "Những khung xem trước này có thể có ích, nhưng cũng có thể làm cho trình "
 "chạy chậm hơn khi thao tác ảnh lớn."
 
 #: app/config/gimprc-blurbs.h:389
 msgid ""
-"Sets whether GIMP should create previews of layer groups. Layer group "
+"Sets whether GAIMP should create previews of layer groups. Layer group "
 "previews are more expensive than ordinary layer previews."
 msgstr ""
-"Đặt liệu GIMP có nên tạo bản xem trước của các nhóm lớp hay không. Bản xem "
+"Đặt liệu GAIMP có nên tạo bản xem trước của các nhóm lớp hay không. Bản xem "
 "trước nhóm lớp tốn kém hơn so với bản xem trước lớp thông thường."
 
 #: app/config/gimprc-blurbs.h:393
@@ -11121,24 +11121,24 @@ msgstr ""
 "cửa sổ."
 
 #: app/config/gimprc-blurbs.h:410
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr ""
-"Cho phép GIMP cố phục hồi phiên chạy đã lưu trước vào mỗi lúc khởi chạy."
+"Cho phép GAIMP cố phục hồi phiên chạy đã lưu trước vào mỗi lúc khởi chạy."
 
 #: app/config/gimprc-blurbs.h:413
 msgid ""
-"When enabled, GIMP will try to restore windows on the monitor they were open "
+"When enabled, GAIMP will try to restore windows on the monitor they were open "
 "before.  When disabled, windows will appear on the currently used monitor."
 msgstr ""
-"Khi được kích hoạt, GIMP sẽ cố gắng khôi phục các cửa sổ trên màn hình mà họ "
+"Khi được kích hoạt, GAIMP sẽ cố gắng khôi phục các cửa sổ trên màn hình mà họ "
 "đã mở trước đó.  Khi bị vô hiệu hóa, các cửa sổ sẽ xuất hiện trên màn hình "
 "hiện đang được sử dụng."
 
 #: app/config/gimprc-blurbs.h:418
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr ""
-"Nhớ công cụ, hoa văn, màu và chổi hiện thời qua nhiều phiên chạy GIMP khác."
+"Nhớ công cụ, hoa văn, màu và chổi hiện thời qua nhiều phiên chạy GAIMP khác."
 
 #: app/config/gimprc-blurbs.h:422
 msgid ""
@@ -11156,12 +11156,12 @@ msgid ""
 msgstr "Thêm mọi tập tin đã mở và đã lưu vào lược sử tài liệu."
 
 #: app/config/gimprc-blurbs.h:431
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
-msgstr "Lưu các vị trí và kích thước của những thoại chính, khi GIMP thoát."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
+msgstr "Lưu các vị trí và kích thước của những thoại chính, khi GAIMP thoát."
 
 #: app/config/gimprc-blurbs.h:434
-msgid "Save the tool options when GIMP exits."
-msgstr "Lưu các tùy chọn công cụ, khi GIMP thoát."
+msgid "Save the tool options when GAIMP exits."
+msgstr "Lưu các tùy chọn công cụ, khi GAIMP thoát."
 
 #: app/config/gimprc-blurbs.h:440
 msgid ""
@@ -11279,8 +11279,8 @@ msgstr ""
 "năng này bằng lệnh “Xem → Hiện điểm mẫu”."
 
 #: app/config/gimprc-blurbs.h:499
-msgid "Use GIMP in a single-window mode."
-msgstr "Dùng GIMP trong chế độ cửa sổ đơn."
+msgid "Use GAIMP in a single-window mode."
+msgstr "Dùng GAIMP trong chế độ cửa sổ đơn."
 
 #: app/config/gimprc-blurbs.h:502
 msgid "Hide docks and other windows, leaving only image windows."
@@ -11317,17 +11317,17 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:526
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"Đặt địa điểm của tập tin trao đổi. GIMP sử dụng một lược đồ cấp phát bộ nhớ "
+"Đặt địa điểm của tập tin trao đổi. GAIMP sử dụng một lược đồ cấp phát bộ nhớ "
 "dựa vào ô. Nó sử dụng tập tin trao đổi để trao đổi một cách nhanh và dễ dàng "
 "các ô vào đĩa và ngược lại. Bạn hãy ghi nhớ rằng tập tin trao đổi có thể trở "
-"thành rất lớn nếu GIMP được dùng với ảnh lớn. Hơn nữa, tiến trình có thể "
+"thành rất lớn nếu GAIMP được dùng với ảnh lớn. Hơn nữa, tiến trình có thể "
 "chạy rất chấm nếu tập tin trao đổi được tạo trong một thư mục được gắn kết "
 "qua NFS. Vì những lý do này, đề nghị bạn để tập tin trao đổi vào thư mục </"
 "tmp>."
@@ -11341,22 +11341,22 @@ msgstr ""
 "hợp phím khi mục trình đơn được tô sáng."
 
 #: app/config/gimprc-blurbs.h:539
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "Lưu các phím tắt đã thay đổi khi GIMP thoát."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "Lưu các phím tắt đã thay đổi khi GAIMP thoát."
 
 #: app/config/gimprc-blurbs.h:542
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
-msgstr "Phục hồi các phím tắt đã lưu vào mỗi lúc khởi chạy GIMP."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
+msgstr "Phục hồi các phím tắt đã lưu vào mỗi lúc khởi chạy GAIMP."
 
 #: app/config/gimprc-blurbs.h:545
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
 "Đặt thư mục cất giữ tạm thời. Một số tập tin sẽ xuất hiện trong đó trong khi "
-"chạy GIMP. Phần lớn tập tin sẽ biến mất khi GIMP thoát, nhưng một số điều có "
+"chạy GAIMP. Phần lớn tập tin sẽ biến mất khi GAIMP thoát, nhưng một số điều có "
 "thể còn lại, vậy đề nghị người khác không sử dụng thư mục này."
 
 #: app/config/gimprc-blurbs.h:551
@@ -11647,12 +11647,12 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:733
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"Khi số lượng dữ liệu điểm ảnh vượt quá hạn chế này, GIMP sẽ bắt đầu trao đổi "
+"Khi số lượng dữ liệu điểm ảnh vượt quá hạn chế này, GAIMP sẽ bắt đầu trao đổi "
 "các “ô” (256×256 điểm ảnh) với đĩa. Tiến trình này là rất chậm hơn, còn cho "
 "bạn vẫn có khả năng thao tác ảnh mà bằng bất cứ cách khác nào chiếm quá "
 "nhiều bộ nhớ. Nếu bạn có rất nhiều bộ nhớ RAM, bạn có thể đặt giá trị này là "
@@ -11675,8 +11675,8 @@ msgid "Show the currently active image in the toolbox."
 msgstr "Hiển thị ảnh hiện tại trong hộp công cụ."
 
 #: app/config/gimprc-blurbs.h:751
-msgid "Show the GIMP mascot at the top of the toolbox."
-msgstr "Hiển thị GIMP mascot trên đỉnh của hộp công cụ."
+msgid "Show the GAIMP mascot at the top of the toolbox."
+msgstr "Hiển thị GAIMP mascot trên đỉnh của hộp công cụ."
 
 #: app/config/gimprc-blurbs.h:754
 msgid ""
@@ -11704,10 +11704,10 @@ msgstr "Đặt kích thước của bảng ô được dùng để hiển thị 
 
 #: app/config/gimprc-blurbs.h:768
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
-"Khi bật, GIMP sẽ không lưu một ảnh nào đó nếu nó chưa được thay đổi kể từ "
+"Khi bật, GAIMP sẽ không lưu một ảnh nào đó nếu nó chưa được thay đổi kể từ "
 "việc mở nó."
 
 #: app/config/gimprc-blurbs.h:772
@@ -12037,8 +12037,8 @@ msgstr "Chỉ gỡ lỗi đổ vỡ chương trình"
 
 #: app/core/core-enums.c:478
 msgctxt "debug-policy"
-msgid "Never debug GIMP"
-msgstr "Không bao giờ giỡ lỗi GIMP"
+msgid "Never debug GAIMP"
+msgstr "Không bao giờ giỡ lỗi GAIMP"
 
 #: app/core/core-enums.c:564
 msgctxt "dynamics-output-type"
@@ -13153,19 +13153,19 @@ msgstr "Gặp lỗi khi đóng “%s”: %s"
 #: app/core/gimp-user-install.c:234
 #, c-format
 msgid ""
-"It seems you have used GIMP %d.%d before.  GIMP will now migrate your user "
+"It seems you have used GIMP %d.%d before.  GAIMP will now migrate your user "
 "settings to '%s'."
 msgstr ""
-"Có vẻ là bạn đã từng sử dụng GIMP %d.%d trước kia rồi. Thế thì GIMP sẽ "
+"Có vẻ là bạn đã từng sử dụng GIMP %d.%d trước kia rồi. Thế thì GAIMP sẽ "
 "chuyển cài đặt người dùng của bạn sang “%s”."
 
 #: app/core/gimp-user-install.c:241
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"Có vẻ là bạn sử dụng GIMP lần đầu tiên. Thế thì GIMP sẽ tạo một thư mục tên "
+"Có vẻ là bạn sử dụng GAIMP lần đầu tiên. Thế thì GAIMP sẽ tạo một thư mục tên "
 "“%s” và sao chép một số tập tin vào nó."
 
 #: app/core/gimp-user-install.c:603
@@ -15059,8 +15059,8 @@ msgstr "Phiên bản bảng màu ACB không hợp lệ."
 
 #: app/core/gimppalette-load.c:750
 #, c-format
-msgid "GIMP only supports version 1 ACB palettes"
-msgstr "GIMP chỉ hỗ trợ bảng màu ACB phiên bản 1"
+msgid "GAIMP only supports version 1 ACB palettes"
+msgstr "GAIMP chỉ hỗ trợ bảng màu ACB phiên bản 1"
 
 #: app/core/gimppalette-load.c:758
 #, c-format
@@ -15654,12 +15654,12 @@ msgid "%s (revision %d)"
 msgstr "%s (sửa %d)"
 
 #: app/dialogs/about-dialog.c:252
-msgid "About GIMP"
-msgstr "Giới thiệu GIMP"
+msgid "About GAIMP"
+msgstr "Giới thiệu GAIMP"
 
 #: app/dialogs/about-dialog.c:261
-msgid "Visit the GIMP website"
-msgstr "Ghé thăm trang thông tin điện tử GIMP"
+msgid "Visit the GAIMP website"
+msgstr "Ghé thăm trang thông tin điện tử GAIMP"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -16004,12 +16004,12 @@ msgstr "Bạn có chắc muốn gỡ bỏ “%s” ra khỏi danh sách và xóa
 
 #: app/dialogs/dialogs-constructors.c:238 app/gui/gui.c:189
 #: app/gui/gui-message.c:268
-msgid "GIMP Message"
-msgstr "Thông điệp GIMP"
+msgid "GAIMP Message"
+msgstr "Thông điệp GAIMP"
 
 #: app/dialogs/dialogs-constructors.c:247
-msgid "GIMP Debug"
-msgstr "Gỡ lỗi GIMP"
+msgid "GAIMP Debug"
+msgstr "Gỡ lỗi GAIMP"
 
 #: app/dialogs/dialogs.c:320
 msgid "Devices"
@@ -16599,8 +16599,8 @@ msgid "_Refresh"
 msgstr "_Làm mới lại"
 
 #: app/dialogs/module-dialog.c:135
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "Bạn cần phải khởi chạy lại GIMP để các thay đổi được áp dụng."
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "Bạn cần phải khởi chạy lại GAIMP để các thay đổi được áp dụng."
 
 #: app/dialogs/module-dialog.c:300
 msgid "Only in memory"
@@ -16761,16 +16761,16 @@ msgid "Do you really want to reset all preferences to default values?"
 msgstr "Bạn thật sự muốn đặt lại mọi tùy thích thành giá trị mặc định không?"
 
 #: app/dialogs/preferences-dialog.c:304 app/dialogs/welcome-dialog.c:428
-msgid "You will have to restart GIMP for the following changes to take effect:"
-msgstr "Bạn cần phải khởi chạy lại GIMP để hoạt hóa các thay đổi sau:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
+msgstr "Bạn cần phải khởi chạy lại GAIMP để hoạt hóa các thay đổi sau:"
 
 #: app/dialogs/preferences-dialog.c:589
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Các phím tắt của bạn sẽ bị đặt lại thành giá trị mặc định lần kế tiếp bạn "
-"khởi chạy GIMP."
+"khởi chạy GAIMP."
 
 #: app/dialogs/preferences-dialog.c:600
 msgid "Remove all Keyboard Shortcuts"
@@ -16783,26 +16783,26 @@ msgstr "Bạn thật sự muốn gỡ bỏ mọi phím tắt ra mọi trình đ�
 #: app/dialogs/preferences-dialog.c:663
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Cài đặt cửa sổ của bạn sẽ bị đặt lại thành giá trị mặc định lần kế tiếp bạn "
-"khởi chạy GIMP."
+"khởi chạy GAIMP."
 
 #: app/dialogs/preferences-dialog.c:698
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Cài đặt thiết bị gõ của bạn sẽ bị đặt lại thành giá trị mặc định lần kế tiếp "
-"bạn khởi chạy GIMP."
+"bạn khởi chạy GAIMP."
 
 #: app/dialogs/preferences-dialog.c:778
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Các tùy chọn công cụ của bạn sẽ bị đặt lại thành giá trị mặc định lần kế "
-"tiếp bạn khởi chạy GIMP."
+"tiếp bạn khởi chạy GAIMP."
 
 #: app/dialogs/preferences-dialog.c:830 app/dialogs/preferences-dialog.c:2699
 msgid "There's a local installation of the user manual."
@@ -16961,12 +16961,12 @@ msgstr "Gỡ lỗi"
 
 #: app/dialogs/preferences-dialog.c:1302
 msgid ""
-"We hope you will never need these settings, but as all software, GIMP has "
+"We hope you will never need these settings, but as all software, GAIMP has "
 "bugs, and crashes can occur. If it happens, you can help us by reporting "
 "bugs."
 msgstr ""
 "Chúng tôi hy vọng bạn sẽ không bao giờ cần các cài đặt này, nhưng vì như tất "
-"cả các phần mềm, GIMP đều có lỗi và sự cố có thể xảy ra. Nếu điều đó xảy ra, "
+"cả các phần mềm, GAIMP đều có lỗi và sự cố có thể xảy ra. Nếu điều đó xảy ra, "
 "bạn có thể giúp chúng tôi bằng cách báo cáo lỗi."
 
 #: app/dialogs/preferences-dialog.c:1311
@@ -17195,11 +17195,11 @@ msgstr "Sân chơi"
 
 #: app/dialogs/preferences-dialog.c:1644
 msgid ""
-"These features are unfinished, buggy and may crash GIMP. It is unadvised to "
+"These features are unfinished, buggy and may crash GAIMP. It is unadvised to "
 "use them unless you really know what you are doing or you intend to "
 "contribute patches."
 msgstr ""
-"Những tính năng này chưa hoàn thiện, vẫn còn lỗi và có thể làm đổ vỡ GIMP. "
+"Những tính năng này chưa hoàn thiện, vẫn còn lỗi và có thể làm đổ vỡ GAIMP. "
 "Không nên dùng nó trừ phi bạn biết chính xác bạn đang làm gì hay có ý định "
 "đóng góp các miếng vá sửa chữa nó."
 
@@ -17483,8 +17483,8 @@ msgid "Appearance"
 msgstr "Diện mạo"
 
 #: app/dialogs/preferences-dialog.c:2270
-msgid "Show GIMP _logo (drag-and-drop target)"
-msgstr "Hiển thị _lô-gô GIMP (đích để kéo và thả vào đó)"
+msgid "Show GAIMP _logo (drag-and-drop target)"
+msgstr "Hiển thị _lô-gô GAIMP (đích để kéo và thả vào đó)"
 
 #: app/dialogs/preferences-dialog.c:2274
 msgid "Show _foreground & background color"
@@ -18003,11 +18003,11 @@ msgstr "Hòa trộn trình đơn và thanh tiêu đề"
 
 #: app/dialogs/preferences-dialog.c:3084
 msgid ""
-"GIMP will try to convince your system not to decorate image windows. If it "
+"GAIMP will try to convince your system not to decorate image windows. If it "
 "doesn't work properly on your system (i.e. you get 2 title bars), please "
 "report."
 msgstr ""
-"GIMP sẽ cố gắng ép hệ thống của bạn không trang trí các cửa sổ hình ảnh. Nếu "
+"GAIMP sẽ cố gắng ép hệ thống của bạn không trang trí các cửa sổ hình ảnh. Nếu "
 "nó không hoạt động bình thường trên hệ thống của bạn (tức là bạn nhận được 2 "
 "thanh tiêu đề), vui lòng báo cáo."
 
@@ -18424,16 +18424,16 @@ msgid "pixels/%a"
 msgstr "điểm ảnh/%a"
 
 #: app/dialogs/quit-dialog.c:144
-msgid "Quit GIMP"
-msgstr "Thoát khỏi GIMP"
+msgid "Quit GAIMP"
+msgstr "Thoát khỏi GAIMP"
 
 #: app/dialogs/quit-dialog.c:144
 msgid "Close All Images"
 msgstr "Đóng mọi ảnh"
 
 #: app/dialogs/quit-dialog.c:222
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "Nếu bạn thoát khởi GIMP ngay bây giờ thì các thay đổi này sẽ bị mất."
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "Nếu bạn thoát khởi GAIMP ngay bây giờ thì các thay đổi này sẽ bị mất."
 
 #: app/dialogs/quit-dialog.c:225
 msgid "If you close these images now, changes will be lost."
@@ -18615,12 +18615,12 @@ msgid "_Emulate brush dynamics"
 msgstr "_Mô phỏng brush dynamics"
 
 #: app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
-msgstr "Tập tin mẹo GIMP trống rỗng!"
+msgid "The GAIMP tips file is empty!"
+msgstr "Tập tin mẹo GAIMP trống rỗng!"
 
 #: app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
-msgstr "Thiếu tập tin mẹo GIMP!"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "Thiếu tập tin mẹo GAIMP!"
 
 #: app/dialogs/tips-dialog.c:94
 #, c-format
@@ -18628,12 +18628,12 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "Nên có một tập tin tên “%s”. Vui lòng kiểm tra bản cài đặt là đúng."
 
 #: app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
-msgstr "Không thể phân tích tập tin mẹo dùng GIMP!"
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "Không thể phân tích tập tin mẹo dùng GAIMP!"
 
 #: app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "Mẹo GIMP hữu dụng"
+msgid "GAIMP Tip of the Day"
+msgstr "Mẹo GAIMP hữu dụng"
 
 #: app/dialogs/tips-dialog.c:135
 msgid "_Previous Tip"
@@ -18658,17 +18658,17 @@ msgid "tips-locale:C"
 msgstr "tips-locale:vi"
 
 #: app/dialogs/user-install-dialog.c:86
-msgid "GIMP User Installation"
-msgstr "Cài hướng dẫn cách dùng GIMP"
+msgid "GAIMP User Installation"
+msgstr "Cài hướng dẫn cách dùng GAIMP"
 
 #: app/dialogs/user-install-dialog.c:95
 msgid "User installation failed!"
 msgstr "Lỗi cài đặt hướng dẫn cách dùng!"
 
 #: app/dialogs/user-install-dialog.c:97
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr ""
-"Việc cài đặt hướng dẫn cách dùng GIMP bị lỗi: xem nhật ký để tìm chi tiết."
+"Việc cài đặt hướng dẫn cách dùng GAIMP bị lỗi: xem nhật ký để tìm chi tiết."
 
 #: app/dialogs/user-install-dialog.c:100
 msgid "Installation Log"
@@ -18721,8 +18721,8 @@ msgstr "Khóa đường dẫn nhìn thấ_y"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:200
 #, c-format
-msgid "Welcome to GIMP %s"
-msgstr "Chào mừng bạn dùng GIMP %s"
+msgid "Welcome to GAIMP %s"
+msgstr "Chào mừng bạn dùng GAIMP %s"
 
 #: app/dialogs/welcome-dialog.c:249 app/dialogs/welcome-dialog.c:250
 msgid "Welcome"
@@ -18747,21 +18747,21 @@ msgstr "Ghi chú phát hành"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:491
 #, c-format
-msgid "You installed GIMP %s"
-msgstr "Bạn đã cài đặt GIMP %s"
+msgid "You installed GAIMP %s"
+msgstr "Bạn đã cài đặt GAIMP %s"
 
 #. Welcome message: left
 #: app/dialogs/welcome-dialog.c:505
 msgid ""
-"GIMP is Free Software for image authoring and manipulation.\n"
+"GAIMP is Free Software for image authoring and manipulation.\n"
 "Want to know more?"
 msgstr ""
-"GIMP là phần mềm tự do để làm chủ ảnh và thao tác với nó.\n"
+"GAIMP là phần mềm tự do để làm chủ ảnh và thao tác với nó.\n"
 "Bạn có muốn biết thêm nữa không?"
 
 #: app/dialogs/welcome-dialog.c:536
-msgid "GIMP website"
-msgstr "Trang thông tin điện tử GIMP"
+msgid "GAIMP website"
+msgstr "Trang thông tin điện tử GAIMP"
 
 # 48x48/emblems/emblem-documents.icon.in.h:1
 # 48x48/emblems/emblem-documents.icon.in.h:1
@@ -18778,10 +18778,10 @@ msgstr "Bài hướng dẫn của cộng đồng"
 #. Welcome message: right
 #: app/dialogs/welcome-dialog.c:553
 msgid ""
-"GIMP is Community Software under the GNU general public license v3.\n"
+"GAIMP is Community Software under the GNU general public license v3.\n"
 "Want to contribute?"
 msgstr ""
-"GIMP là Phần mềm Cộng đồng theo giấy phép công cộng GNU v3.\n"
+"GAIMP là Phần mềm Cộng đồng theo giấy phép công cộng GNU v3.\n"
 "Bạn muốn đóng góp?"
 
 #: app/dialogs/welcome-dialog.c:578
@@ -18855,10 +18855,10 @@ msgstr "Báo cáo lỗi"
 
 #: app/dialogs/welcome-dialog.c:856
 msgid ""
-"As any application, GIMP is not bug-free, so reporting bugs that you "
+"As any application, GAIMP is not bug-free, so reporting bugs that you "
 "encounter is very important to the development."
 msgstr ""
-"Như bất kỳ các ứng dụng khác, GIMP cũng không tránh khỏi có lỗi, do đó hãy "
+"Như bất kỳ các ứng dụng khác, GAIMP cũng không tránh khỏi có lỗi, do đó hãy "
 "báo cáo các lỗi mà bạn gặp phải sẽ giúp ích nhiều cho những người phát triển."
 
 #: app/dialogs/welcome-dialog.c:869 app/dialogs/welcome-dialog.c:879
@@ -20759,14 +20759,14 @@ msgid "Adjust brightness and contrast"
 msgstr "Chỉnh độ sáng và độ tương phản"
 
 #: app/operations/gimpoperationcagecoefcalc.c:69
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
-msgstr "Tính tập hệ số vùng đệm của công cụ khung GIMP"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
+msgstr "Tính tập hệ số vùng đệm của công cụ khung GAIMP"
 
 #: app/operations/gimpoperationcagetransform.c:104
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
-msgstr "Chuyển tập các hệ số vùng đệm thành tọa độ vùng đệm của GIMP cage"
+msgstr "Chuyển tập các hệ số vùng đệm thành tọa độ vùng đệm của GAIMP cage"
 
 #: app/operations/gimpoperationcagetransform.c:129
 #: app/tools/gimpoffsettool.c:557
@@ -20936,8 +20936,8 @@ msgid "_Recover"
 msgstr "_Phục hồi"
 
 #: app/gui/gui.c:344
-msgid "Eeek! It looks like GIMP recovered from a crash!"
-msgstr "Ái chà! Có vẻ như GIMP được khôi phục lại từ một đổ vỡ!"
+msgid "Eeek! It looks like GAIMP recovered from a crash!"
+msgstr "Ái chà! Có vẻ như GAIMP được khôi phục lại từ một đổ vỡ!"
 
 #. TRANSLATORS: even if English singular form does
 #. * not use %d, you can use %d for translation in
@@ -20964,8 +20964,8 @@ msgid "Documents"
 msgstr "Tài liệu"
 
 #: app/gui/splash.c:203
-msgid "GIMP Startup"
-msgstr "Khởi chạy GIMP"
+msgid "GAIMP Startup"
+msgstr "Khởi chạy GAIMP"
 
 #: app/gui/splash.c:364
 msgid "Loading"
@@ -22287,14 +22287,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "Phần bổ sung đã sụp đổ : “%s”\n"
 "(%s)\n"
 "\n"
-"Bổ sung đang kết thúc có thể đã tạo lỗi trong tính trạng nội bộ của GIMP. "
-"Như thế thì đề nghị bạn lưu các ảnh và khởi chạy lại GIMP."
+"Bổ sung đang kết thúc có thể đã tạo lỗi trong tính trạng nội bộ của GAIMP. "
+"Như thế thì đề nghị bạn lưu các ảnh và khởi chạy lại GAIMP."
 
 #: app/plug-in/gimpplugin-message.c:478
 #, c-format
@@ -24755,8 +24755,8 @@ msgid "A selected channel's position or pixels are locked."
 msgstr "Vị trí của kênh hay các điểm ảnh đã chọn bị khóa."
 
 #: app/tools/gimpmybrushtool.c:79
-msgid "MyPaint Brush Tool: Use MyPaint brushes in GIMP"
-msgstr "Công cụ Chổi vẽ MyPaint: Dùng chổi MyPaint để vẽ trong GIMP"
+msgid "MyPaint Brush Tool: Use MyPaint brushes in GAIMP"
+msgstr "Công cụ Chổi vẽ MyPaint: Dùng chổi MyPaint để vẽ trong GAIMP"
 
 #: app/tools/gimpmybrushtool.c:80
 msgid "M_yPaint Brush"
@@ -25639,8 +25639,8 @@ msgid "Exactly one path must be selected."
 msgstr "Phải chọn chính xác một đường dẫn."
 
 #: app/tools/gimptexttool-editor.c:1492
-msgid "GIMP Text Editor"
-msgstr "Bộ soạn thảo văn bản GIMP"
+msgid "GAIMP Text Editor"
+msgstr "Bộ soạn thảo văn bản GAIMP"
 
 #: app/tools/gimpthresholdtool.c:95
 msgid "_Threshold..."
@@ -27017,9 +27017,9 @@ msgstr "Bạn đang chạy một phiên bản không được hỗ trợ!"
 
 #: app/widgets/gimpcriticaldialog.c:255 app/widgets/gimpcriticaldialog.c:664
 msgid ""
-"To help us improve GIMP, you can report the bug with these simple steps:"
+"To help us improve GAIMP, you can report the bug with these simple steps:"
 msgstr ""
-"Để hỗ trợ chúng tôi cải tiến GIMP, bạn có thể báo cáo các lỗi với các bước "
+"Để hỗ trợ chúng tôi cải tiến GAIMP, bạn có thể báo cáo các lỗi với các bước "
 "đơn giản sau:"
 
 #: app/widgets/gimpcriticaldialog.c:257 app/widgets/gimpcriticaldialog.c:666
@@ -27050,11 +27050,11 @@ msgstr ""
 
 #: app/widgets/gimpcriticaldialog.c:265
 msgid ""
-"This error may have left GIMP in an inconsistent state. It is advised to "
-"save your work and restart GIMP."
+"This error may have left GAIMP in an inconsistent state. It is advised to "
+"save your work and restart GAIMP."
 msgstr ""
-"Lỗi này có thể vẫn còn tồn tại trong GIMP. Khuyên bạn nên lưu các công việc "
-"của mình lại và khởi động lại GIMP."
+"Lỗi này có thể vẫn còn tồn tại trong GAIMP. Khuyên bạn nên lưu các công việc "
+"của mình lại và khởi động lại GAIMP."
 
 #: app/widgets/gimpcriticaldialog.c:270
 msgid ""
@@ -27137,26 +27137,26 @@ msgstr "Gặp lỗi khi mở “%s”: %s"
 
 #: app/widgets/gimpcriticaldialog.c:630
 #, c-format
-msgid "GIMP crashed with a fatal error: %s"
-msgstr "GIMP đổ vỡ với lỗi nghiêm trọng: %s"
+msgid "GAIMP crashed with a fatal error: %s"
+msgstr "GAIMP đổ vỡ với lỗi nghiêm trọng: %s"
 
 #. First error. Let's just display it.
 #: app/widgets/gimpcriticaldialog.c:637
 #, c-format
-msgid "GIMP encountered an error: %s"
-msgstr "GIMP chạm trán một lỗi: %s"
+msgid "GAIMP encountered an error: %s"
+msgstr "GAIMP chạm trán một lỗi: %s"
 
 #. Let's not display all errors. They will be in the bug report
 #. * part anyway.
 #.
 #: app/widgets/gimpcriticaldialog.c:645
 #, c-format
-msgid "GIMP encountered several critical errors!"
-msgstr "GIMP chạm trán nhiều lỗi nghiêm trọng!"
+msgid "GAIMP encountered several critical errors!"
+msgstr "GAIMP chạm trán nhiều lỗi nghiêm trọng!"
 
 #: app/widgets/gimpcriticaldialog.c:697
-msgid "_Restart GIMP"
-msgstr "_Khởi động lại GIMP"
+msgid "_Restart GAIMP"
+msgstr "_Khởi động lại GAIMP"
 
 #: app/widgets/gimpdashboard.c:473 app/widgets/gimpdashboard.c:525
 msgctxt "dashboard-variable"
@@ -29250,8 +29250,8 @@ msgid "Error writing XCF: unsupported BPC when writing pixel: %d"
 msgstr "Gặp lỗi khi ghi XCF: không hỗ trợ BPC khi ghi điểm ảnh: %d"
 
 #: app-tools/gimp-debug-tool.c:119
-msgid "GIMP Crash Debug"
-msgstr "Gỡ lỗi đổ vỡ GIMP"
+msgid "GAIMP Crash Debug"
+msgstr "Gỡ lỗi đổ vỡ GAIMP"
 
 #: menus/brush-editor-menu.ui:6
 msgctxt "brush-editor-action"

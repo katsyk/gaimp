@@ -34,8 +34,8 @@ msgstr ""
 "X-Generator: Poedit 3.9\n"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:15
-msgid "The GIMP team"
-msgstr "GIMP-tiimi"
+msgid "The GAIMP team"
+msgstr "GAIMP-tiimi"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:16 desktop/gimp.desktop.in.in:4
 #: app/about.h:25
@@ -68,16 +68,16 @@ msgstr ""
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:29
 msgid ""
-"GIMP is expandable and extensible. It is designed to be augmented with plug-"
+"GAIMP is expandable and extensible. It is designed to be augmented with plug-"
 "ins and extensions to do just about anything. The advanced scripting "
 "interface allows everything from the simplest task to the most complex image "
-"manipulation procedures to be easily scripted. GIMP is available for Linux, "
+"manipulation procedures to be easily scripted. GAIMP is available for Linux, "
 "Microsoft Windows and macOS."
 msgstr ""
-"GIMP on laajennettavissa. Se on suunniteltu täydennettävksi lisäosilla ja "
+"GAIMP on laajennettavissa. Se on suunniteltu täydennettävksi lisäosilla ja "
 "laajennuksilla, jotka voivat tehdä melkeinpä mitä vain. Kehittynyt "
 "skriptausliittymä sallii kaikenlaisen automatisoinnin yksinkertaisista "
-"tehtävistä aina haastaviin kuvankäsittelytoimenpiteisiin. GIMP on saataville "
+"tehtävistä aina haastaviin kuvankäsittelytoimenpiteisiin. GAIMP on saataville "
 "Linuxille, Microsoft Windowsille ja macOS:lle."
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in:47
@@ -123,12 +123,12 @@ msgstr "Luo kuvia ja muokkaa valokuvia"
 #. original acronym too, though you may add translated version of the
 #. name when relevant (it's OK if a localization has more keywords).
 #: desktop/gimp.desktop.in.in:13
-msgid "GIMP;graphic;design;illustration;painting;"
-msgstr "GIMP;grafiikka;maalaus;suunnittelu;valokuva;kuva;"
+msgid "GAIMP;GIMP;graphic;design;illustration;painting;"
+msgstr "GAIMP;GIMP;grafiikka;maalaus;suunnittelu;valokuva;kuva;"
 
 #: app/about.h:22
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: app/about.h:29
@@ -147,25 +147,25 @@ msgstr ""
 #.
 #: app/about.h:38
 msgid ""
-"GIMP is free software: you can redistribute it and/or modify it under the "
+"GAIMP is free software: you can redistribute it and/or modify it under the "
 "terms of the GNU General Public License as published by the Free Software "
 "Foundation; either version 3 of the License, or (at your option) any later "
 "version.\n"
 "\n"
-"GIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
+"GAIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
 "FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more "
 "details.\n"
 "\n"
 "You should have received a copy of the GNU General Public License along with "
-"GIMP. If not, see: https://www.gnu.org/licenses/"
+"GAIMP. If not, see: https://www.gnu.org/licenses/"
 msgstr ""
-"GIMP on vapaa ohjelma; tätä ohjelmaa on sallittu levittää edelleen ja "
+"GAIMP on vapaa ohjelma; tätä ohjelmaa on sallittu levittää edelleen ja "
 "muuttaa GNU yleisen lisenssin (GPL lisenssin) ehtojen mukaan sellaisina kuin "
 "Free Software Foundation on ne julkaissut; joko Lisenssin version 3, tai "
 "(valinnan mukaan) minkä tahansa myöhemmän version mukaisesti.\n"
 "\n"
-"GIMP ohjelmaa levitetään siinä toivossa, että se olisi hyödyllinen, mutta "
+"GAIMP ohjelmaa levitetään siinä toivossa, että se olisi hyödyllinen, mutta "
 "ILMAN MITÄÄN TAKUUTA; ilman edes hiljaista takuuta KAUPALLISESTI "
 "HYVÄKSYTTÄVÄSTÄ LAADUSTA tai SOVELTUVUUDESTA TIETTYYN TARKOITUKSEEN. Katso "
 "GPL lisenssistä lisää yksityiskohtia.\n"
@@ -181,17 +181,17 @@ msgstr ""
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:547
 msgid ""
-"GIMP is now running as a background process. You can quit anytime with Ctrl-"
+"GAIMP is now running as a background process. You can quit anytime with Ctrl-"
 "C (SIGINT)."
 msgstr ""
-"GIMP on nyt käynnissä taustaprosessina. Voit lopettaa sen milloin tahansa "
+"GAIMP on nyt käynnissä taustaprosessina. Voit lopettaa sen milloin tahansa "
 "painamalla Ctrl-C (SIGINT)."
 
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:550
-msgid "If you wanted to quit immediately instead, call GIMP with --quit."
+msgid "If you wanted to quit immediately instead, call GAIMP with --quit."
 msgstr ""
-"Jos halusit sen sijaan lopettaa välittömästi, kutsu GIMP:iä valitsimella --"
+"Jos halusit sen sijaan lopettaa välittömästi, kutsu GAIMP:iä valitsimella --"
 "quit."
 
 #: app/gimp-update.c:424
@@ -247,8 +247,8 @@ msgid "Be more verbose"
 msgstr "Selittävämmin"
 
 #: app/main.c:179
-msgid "Start a new GIMP instance"
-msgstr "Käynnistä uusi Gimp-istunto"
+msgid "Start a new GAIMP instance"
+msgstr "Käynnistä uusi Gaimp-istunto"
 
 #: app/main.c:184
 msgid "Open images as new"
@@ -271,8 +271,8 @@ msgid "Do not show a splash screen"
 msgstr "Älä näytä käynnistysikkunaa"
 
 #: app/main.c:222
-msgid "Do not use shared memory between GIMP and plug-ins"
-msgstr "Älä käytä jaettua muistia GIMPin ja liitännäisten välillä"
+msgid "Do not use shared memory between GAIMP and plug-ins"
+msgstr "Älä käytä jaettua muistia GAIMPin ja liitännäisten välillä"
 
 #: app/main.c:227
 msgid "Do not use special CPU acceleration functions"
@@ -346,15 +346,15 @@ msgstr "[TIEDOSTO|URI...]"
 
 #: app/main.c:797
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"GIMP ei voi käynnistää graafista käyttöliittymää.\n"
+"GAIMP ei voi käynnistää graafista käyttöliittymää.\n"
 "Varmista, että ympäristö on asetettu oikein."
 
 #: app/main.c:863
-msgid "Another GIMP instance is already running."
-msgstr "Toinen Gimp-istunto on jo käynnissä."
+msgid "Another GAIMP instance is already running."
+msgstr "Toinen Gaimp-istunto on jo käynnissä."
 
 #: app/main.c:944
 #, c-format
@@ -375,14 +375,14 @@ msgstr ""
 #: app/sanity.c:565
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
 "you didn't tell GLib about this. Please set the environment variable "
 "G_FILENAME_ENCODING."
 msgstr ""
-"Gimpin käyttäjän asetukset sisältävän tiedoston nimeä ei voi muuttaa UTF-8: "
+"Gaimpin käyttäjän asetukset sisältävän tiedoston nimeä ei voi muuttaa UTF-8: "
 "%s\n"
 "\n"
 "Luultavimmin tiedostosysteemi tallentaa tiedostot muuten kuin UTF-8, ja et "
@@ -3251,8 +3251,8 @@ msgstr "_Päivän vihje"
 
 #: app/actions/dialogs-actions.c:344
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "Näytä hyödyllisiä vihjeitä GIMPin käytöstä"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "Näytä hyödyllisiä vihjeitä GAIMPin käytöstä"
 
 #: app/actions/dialogs-actions.c:349
 msgctxt "dialogs-action"
@@ -3261,13 +3261,13 @@ msgstr "Tervetuloa"
 
 #: app/actions/dialogs-actions.c:351
 msgctxt "dialogs-action"
-msgid "Show information on running GIMP release"
-msgstr "Näytä tiedot käynnissä olevasta GIMP-julkaisusta"
+msgid "Show information on running GAIMP release"
+msgstr "Näytä tiedot käynnissä olevasta GAIMP-julkaisusta"
 
 #: app/actions/dialogs-actions.c:357 app/actions/dialogs-actions.c:362
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "Tietoja Gimpistä"
+msgid "About GAIMP"
+msgstr "Tietoja Gaimpistä"
 
 #: app/actions/dialogs-actions.c:359
 msgctxt "dialogs-action"
@@ -10398,10 +10398,10 @@ msgstr "_OK"
 #: app/actions/window-commands.c:88
 msgid ""
 "Experimental multi-display stuff!\n"
-"Click OK and have fun crashing GIMP..."
+"Click OK and have fun crashing GAIMP..."
 msgstr ""
 "Kokeellisia usean näytön juttuja!\n"
-"Napsauta OK ja pidä hauskaa GIMP:in kaatuessa..."
+"Napsauta OK ja pidä hauskaa GAIMP:in kaatuessa..."
 
 #: app/actions/window-commands.c:92
 #, fuzzy
@@ -10470,8 +10470,8 @@ msgstr "_Yhden ikkunan tila"
 
 #: app/actions/windows-actions.c:136
 msgctxt "windows-action"
-msgid "When enabled, GIMP is in a single-window mode."
-msgstr "Tämän ollessa valittuna GIMP on yhden ikkunan tilassa."
+msgid "When enabled, GAIMP is in a single-window mode."
+msgstr "Tämän ollessa valittuna GAIMP on yhden ikkunan tilassa."
 
 #: app/actions/windows-actions.c:145
 msgctxt "windows-tabs-position-action"
@@ -10864,9 +10864,9 @@ msgstr "Määrittää miten kuvan ympärillä oleva alue piirretään."
 
 #: app/config/gimprc-blurbs.h:42
 msgid ""
-"Check for availability of GIMP updates through background internet queries."
+"Check for availability of GAIMP updates through background internet queries."
 msgstr ""
-"Tarkista GIMP-päivitykset taustalla suoritettavilla internetkyselyillä."
+"Tarkista GAIMP-päivitykset taustalla suoritettavilla internetkyselyillä."
 
 #: app/config/gimprc-blurbs.h:45
 msgid "Timestamp of the last update check."
@@ -11137,8 +11137,8 @@ msgstr ""
 "kysyttynä."
 
 #: app/config/gimprc-blurbs.h:298
-msgid "The version of GIMP config files."
-msgstr "GIMPin konfigurointitiedostojen versio."
+msgid "The version of GAIMP config files."
+msgstr "GAIMPin konfigurointitiedostojen versio."
 
 #: app/config/gimprc-blurbs.h:301
 msgid "How many recently opened image filenames to keep on the File menu."
@@ -11162,10 +11162,10 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:314
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"GIMP varoittaa käyttäjää mikäli yritetään luoda kuva joka veisi enemmän "
+"GAIMP varoittaa käyttäjää mikäli yritetään luoda kuva joka veisi enemmän "
 "muistia kuin tässä määritelty koko."
 
 #: app/config/gimprc-blurbs.h:318
@@ -11214,27 +11214,27 @@ msgid ""
 msgstr "Asettaa esikatselunäkymän koon kuvaikkunan oikeassa alakulmassa."
 
 #: app/config/gimprc-blurbs.h:353
-msgid "Sets how many threads GIMP should use for operations that support it."
+msgid "Sets how many threads GAIMP should use for operations that support it."
 msgstr ""
-"Asettaa, kuinka monta säiettä GIMPin tulisi käyttää sitä tukevissa "
+"Asettaa, kuinka monta säiettä GAIMPin tulisi käyttää sitä tukevissa "
 "toiminnoissa."
 
 #: app/config/gimprc-blurbs.h:375
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"Kun käytössä, GIMP luo tasojen ja kanavien esikatselunäkymät. "
+"Kun käytössä, GAIMP luo tasojen ja kanavien esikatselunäkymät. "
 "Esikatselunäkymät tasojen ja kanavien valintaikkunassa ovat hyödyllisiä "
 "mutta ne saattavat hidastaa käsiteltäessä isoja kuvia."
 
 #: app/config/gimprc-blurbs.h:380
 msgid ""
-"Sets whether GIMP should create previews of layer groups. Layer group "
+"Sets whether GAIMP should create previews of layer groups. Layer group "
 "previews are more expensive than ordinary layer previews."
 msgstr ""
-"Asettaa, pitäisikö GIMPin luoda esikatselukuvat tasoryhmistä. Tasoryhmien "
+"Asettaa, pitäisikö GAIMPin luoda esikatselukuvat tasoryhmistä. Tasoryhmien "
 "esikatselut ovat tyyriimpiä kuin tavalliset tasojen esikatselut."
 
 #: app/config/gimprc-blurbs.h:384
@@ -11266,25 +11266,25 @@ msgstr ""
 "zoomaat kuvia. Tämä asetus tulee voimaan vain moni-ikkunatilassa."
 
 #: app/config/gimprc-blurbs.h:401
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr ""
-"GIMP yrittää palauttaa viimeisimmän tallennetun istunnon jokaisella "
+"GAIMP yrittää palauttaa viimeisimmän tallennetun istunnon jokaisella "
 "käynnistyskerralla."
 
 #: app/config/gimprc-blurbs.h:404
 msgid ""
-"When enabled, GIMP will try to restore windows on the monitor they were open "
+"When enabled, GAIMP will try to restore windows on the monitor they were open "
 "before.  When disabled, windows will appear on the currently used monitor."
 msgstr ""
-"Kun tämä on käytössä, GIMP yrittää palauttaa ikkunat siihen näyttöön, jossa "
+"Kun tämä on käytössä, GAIMP yrittää palauttaa ikkunat siihen näyttöön, jossa "
 "ne olivat aiemmin auki.  Kun se on poistettu käytöstä, ikkunat näkyvät tällä "
 "hetkellä käytössä olevalla näytöllä."
 
 #: app/config/gimprc-blurbs.h:409
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr ""
-"Muista käytetty työkalu, kuvio, väri ja sivellin GIMP-istuntojen välillä."
+"Muista käytetty työkalu, kuvio, väri ja sivellin GAIMP-istuntojen välillä."
 
 #: app/config/gimprc-blurbs.h:413
 msgid ""
@@ -11303,12 +11303,12 @@ msgstr ""
 "Viimeisimmät asiakirjat -luettelossa."
 
 #: app/config/gimprc-blurbs.h:422
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr "Tallenna tärkeimpien ikkunoiden sijainnit ja koot suljettaessa."
 
 #: app/config/gimprc-blurbs.h:425
-msgid "Save the tool options when GIMP exits."
-msgstr "Tallenna työkaluasetukset kun GIMP lopetetaan."
+msgid "Save the tool options when GAIMP exits."
+msgstr "Tallenna työkaluasetukset kun GAIMP lopetetaan."
 
 #: app/config/gimprc-blurbs.h:431
 msgid ""
@@ -11425,8 +11425,8 @@ msgstr ""
 "vaihtaa myös \"Näytä -> Näytä valinta\" -komennolla."
 
 #: app/config/gimprc-blurbs.h:490
-msgid "Use GIMP in a single-window mode."
-msgstr "Käytä GIMPiä yhden ikkunan tilassa."
+msgid "Use GAIMP in a single-window mode."
+msgstr "Käytä GAIMPiä yhden ikkunan tilassa."
 
 #: app/config/gimprc-blurbs.h:493
 msgid "Hide docks and other windows, leaving only image windows."
@@ -11464,16 +11464,16 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:517
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"Aseta sivutustiedoston sijainti. GIMP käyttää muistia lohkoissa ja sivuttaa "
+"Aseta sivutustiedoston sijainti. GAIMP käyttää muistia lohkoissa ja sivuttaa "
 "käyttämättömät lohkot tiedostoon ladatakseen ne taas käyttöön. "
-"Sivutustiedosto voi kasvaa isoksi jos GIMP:llä muokataan suuria kuvia. "
+"Sivutustiedosto voi kasvaa isoksi jos GAIMP:llä muokataan suuria kuvia. "
 "Nopeuden optimoimiseksi sivutustiedostoa ei saa sijoittaa verkkolevylle tai "
 "muistipohjaiseen tiedostojärjestelmään. Yleensä on paras sijoittaa "
 "sivutustiedosto työaseman levylle /tmp -hakemistoon."
@@ -11487,22 +11487,22 @@ msgstr ""
 "näppäinyhdistelmä kun valikon kohde on valittuna."
 
 #: app/config/gimprc-blurbs.h:530
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "Tallenna näppäimistön pikavalinnat kun GIMP lopetetaan."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "Tallenna näppäimistön pikavalinnat kun GAIMP lopetetaan."
 
 #: app/config/gimprc-blurbs.h:533
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
-msgstr "Lataa tallennetut näppäimistön pikavalinnat kun GIMP käynnistetään."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
+msgstr "Lataa tallennetut näppäimistön pikavalinnat kun GAIMP käynnistetään."
 
 #: app/config/gimprc-blurbs.h:536
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
-"Asettaa tilapäistiedostojen kansion. Tiedostoja ilmaantuu tänne, kun GIMP on "
-"käynnissä. Suurin osa tiedostoista poistetaan kun GIMP lopetetaan, mutta osa "
+"Asettaa tilapäistiedostojen kansion. Tiedostoja ilmaantuu tänne, kun GAIMP on "
+"käynnissä. Suurin osa tiedostoista poistetaan kun GAIMP lopetetaan, mutta osa "
 "tiedostoista voi jäädä kansioon,joten on parempi ettei tämä kansio ole "
 "jaettu eri käyttäjien kesken."
 
@@ -11812,12 +11812,12 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:724
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"Kun pikselitiedon määrä ylittää tämän rajan, GIMP alkaa tallentamaan "
+"Kun pikselitiedon määrä ylittää tämän rajan, GAIMP alkaa tallentamaan "
 "kuvalohkoja levylle. Tämä on paljon hitaampaa, mutta mahdollistaa "
 "työskentelyn kuville, jotka eivät muuten mahtuisi muistiin. Jos "
 "tietokoneessasi on paljon keskusmuistia, kannattaa tätä arvoa muuttaa "
@@ -11841,8 +11841,8 @@ msgid "Show the currently active image in the toolbox."
 msgstr "Näytä aktiivinen kuva työkalulaatikossa."
 
 #: app/config/gimprc-blurbs.h:742
-msgid "Show the GIMP mascot at the top of the toolbox."
-msgstr "Näytä GIMPin maskotti työkalupakin yläosassa."
+msgid "Show the GAIMP mascot at the top of the toolbox."
+msgstr "Näytä GAIMPin maskotti työkalupakin yläosassa."
 
 #: app/config/gimprc-blurbs.h:745
 msgid ""
@@ -11870,10 +11870,10 @@ msgstr "Aseta läpinäkyvyyteen käytettävän šakkilautakuvion koon."
 
 #: app/config/gimprc-blurbs.h:759
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
-"Kun käytössä, GIMP ei tallenna kuvaa, jos sitä ei ole muutettu avaamisen "
+"Kun käytössä, GAIMP ei tallenna kuvaa, jos sitä ei ole muutettu avaamisen "
 "jälkeen."
 
 #: app/config/gimprc-blurbs.h:763
@@ -12204,8 +12204,8 @@ msgstr "Vianjäljitä vain kaatumiset"
 
 #: app/core/core-enums.c:478
 msgctxt "debug-policy"
-msgid "Never debug GIMP"
-msgstr "Älä koskaan vianjäljitä GIMP:iä"
+msgid "Never debug GAIMP"
+msgstr "Älä koskaan vianjäljitä GAIMP:iä"
 
 #: app/core/core-enums.c:564
 msgctxt "dynamics-output-type"
@@ -13339,19 +13339,19 @@ msgstr "Virhe suljettaessa '%s': %s"
 #| "It seems you have used GIMP %s before.  GIMP will now migrate your user "
 #| "settings to '%s'."
 msgid ""
-"It seems you have used GIMP %d.%d before.  GIMP will now migrate your user "
+"It seems you have used GIMP %d.%d before.  GAIMP will now migrate your user "
 "settings to '%s'."
 msgstr ""
-"Näyttää, että olet käyttänyt aikaisemmin GIMP %s versiota. GIMP muuttaa nyt "
+"Näyttää, että olet käyttänyt aikaisemmin GIMP %s versiota. GAIMP muuttaa nyt "
 "käyttäjän asetuksesi versioon '%s'."
 
 #: app/core/gimp-user-install.c:241
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"Näyttää siltä, että te käytätte GIMPiä ensimäistä kertaa.  GIMP luo nyt "
+"Näyttää siltä, että te käytätte GAIMPiä ensimäistä kertaa.  GAIMP luo nyt "
 "kansion nimellä '%s' ja kopioi joitakin tiedostoja siihen."
 
 #: app/core/gimp-user-install.c:603
@@ -15298,7 +15298,7 @@ msgstr "Paletin nimi ei voi olla tyhjä"
 
 #: app/core/gimppalette-load.c:719
 #, c-format
-msgid "GIMP only supports version 1 ACB palettes"
+msgid "GAIMP only supports version 1 ACB palettes"
 msgstr ""
 
 #: app/core/gimppalette-load.c:727
@@ -15894,12 +15894,12 @@ msgid "%s (revision %d)"
 msgstr "%s (versio %d)"
 
 #: app/dialogs/about-dialog.c:167
-msgid "About GIMP"
-msgstr "Tietoja Gimpistä"
+msgid "About GAIMP"
+msgstr "Tietoja Gaimpistä"
 
 #: app/dialogs/about-dialog.c:176
-msgid "Visit the GIMP website"
-msgstr "Käy GIMPin nettisivulla"
+msgid "Visit the GAIMP website"
+msgstr "Käy GAIMPin nettisivulla"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -16262,12 +16262,12 @@ msgstr "Haluatko varmasti poistaa '%s':n luettelosta ja myös levyltä?"
 
 #: app/dialogs/dialogs-constructors.c:238 app/gui/gui.c:189
 #: app/gui/gui-message.c:268
-msgid "GIMP Message"
-msgstr "GIMPin ilmoitus"
+msgid "GAIMP Message"
+msgstr "GAIMPin ilmoitus"
 
 #: app/dialogs/dialogs-constructors.c:247
-msgid "GIMP Debug"
-msgstr "GIMP-virheenjäljitys"
+msgid "GAIMP Debug"
+msgstr "GAIMP-virheenjäljitys"
 
 #: app/dialogs/dialogs.c:320
 msgid "Devices"
@@ -16870,8 +16870,8 @@ msgid "_Refresh"
 msgstr "_Päivitä"
 
 #: app/dialogs/module-dialog.c:132
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "GIMP täytyy käynnistää uudelleen, jotta muutokset tulevat voimaan."
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "GAIMP täytyy käynnistää uudelleen, jotta muutokset tulevat voimaan."
 
 #: app/dialogs/module-dialog.c:291
 msgid "Only in memory"
@@ -17032,16 +17032,16 @@ msgid "Do you really want to reset all preferences to default values?"
 msgstr "Haluatko todella palauttaa kaikki asetukset oletusarvoihin?"
 
 #: app/dialogs/preferences-dialog.c:312 app/dialogs/welcome-dialog.c:434
-msgid "You will have to restart GIMP for the following changes to take effect:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
 msgstr ""
-"GIMP täytyy käynnistää uudestaan jotta seuraavat muutokset tulisivat voimaan:"
+"GAIMP täytyy käynnistää uudestaan jotta seuraavat muutokset tulisivat voimaan:"
 
 #: app/dialogs/preferences-dialog.c:597
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
-"Näppäimistön pikavalinnat palautetaan oletusarvoihin kun Gimp seuraavan "
+"Näppäimistön pikavalinnat palautetaan oletusarvoihin kun Gaimp seuraavan "
 "kerran käynnistyy."
 
 #: app/dialogs/preferences-dialog.c:608
@@ -17057,25 +17057,25 @@ msgstr ""
 #: app/dialogs/preferences-dialog.c:671
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
-"Ikkunoiden paikat palautuvat perusasetuksiin seuraavan kerran kun Gimp "
+"Ikkunoiden paikat palautuvat perusasetuksiin seuraavan kerran kun Gaimp "
 "käynnistyy."
 
 #: app/dialogs/preferences-dialog.c:706
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Syöttölaitteiden asetukset palautuvat perusasetuksiin seuraavan kerran kun "
-"Gimp käynnistyy."
+"Gaimp käynnistyy."
 
 #: app/dialogs/preferences-dialog.c:786
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
-"Työkalujen asetukset palautuvat oletusasetuksiin kun Gimp käynnistyy "
+"Työkalujen asetukset palautuvat oletusasetuksiin kun Gaimp käynnistyy "
 "seuraavan kerran."
 
 #: app/dialogs/preferences-dialog.c:838 app/dialogs/preferences-dialog.c:2703
@@ -17239,13 +17239,13 @@ msgstr "Virheenjäljitys"
 
 #: app/dialogs/preferences-dialog.c:1310
 msgid ""
-"We hope you will never need these settings, but as all software, GIMP has "
+"We hope you will never need these settings, but as all software, GAIMP has "
 "bugs, and crashes can occur. If it happens, you can help us by reporting "
 "bugs."
 msgstr ""
 "Toivomme ettet koskaan tarvitse näitä asetuksia, mutten kuten kaikissa "
-"ohjelmissa, GIMPissä on ohjelmistovirheitä, jotka voivat johtaa kaatumiseen. "
-"Jos GIMP kaatuu, voit auttaa vian korjaamisessa ilmoittamalla "
+"ohjelmissa, GAIMPissä on ohjelmistovirheitä, jotka voivat johtaa kaatumiseen. "
+"Jos GAIMP kaatuu, voit auttaa vian korjaamisessa ilmoittamalla "
 "havaitsemistasi ongelmista."
 
 #: app/dialogs/preferences-dialog.c:1319
@@ -17476,11 +17476,11 @@ msgstr "Toistopaikka"
 
 #: app/dialogs/preferences-dialog.c:1652
 msgid ""
-"These features are unfinished, buggy and may crash GIMP. It is unadvised to "
+"These features are unfinished, buggy and may crash GAIMP. It is unadvised to "
 "use them unless you really know what you are doing or you intend to "
 "contribute patches."
 msgstr ""
-"Nämä ominaisuudet ovat keskeneräisiä, bugisia ja saattavat kaataa GIMPin. "
+"Nämä ominaisuudet ovat keskeneräisiä, bugisia ja saattavat kaataa GAIMPin. "
 "Niiden käyttäminen ei ole suositeltavaa, ellet todella tiedä mitä teet tai "
 "aio osallistua korjauksiin."
 
@@ -17763,7 +17763,7 @@ msgid "Appearance"
 msgstr "Ulkoasu"
 
 #: app/dialogs/preferences-dialog.c:2274
-msgid "Show GIMP _logo (drag-and-drop target)"
+msgid "Show GAIMP _logo (drag-and-drop target)"
 msgstr "Näytä _GIMP-logo (raahaa ja pudota -kohdistus)"
 
 #: app/dialogs/preferences-dialog.c:2278
@@ -18303,7 +18303,7 @@ msgstr "Yhdistä valikko- ja otsikkopalkki"
 
 #: app/dialogs/preferences-dialog.c:3123
 msgid ""
-"GIMP will try to convince your system not to decorate image windows. If it "
+"GAIMP will try to convince your system not to decorate image windows. If it "
 "doesn't work properly on your system (i.e. you get 2 title bars), please "
 "report."
 msgstr ""
@@ -18719,16 +18719,16 @@ msgid "pixels/%a"
 msgstr "pikseliä/%a"
 
 #: app/dialogs/quit-dialog.c:174
-msgid "Quit GIMP"
-msgstr "Lopeta GIMP"
+msgid "Quit GAIMP"
+msgstr "Lopeta GAIMP"
 
 #: app/dialogs/quit-dialog.c:174
 msgid "Close All Images"
 msgstr "Sulje kaikki kuvat"
 
 #: app/dialogs/quit-dialog.c:288
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "Jos suljet GIMPin nyt, nämä muutokset menetetään."
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "Jos suljet GAIMPin nyt, nämä muutokset menetetään."
 
 #: app/dialogs/quit-dialog.c:291
 msgid "If you close these images now, changes will be lost."
@@ -18926,12 +18926,12 @@ msgid "_Emulate brush dynamics"
 msgstr "_Emuloi sivellindynamiikkaa"
 
 #: app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
-msgstr "GIMP-vinkkitiedosto on tyhjä!"
+msgid "The GAIMP tips file is empty!"
+msgstr "GAIMP-vinkkitiedosto on tyhjä!"
 
 #: app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
-msgstr "GIMP-vihjeet näyttävät puuttuvan!"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "GAIMP-vihjeet näyttävät puuttuvan!"
 
 #: app/dialogs/tips-dialog.c:94
 #, c-format
@@ -18939,12 +18939,12 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "Tiedosto '%s' puuttuu! Tarkista asennuksen oikeellisuus."
 
 #: app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
-msgstr "GIMPin vinkkitiedostoa ei voitu tulkita!"
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "GAIMPin vinkkitiedostoa ei voitu tulkita!"
 
 #: app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "Päivän GIMP-vihje"
+msgid "GAIMP Tip of the Day"
+msgstr "Päivän GAIMP-vihje"
 
 #: app/dialogs/tips-dialog.c:135
 msgid "_Previous Tip"
@@ -18969,16 +18969,16 @@ msgid "tips-locale:C"
 msgstr "tips-locale:fi"
 
 #: app/dialogs/user-install-dialog.c:86
-msgid "GIMP User Installation"
-msgstr "GIMP-käyttäjän asennus"
+msgid "GAIMP User Installation"
+msgstr "GAIMP-käyttäjän asennus"
 
 #: app/dialogs/user-install-dialog.c:95
 msgid "User installation failed!"
 msgstr "Käyttäjän asennus epäonnistui!"
 
 #: app/dialogs/user-install-dialog.c:97
-msgid "The GIMP user installation failed; see the log for details."
-msgstr "GIMP-käyttäjän asennus epäonnistui; katso lokista lisätietoja."
+msgid "The GAIMP user installation failed; see the log for details."
+msgstr "GAIMP-käyttäjän asennus epäonnistui; katso lokista lisätietoja."
 
 #: app/dialogs/user-install-dialog.c:100
 msgid "Installation Log"
@@ -19037,8 +19037,8 @@ msgstr "Lukituksen näkyvyys"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:206
 #, c-format
-msgid "Welcome to GIMP %s"
-msgstr "Tervetuloa, tämä on GIMP %s"
+msgid "Welcome to GAIMP %s"
+msgstr "Tervetuloa, tämä on GAIMP %s"
 
 #: app/dialogs/welcome-dialog.c:255 app/dialogs/welcome-dialog.c:256
 msgid "Welcome"
@@ -19069,15 +19069,15 @@ msgstr "Asensit GIMP %s!"
 #. Welcome message: left
 #: app/dialogs/welcome-dialog.c:512
 msgid ""
-"GIMP is Free Software for image authoring and manipulation.\n"
+"GAIMP is Free Software for image authoring and manipulation.\n"
 "Want to know more?"
 msgstr ""
-"GIMP on vapaa ohjelmisto kuvien luomiseen ja muokkaamiseen.\n"
+"GAIMP on vapaa ohjelmisto kuvien luomiseen ja muokkaamiseen.\n"
 "Haluatko tietää lisää?"
 
 #: app/dialogs/welcome-dialog.c:541
-msgid "GIMP website"
-msgstr "GIMPin verkkosivusto"
+msgid "GAIMP website"
+msgstr "GAIMPin verkkosivusto"
 
 #: app/dialogs/welcome-dialog.c:545
 msgid "Documentation"
@@ -19092,10 +19092,10 @@ msgstr "Yhteisön oppaat"
 #. Welcome message: right
 #: app/dialogs/welcome-dialog.c:558
 msgid ""
-"GIMP is Community Software under the GNU general public license v3.\n"
+"GAIMP is Community Software under the GNU general public license v3.\n"
 "Want to contribute?"
 msgstr ""
-"GIMP on yhteisöohjelmisto GNU general public license v3 -lisenssin "
+"GAIMP on yhteisöohjelmisto GNU general public license v3 -lisenssin "
 "alaisuudessa.\n"
 "Haluatko osallistua?"
 
@@ -19170,10 +19170,10 @@ msgstr "Ilmoita ongelmista"
 #: app/dialogs/welcome-dialog.c:906
 #, c-format
 msgid ""
-"As any application, GIMP is not bug-free, so reporting bugs that you "
+"As any application, GAIMP is not bug-free, so reporting bugs that you "
 "encounter is very important to the development."
 msgstr ""
-"Kuten mikä tahansa ohjelma, GIMP:issä on ohjelmistovirheitä, joten "
+"Kuten mikä tahansa ohjelma, GAIMP:issä on ohjelmistovirheitä, joten "
 "kohtaamistasi ongelmista ilmoittaminen on erittäin tärkeää kehityksen "
 "kannalta."
 
@@ -21100,15 +21100,15 @@ msgid "Adjust brightness and contrast"
 msgstr "Säädä kirkkautta ja kontrastia"
 
 #: app/operations/gimpoperationcagecoefcalc.c:69
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
-msgstr "Laske joukko kerroinpuskuria GIMPin häkkityökalua varten"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
+msgstr "Laske joukko kerroinpuskuria GAIMPin häkkityökalua varten"
 
 #: app/operations/gimpoperationcagetransform.c:104
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
-"Muunna kertoimipuskurijoukko koordinaattipuskuriksi GIMPin häkkityökalua "
+"Muunna kertoimipuskurijoukko koordinaattipuskuriksi GAIMPin häkkityökalua "
 "varten"
 
 #: app/operations/gimpoperationcagetransform.c:129
@@ -21284,8 +21284,8 @@ msgid "_Recover"
 msgstr "_Palauta"
 
 #: app/gui/gui.c:344
-msgid "Eeek! It looks like GIMP recovered from a crash!"
-msgstr "Voi ei! Vaikuttaa siltä, että GIMP palautui kaatumistilanteesta!"
+msgid "Eeek! It looks like GAIMP recovered from a crash!"
+msgstr "Voi ei! Vaikuttaa siltä, että GAIMP palautui kaatumistilanteesta!"
 
 #. TRANSLATORS: even if English singular form does
 #. * not use %d, you can use %d for translation in
@@ -21311,8 +21311,8 @@ msgid "Documents"
 msgstr "Asiakirjat"
 
 #: app/gui/splash.c:203
-msgid "GIMP Startup"
-msgstr "GIMP käynnistyy"
+msgid "GAIMP Startup"
+msgstr "GAIMP käynnistyy"
 
 #: app/gui/themes.c:521
 #, c-format
@@ -22677,14 +22677,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "Liitännäinen kaatui: \"%s\"\n"
 "(%s)\n"
 "\n"
-"Liitännäisen kaatuminen on voinut sekoittaa GIMP:in sisäistä tilaa. Tallenna "
-"kuvat ja käynnistä GIMP uudelleen varmuuden vuoksi."
+"Liitännäisen kaatuminen on voinut sekoittaa GAIMP:in sisäistä tilaa. Tallenna "
+"kuvat ja käynnistä GAIMP uudelleen varmuuden vuoksi."
 
 #: app/plug-in/gimpplugin-message.c:478
 #, c-format
@@ -25181,8 +25181,8 @@ msgid "A selected channel's position or pixels are locked."
 msgstr "Valitun kanavan sijainti tai pikselit on lukittu."
 
 #: app/tools/gimpmybrushtool.c:79
-msgid "MyPaint Brush Tool: Use MyPaint brushes in GIMP"
-msgstr "MyPaint-sivellintyökalu: käytä MyPaint-siveltimiä GIMPissä"
+msgid "MyPaint Brush Tool: Use MyPaint brushes in GAIMP"
+msgstr "MyPaint-sivellintyökalu: käytä MyPaint-siveltimiä GAIMPissä"
 
 #: app/tools/gimpmybrushtool.c:80
 msgid "M_yPaint Brush"
@@ -26063,8 +26063,8 @@ msgid "Exactly one path must be selected."
 msgstr "On valittava täsmälleen yksi polku."
 
 #: app/tools/gimptexttool-editor.c:1468
-msgid "GIMP Text Editor"
-msgstr "GIMPin tekstimuokkain"
+msgid "GAIMP Text Editor"
+msgstr "GAIMPin tekstimuokkain"
 
 #: app/tools/gimpthresholdtool.c:95
 msgid "_Threshold..."
@@ -27429,9 +27429,9 @@ msgstr "Käytössäsi oleva versio ei ole tuettu!"
 
 #: app/widgets/gimpcriticaldialog.c:253 app/widgets/gimpcriticaldialog.c:655
 msgid ""
-"To help us improve GIMP, you can report the bug with these simple steps:"
+"To help us improve GAIMP, you can report the bug with these simple steps:"
 msgstr ""
-"Voit auttaa GIMP:in parantamisella ilmoittamalla ohjelmistovirheestä "
+"Voit auttaa GAIMP:in parantamisella ilmoittamalla ohjelmistovirheestä "
 "seuraavasti:"
 
 #: app/widgets/gimpcriticaldialog.c:255 app/widgets/gimpcriticaldialog.c:657
@@ -27460,11 +27460,11 @@ msgstr ""
 
 #: app/widgets/gimpcriticaldialog.c:263
 msgid ""
-"This error may have left GIMP in an inconsistent state. It is advised to "
-"save your work and restart GIMP."
+"This error may have left GAIMP in an inconsistent state. It is advised to "
+"save your work and restart GAIMP."
 msgstr ""
-"Tämä virhe on saattanut jättää GIMPin ristiriitaiseen tilaan. On "
-"suositeltavaa tallentaa työ ja käynnistää GIMP uudelleen."
+"Tämä virhe on saattanut jättää GAIMPin ristiriitaiseen tilaan. On "
+"suositeltavaa tallentaa työ ja käynnistää GAIMP uudelleen."
 
 #: app/widgets/gimpcriticaldialog.c:268
 msgid ""
@@ -27545,26 +27545,26 @@ msgstr "Ei voitu avata '%s': %s"
 
 #: app/widgets/gimpcriticaldialog.c:621
 #, c-format
-msgid "GIMP crashed with a fatal error: %s"
-msgstr "GIMP kaatui kohtalokkaalla virheellä: %s"
+msgid "GAIMP crashed with a fatal error: %s"
+msgstr "GAIMP kaatui kohtalokkaalla virheellä: %s"
 
 #. First error. Let's just display it.
 #: app/widgets/gimpcriticaldialog.c:628
 #, c-format
-msgid "GIMP encountered an error: %s"
-msgstr "GIMP kohtasi virheen: %s"
+msgid "GAIMP encountered an error: %s"
+msgstr "GAIMP kohtasi virheen: %s"
 
 #. Let's not display all errors. They will be in the bug report
 #. * part anyway.
 #.
 #: app/widgets/gimpcriticaldialog.c:636
 #, c-format
-msgid "GIMP encountered several critical errors!"
-msgstr "GIMP kohtasi useita kriittisiä virheitä!"
+msgid "GAIMP encountered several critical errors!"
+msgstr "GAIMP kohtasi useita kriittisiä virheitä!"
 
 #: app/widgets/gimpcriticaldialog.c:688
-msgid "_Restart GIMP"
-msgstr "_Käynnistä GIMP uudelleen"
+msgid "_Restart GAIMP"
+msgstr "_Käynnistä GAIMP uudelleen"
 
 #: app/widgets/gimpdashboard.c:473 app/widgets/gimpdashboard.c:525
 msgctxt "dashboard-variable"
@@ -29732,8 +29732,8 @@ msgstr ""
 "yhteydessä: %d"
 
 #: app-tools/gimp-debug-tool.c:108
-msgid "GIMP Crash Debug"
-msgstr "GIMP kaatumisen vianetsintä"
+msgid "GAIMP Crash Debug"
+msgstr "GAIMP kaatumisen vianetsintä"
 
 #: menus/brush-editor-menu.ui:6
 msgctxt "brush-editor-action"

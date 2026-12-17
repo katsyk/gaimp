@@ -425,8 +425,8 @@ msgid "_Playback..."
 msgstr "_Reprodueix..."
 
 #: plug-ins/common/animation-play.c:335
-msgid "Preview a GIMP layer-based animation"
-msgstr "Previsualitza una animació basada en capes del GIMP"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Previsualitza una animació basada en capes del GAIMP"
 
 #: plug-ins/common/animation-play.c:371
 #, c-format
@@ -2893,14 +2893,14 @@ msgstr "«%s»: no és un fitxer DICOM."
 
 #: plug-ins/common/file-dicom.c:559
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "El GIMP no permet la sintaxi de transferència %s."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "El GAIMP no permet la sintaxi de transferència %s."
 
 #: plug-ins/common/file-dicom.c:614
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
 msgstr ""
-"%s no és compatible amb el GIMP en combinació amb mostres per píxel: %d"
+"%s no és compatible amb el GAIMP en combinació amb mostres per píxel: %d"
 
 #: plug-ins/common/file-dicom.c:1506
 msgid "Cannot save images with alpha channel."
@@ -3324,10 +3324,10 @@ msgstr "Tipus de composició %d. %s desconeguda"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 "No es poden gestionar fotogrames RGB no alfa.\n"
-"Informeu de l'error a https://gitlab.gnome.org/GNOME/gimp/issues"
+"Informeu de l'error a https://github.com/katsyk/gaimp/issues"
 
 #: plug-ins/common/file-gif-load.c:1410
 msgid "Too much compressed data, ignoring extra..."
@@ -3661,9 +3661,9 @@ msgid "GIMP Table Magic"
 msgstr "GIMP Table Magic"
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
-"Permet dibuixar una taula HTML en el GIMP. Vegeu l'ajuda per a més "
+"Permet dibuixar una taula HTML en el GAIMP. Vegeu l'ajuda per a més "
 "informació."
 
 #: plug-ins/common/file-html-table.c:175
@@ -5006,16 +5006,16 @@ msgid "Invalid X resolution."
 msgstr "La resolució X no és vàlida."
 
 #: plug-ins/common/file-pnm.c:755 plug-ins/common/file-pnm.c:921
-msgid "Image width is larger than GIMP can handle."
-msgstr "El GIMP no pot gestionar imatges d'aquesta amplada."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "El GAIMP no pot gestionar imatges d'aquesta amplada."
 
 #: plug-ins/common/file-pnm.c:762
 msgid "Invalid Y resolution."
 msgstr "La resolució Y no és vàlida."
 
 #: plug-ins/common/file-pnm.c:764
-msgid "Image height is larger than GIMP can handle."
-msgstr "El GIMP no pot gestionar imatges d'aquesta alçada."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "El GAIMP no pot gestionar imatges d'aquesta alçada."
 
 #: plug-ins/common/file-pnm.c:778
 msgid "Bogus scale factor."
@@ -6014,10 +6014,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "«%s»:\n"
-"El GIMP no pot gestionar imatges d'aquesta amplada"
+"El GAIMP no pot gestionar imatges d'aquesta amplada"
 
 #: plug-ins/common/file-sunras.c:517 plug-ins/common/file-xbm.c:829
 #: plug-ins/common/file-xwd.c:586
@@ -6034,10 +6034,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "«%s»:\n"
-"El GIMP no pot gestionar imatges d'aquesta alçada"
+"El GAIMP no pot gestionar imatges d'aquesta alçada"
 
 #: plug-ins/common/file-sunras.c:561
 msgid "This image depth is not supported"
@@ -7325,10 +7325,10 @@ msgstr "Filtre navalla suïssa no-lineal"
 
 #: plug-ins/common/nl-filter.c:163
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
-"Aquest és el pnmnlfilt, amb la roba del GIMP. Vegeu la pàgina man del "
+"Aquest és el pnmnlfilt, amb la roba del GAIMP. Vegeu la pàgina man del "
 "pnmnlfilt per a més detalls."
 
 #: plug-ins/common/nl-filter.c:174
@@ -8193,10 +8193,10 @@ msgstr "Desat"
 
 #: plug-ins/common/unit-editor.c:112
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Una definició d'unitat només es desarà abans de sortir del GIMP si s'activa "
+"Una definició d'unitat només es desarà abans de sortir del GAIMP si s'activa "
 "aquesta columna."
 
 #: plug-ins/common/unit-editor.c:114
@@ -8253,8 +8253,8 @@ msgid "U_nits"
 msgstr "U_nitats"
 
 #: plug-ins/common/unit-editor.c:175
-msgid "Create or alter units used in GIMP"
-msgstr "Crea o modifica les unitats que s'utilitzen al GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Crea o modifica les unitats que s'utilitzen al GAIMP"
 
 #: plug-ins/common/unit-editor.c:222 plug-ins/common/unit-editor.c:241
 msgid "Unit Editor"
@@ -8802,12 +8802,12 @@ msgstr "Compatibilitat"
 #: plug-ins/file-bmp/bmp-export.c:1007
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Algunes aplicacions no poden llegir imatges BMP que inclouen informació de "
-"l'espai en color. El GIMP, per defecte, escriu la informació de l'espai de "
-"color. Si deshabiliteu aquesta opció, el GIMP no escriurà la informació de "
+"l'espai en color. El GAIMP, per defecte, escriu la informació de l'espai de "
+"color. Si deshabiliteu aquesta opció, el GAIMP no escriurà la informació de "
 "l'espai de color al fitxer."
 
 #: plug-ins/file-bmp/bmp-load.c:146
@@ -10096,8 +10096,8 @@ msgid "Use restart mar_kers"
 msgstr "Utilitza marcadors de re_inici"
 
 #: plug-ins/file-psd/psd-export.c:502
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Error: no es pot convertir de tipus d'imatge base del GIMP al mode PSD"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Error: no es pot convertir de tipus d'imatge base del GAIMP al mode PSD"
 
 #: plug-ins/file-psd/psd-export.c:2159
 #, c-format
@@ -10287,10 +10287,10 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:3784
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 "Aquest fitxer PSD conté característiques que\n"
-"encara no estan totalment suportades en el GIMP:"
+"encara no estan totalment suportades en el GAIMP:"
 
 #: plug-ins/file-psd/psd-util.c:176
 #, c-format
@@ -14374,8 +14374,8 @@ msgid "Grid Settings..."
 msgstr "Configuració de la graella..."
 
 #: plug-ins/imagemap/imap-menu.ui:202
-msgid "Use GIMP Guides..."
-msgstr "Usa les guies del GIMP..."
+msgid "Use GAIMP Guides..."
+msgstr "Usa les guies del GAIMP..."
 
 #: plug-ins/imagemap/imap-menu.ui:206 plug-ins/imagemap/imap-menu.ui:292
 msgid "Create Guides..."

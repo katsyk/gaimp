@@ -27,14 +27,14 @@ gimptool_man = configure_file(input : 'gimptool.1.in',
 man_files = [ gimptool_man ]
 
 if enable_console_bin
-  gimp_console_man = configure_file(input : 'gimp.1.in',
-                                    output: 'gimp-console-' + gimp_app_version + '.1',
+  gimp_console_man = configure_file(input : 'gaimp.1.in',
+                                    output: 'gaimp-console-' + gimp_app_version + '.1',
                                     configuration: manconf)
   man_files += [ gimp_console_man ]
 endif
 
-gimp_man = configure_file(input : 'gimp.1.in',
-                          output: 'gimp-' + gimp_app_version + '.1',
+gimp_man = configure_file(input : 'gaimp.1.in',
+                          output: 'gaimp-' + gimp_app_version + '.1',
                           configuration: manconf)
 man_files += [ gimp_man ]
 
@@ -56,27 +56,27 @@ if enable_default_bin and not platform_windows
                   install_dir: get_option('mandir') + '/man5')
 
   if enable_console_bin
-    install_symlink('gimp-console.1',
-                    pointing_to: 'gimp-console-' + gimp_app_version + '.1',
+    install_symlink('gaimp-console.1',
+                    pointing_to: 'gaimp-console-' + gimp_app_version + '.1',
                     install_dir: get_option('mandir') + '/man1')
-    install_symlink('gimp-console-@0@.1'.format(api_version_major),
-                    pointing_to: 'gimp-console-' + gimp_app_version + '.1',
+    install_symlink('gaimp-console-@0@.1'.format(api_version_major),
+                    pointing_to: 'gaimp-console-' + gimp_app_version + '.1',
                     install_dir: get_option('mandir') + '/man1')
   endif
 
-  install_symlink('gimp.1',
-                  pointing_to: 'gimp-' + gimp_app_version + '.1',
+  install_symlink('gaimp.1',
+                  pointing_to: 'gaimp-' + gimp_app_version + '.1',
                   install_dir: get_option('mandir') + '/man1')
-  install_symlink('gimp-@0@.1'.format(api_version_major),
-                  pointing_to: 'gimp-' + gimp_app_version + '.1',
+  install_symlink('gaimp-@0@.1'.format(api_version_major),
+                  pointing_to: 'gaimp-' + gimp_app_version + '.1',
                   install_dir: get_option('mandir') + '/man1')
 endif
 
 # Optional Markdown versions for the website.
 pandoc = find_program('pandoc', required: false)
-custom_target('Markdown GIMP man page',
+custom_target('Markdown GAIMP man page',
               input: [ gimp_man ],
-              output: 'gimp.md',
+              output: 'gaimp.md',
               command: [ '../tools/man2md.py', '@INPUT@', '@OUTPUT@', prefix ],
               build_by_default: false)
 custom_target('Markdown gimprc man page',

@@ -1,17 +1,21 @@
 --------------------------------------
-Installation instructions for GIMP @GIMP_APP_VERSION@
+Installation instructions for GAIMP @GIMP_APP_VERSION@
 --------------------------------------
 
-There are some basic steps to building and installing GIMP.
+There are some basic steps to building and installing GAIMP.
 
-GIMP @GIMP_APP_VERSION@ replaces earlier GIMP versions. It is advised to uninstall
-them before installing GIMP @GIMP_APP_VERSION@. Since libgimp* libraries and data
-are all versioned anyway, it is possible to keep your older GIMP 2.x
-installation in parallel to GIMP @GIMP_APP_VERSION@ on a same prefix.
+GAIMP is an AI-native fork of GIMP. GAIMP @GIMP_APP_VERSION@ installs as
+'gaimp-@GIMP_APP_VERSION@' with its own application ID and keeps its settings in
+$XDG_CONFIG_HOME/GAIMP/@GIMP_APP_VERSION@/, so the program and its settings do not
+clash with an installed GIMP. It still shares the libgimp* libraries,
+plug-in API and data directories with GIMP @GIMP_APP_VERSION@, so install it to a
+different prefix than a GIMP of the same version. Older GIMP 2.x installs
+are versioned differently and can stay in the same prefix.
 
-GIMP @GIMP_APP_VERSION@ is not backward compatible with GIMP 2 and earlier versions.
-Plug-ins and scripts written for GIMP 2.10, 2.8, 2.6 or earlier
-versions will not work because the API changed in GIMP 3.0.
+GAIMP @GIMP_APP_VERSION@ uses the GIMP 3 plug-in API and is not backward compatible
+with GIMP 2 and earlier versions. Plug-ins and scripts written for GIMP
+2.10, 2.8, 2.6 or earlier versions will not work because the API changed in
+GIMP 3.0.
 
 The most important part is to make sure the requirements for a build
 are fulfilled. We depend on a number of tools and libraries which are
@@ -20,7 +24,7 @@ header files installed.
 
 This file is generated (versions are filled by our build system) and
 focuses on keeping an up-to-date list of dependencies intended to
-packagers, contributors or whoever wants to compile GIMP from source.
+packagers, contributors or whoever wants to compile GAIMP from source.
 Building and running self-built software often requires more setup, in
 particular environment variables so that your system knows where to
 find the various pieces of the software. The following document can
@@ -60,7 +64,7 @@ help in that regard:
      GIR data is when cross-compiling because of the difficulty to make cross-tools
      for GObject Introspection.
      Nevertheless if you have working GIR cross-tools, you can force the expected
-     behavior with GIMP's meson option -Dcan-crosscompile-gir=true
+     behavior with GAIMP's meson option -Dcan-crosscompile-gir=true
 
      Optional:
 
@@ -77,7 +81,7 @@ help in that regard:
        the `dot` tool from graphviz is available (runtime dependency).
 
   4. You need to have installed GTK version @GTK_REQUIRED_VERSION@ or newer.
-     GIMP also needs a recent version of GLib (>= @GLIB_REQUIRED_VERSION@), GDK-Pixbuf
+     GAIMP also needs a recent version of GLib (>= @GLIB_REQUIRED_VERSION@), GDK-Pixbuf
      (>= @GDK_PIXBUF_REQUIRED_VERSION@), and Pango (>= @PANGO_REQUIRED_VERSION@). Sources for these can be grabbed
      from https://download.gnome.org/sources/.
 
@@ -86,9 +90,9 @@ help in that regard:
 
   6. We require PangoCairo, a Pango backend using Cairo. Make sure you
      have Cairo, FreeType2 and fontconfig installed before you compile
-     Pango. GIMP depends on freetype2 being newer than version @FREETYPE2_REQUIRED_VERSION@
+     Pango. GAIMP depends on freetype2 being newer than version @FREETYPE2_REQUIRED_VERSION@
      and fontconfig @FONTCONFIG_REQUIRED_VERSION@ or newer. Older versions are known to have
-     bugs that seriously affect the stability of GIMP.
+     bugs that seriously affect the stability of GAIMP.
 
      On Windows, we recommend fontconfig 2.13.95 (or over) where support
      of fonts in user directory (Windows 1809 feature) appeared.
@@ -101,7 +105,7 @@ help in that regard:
   7. The file-compressor plug-in requires zlib, libbzip2, and liblzma to
      be installed. All these libraries are required dependencies.
 
-  8. For metadata access, GIMP requires GExiv2 @GEXIV2_REQUIRED_VERSION@ or newer, but
+  8. For metadata access, GAIMP requires GExiv2 @GEXIV2_REQUIRED_VERSION@ or newer, but
      below @GEXIV2_MAX_VERSION@ (as the API changed).
      It is hosted at: https://gitlab.gnome.org/GNOME/gexiv2/
 
@@ -117,11 +121,11 @@ help in that regard:
      versions are in Rust which is not buildable on all platforms. Yet
      SVG support was deemed too important to be considered "optional"
      for a decent graphics activity. Nevertheless a packager really
-     intent to have GIMP running on an architecture with no Rust support
+     intent to have GAIMP running on an architecture with no Rust support
      could still:
 
      1) easily patch out the file-svg plug-in from build system;
-     2) build GIMP with -Dvector-icons=false. Ironically librsvg is
+     2) build GAIMP with -Dvector-icons=false. Ironically librsvg is
      needed at build time for this option, in order to create PNG
      variants of icons (making librsvg unneeded at runtime). So all it
      takes is to have a build machine with librsvg to create the PNG
@@ -142,7 +146,7 @@ help in that regard:
      from a tarball or from your favorite package manager.
 
      In particular, do NOT install tags or release tarballs versioned
-     "v2.y.z". GIMP depends on the version 1 of libmypaint and is
+     "v2.y.z". GAIMP depends on the version 1 of libmypaint and is
      incompatible with the version 2 (which is still experimental anyway
      and has no stable release at time of writing).
 
@@ -156,7 +160,7 @@ help in that regard:
      have to make sure your $PKG_CONFIG_PATH environment variable also
      lists `$PREFIX/share/pkgconfig/`.
 
- 12. GIMP uses GLib's GIO library to handle file URIs and any I/O in
+ 12. GAIMP uses GLib's GIO library to handle file URIs and any I/O in
      general, transparently, regardless where the file is stored, i.e.
      locally, remotely, with which scheme, and so on. GIO in turn
      supports various backends through modules. We don't know all the
@@ -178,7 +182,7 @@ help in that regard:
         https://gitlab.gnome.org/GNOME/glib-networking
 
      Of course there might be more modules providing support of more
-     storage backends. Ideally GIMP would have support to load from any
+     storage backends. Ideally GAIMP would have support to load from any
      backend so packaging together with more GIO modules or recommending
      them in a package manager would be ideal. In any case, installing
      the ones for HTTP and HTTPS seems like the minimum nowadays.
@@ -193,7 +197,7 @@ help in that regard:
 
         https://github.com/strukturag/libheif
 
-     GIMP supports several HEIF variants (different coding formats in
+     GAIMP supports several HEIF variants (different coding formats in
      the HEIF container), so you should make sure you build libheif with
      proper encoders and decoders for these:
 
@@ -215,13 +219,13 @@ help in that regard:
      GdkPixbuf, GEGL, GIO, GLib, GObject, GTK and Gexiv2.
 
  16. Windows builds can now generate backtrace logs upon a crash.
-     The logs will be available in: %APPDATA%\GIMP\@GIMP_APP_VERSION@\CrashLog\
+     The logs will be available in: %APPDATA%\GAIMP\@GIMP_APP_VERSION@\CrashLog\
      The feature depends on Dr.MinGW's ExcHndl library:
 
         https://github.com/jrfonseca/drmingw
 
  17. When optional language selection is configured in (i.e. iso-codes
-     is found), GIMP will use language data not only at runtime, but
+     is found), GAIMP will use language data not only at runtime, but
      will also use this package to self-localize the list of supported
      languages during build-time. It means that the build system must be
      set up for localization. In particular the build system will either
@@ -236,18 +240,18 @@ help in that regard:
      If this locale is installed, our build script will try and set it
      as temporary locale when current locale is C or POSIX.
 
- 18. Optional step if compiling GIMP from git (unneeded from tarball): you need
+ 18. Optional step if compiling GAIMP from git (unneeded from tarball): you need
      to initialize submodules with command `git submodule update --init`.
 
- 19. Configure GIMP by running `meson _build`. You may want to pass some
+ 19. Configure GAIMP by running `meson _build`. You may want to pass some
      options to it, see below.
 
- 20. Build GIMP by running `ninja -C _build'.
+ 20. Build GAIMP by running `ninja -C _build'.
 
- 21. Install GIMP by running `ninja -C _build install'. In order to
-     avoid clashes with other versions of GIMP, we install a binary
-     called gimp-@GIMP_APP_VERSION@. By default there's also a link created so that
-     you can type 'gimp' to start gimp-@GIMP_APP_VERSION@.
+ 21. Install GAIMP by running `ninja -C _build install'. In order to
+     avoid clashes with other versions of GAIMP and with GIMP, we install a binary
+     called gaimp-@GIMP_APP_VERSION@. By default there's also a link created so that
+     you can type 'gaimp' to start gaimp-@GIMP_APP_VERSION@.
 
  22. Summary of required packages and what version you need:
 
@@ -340,28 +344,28 @@ help in that regard:
 
 Generic instructions for configuring and compiling auto-configured
 packages are included below. Here is an illustration of commands that
-might be used to build and install GIMP. The actual configuration,
+might be used to build and install GAIMP. The actual configuration,
 compilation and installation output is not shown.
 
   % tar xvf gimp-@GIMP_VERSION@.tar.xz       # unpack the sources
   % cd gimp-@GIMP_VERSION@                   # change to the toplevel directory
   % meson setup _build              # `configure' step
-  % ninja -C _build                 # build GIMP
-  % ninja -C _build install         # install GIMP
+  % ninja -C _build                 # build GAIMP
+  % ninja -C _build install         # install GAIMP
 
 
-The `setup' step examines your system, and adapts GIMP to run on
+The `setup' step examines your system, and adapts GAIMP to run on
 it. The script has many options, some of which are described in the
 generic instructions included at the end of this file. All of the
 options can be listed using the command `meson configure' if you
 successfully configured already, or by reading the file `meson_options.txt`.
-There are several special options the GIMP configure script recognizes.
+There are several special options the GAIMP configure script recognizes.
 These are:
 
   -Dvector-icons=false  This option installs raster icons instead of
      vector icons.
 
-  -Drelocatable-bundle=yes  This option forces GIMP to search some
+  -Drelocatable-bundle=yes  This option forces GAIMP to search some
      resources (e.g. MyPaint brushes or libwmf fonts) relatively to the
      running prefix, rather than using build-time paths.
 
@@ -370,8 +374,8 @@ These are:
      checking to be disabled. NOTE: This option is intended primarily as
      a convenience for developers.
 
-  -Dgimpdir=DIR.  This option changes the default directory GIMP uses to
-     search for its configuration files from $XDG_CONFIG_HOME/GIMP/@GIMP_APP_VERSION@/
+  -Dgimpdir=DIR.  This option changes the default directory GAIMP uses to
+     search for its configuration files from $XDG_CONFIG_HOME/GAIMP/@GIMP_APP_VERSION@/
      (per XDG Base Directory Specification, $XDG_CONFIG_HOME defaults to
      the directory .config/ in the user's home directory) to
      $XDG_CONFIG_HOME/DIR/@GIMP_APP_VERSION@/.
@@ -412,18 +416,18 @@ These are:
   -Denable-multiproc=false This option allows you to disable support for
      multiple processors. It is enabled by default.
 
-  -Dwith-sendmail[=PATH] This option is used to tell GIMP to send email
+  -Dwith-sendmail[=PATH] This option is used to tell GAIMP to send email
      through sendmail instead of xdg-email. You can optionally indicate
      where to find the sendmail command. Otherwise sendmail will simply
      be searched in your $PATH at runtime.
 
   -Denable-default-bin=false  Use this option if you don't want to make
-     gimp-@GIMP_APP_VERSION@ the default GIMP installation. Otherwise a link called
-     gimp pointing to the gimp-@GIMP_APP_VERSION@ executable will be installed.
+     gaimp-@GIMP_APP_VERSION@ the default GAIMP installation. Otherwise a link called
+     gaimp pointing to the gaimp-@GIMP_APP_VERSION@ executable will be installed.
 
   -Denable-console-bin=false  Use this option if you don't want the
-     gimp-console binary to be built in addition to the standard binary.
-     gimp-console is useful for command-line batch mode or as a server.
+     gaimp-console binary to be built in addition to the standard binary.
+     gaimp-console is useful for command-line batch mode or as a server.
 
   -Djavascript=disabled  If for some reason you don't want to install the
      JavaScript plug-ins, you can use -Djavascript=disabled.
@@ -444,14 +448,14 @@ The `ninja' command builds several things:
  - A bunch of public libraries in the directories starting with 'libgimp'.
  - The plug-in programs in the 'plug-ins' directory.
  - Some modules in the 'modules' subdirectory.
- - The main GIMP program 'gimp-@GIMP_APP_VERSION@' in `app'.
- - A CLI GIMP program 'gimp-console-@GIMP_APP_VERSION@' in `app' (unless
+ - The main GAIMP program 'gaimp-@GIMP_APP_VERSION@' in `app'.
+ - A CLI GAIMP program 'gaimp-console-@GIMP_APP_VERSION@' in `app' (unless
    -Denable-console-bin=false was set).
 
-The `ninja install' command installs the GIMP header files associated
-with the libgimp libraries, the plug-ins, some data files and the GIMP
+The `ninja install' command installs the header files associated
+with the libgimp libraries, the plug-ins, some data files and the GAIMP
 executable. After running `ninja install' and assuming the build process
-was successful you should be able to run `gimp'.
+was successful you should be able to run `gaimp'.
 
 
 When configure fails
@@ -481,7 +485,7 @@ setup.
 When you use custom installation prefixes for dependencies, you will
 likely need to set more environment variables, such as LD_LIBRARY_PATH
 or GI_TYPELIB_PATH, either for the configuration to succeed, the build
-itself or to start GIMP at all.
+itself or to start GAIMP at all.
 Please check out our building tutorial for more in-depth details:
 
   https://developer.gimp.org/core/setup/build/
@@ -493,10 +497,10 @@ About optional features
 When the configure step succeeds, it will display a summary of which
 optional features or plug-ins will be installed.
 
-There are some GIMP features, in particular for the support of more
+There are some GAIMP features, in particular for the support of more
 recent or less used image formats, that need additional third-party
 libraries installed on your system. You need the related libraries and
-header files installed for these, otherwise the compiled GIMP will be a
+header files installed for these, otherwise the compiled GAIMP will be a
 minimal version without these features.
 
 Once you installed them, run the following command to trigger a

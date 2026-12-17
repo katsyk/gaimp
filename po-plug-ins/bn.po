@@ -422,7 +422,7 @@ msgid "Optimizing animation"
 msgstr "অ্যানিমেশন অনুকূল করা হচ্ছে"
 
 #: ../plug-ins/common/animation-play.c:169
-msgid "Preview a GIMP layer-based animation"
+msgid "Preview a GAIMP layer-based animation"
 msgstr "গিম্প লেয়ার-বেসড্ অ্যানিমেশন প্রাকদর্শন"
 
 #: ../plug-ins/common/animation-play.c:174
@@ -3996,7 +3996,7 @@ msgid "Invalid X resolution."
 msgstr "অকার্যকর X রেজুল্যুশন।"
 
 #: ../plug-ins/common/file-pnm.c:555
-msgid "Image width is larger than GIMP can handle."
+msgid "Image width is larger than GAIMP can handle."
 msgstr "চিত্রের প্রস্থ গিম্প যতটুকি হ্যান্ডেল করতে পারে তার থেকে বেশি।"
 
 #: ../plug-ins/common/file-pnm.c:562
@@ -4004,7 +4004,7 @@ msgid "Invalid Y resolution."
 msgstr "অকার্যকর Y রেজল্যুশন"
 
 #: ../plug-ins/common/file-pnm.c:564
-msgid "Image height is larger than GIMP can handle."
+msgid "Image height is larger than GAIMP can handle."
 msgstr "ছবির উচ্চতা গিম্প যতটুকু হ্যান্ডেল করতে পারে তার থেকে অধিক।"
 
 #: ../plug-ins/common/file-pnm.c:574
@@ -4359,7 +4359,7 @@ msgstr "'%s':\nকোন ছবির প্রস্থ উল্লেখ ক�
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr "'%s':\nছবির প্রস্থ গিম্প যতটুকু হ্যান্ডেল করতে পারে তার থেকে বেশি"
 
 #: ../plug-ins/common/file-sunras.c:473 ../plug-ins/common/file-xbm.c:841
@@ -4375,7 +4375,7 @@ msgstr "'%s':\nকোন ছবির প্রস্থ উল্লেখি�
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 
 #: ../plug-ins/common/file-sunras.c:520
@@ -7647,7 +7647,7 @@ msgstr "সংরক্ষিত"
 
 #: ../plug-ins/common/unit-editor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
 
@@ -7722,7 +7722,7 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "টেমপ্লেট হিসেবে সম্প্রতি নির্বাচিত একক ব্যবহার করে নতুন একক তৈরি করুন"
 
 #: ../plug-ins/common/unit-editor.c:145
-msgid "Create or alter units used in GIMP"
+msgid "Create or alter units used in GAIMP"
 msgstr "গিম্পে ব্যবহৃত ইউনিট তৈরি করুন অথবা পরিবর্তন করুন"
 
 #: ../plug-ins/common/unit-editor.c:150
@@ -8899,7 +8899,7 @@ msgid ""
 msgstr ""
 
 #: ../plug-ins/file-psd/psd-save.c:634
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr ""
 
 #: ../plug-ins/file-psd/psd-save.c:1622
@@ -11716,7 +11716,7 @@ msgid "Grid Settings..."
 msgstr "গ্রিড সেটিং"
 
 #: ../plug-ins/imagemap/imap_menu.c:193
-msgid "Use GIMP Guides..."
+msgid "Use GAIMP Guides..."
 msgstr "গিম্প গাইড তৈরি করুন..."
 
 #: ../plug-ins/imagemap/imap_menu.c:195

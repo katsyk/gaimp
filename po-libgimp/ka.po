@@ -253,8 +253,8 @@ msgid "Background"
 msgstr "ფონი"
 
 #: libgimp/gimpimagemetadata-save.c:867 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:276 libgimp/gimpvectorloadprocedure.c:448
 #, c-format
@@ -1362,18 +1362,18 @@ msgstr "ზრდადი"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "GIMP-ის შიდა პროცედურა"
+msgid "Internal GAIMP procedure"
+msgstr "GAIMP-ის შიდა პროცედურა"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMP-ის დამატება"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP-ის დამატება"
 
 #: libgimpbase/gimpbaseenums.c:1257
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "GIMP-ის მუდმივი დამატება"
+msgid "GAIMP Persistent Plug-In"
+msgstr "GAIMP-ის მუდმივი დამატება"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1898,7 +1898,7 @@ msgstr ""
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
@@ -3073,7 +3073,7 @@ msgid "MIDI Events"
 msgstr ""
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr ""
 
 #: modules/display-filter-aces-rrt.c:84

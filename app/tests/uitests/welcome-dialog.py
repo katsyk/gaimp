@@ -100,7 +100,7 @@ def quit_gimp(app, proc, run):
     except subprocess.TimeoutExpired:
         fail("%s: gimp didn't exit after File > Quit" % run)
     # wait_for_app takes the first match, don't let it grab the dead one.
-    gone = wait_for(lambda: None if any("gimp" in (c.name or "").lower()
+    gone = wait_for(lambda: None if any("gaimp" in (c.name or "").lower()
                                         for c in dogtail.tree.root.children)
                     else True, 10)
     if gone is None:
@@ -113,7 +113,7 @@ with gimp_session(GIMP, MUTTER) as (session, app, proc):
     def relaunch(*args):
         proc = session.launch([GIMP, "--new-instance", *args],
                               extra_environment=env)
-        return session.wait_for_app("gimp", timeout=120), proc
+        return session.wait_for_app("io.github.katsyk.GAIMP", timeout=120), proc
 
     run = "1st start"
     dlg = wait_for_dialog(app, run)

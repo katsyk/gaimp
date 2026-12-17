@@ -1529,7 +1529,7 @@ xcf_load_image (Gimp     *gimp,
        */
       if (g_list_length (info->linked_paths) > 1)
         g_printerr ("xcf: some paths were linked. "
-                    "GIMP does not support linked paths since version 3.0.\n");
+                    "GAIMP does not support linked paths (dropped in GIMP 3.0).\n");
 
 #if 0
       GimpItemList *set;

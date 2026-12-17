@@ -159,7 +159,7 @@ nlfilter_create_procedure (GimpPlugIn  *plug_in,
 
       gimp_procedure_set_documentation (procedure,
                                         _("Nonlinear swiss army knife filter"),
-                                        _("This is the pnmnlfilt, in GIMP's "
+                                        _("This is the pnmnlfilt, in GAIMP's "
                                           "clothing. See the pnmnlfilt manpage "
                                           "for details."),
                                         name);

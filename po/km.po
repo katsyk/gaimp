@@ -30,8 +30,8 @@ msgid "Create images and edit photographs"
 msgstr "បង្កើត​រូបភាព និង កែសម្រួល​រូបថត"
 
 #: ../app/about.h:23
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: ../app/about.h:30
@@ -105,8 +105,8 @@ msgid "Be more verbose"
 msgstr "បរិយាយ​លម្អិត"
 
 #: ../app/main.c:163
-msgid "Start a new GIMP instance"
-msgstr "ចាប់ផ្ដើម​ធាតុ GIMP ថ្មី​មួយ"
+msgid "Start a new GAIMP instance"
+msgstr "ចាប់ផ្ដើម​ធាតុ GAIMP ថ្មី​មួយ"
 
 #: ../app/main.c:168
 msgid "Open images as new"
@@ -193,15 +193,15 @@ msgstr "[FILE|URI...]"
 
 #: ../app/main.c:405
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"GIMP មិន​អាច​ចាប់​ផ្តើម​ចំណុច​ប្រទាក់​អ្នក​ប្រើ​ក្រាហ្វិក​បាន​ឡើយ ។\n"
+"GAIMP មិន​អាច​ចាប់​ផ្តើម​ចំណុច​ប្រទាក់​អ្នក​ប្រើ​ក្រាហ្វិក​បាន​ឡើយ ។\n"
 "សូម​ប្រាកដ​ថា អ្នក​បាន​រៀបចំ​បរិស្ថាន​បង្ហាញ​របស់​អ្នក​បាន​ត្រឹមត្រូវ ។"
 
 #: ../app/main.c:424
-msgid "Another GIMP instance is already running."
-msgstr "ធាតុ​ផ្សេង​ទៀត​របស់ GIMP កំពុង​រត់​រួចហើយ ។"
+msgid "Another GAIMP instance is already running."
+msgstr "ធាតុ​ផ្សេង​ទៀត​របស់ GAIMP កំពុង​រត់​រួចហើយ ។"
 
 #: ../app/main.c:494
 msgid "GIMP output. Type any character to close this window."
@@ -230,14 +230,14 @@ msgstr ""
 #: ../app/sanity.c:452
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
 "you didn't tell GLib about this. Please set the environment variable "
 "G_FILENAME_ENCODING."
 msgstr ""
-"មិន​អាច​បម្លែង​ឈ្មោះ​ថត​ដែល​ផ្ទុក​ការ​កំណត់​រចនាសម្ព័ន្ធ​របស់​អ្នក​ប្រើ GIMP ទៅ​ជា UTF-8 បាន​ឡើយ ៖ %s\n"
+"មិន​អាច​បម្លែង​ឈ្មោះ​ថត​ដែល​ផ្ទុក​ការ​កំណត់​រចនាសម្ព័ន្ធ​របស់​អ្នក​ប្រើ GAIMP ទៅ​ជា UTF-8 បាន​ឡើយ ៖ %s\n"
 "\n"
 "ប្រព័ន្ធ​ឯកសារ​របស់​អ្នក ប្រហែល​ជា​ទុក​ឯកសារ​ក្នុង​សំណុំតួអក្សរ​ផ្សេង​ក្រៅ​ពី UTF-8 ហើយ​អ្នក​មិន​បាន​ប្រាប់ GLib "
 "អំពី​បញ្ហា​នេះ ។ សូម​កំណត់​អថេរបរិស្ថាន G_FILENAME_ENCODING ។"
@@ -1492,7 +1492,7 @@ msgstr "ព័ត៌មាន​ជំនួយ​ថ្ងៃ​នេះ"
 
 #: ../app/actions/dialogs-actions.c:259
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
+msgid "Show some helpful tips on using GAIMP"
 msgstr ""
 
 #: ../app/actions/dialogs-actions.c:264
@@ -1504,8 +1504,8 @@ msgstr "អំពី​"
 #: ../app/actions/dialogs-actions.c:265
 #, fuzzy
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "អំពី GIMP"
+msgid "About GAIMP"
+msgstr "អំពី GAIMP"
 
 #: ../app/actions/dialogs-actions.c:328
 #: ../app/dialogs/preferences-dialog.c:1945 ../app/widgets/gimptoolbox.c:556
@@ -6972,10 +6972,10 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:221
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"GIMP នឹង​ព្រមាន​អ្នក​ប្រើ បើ​មាន​ការ​ប៉ុនប៉ង​បង្កើត​រូបភាព ដែល​អាច​នឹង​ត្រូវការ​សតិ​ច្រើន​ជាង​ទំហំ ដែល​បាន​"
+"GAIMP នឹង​ព្រមាន​អ្នក​ប្រើ បើ​មាន​ការ​ប៉ុនប៉ង​បង្កើត​រូបភាព ដែល​អាច​នឹង​ត្រូវការ​សតិ​ច្រើន​ជាង​ទំហំ ដែល​បាន​"
 "បញ្ជាក់​ទីនេះ ។"
 
 #: ../app/config/gimprc-blurbs.h:231
@@ -7029,11 +7029,11 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:278
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"កំណត់​ថា​តើ GIMP គួរ​បង្កើត​ការ​មើល​ស្រទាប់ និង ឆានែល​ជា​មុន​ឬ​ក៏​អត់ ។ ការ​មើល​ជាមុន​នៅ​ក្នុង​ប្រអប់​ស្រទាប់ "
+"កំណត់​ថា​តើ GAIMP គួរ​បង្កើត​ការ​មើល​ស្រទាប់ និង ឆានែល​ជា​មុន​ឬ​ក៏​អត់ ។ ការ​មើល​ជាមុន​នៅ​ក្នុង​ប្រអប់​ស្រទាប់ "
 "និង ឆានែល ក៏​មាន​លក្ខណៈ​ប្រសើរ​ដែរ ប៉ុន្តែ​ពួក​វា​អាច​ធ្វើ​ឲ្យ​ដំណើរការ​មាន​ល្បឿន​យឺត ពេល​ធ្វើការ​ជាមួយ​"
 "រូបភាព​ធំៗ ។"
 
@@ -7062,13 +7062,13 @@ msgid ""
 msgstr "បើ​អនុញ្ញាត បង្អួច​រូបភាព​នឹង​ប្ដូរ​ទំហំ​ដោយ​ស្វ័យប្រវត្តិ​ដោយ​ខ្លួន​ឯង ពេល​អ្នក​ពង្រីក ឬ បង្រួម​រូបភាព ។"
 
 #: ../app/config/gimprc-blurbs.h:298
-msgid "Let GIMP try to restore your last saved session on each startup."
-msgstr "ទុក​ឲ្យ GIMP ព្យាយាម​ស្ដារ​សម័យ​ដែល​បាន​រក្សាទុក​ចុងក្រោយ​បំផុត​របស់​អ្នក រាល់​ពេល​ចាប់ផ្ដើម ។"
+msgid "Let GAIMP try to restore your last saved session on each startup."
+msgstr "ទុក​ឲ្យ GAIMP ព្យាយាម​ស្ដារ​សម័យ​ដែល​បាន​រក្សាទុក​ចុងក្រោយ​បំផុត​របស់​អ្នក រាល់​ពេល​ចាប់ផ្ដើម ។"
 
 #: ../app/config/gimprc-blurbs.h:301
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
-msgstr "ចងចាំ​ឧបករណ៍, លំនាំ, ពណ៌ និង ជក់​បច្ចុប្បន្ន នៅ​គ្រប់​សម័យ GIMP ទាំងអស់ ។"
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
+msgstr "ចងចាំ​ឧបករណ៍, លំនាំ, ពណ៌ និង ជក់​បច្ចុប្បន្ន នៅ​គ្រប់​សម័យ GAIMP ទាំងអស់ ។"
 
 #: ../app/config/gimprc-blurbs.h:305
 #, fuzzy
@@ -7078,12 +7078,12 @@ msgid ""
 msgstr "បន្ថែម​ឯកសារ​ដែល​បាន​បើក និង រក្សាទុក​ទាំងអស់ ទៅ​កាន់​ប្រវត្តិ​ឯកសារ​នៅ​លើ​ថាស ។"
 
 #: ../app/config/gimprc-blurbs.h:309
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
-msgstr "រក្សាទុក​ទីតាំង និង​ទំហំ​របស់​ប្រអប់​មេ នៅ​ពេល​ចេញ​ពី​ GIMP ។"
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
+msgstr "រក្សាទុក​ទីតាំង និង​ទំហំ​របស់​ប្រអប់​មេ នៅ​ពេល​ចេញ​ពី​ GAIMP ។"
 
 #: ../app/config/gimprc-blurbs.h:312
-msgid "Save the tool options when GIMP exits."
-msgstr "រក្សាទុក​ជម្រើស​ឧបករណ៍ នៅ​ពេល​ចេញ​ពី GIMP ។"
+msgid "Save the tool options when GAIMP exits."
+msgstr "រក្សាទុក​ជម្រើស​ឧបករណ៍ នៅ​ពេល​ចេញ​ពី GAIMP ។"
 
 #: ../app/config/gimprc-blurbs.h:318
 msgid ""
@@ -7183,7 +7183,7 @@ msgid "Show a tooltip when the pointer hovers over an item."
 msgstr "បង្ហាញ​ព័ត៌មាន​ជំនួយ នៅ​ពេល​ទស្សន៍​ទ្រនិច​សំកាំង​លើ​ធាតុ​មួយ ។​"
 
 #: ../app/config/gimprc-blurbs.h:370
-msgid "Use GIMP in a single-window mode."
+msgid "Use GAIMP in a single-window mode."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:373
@@ -7196,16 +7196,16 @@ msgstr "តើ​ត្រូវ​ធ្វើ​អ្វី​នៅ​ពេ
 
 #: ../app/config/gimprc-blurbs.h:379
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"កំណត់​ទីតាំង​ឯកសារ​ស្វប ។ GIMP ប្រើ​ក្រឡា​ដែលមាន​មូលដ្ឋាន​​លើគ្រោងការ​ទីតាំង​សតិ ។ ឯកសារ​ស្វប ត្រូវបាន​"
+"កំណត់​ទីតាំង​ឯកសារ​ស្វប ។ GAIMP ប្រើ​ក្រឡា​ដែលមាន​មូលដ្ឋាន​​លើគ្រោងការ​ទីតាំង​សតិ ។ ឯកសារ​ស្វប ត្រូវបាន​"
 "ប្រើដើម្បី​ស្វប​ក្រឡា​ចេញទៅ​កាន់​ថាស​ ហើយ​ត្រឡប់​​វិញ​​យ៉ាង​លឿន និង​ងាយស្រួល​​ ។ សូូម​ដឹងថា ឯកសារស្វប​អាច​ទទួល​បាន​"
-"យ៉ាងធំ​ដោយ​ងាយស្រួល ប្រសិនបើ GIMP ត្រូវបាន​ប្រើ​ជាមួយ​នឹង​រូបភាព​ធំ ។ វា​អាច​ធ្វើ​ឲ្យ​យឹត​យ៉ាង​ខ្លាំង បើ​បាន​"
+"យ៉ាងធំ​ដោយ​ងាយស្រួល ប្រសិនបើ GAIMP ត្រូវបាន​ប្រើ​ជាមួយ​នឹង​រូបភាព​ធំ ។ វា​អាច​ធ្វើ​ឲ្យ​យឹត​យ៉ាង​ខ្លាំង បើ​បាន​"
 "បង្កើត​ឯកសារ​នៅ​លើ​ថត​ដែល​បាន​ម៉ោន​ទៅ NFS ។ ចំពោះ​មូលហេតុ​នេះវា​ប្រហែល​ជា​អាច​ចង់​បាន​សម្រាប់​ដាក់​ឯកសារ​"
 "ស្វប​របស់​អ្នក​ក្នុង \"/tmp\" ។"
 
@@ -7222,22 +7222,22 @@ msgstr ""
 "ម៉ឺនុយ ។"
 
 #: ../app/config/gimprc-blurbs.h:395
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "រក្សាទុក​ផ្លូវកាត់​ក្ដារតម្បៀតខ្ទាស់​ដែល​បាន​ផ្លាស់ប្ដូរ នៅ​ពេល​ចេញ​ពី GIMP ។"
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "រក្សាទុក​ផ្លូវកាត់​ក្ដារតម្បៀតខ្ទាស់​ដែល​បាន​ផ្លាស់ប្ដូរ នៅ​ពេល​ចេញ​ពី GAIMP ។"
 
 #: ../app/config/gimprc-blurbs.h:398
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
-msgstr "ស្ដារ​ផ្លូវកាត់​ក្ដារចុច​ដែល​បាន​រក្សាទុក រាល់​ពេល​ចាប់ផ្ដើម GIMP ។"
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
+msgstr "ស្ដារ​ផ្លូវកាត់​ក្ដារចុច​ដែល​បាន​រក្សាទុក រាល់​ពេល​ចាប់ផ្ដើម GAIMP ។"
 
 #: ../app/config/gimprc-blurbs.h:401
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
-"កំណត់​ថត​សម្រាប់​កា​រផ្ទុក​បណ្ដោះ​អាសន្ន ។ ឯកសារ​នឹង​បង្ហាញ​នៅ​ទីនេះ កំឡុង​ពេល​កំពុង​រត់​ GIMP ។  ឯកសារ​ជា​"
-"ច្រើន​នឹង​មិន​បង្ហាញ នៅ​ពេលចេញ​ពី GIMP ប៉ុន្តែ​ឯកសារ​មួយ​ចំនួន​ទំនង​ជា​នៅ​សល់ ដូច្នេះ​វា​ល្អ​បំផុត ប្រសិន​បើ​ថត​នេះ​"
+"កំណត់​ថត​សម្រាប់​កា​រផ្ទុក​បណ្ដោះ​អាសន្ន ។ ឯកសារ​នឹង​បង្ហាញ​នៅ​ទីនេះ កំឡុង​ពេល​កំពុង​រត់​ GAIMP ។  ឯកសារ​ជា​"
+"ច្រើន​នឹង​មិន​បង្ហាញ នៅ​ពេលចេញ​ពី GAIMP ប៉ុន្តែ​ឯកសារ​មួយ​ចំនួន​ទំនង​ជា​នៅ​សល់ ដូច្នេះ​វា​ល្អ​បំផុត ប្រសិន​បើ​ថត​នេះ​"
 "មិន​មែន​ជា​ថត​មួយ​ដែល​ត្រូវ​បាន​ចែករំលែក​ដោយ​អ្នក​ប្រើ​ផ្សេង ។"
 
 #: ../app/config/gimprc-blurbs.h:413
@@ -7254,12 +7254,12 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:420
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"នៅ​ពេល​ចំនួន​ទិន្នន័យ​ភីកសែល​លើ​ដែន​កំណត់​នេះ  GIMP នឹង​ចាប់ផ្ដើម​ក្រឡាក្បឿង​ស្វប​ទៅ​ថាស ។  នេះ​ពិត​ជា​យឺត​"
+"នៅ​ពេល​ចំនួន​ទិន្នន័យ​ភីកសែល​លើ​ដែន​កំណត់​នេះ  GAIMP នឹង​ចាប់ផ្ដើម​ក្រឡាក្បឿង​ស្វប​ទៅ​ថាស ។  នេះ​ពិត​ជា​យឺត​"
 "ជាង ប៉ុន្តែ​អា​ចធ្វើ​ឲ្យ​វា​ដំណើរការ​លើ​រូបភាព​ដែល​នឹង​មិនសម​នឹង​សតិ ។  ប្រសិន​បើ​អ្នក​មាន​សតិ​ច្រើន អ្នក​អាច​ចង់​"
 "កំណត់​វា​ទៅ​តម្លៃខ្ពស់​ជាង ។"
 
@@ -7287,10 +7287,10 @@ msgstr "កំណត់​ទំហំ​ក្ដារអុក ដែល​�
 
 #: ../app/config/gimprc-blurbs.h:444
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
-"នៅ​ពេល​បាន​បើក GIMP នឹង​មិន​រក្សាទុក​រូបភាព​ទេ ប្រសិន​បើ​វា​ត្រូវ​បាន​ផ្លាស់ប្ដូរ​តាំង​ពី​ពេល​ដែល​វា​ត្រូវ​បាន​"
+"នៅ​ពេល​បាន​បើក GAIMP នឹង​មិន​រក្សាទុក​រូបភាព​ទេ ប្រសិន​បើ​វា​ត្រូវ​បាន​ផ្លាស់ប្ដូរ​តាំង​ពី​ពេល​ដែល​វា​ត្រូវ​បាន​"
 "បើក ។"
 
 #: ../app/config/gimprc-blurbs.h:448
@@ -10094,10 +10094,10 @@ msgstr ""
 #: ../app/core/gimp-user-install.c:165
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"វា​បង្ហាញ​ថា​ អ្នក​កំពុង​តែ​ប្រើ​ GIMP ជា​លើក​ដំបូង ។  GIMP ឥឡូវ​នឹង​បង្កើត​ថត​ដែល​មាន​ឈ្មោះ '%s' ហើយ​"
+"វា​បង្ហាញ​ថា​ អ្នក​កំពុង​តែ​ប្រើ​ GAIMP ជា​លើក​ដំបូង ។  GAIMP ឥឡូវ​នឹង​បង្កើត​ថត​ដែល​មាន​ឈ្មោះ '%s' ហើយ​"
 "ចម្លង​ឯកសារ​មួយ​ចំនួន​ដាក់ក្នុង​វា ។"
 
 #: ../app/core/gimp-user-install.c:317
@@ -10116,12 +10116,12 @@ msgid "Cannot create folder '%s': %s"
 msgstr "មិន​អាច​បង្កើត​ថត '%s' ៖ %s"
 
 #: ../app/dialogs/about-dialog.c:115 ../app/gui/gui.c:493
-msgid "About GIMP"
-msgstr "អំពី GIMP"
+msgid "About GAIMP"
+msgstr "អំពី GAIMP"
 
 #: ../app/dialogs/about-dialog.c:124
-msgid "Visit the GIMP website"
-msgstr "ទស្សនាតំបន់​បណ្តាញ GIMP"
+msgid "Visit the GAIMP website"
+msgstr "ទស្សនាតំបន់​បណ្តាញ GAIMP"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -10263,8 +10263,8 @@ msgstr "ពណ៌​ខាង​មុខ/ពណ៌​ខាង​ក្រោ�
 
 #: ../app/dialogs/dialogs-constructors.c:203 ../app/gui/gui.c:161
 #: ../app/gui/gui-message.c:149
-msgid "GIMP Message"
-msgstr "សារ GIMP"
+msgid "GAIMP Message"
+msgstr "សារ GAIMP"
 
 #: ../app/dialogs/fade-dialog.c:109
 #, c-format
@@ -10592,8 +10592,8 @@ msgstr "កម្មវិធី​គ្រប់គ្រង​ម៉ូឌុ
 
 #: ../app/dialogs/module-dialog.c:150
 #, fuzzy
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "អ្នក​ត្រូវ​តែ​ចាប់ផ្ដើម GIMP ឡើង​វិញ ដើម្បី​ធ្វើ​ឲ្យ​ការ​ផ្លាស់ប្ដូរ​ខាង​ក្រោម​មាន​ប្រសិទ្ធិភាព ៖"
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "អ្នក​ត្រូវ​តែ​ចាប់ផ្ដើម GAIMP ឡើង​វិញ ដើម្បី​ធ្វើ​ឲ្យ​ការ​ផ្លាស់ប្ដូរ​ខាង​ក្រោម​មាន​ប្រសិទ្ធិភាព ៖"
 
 #: ../app/dialogs/module-dialog.c:191
 #, fuzzy
@@ -10763,15 +10763,15 @@ msgid "Do you really want to reset all preferences to default values?"
 msgstr "តើ​អ្នក​ពិត​ជា​ចង់​កំណត់​ចំណូល​ចិត្ត​ទាំង​ទៅ​តម្លៃ​លំនាំដើម​មែនទេ ?"
 
 #: ../app/dialogs/preferences-dialog.c:355
-msgid "You will have to restart GIMP for the following changes to take effect:"
-msgstr "អ្នក​ត្រូវ​តែ​ចាប់ផ្ដើម GIMP ឡើង​វិញ ដើម្បី​ធ្វើ​ឲ្យ​ការ​ផ្លាស់ប្ដូរ​ខាង​ក្រោម​មាន​ប្រសិទ្ធិភាព ៖"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
+msgstr "អ្នក​ត្រូវ​តែ​ចាប់ផ្ដើម GAIMP ឡើង​វិញ ដើម្បី​ធ្វើ​ឲ្យ​ការ​ផ្លាស់ប្ដូរ​ខាង​ក្រោម​មាន​ប្រសិទ្ធិភាព ៖"
 
 #: ../app/dialogs/preferences-dialog.c:537
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
-"ផ្លូវកាត់​ក្ដារចុច​របស់​អ្នក នឹង​ត្រូវ​បាន​កំណត់​ទៅ​ជា​តម្លៃ​លំនាំដើម​វិញ នៅ​ពេល​អ្នក​ចាប់ផ្ដើម GIMP លើកក្រោយ ។"
+"ផ្លូវកាត់​ក្ដារចុច​របស់​អ្នក នឹង​ត្រូវ​បាន​កំណត់​ទៅ​ជា​តម្លៃ​លំនាំដើម​វិញ នៅ​ពេល​អ្នក​ចាប់ផ្ដើម GAIMP លើកក្រោយ ។"
 
 #: ../app/dialogs/preferences-dialog.c:548
 msgid "Remove all Keyboard Shortcuts"
@@ -10784,24 +10784,24 @@ msgstr "តើ​អ្នក​ពិត​ជា​ចង់​យក​ផ្
 #: ../app/dialogs/preferences-dialog.c:611
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
-"ការ​រៀបចំ​បង្អួច​របស់​អ្នក នឹង​ត្រូវ​បាន​កំណត់​ទៅ​ជា​តម្លៃ​លំនាំដើម​វិញ នៅ​ពេល​អ្នក​ចាប់ផ្ដើម GIMP លើកក្រោយ ។"
+"ការ​រៀបចំ​បង្អួច​របស់​អ្នក នឹង​ត្រូវ​បាន​កំណត់​ទៅ​ជា​តម្លៃ​លំនាំដើម​វិញ នៅ​ពេល​អ្នក​ចាប់ផ្ដើម GAIMP លើកក្រោយ ។"
 
 #: ../app/dialogs/preferences-dialog.c:646
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
-"ការ​កំណត់​ឧបករណ៍​បញ្ចូល​របស់​អ្នក នឹង​ត្រូវ​បាន​កំណត់​ទៅ​ជា​តម្លៃ​លំនាំដើម​វិញ នៅ​ពេល​អ្នក​ចាប់ផ្ដើម GIMP "
+"ការ​កំណត់​ឧបករណ៍​បញ្ចូល​របស់​អ្នក នឹង​ត្រូវ​បាន​កំណត់​ទៅ​ជា​តម្លៃ​លំនាំដើម​វិញ នៅ​ពេល​អ្នក​ចាប់ផ្ដើម GAIMP "
 "លើកក្រោយ ។"
 
 #: ../app/dialogs/preferences-dialog.c:681
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
-"ជម្រើស​ឧបករណ៍​របស់​អ្នក នឹង​ត្រូវ​បាន​កំណត់​ទៅ​ជា​តម្លៃ​លំនាំដើម​វិញ នៅ​ពេល​អ្នក​ចាប់ផ្ដើម GIMP លើកក្រោយ ។"
+"ជម្រើស​ឧបករណ៍​របស់​អ្នក នឹង​ត្រូវ​បាន​កំណត់​ទៅ​ជា​តម្លៃ​លំនាំដើម​វិញ នៅ​ពេល​អ្នក​ចាប់ផ្ដើម GAIMP លើកក្រោយ ។"
 
 #: ../app/dialogs/preferences-dialog.c:1267
 msgid "Show _menubar"
@@ -11607,16 +11607,16 @@ msgid "pixels/%a"
 msgstr "ភីកសែល/%a"
 
 #: ../app/dialogs/quit-dialog.c:105
-msgid "Quit GIMP"
-msgstr "បិទ​ GIMP"
+msgid "Quit GAIMP"
+msgstr "បិទ​ GAIMP"
 
 #: ../app/dialogs/quit-dialog.c:105
 msgid "Close All Images"
 msgstr "បិទ​រូបភាព​ទាំង​អស់​"
 
 #: ../app/dialogs/quit-dialog.c:164
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "ឥឡូវនេះ បើ​អ្នក​បិទ GIMP នោះ​ការ​ផ្លាស់ប្ដូរ​ទាំងនេះ​នឹង​ត្រូវ​បាន​បាត់បង់ ។"
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "ឥឡូវនេះ បើ​អ្នក​បិទ GAIMP នោះ​ការ​ផ្លាស់ប្ដូរ​ទាំងនេះ​នឹង​ត្រូវ​បាន​បាត់បង់ ។"
 
 #: ../app/dialogs/quit-dialog.c:167
 msgid "If you close these images now, changes will be lost."
@@ -11695,13 +11695,13 @@ msgstr ""
 
 #: ../app/dialogs/tips-dialog.c:88
 #, fuzzy
-msgid "The GIMP tips file is empty!"
-msgstr "ឯកសារ​ជំនួយ GIMP មិន​អាច​ត្រូវ​បាន​ញែក !"
+msgid "The GAIMP tips file is empty!"
+msgstr "ឯកសារ​ជំនួយ GAIMP មិន​អាច​ត្រូវ​បាន​ញែក !"
 
 #: ../app/dialogs/tips-dialog.c:92
 #, fuzzy
-msgid "The GIMP tips file appears to be missing!"
-msgstr "ឯកសារ​ជំនួយ​ GIMP របស់​អ្នក​បង្ហាញ​ថា​បាត់បង់ !"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "ឯកសារ​ជំនួយ​ GAIMP របស់​អ្នក​បង្ហាញ​ថា​បាត់បង់ !"
 
 #: ../app/dialogs/tips-dialog.c:94
 #, c-format
@@ -11709,12 +11709,12 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "គួរ​តែ​មាន​ឯកសារ​ឈ្មោះ '%s' ។ សូម​ពិនិត្យ​ការ​ដំឡើង​របស់​អ្នក ។"
 
 #: ../app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
-msgstr "ឯកសារ​ជំនួយ GIMP មិន​អាច​ត្រូវ​បាន​ញែក !"
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "ឯកសារ​ជំនួយ GAIMP មិន​អាច​ត្រូវ​បាន​ញែក !"
 
 #: ../app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "ព័ត៌មាន​ជំនួយ​សម្រាប់​ថ្ងៃ​នេះ​របស់ GIMP"
+msgid "GAIMP Tip of the Day"
+msgstr "ព័ត៌មាន​ជំនួយ​សម្រាប់​ថ្ងៃ​នេះ​របស់ GAIMP"
 
 #: ../app/dialogs/tips-dialog.c:134
 msgid "_Previous Tip"
@@ -11739,16 +11739,16 @@ msgid "tips-locale:C"
 msgstr "tips-locale:C"
 
 #: ../app/dialogs/user-install-dialog.c:84
-msgid "GIMP User Installation"
-msgstr "ដំឡើង GIMP"
+msgid "GAIMP User Installation"
+msgstr "ដំឡើង GAIMP"
 
 #: ../app/dialogs/user-install-dialog.c:93
 msgid "User installation failed!"
 msgstr "ការដំឡើង​របស់​អ្នក​ប្រើ​បាន​បរាជ័យ !"
 
 #: ../app/dialogs/user-install-dialog.c:95
-msgid "The GIMP user installation failed; see the log for details."
-msgstr "ការ​ដំឡើង​ GIMP បាន​បរាជ័យ សូម​មើល​កំណត់ហេតុ​សម្រាប់​សេចក្ដី​លម្អិត ។"
+msgid "The GAIMP user installation failed; see the log for details."
+msgstr "ការ​ដំឡើង​ GAIMP បាន​បរាជ័យ សូម​មើល​កំណត់ហេតុ​សម្រាប់​សេចក្ដី​លម្អិត ។"
 
 #: ../app/dialogs/user-install-dialog.c:98
 msgid "Installation Log"
@@ -12207,12 +12207,12 @@ msgid "not a GIMP Levels file"
 msgstr "មិន​មែន​ជា​ឯកសារ​កម្រិត​របស់ GIMP"
 
 #: ../app/gegl/gimpoperationcagecoefcalc.c:68
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
 msgstr ""
 
 #: ../app/gegl/gimpoperationcagetransform.c:106
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
 
@@ -12232,8 +12232,8 @@ msgid "Documents"
 msgstr "ឯកសារ"
 
 #: ../app/gui/splash.c:116
-msgid "GIMP Startup"
-msgstr "ចាប់​ផ្តើម​ GIMP"
+msgid "GAIMP Startup"
+msgstr "ចាប់​ផ្តើម​ GAIMP"
 
 #: ../app/paint/gimpairbrush.c:65 ../app/tools/gimpairbrushtool.c:55
 msgid "Airbrush"
@@ -12948,13 +12948,13 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "កម្មវិធី​ជំនួយ​បានគាំង ៖ \"%s\"\n"
 "(%s)\n"
 "\n"
-"កម្មវិធី​ជំនួយ​អាច​ផ្សំ​ស្ថានភាព​ខាង​ក្នុង​របស់ GIMP ។ អ្នក​អាច​ចង់​រក្សាទុក​រូបភាព ហើយ​ចាប់ផ្ដើម GIMP ឡើង​"
+"កម្មវិធី​ជំនួយ​អាច​ផ្សំ​ស្ថានភាព​ខាង​ក្នុង​របស់ GAIMP ។ អ្នក​អាច​ចង់​រក្សាទុក​រូបភាព ហើយ​ចាប់ផ្ដើម GAIMP ឡើង​"
 "វិញ​ក្នុង​របៀប​សុវត្ថិភាព ។"
 
 #: ../app/plug-in/gimppluginmanager.c:296
@@ -15292,8 +15292,8 @@ msgstr ""
 "អ្នក​អាច​កែសម្រួល​ស្រទាប់ ឬ បង្កើត​ស្រទាប់​អត្ថបទ​ថ្មី ពី​គុណលក្ខណៈ​អត្ថបទ​របស់​វា ។"
 
 #: ../app/tools/gimptexttool-editor.c:1172
-msgid "GIMP Text Editor"
-msgstr "កម្មវិធី​និពន្ធ​អត្ថបទ​របស់ GIMP"
+msgid "GAIMP Text Editor"
+msgstr "កម្មវិធី​និពន្ធ​អត្ថបទ​របស់ GAIMP"
 
 #: ../app/tools/gimpthresholdtool.c:88
 msgid "Threshold Tool: Reduce image to two colors using a threshold"

@@ -197,7 +197,7 @@ welcome_dialog_new (Gimp       *gimp,
   gchar         **accels;
 
   /* Translators: the %s string will be the version, e.g. "3.0". */
-  title = g_strdup_printf (_("Welcome to GIMP %s"), GIMP_VERSION);
+  title = g_strdup_printf (_("Welcome to GAIMP %s"), GIMP_VERSION);
   windows = gimp_get_image_windows (gimp);
   dialog = gimp_dialog_new (title,
                             "gimp-welcome-dialog",
@@ -425,7 +425,7 @@ welcome_dialog_response (GtkWidget *widget,
     {
       GString *string;
 
-      string = g_string_new (_("You will have to restart GIMP for "
+      string = g_string_new (_("You will have to restart GAIMP for "
                                "the following changes to take effect:"));
       g_string_append (string, "\n\n");
 
@@ -488,7 +488,7 @@ welcome_dialog_create_welcome_page (Gimp      *gimp,
   gtk_widget_set_visible (grid, TRUE);
 
   /* Translators: the %s string will be the version, e.g. "3.0". */
-  tmp = g_strdup_printf (_("You installed GIMP %s"), GIMP_VERSION);
+  tmp = g_strdup_printf (_("You installed GAIMP %s"), GIMP_VERSION);
   widget = gtk_label_new (NULL);
   /* XXX For GTK4, we may just replace with gtk_widget_add_css_class() AFAICS. */
   gtk_style_context_add_class (gtk_widget_get_style_context (widget), "title-3");
@@ -502,7 +502,7 @@ welcome_dialog_create_welcome_page (Gimp      *gimp,
 
   /* Welcome message: left */
 
-  markup = _("GIMP is Free Software for image authoring and manipulation.\n"
+  markup = _("GAIMP is Free Software for image authoring and manipulation.\n"
              "Want to know more?");
 
   widget = gtk_label_new (NULL);
@@ -533,7 +533,7 @@ welcome_dialog_create_welcome_page (Gimp      *gimp,
   welcome_add_link (GTK_GRID (grid), size_group, 0, &row,
                     /* "globe with meridians" emoticone in UTF-8. */
                     "\xf0\x9f\x8c\x90",
-                    _("GIMP website"), "https://www.gimp.org/");
+                    _("GAIMP website"), PROJECT_URL);
   welcome_add_link (GTK_GRID (grid), size_group, 0, &row,
                     /* "open book" emoticone in UTF-8. */
                     "\xf0\x9f\x93\x96",
@@ -550,7 +550,7 @@ welcome_dialog_create_welcome_page (Gimp      *gimp,
 
   /* Welcome message: right */
 
-  markup = _("GIMP is Community Software under the GNU general public license v3.\n"
+  markup = _("GAIMP is Community Software under the GNU general public license v3.\n"
              "Want to contribute?");
 
   widget = gtk_label_new (NULL);
@@ -576,7 +576,7 @@ welcome_dialog_create_welcome_page (Gimp      *gimp,
                     /* "keyboard" emoticone in UTF-8. */
                     "\xe2\x8c\xa8",
                     _("Contributing"),
-                    "https://www.gimp.org/develop/");
+                    PROJECT_URL);
   welcome_add_link (GTK_GRID (grid), size_group, 1, &row,
                     /* "love letter" emoticone in UTF-8. */
                     "\xf0\x9f\x92\x8c",
@@ -861,7 +861,7 @@ welcome_dialog_create_contribute_page (Gimp       *gimp,
 
   vbox = prefs_frame_new (_("Report Bugs"), GTK_CONTAINER (main_vbox), FALSE);
 
-  label = gtk_label_new (_("As any application, GIMP is not bug-free, so "
+  label = gtk_label_new (_("As any application, GAIMP is not bug-free, so "
                            "reporting bugs that you encounter is very "
                            "important to the development."));
   gtk_label_set_max_width_chars (GTK_LABEL (label), 30);
@@ -869,7 +869,7 @@ welcome_dialog_create_contribute_page (Gimp       *gimp,
   gtk_label_set_xalign (GTK_LABEL (label), 0.0);
   gtk_box_pack_start (GTK_BOX (vbox), label, FALSE, FALSE, 0);
   gtk_widget_set_visible (label, TRUE);
-  button = gtk_link_button_new_with_label ("https://www.gimp.org/bugs/",
+  button = gtk_link_button_new_with_label (PACKAGE_BUGREPORT,
                                            _("Report Bugs"));
   gtk_box_pack_start (GTK_BOX (vbox), button, FALSE, FALSE, 0);
   gtk_widget_set_visible (button, TRUE);

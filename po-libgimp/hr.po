@@ -1166,13 +1166,13 @@ msgstr "Inkrementalno"
 
 #: ../libgimpbase/gimpbaseenums.c:1389
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Unutarnja GIMP procedura"
+msgid "Internal GAIMP procedure"
+msgstr "Unutarnja GAIMP procedura"
 
 #: ../libgimpbase/gimpbaseenums.c:1390
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMP dodatak"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP dodatak"
 
 #: ../libgimpbase/gimpbaseenums.c:1391
 msgctxt "pdb-proc-type"
@@ -1612,11 +1612,11 @@ msgstr "Profil boja glavnog ekrana."
 
 #: ../libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Kad je aktivirano, GIMP će pokušati koristiti profil boja ekrana iz sustava "
+"Kad je aktivirano, GAIMP će pokušati koristiti profil boja ekrana iz sustava "
 "za prozore. Postavljeni profil ekrana se tada koristi samo kao zamjenski."
 
 #: ../libgimpconfig/gimpcolorconfig.c:63
@@ -2855,12 +2855,12 @@ msgid "MIDI Events"
 msgstr "MIDI događaji"
 
 #: ../modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: ../modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "GIMP upravljač MIDI ulaza"
+msgid "GAIMP MIDI Input Controller"
+msgstr "GAIMP upravljač MIDI ulaza"
 
 #. Translators: "Clip Warning" is the name of a (color) display filter
 #. * that highlights pixels outside of the color space range.
