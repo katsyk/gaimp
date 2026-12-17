@@ -1,0 +1,94 @@
+# Build GAIMP on Linux and run the test suite.
+#
+# Mirrors the Debian jobs of .gitlab-ci.yml: Debian trixie (the baseline in
+# devel-docs/os-support.txt) with babl and GEGL built from GNOME's git at
+# pinned release tags, because GIMP master needs newer versions than any
+# distribution ships. Debian testing is not used: its gexiv2 (0.16) is above
+# the maximum allowed by meson.build (< 0.15.0).
+#
+# The steps, and the babl/GEGL tags, live in .github/ci/linux.sh so they can
+# be run locally in a debian:trixie container.
+
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  linux:
+    name: Linux (Debian trixie)
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    container:
+      image: debian:trixie
+    env:
+      GIMP_PREFIX: ${{ github.workspace }}/_install
+      BUILD_DIR: _build
+    steps:
+      - name: Install git
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -qq -y --no-install-recommends ca-certificates git
+
+      - name: Check out (with gimp-data submodule)
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Mark workspace as safe for git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Install build and test dependencies
+        run: .github/ci/linux.sh deps
+
+      # Key: refs and script from linux.sh, plus the ISO week so the build
+      # is refreshed as trixie packages update.
+      - name: Compute babl/GEGL cache key
+        id: deps-key
+        run: echo "key=babl-gegl-trixie-$(uname -m)-$(.github/ci/linux.sh refs)-${{ hashFiles('.github/ci/linux.sh') }}-$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore babl and GEGL
+        id: deps-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: _install
+          key: ${{ steps.deps-key.outputs.key }}
+
+      - name: Build babl and GEGL
+        if: steps.deps-cache.outputs.cache-hit != 'true'
+        run: .github/ci/linux.sh babl-gegl
+
+      - name: Save babl and GEGL
+        if: steps.deps-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: _install
+          key: ${{ steps.deps-key.outputs.key }}
+
+      - name: Build GAIMP
+        run: .github/ci/linux.sh build
+
+      - name: Run tests
+        run: .github/ci/linux.sh test
+
+      - name: Check that the build left no tracked changes
+        run: .github/ci/linux.sh check-diff
+
+      - name: Upload meson logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: meson-logs
+          path: _build/meson-logs/
+          if-no-files-found: ignore

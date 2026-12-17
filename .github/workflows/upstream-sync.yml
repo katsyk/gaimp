@@ -1,0 +1,46 @@
+# Merge GNOME/gimp master into GAIMP through a pull request.
+#
+# Daily (and on demand) this merges upstream master into the `upstream-sync`
+# branch and opens or updates a PR to master (merge it with a merge commit,
+# never squash or rebase). On conflicts it opens a PR from
+# `upstream-sync-conflict` describing them for a human; nothing is forced.
+# Logic: .github/ci/upstream-sync.sh.
+#
+# Requires the repository setting "Allow GitHub Actions to create and approve
+# pull requests" (Settings > Actions > General) so GITHUB_TOKEN can open PRs.
+
+name: Upstream sync
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write   # start build.yml on the sync branch
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'katsyk/gaimp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out master (full history)
+        uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Merge upstream and open or update the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          .github/ci/upstream-sync.sh
