@@ -533,7 +533,7 @@ welcome_dialog_create_welcome_page (Gimp      *gimp,
   welcome_add_link (GTK_GRID (grid), size_group, 0, &row,
                     /* "globe with meridians" emoticone in UTF-8. */
                     "\xf0\x9f\x8c\x90",
-                    _("GIMP website"), "https://www.gimp.org/");
+                    _("GIMP website"), PROJECT_URL);
   welcome_add_link (GTK_GRID (grid), size_group, 0, &row,
                     /* "open book" emoticone in UTF-8. */
                     "\xf0\x9f\x93\x96",
@@ -576,7 +576,7 @@ welcome_dialog_create_welcome_page (Gimp      *gimp,
                     /* "keyboard" emoticone in UTF-8. */
                     "\xe2\x8c\xa8",
                     _("Contributing"),
-                    "https://www.gimp.org/develop/");
+                    PROJECT_URL);
   welcome_add_link (GTK_GRID (grid), size_group, 1, &row,
                     /* "love letter" emoticone in UTF-8. */
                     "\xf0\x9f\x92\x8c",
@@ -869,7 +869,7 @@ welcome_dialog_create_contribute_page (Gimp       *gimp,
   gtk_label_set_xalign (GTK_LABEL (label), 0.0);
   gtk_box_pack_start (GTK_BOX (vbox), label, FALSE, FALSE, 0);
   gtk_widget_set_visible (label, TRUE);
-  button = gtk_link_button_new_with_label ("https://www.gimp.org/bugs/",
+  button = gtk_link_button_new_with_label (PACKAGE_BUGREPORT,
                                            _("Report Bugs"));
   gtk_box_pack_start (GTK_BOX (vbox), button, FALSE, FALSE, 0);
   gtk_widget_set_visible (button, TRUE);
