@@ -6,8 +6,8 @@
 # distribution ships. Debian testing is not used: its gexiv2 (0.16) is above
 # the maximum allowed by meson.build (< 0.15.0).
 #
-# The steps live in .github/ci/linux.sh so they can be run locally in a
-# debian:trixie container.
+# The steps, and the babl/GEGL tags, live in .github/ci/linux.sh so they can
+# be run locally in a debian:trixie container.
 
 name: Build
 
@@ -24,10 +24,6 @@ permissions:
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
-env:
-  BABL_REF: BABL_0_1_128
-  GEGL_REF: GEGL_0_4_72
 
 jobs:
   linux:
@@ -46,7 +42,7 @@ jobs:
           DEBIAN_FRONTEND=noninteractive apt-get install -qq -y --no-install-recommends ca-certificates git
 
       - name: Check out (with gimp-data submodule)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
@@ -56,14 +52,15 @@ jobs:
       - name: Install build and test dependencies
         run: .github/ci/linux.sh deps
 
-      # Weekly key: refresh the babl/GEGL build as trixie packages update.
+      # Key: refs and script from linux.sh, plus the ISO week so the build
+      # is refreshed as trixie packages update.
       - name: Compute babl/GEGL cache key
         id: deps-key
-        run: echo "key=babl-gegl-trixie-$(uname -m)-${BABL_REF}-${GEGL_REF}-$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+        run: echo "key=babl-gegl-trixie-$(uname -m)-$(.github/ci/linux.sh refs)-${{ hashFiles('.github/ci/linux.sh') }}-$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
 
       - name: Restore babl and GEGL
         id: deps-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: _install
           key: ${{ steps.deps-key.outputs.key }}
@@ -74,7 +71,7 @@ jobs:
 
       - name: Save babl and GEGL
         if: steps.deps-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: _install
           key: ${{ steps.deps-key.outputs.key }}
@@ -90,7 +87,7 @@ jobs:
 
       - name: Upload meson logs
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: meson-logs
           path: _build/meson-logs/
