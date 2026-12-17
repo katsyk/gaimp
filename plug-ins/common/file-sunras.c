@@ -460,7 +460,7 @@ load_image (GFile   *file,
   if (sunhdr.l_ras_maplength > (256 * 3))
     {
       g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_FAILED,
-                   "Map lengths greater than 256 entries are unsupported by GIMP.");
+                   "Map lengths greater than 256 entries are unsupported by GAIMP.");
       fclose (ifp);
       return NULL;
     }

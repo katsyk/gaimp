@@ -582,7 +582,7 @@ load_image (GFile   *file,
                 }
               else
                 {
-                  g_debug ("Transfer syntax %s is not supported by GIMP.", (gchar *) value);
+                  g_debug ("Transfer syntax %s is not supported by GAIMP.", (gchar *) value);
                   g_set_error (error, GIMP_PLUG_IN_ERROR, 0,
                               _("Transfer syntax %s is not supported by GAIMP."),
                               (gchar *) value);
@@ -1449,7 +1449,7 @@ dicom_ensure_required_elements_present (GSList *elements,
       strlen ("1.2.840.10008.1.2.1"), (guint8 *) "1.2.840.10008.1.2.1"},
     /* 0002, 0013 - Implementation version name */
     { 0x0002, 0x0013, "SH",
-      strlen ("GIMP Dicom Plugin 1.0"), (guint8 *) "GIMP Dicom Plugin 1.0" },
+      strlen ("GAIMP Dicom Plugin 1.0"), (guint8 *) "GAIMP Dicom Plugin 1.0" },
     /* Identifying group */
     /* ImageType */
     { 0x0008, 0x0008, "CS",

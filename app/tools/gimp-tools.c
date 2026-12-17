@@ -380,7 +380,7 @@ gimp_tools_save (Gimp     *gimp,
   if (gimp->be_verbose)
     g_print ("Writing '%s'\n", gimp_file_get_utf8_name (file));
 
-  writer = gimp_config_writer_new_from_file (file, TRUE, "GIMP toolrc", NULL);
+  writer = gimp_config_writer_new_from_file (file, TRUE, "GAIMP toolrc", NULL);
 
   if (writer)
     {

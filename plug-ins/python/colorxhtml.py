@@ -50,7 +50,7 @@ style_def = """body {
 preamble = """<!DOCTYPE html>
 <html>
 <head>
-<title>CSS Color XHTML written by GIMP</title>
+<title>CSS Color XHTML written by GAIMP</title>
 %s
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 </head>
