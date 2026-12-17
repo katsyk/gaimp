@@ -1423,14 +1423,9 @@ if get_option('check-update') == 'yes'
 elif get_option('check-update') == 'no'
   check_update = false
 else # == 'platform-default'
-  if platform_windows or platform_osx
-    check_update = true
-  else
-    # Other packages usually have their own update system (software
-    # repositories on Linux and other *BSDs for instance) so we
-    # shouldn't notify about new versions, at least not as a default.
-    check_update = false
-  endif
+  # The update check queries GIMP's release feed (gimp.org), which says
+  # nothing about GAIMP releases, so it is off by default everywhere.
+  check_update = false
 endif
 conf.set('CHECK_UPDATE', check_update)
 
