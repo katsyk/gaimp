@@ -1,4 +1,4 @@
-# GIMP controllerrc
+# GAIMP controllerrc
 
 (GimpControllerInfo "Main Mouse Wheel"
     (enabled yes)

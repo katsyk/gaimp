@@ -396,7 +396,7 @@ gimp_macos_setenv (const char * progname)
          Various libraries create their cache directory very early at startup,
          before GIMP gets a chance to check if the config directory already exists,
          so various dirs like e.g. "brushes" get skipped. See: #4958. */
-      tmp = g_strdup_printf ("%s/Library/Caches/GIMP/%s",
+      tmp = g_strdup_printf ("%s/Library/Caches/GAIMP/%s",
                              g_getenv ("HOME"), GIMP_APP_VERSION);
       g_setenv ("XDG_CACHE_HOME", tmp, TRUE);
       g_free (tmp);
@@ -444,7 +444,7 @@ gimp_macos_setenv (const char * progname)
       /* Detect if we are running from bundle or from prefix */
       if (g_str_has_suffix (bin_dir, "MacOS"))
         {
-          g_printerr ("GIMP is started as MacOS application\n");
+          g_printerr ("GAIMP is started as MacOS application\n");
         }
       else
         {
@@ -455,7 +455,7 @@ gimp_macos_setenv (const char * progname)
             {
               g_free (share_dir);
 
-              g_print ("GIMP is started in the build directory\n");
+              g_print ("GAIMP is started in the build directory\n");
 
               tmp = g_strdup_printf ("%s", gimp_installation_directory()); /* running in build dir */
               share_dir = g_canonicalize_filename (tmp, NULL);
@@ -1114,7 +1114,7 @@ gimp_attach_console_window (void)
   /* If run on non-native shell, do nothing but warn. See: #7354, #11424, #15192 */
   if (g_getenv ("TERM") || g_getenv ("SHELL"))
     {
-      g_printerr ("Non-native shell detected, GIMP may "
+      g_printerr ("Non-native shell detected, GAIMP may "
                   "behave unexpectedly on Unix shells in Windows.\n");
       return;
     }

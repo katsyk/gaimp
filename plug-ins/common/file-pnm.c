@@ -1322,7 +1322,7 @@ create_pam_header (const gchar      **header_string,
   gint   yres     = gegl_buffer_get_height (buffer);
   gchar *tupltype = NULL;
 
-  comment = g_strdup_printf ("# Created by GIMP version %s PNM plug-in",
+  comment = g_strdup_printf ("# Created by GAIMP version %s PNM plug-in",
                              GIMP_VERSION);
   *saverow = pnmsaverow_raw;
 
@@ -1875,7 +1875,7 @@ export_image (GFile         *file,
   if (file_type != FILE_TYPE_PFM && file_type != FILE_TYPE_PAM)
     {
       /* write out comment string */
-      comment = g_strdup_printf("# Created by GIMP version %s PNM plug-in\n",
+      comment = g_strdup_printf("# Created by GAIMP version %s PNM plug-in\n",
                                 GIMP_VERSION);
 
       if (! output_write (output, comment, strlen (comment), error))
