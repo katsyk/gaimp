@@ -419,8 +419,8 @@ msgid "_Playback..."
 msgstr "_Predvajaj …"
 
 #: plug-ins/common/animation-play.c:341
-msgid "Preview a GIMP layer-based animation"
-msgstr "Pokaži predogled animacije GIMP na osnovi plasti"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Pokaži predogled animacije GAIMP na osnovi plasti"
 
 #: plug-ins/common/animation-play.c:375
 #, c-format
@@ -3002,28 +3002,28 @@ msgstr ""
 
 #: plug-ins/common/file-dicom.c:570
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "GIMP ne podpira skladnje prenosa %s."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "GAIMP ne podpira skladnje prenosa %s."
 
 #: plug-ins/common/file-dicom.c:625
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
-msgstr "GIMP ne podpira %s v kombinaciji z vzorci na slikovno točko: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
+msgstr "GAIMP ne podpira %s v kombinaciji z vzorci na slikovno točko: %d"
 
 #: plug-ins/common/file-dicom.c:708
 #, c-format
-msgid "'%s' has a bpp of %d which GIMP cannot handle."
-msgstr "»%s« ima bpp %d, česar GIMP ne more obvladati."
+msgid "'%s' has a bpp of %d which GAIMP cannot handle."
+msgstr "»%s« ima bpp %d, česar GAIMP ne more obvladati."
 
 #: plug-ins/common/file-dicom.c:719 plug-ins/file-fits/fits.c:484
 #, c-format
-msgid "'%s' has a larger image size (%d x %d) than GIMP can handle."
-msgstr "»%s« ima večjo velikost slike (%d x %d), kot jo lahko obdela GIMP."
+msgid "'%s' has a larger image size (%d x %d) than GAIMP can handle."
+msgstr "»%s« ima večjo velikost slike (%d x %d), kot jo lahko obdela GAIMP."
 
 #: plug-ins/common/file-dicom.c:730
 #, c-format
-msgid "'%s' has samples per pixel of %d which GIMP cannot handle."
-msgstr "»%s« ima %d vzorcev na slikovno točko, česar GIMP ne more obvladati."
+msgid "'%s' has samples per pixel of %d which GAIMP cannot handle."
+msgstr "»%s« ima %d vzorcev na slikovno točko, česar GAIMP ne more obvladati."
 
 #: plug-ins/common/file-dicom.c:741
 #, c-format
@@ -3529,11 +3529,10 @@ msgstr "Neznana vrsta sestavka %d. %s"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 "Ni mogoče obravnavati sličic RGB, ki nimajo alfe.\n"
-"Prosimo, vnesite poročilo o napakah na https://gitlab.gnome.org/GNOME/gimp/"
-"issues"
+"Prosimo, vnesite poročilo o napakah na https://github.com/katsyk/gaimp/issues"
 
 #: plug-ins/common/file-gif-load.c:1496
 msgid "Too much compressed data, ignoring extra..."
@@ -3926,9 +3925,9 @@ msgid "GIMP Table Magic"
 msgstr "Čarovnik za tabele GIMP"
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
-"Omogoča, da narišete tabelo HTML s programom GIMP. Če želite več informacij, "
+"Omogoča, da narišete tabelo HTML s programom GAIMP. Če želite več informacij, "
 "si oglejte pomoč."
 
 #: plug-ins/common/file-html-table.c:180
@@ -4427,10 +4426,10 @@ msgstr "Sledi povezavi do slike v datoteki .lnk"
 
 #: plug-ins/common/file-lnk.c:128
 msgid ""
-"Opens a .lnk file and if it points to an image, it asks GIMP to open the "
+"Opens a .lnk file and if it points to an image, it asks GAIMP to open the "
 "linked image."
 msgstr ""
-"Odpre datoteko .lnk in če kaže na sliko, poda ukaz GIMP-u, da odpre povezano "
+"Odpre datoteko .lnk in če kaže na sliko, poda ukaz GAIMP-u, da odpre povezano "
 "sliko."
 
 #: plug-ins/common/file-lnk.c:210 plug-ins/common/file-lnk.c:225
@@ -5474,16 +5473,16 @@ msgid "Invalid X resolution."
 msgstr "Neveljavna ločljivost po osi X."
 
 #: plug-ins/common/file-pnm.c:765 plug-ins/common/file-pnm.c:939
-msgid "Image width is larger than GIMP can handle."
-msgstr "Širina slike presega zmožnosti GIMP-a."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Širina slike presega zmožnosti GAIMP-a."
 
 #: plug-ins/common/file-pnm.c:772
 msgid "Invalid Y resolution."
 msgstr "Neveljavna ločljivost po osi Y."
 
 #: plug-ins/common/file-pnm.c:774
-msgid "Image height is larger than GIMP can handle."
-msgstr "Višina slike presega zmožnosti GIMP-a."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Višina slike presega zmožnosti GAIMP-a."
 
 #: plug-ins/common/file-pnm.c:788
 msgid "Bogus scale factor."
@@ -6594,10 +6593,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "»%s«:\n"
-"Širina slike presega zmožnosti GIMP-a"
+"Širina slike presega zmožnosti GAIMP-a"
 
 #: plug-ins/common/file-sunras.c:518 plug-ins/common/file-xbm.c:833
 #: plug-ins/common/file-xwd.c:586
@@ -6614,10 +6613,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "»%s«:\n"
-"Višina slike presega zmožnosti GIMP-a"
+"Višina slike presega zmožnosti GAIMP-a"
 
 #: plug-ins/common/file-sunras.c:562
 msgid "This image depth is not supported"
@@ -8100,10 +8099,10 @@ msgstr "Nelinearni filter, večstranski kot švicarski nož"
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
-"To je pnmnlfilt, v preobleki GIMP. Podrobnosti glejte v pomoči za pnmnlfilt."
+"To je pnmnlfilt, v preobleki GAIMP. Podrobnosti glejte v pomoči za pnmnlfilt."
 
 #: plug-ins/common/nl-filter.c:173
 msgid "_Alpha"
@@ -8987,11 +8986,11 @@ msgstr "Shranjeno"
 
 #: plug-ins/common/unit-editor.c:113
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
 "Definicija enote bo v primeru potrditve v tem stolpcu shranjena šele ob "
-"izhodu iz programa GIMP."
+"izhodu iz programa GAIMP."
 
 #: plug-ins/common/unit-editor.c:115
 msgid "The name to be used to identify this unit in the graphical interface"
@@ -9044,8 +9043,8 @@ msgid "U_nits"
 msgstr "E_note"
 
 #: plug-ins/common/unit-editor.c:179
-msgid "Create or alter units used in GIMP"
-msgstr "Ustvari ali spremeni enote, uporabljene v programu GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Ustvari ali spremeni enote, uporabljene v programu GAIMP"
 
 #: plug-ins/common/unit-editor.c:231 plug-ins/common/unit-editor.c:253
 msgid "Unit Editor"
@@ -9481,12 +9480,12 @@ msgstr "Združljivost"
 #: plug-ins/file-bmp/bmp-export.c:1053
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Nekateri programi ne morejo brati slik BMP, ki vsebujejo podatke o barvnem "
-"prostoru. GIMP privzeto zapiše podatke o barvnem prostoru. S to možnostjo "
-"GIMP v datoteko ne bo zapisal podatkov o barvnem prostoru."
+"prostoru. GAIMP privzeto zapiše podatke o barvnem prostoru. S to možnostjo "
+"GAIMP v datoteko ne bo zapisal podatkov o barvnem prostoru."
 
 #: plug-ins/file-bmp/bmp-load.c:169
 msgid "Bad colormap"
@@ -10833,8 +10832,8 @@ msgstr ""
 "APP13 (Photoshop)"
 
 #: plug-ins/file-psd/psd-export.c:586
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Napaka: Osnovne vrste slike GIMP ni mogoče pretvoriti v način PSD"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Napaka: Osnovne vrste slike GAIMP ni mogoče pretvoriti v način PSD"
 
 #: plug-ins/file-psd/psd-export.c:2459 plug-ins/file-psd/psd-export.c:2629
 #, c-format
@@ -11082,10 +11081,10 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:6332
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 "Ta datoteka PSD vsebuje lastnosti, ki\n"
-" še niso v celoti podprte v GIMP-u:"
+" še niso v celoti podprte v GAIMP-u:"
 
 #: plug-ins/file-psd/psd-util.c:1128
 #, c-format
@@ -11146,11 +11145,11 @@ msgstr "Izvozi datoteke v zapisu Photoshop (TM) PSD"
 #: plug-ins/file-psd/psd.c:230
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) native PSD format. These "
-"files may be of any image type supported by GIMP, with or without layers, "
+"files may be of any image type supported by GAIMP, with or without layers, "
 "layer masks, aux channels and guides."
 msgstr ""
 "Ta vstavek izvozi datoteke v izvornem zapisu PSD za Adobe Photoshop (TM). Te "
-"datoteke so lahko poljubne vrste slike, ki jih podpira GIMP, z ali brez "
+"datoteke so lahko poljubne vrste slike, ki jih podpira GAIMP, z ali brez "
 "plasti, z maskami plasti, pomožnimi kanali in vodili."
 
 #: plug-ins/file-psd/psd.c:244 plug-ins/file-psd/psd.c:246
@@ -11164,11 +11163,11 @@ msgstr "Izvozi datoteke v zapisu PSB Photoshop (TM) Large"
 #: plug-ins/file-psd/psd.c:251
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) Large native PSB format. "
-"These files may be of any image type supported by GIMP, with or without "
+"These files may be of any image type supported by GAIMP, with or without "
 "layers, layer masks, aux channels and guides."
 msgstr ""
 "Ta vstavek izvozi datoteke v domorodnem zapisu PSB za Adobe Photoshop (TM) "
-"Large. Te datoteke so lahko poljubne vrste slike, ki jih podpira GIMP, z ali "
+"Large. Te datoteke so lahko poljubne vrste slike, ki jih podpira GAIMP, z ali "
 "brez plasti, z maskami plasti, pomožnimi kanali in vodili."
 
 #: plug-ins/file-psd/psd.c:279
@@ -11459,7 +11458,7 @@ msgstr "Raw (Arriflex ARI)"
 msgid ""
 "There is no RAW loader installed to open '%s' files.\n"
 "\n"
-"GIMP currently supports these RAW loaders:\n"
+"GAIMP currently supports these RAW loaders:\n"
 "- darktable (https://www.darktable.org/), at least 5.6\n"
 "- RawTherapee (https://rawtherapee.com/), at least 5.2\n"
 "- ART (https://artraweditor.github.io/)\n"
@@ -11468,7 +11467,7 @@ msgid ""
 msgstr ""
 "Za odpiranje datotek »%s« ni nameščen nalagalnik RAW.\n"
 "\n"
-"GIMP trenutno podpira naslednje nalagalnike RAW:\n"
+"GAIMP trenutno podpira naslednje nalagalnike RAW:\n"
 "- darktable (http://www.darktable.org/), vsaj 5.6;\n"
 "- RawTherapee (http://rawtherapee.com/), najmanj 5.2;\n"
 "- ART (https://artraweditor.github.io/).\n"
@@ -12326,11 +12325,11 @@ msgstr "Prikaži informacije o razpoložljivih operacijah GEGL (tj. filtrih)."
 msgid ""
 "Shows a list of all GEGL operations, their details and what parameters they "
 "are configured with. The list contains operations provided by GEGL itself, "
-"GIMP and plug-ins loaded by GEGL."
+"GAIMP and plug-ins loaded by GEGL."
 msgstr ""
 "Prikaže seznam vseh operacij GEGL, njihove podrobnosti in parametre, s "
 "katerimi so prilagojeni. Seznam vsebuje operacije, ki jih zagotavljajo sam "
-"GEGL, GIMP ter vtičniki, ki jih naloži GEGL."
+"GEGL, GAIMP ter vtičniki, ki jih naloži GEGL."
 
 #: plug-ins/flame/flame.c:179
 msgid "_Flame..."
@@ -14591,8 +14590,8 @@ msgstr "Uredi predmet"
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:116
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:146
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:253
-msgid "Use GIMP Guides"
-msgstr "Uporabi vodila GIMP-a"
+msgid "Use GAIMP Guides"
+msgstr "Uporabi vodila GAIMP-a"
 
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:159
 msgid "Al_ternate"
@@ -15262,8 +15261,8 @@ msgid "Grid Settings..."
 msgstr "Nastavitve mreže …"
 
 #: plug-ins/imagemap/imap-menu.ui.in:199
-msgid "Use GIMP Guides..."
-msgstr "Uporabi vodila Gimpa …"
+msgid "Use GAIMP Guides..."
+msgstr "Uporabi vodila Gaimpa …"
 
 #: plug-ins/imagemap/imap-menu.ui.in:203 plug-ins/imagemap/imap-menu.ui.in:289
 msgid "Create Guides..."

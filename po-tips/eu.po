@@ -22,16 +22,16 @@ msgstr "Project-Id-Version: gimp-tips master\n"
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
-msgstr "GIMPeko eginbide gehienentzako testuinguruko laguntza F1 tekla edozein  unetan sakatuta lor dezakezu. Horrek menuetan ere balio du."
+msgstr "GAIMPeko eginbide gehienentzako testuinguruko laguntza F1 tekla edozein  unetan sakatuta lor dezakezu. Horrek menuetan ere balio du."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
-msgstr "GIMPek geruzak erabiltzen ditu irudia antolatzen laguntzeko. Imajinatu diapositiba- edo iragazki-multzoak direla eta haietan barrena begiratuta haien edukia ikusten duzula."
+msgstr "GAIMPek geruzak erabiltzen ditu irudia antolatzen laguntzeko. Imajinatu diapositiba- edo iragazki-multzoak direla eta haietan barrena begiratuta haien edukia ikusten duzula."
 
 #: data/tips/gimp-tips.xml.in:31
 msgid ""
@@ -79,10 +79,10 @@ msgstr "Hautapen bat doitzeko edo lekuz aldatzeko, erabili <tt>Alt</tt>-arrastat
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
-msgstr "GIMPen hainbat gauza arrastatu eta jaregin ditzakezu. Adibidez, tresna-laukitik edo kolore-paleta batetik kolore bat arrastatu eta irudi batean jaregiten baduzu, uneko irudia edo hautapena kolore horrez beteko da."
+msgstr "GAIMPen hainbat gauza arrastatu eta jaregin ditzakezu. Adibidez, tresna-laukitik edo kolore-paleta batetik kolore bat arrastatu eta irudi batean jaregiten baduzu, uneko irudia edo hautapena kolore horrez beteko da."
 
 #: data/tips/gimp-tips.xml.in:89
 msgid ""
@@ -113,10 +113,10 @@ msgstr "Hautapen mugikorra geruza berri batean edo azken geruza aktiboan aingura
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
-msgstr "GIMPek gzip konprimatzea unean onartzen du. Fitxategi-izenari <tt>.gz</tt> gehitu besterik ez duzu egin behar (edo <tt>.bz2</tt>, bzip2 instalatuta baduzu) eta irudia konprimatuta gordeko da. Noski, konprimatutako irudiak ere karga daitezke."
+msgstr "GAIMPek gzip konprimatzea unean onartzen du. Fitxategi-izenari <tt>.gz</tt> gehitu besterik ez duzu egin behar (edo <tt>.bz2</tt>, bzip2 instalatuta baduzu) eta irudia konprimatuta gordeko da. Noski, konprimatutako irudiak ere karga daitezke."
 
 #: data/tips/gimp-tips.xml.in:124
 msgid ""

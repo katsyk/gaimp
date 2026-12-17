@@ -1936,7 +1936,7 @@ msgid "_Use the (invisible) bottom layer as the base"
 msgstr "(ਅਦਿੱਖ) ਤਲ ਲੇਅਰ ਨੂੰ ਬੇਸ ਵਾਂਗ ਮੰਨ ਕੇ ਚੱਲੋ(_U)"
 
 #: ../plug-ins/common/animationplay.c:163
-msgid "Preview a GIMP layer-based animation"
+msgid "Preview a GAIMP layer-based animation"
 msgstr "ਇੱਕ ਜੈਮਪ ਲੇਅਰ-ਆਧਾਰਿਤ ਐਨੀਮੇਸ਼ਨ ਝਲਕ"
 
 #: ../plug-ins/common/animationplay.c:168
@@ -6261,7 +6261,7 @@ msgid "Invalid X resolution."
 msgstr "ਗਲਤ X ਰੈਜ਼ੂਲੇਸ਼ਨ ਹੈ।"
 
 #: ../plug-ins/common/pnm.c:540
-msgid "Image width is larger than GIMP can handle."
+msgid "Image width is larger than GAIMP can handle."
 msgstr "ਚਿੱਤਰ ਚੌੜਾਈ ਜੈਮਪ ਵੱਲੋਂ ਹੈਂਡਲ ਕਰਨ ਤੋਂ ਵੱਧ ਹੈ।"
 
 #: ../plug-ins/common/pnm.c:547
@@ -6269,7 +6269,7 @@ msgid "Invalid Y resolution."
 msgstr "ਗਲਤ Y ਰੈਜ਼ੂਲੇਸ਼ਨ ਹੈ।"
 
 #: ../plug-ins/common/pnm.c:549
-msgid "Image height is larger than GIMP can handle."
+msgid "Image height is larger than GAIMP can handle."
 msgstr "ਚਿੱਤਰ ਉਚਾਈ ਜੈਮਪ ਵੱਲੋਂ ਹੈਂਡਲ ਕਰਨ ਤੋਂ ਵੱਧ ਹੈ।"
 
 #: ../plug-ins/common/pnm.c:561
@@ -6659,7 +6659,7 @@ msgstr ""
 "ਪਲੱਗਇਨ ਇਸ ਨਾਲ ਸੰਭਾਲਣ ਲਈ ਤਿਆਰ ਨਹੀਂ ਹੈ, ਇਸ ਦੀ ਬਜਾਏ ਆਮ ਢੰਗ ਵਰਤੋਂ।"
 
 #: ../plug-ins/common/psd-save.c:608
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr "ਗਲਤੀ: ਜੈਮਪ ਬੇਸ ਚਿੱਤਰ-ਟਾਇਪ ਨੂੰ PSD ਮੋਡ 'ਚ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।"
 
 #: ../plug-ins/common/psd-save.c:1525
@@ -7839,7 +7839,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
 "ਚਿੱਤਰ ਚੌੜਾਈ ਜੈਮਪ ਨੂੰ ਹੈਂਡਲ ਕਰਨ ਤੋਂ ਵੱਡਾ ਹੈ"
@@ -7859,7 +7859,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
 "ਚਿੱਤਰ ਉਚਾਈ ਜੈਮਪ ਨੂੰ ਹੈਂਡਲ ਕਰਨ ਤੋਂ ਵੱਡਾ ਹੈ"
@@ -8199,7 +8199,7 @@ msgstr "ਸੰਭਾਲਿਆ"
 
 #: ../plug-ins/common/uniteditor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
 "ਇੱਕ ਯੂਨਿਟ ਦੀ ਪਰਿਭਾਸ਼ਾ ਨੂੰ ਜੈਮਪ ਬੰਦ ਕਰਨ ਸਮੇਂ ਉਦੋਂ ਹੀ ਸੰਭਾਲਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਜਦੋਂ ਇਹ ਕਾਲਮ "
@@ -8280,7 +8280,7 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "ਚੁਣੇ ਯੂਨਿਟ ਨੂੰ ਟੈਪਲੇਟ ਵਾਂਗ ਵਰਤ ਕੇ ਇੱਕ ਨਵੀਂ ਯੂਨਿਟ ਬਣਾਓ"
 
 #: ../plug-ins/common/uniteditor.c:145
-msgid "Create or alter units used in GIMP"
+msgid "Create or alter units used in GAIMP"
 msgstr "ਜੈਮਪ ਵਿੱਚ ਯੂਨਿਟ ਬਣਾਓ ਜਾਂ ਬਦਲੋ"
 
 #: ../plug-ins/common/uniteditor.c:150
@@ -11146,7 +11146,7 @@ msgid "Grid Settings..."
 msgstr "ਗਰਿੱਡ ਸੈਟਿੰਗ..."
 
 #: ../plug-ins/imagemap/imap_menu.c:194
-msgid "Use GIMP Guides..."
+msgid "Use GAIMP Guides..."
 msgstr "ਜੈਮਪ ਗਾਈਡ ਵਰਤੋਂ..."
 
 #: ../plug-ins/imagemap/imap_menu.c:196

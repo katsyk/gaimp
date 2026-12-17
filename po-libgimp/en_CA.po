@@ -686,12 +686,12 @@ msgid "Crop with aspect"
 msgstr "Crop with aspect"
 
 #: ../libgimpbase/gimpbaseenums.c:881
-msgid "Internal GIMP procedure"
-msgstr "Internal GIMP procedure"
+msgid "Internal GAIMP procedure"
+msgstr "Internal GAIMP procedure"
 
 #: ../libgimpbase/gimpbaseenums.c:882
-msgid "GIMP Plug-In"
-msgstr "GIMP Plug-In"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP Plug-In"
 
 #: ../libgimpbase/gimpbaseenums.c:883
 msgid "GIMP Extension"
@@ -768,11 +768,11 @@ msgstr "The colour profile of your (primary) monitor."
 
 #: ../libgimpconfig/gimpcolorconfig.c:44
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"When enabled, GIMP will try to use the display colour profile from the "
+"When enabled, GAIMP will try to use the display colour profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 
@@ -1823,9 +1823,9 @@ msgid "MIDI Events"
 msgstr "MIDI Events"
 
 #: ../modules/controller_midi.c:454
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: ../modules/controller_midi.c:456
-msgid "GIMP MIDI Input Controller"
-msgstr "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
+msgstr "GAIMP MIDI Input Controller"

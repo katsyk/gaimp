@@ -26,8 +26,8 @@ msgstr ""
 "X-Project-Style: gnome\n"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:15
-msgid "The GIMP team"
-msgstr "GIMP komanda"
+msgid "The GAIMP team"
+msgstr "GAIMP komanda"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:16 desktop/gimp.desktop.in.in:4
 #: app/about.h:25
@@ -61,16 +61,16 @@ msgstr ""
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:29
 msgid ""
-"GIMP is expandable and extensible. It is designed to be augmented with plug-"
+"GAIMP is expandable and extensible. It is designed to be augmented with plug-"
 "ins and extensions to do just about anything. The advanced scripting "
 "interface allows everything from the simplest task to the most complex image "
-"manipulation procedures to be easily scripted. GIMP is available for Linux, "
+"manipulation procedures to be easily scripted. GAIMP is available for Linux, "
 "Microsoft Windows and macOS."
 msgstr ""
-"GIMP yra išplečiama programa. Ji yra sukurta taip, kad įskiepių bei plėtinių "
+"GAIMP yra išplečiama programa. Ji yra sukurta taip, kad įskiepių bei plėtinių "
 "pagalba būtų galima padaryti beveik bet ką. Sudėtinga scenarijų sąsaja "
 "leidžia scenarijais aprašyti viską pradedant paprasčiausiomis užduotimis ir "
-"baigiant sudėtingomis paveikslėlių keitimo procedūromis. GIMP taip pat "
+"baigiant sudėtingomis paveikslėlių keitimo procedūromis. GAIMP taip pat "
 "galima naudoti Linux, Microsoft Windows ir macOS sistemose."
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:47
@@ -102,8 +102,8 @@ msgid "Scanned engraving being edited in GIMP. Artwork by Liam (CC0)"
 msgstr "Nuskenuota graviūra, redaguojama naudojant GIMP. Liamo menas (CC0)"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:67 app/about.h:22
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:68
 msgid "Photoshop"
@@ -124,8 +124,8 @@ msgstr "Kurti paveikslėlius ir redaguoti fotografijas"
 #. original acronym too, though you may add translated version of the
 #. name when relevant (it's OK if a localization has more keywords).
 #: desktop/gimp.desktop.in.in:13
-msgid "GIMP;graphic;design;illustration;painting;"
-msgstr "GIMP;grafika; dizainas;iliustracija;piešimas;tapymas;"
+msgid "GAIMP;GIMP;graphic;design;illustration;painting;"
+msgstr "GAIMP;GIMP;grafika; dizainas;iliustracija;piešimas;tapymas;"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: app/about.h:29
@@ -144,31 +144,31 @@ msgstr ""
 #.
 #: app/about.h:38
 msgid ""
-"GIMP is free software: you can redistribute it and/or modify it under the "
+"GAIMP is free software: you can redistribute it and/or modify it under the "
 "terms of the GNU General Public License as published by the Free Software "
 "Foundation; either version 3 of the License, or (at your option) any later "
 "version.\n"
 "\n"
-"GIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
+"GAIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
 "FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more "
 "details.\n"
 "\n"
 "You should have received a copy of the GNU General Public License along with "
-"GIMP. If not, see: https://www.gnu.org/licenses/"
+"GAIMP. If not, see: https://www.gnu.org/licenses/"
 msgstr ""
-"GIMP yra laisva programinė įranga. Galite ją platinti ir/arba modifikuoti "
+"GAIMP yra laisva programinė įranga. Galite ją platinti ir/arba modifikuoti "
 "laikydamiesi Laisvosios programinės įrangos fondo paskelbtų GNU Bendrosios "
 "viešosios licencijos sąlygų. 3-iosios arba (savo nuožiūra) bet kurios "
 "vėlesnės licencijos versijos sąlygų.\n"
 "\n"
-"GIMP yra platinama tikintis, kad ji bus naudinga, tačiau NETEIKIANT JOKIŲ "
+"GAIMP yra platinama tikintis, kad ji bus naudinga, tačiau NETEIKIANT JOKIŲ "
 "GARANTIJŲ. Netgi numanomų PARDAVIMO arba TINKAMUMO TAM TIKRAM TIKSLUI "
 "garantijų. Daugiau informacijos galite rasti GNU Bendrojoje viešojoje "
 "licencijoje.\n"
 "\n"
 "Jūs turėjote gauti GNU Bendrosios viešosios licencijos kopiją kartu su "
-"programa GIMP. Jei negavote, žr. http://www.gnu.org/licenses/"
+"programa GAIMP. Jei negavote, žr. http://www.gnu.org/licenses/"
 
 #. TRANSLATORS: title for info message in terminal window
 #: app/app.c:569
@@ -178,15 +178,15 @@ msgstr "INFO"
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:571
 msgid ""
-"GIMP is now running as a background process. You can quit anytime with Ctrl-"
+"GAIMP is now running as a background process. You can quit anytime with Ctrl-"
 "C (SIGINT)."
 msgstr ""
-"GIMP dabar veikia kaip foninis procesas. Galite išeiti bet kuriuo metu "
+"GAIMP dabar veikia kaip foninis procesas. Galite išeiti bet kuriuo metu "
 "paspaudę Vald-C (SIGINT)."
 
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:574
-msgid "If you wanted to quit immediately instead, call GIMP with --quit."
+msgid "If you wanted to quit immediately instead, call GAIMP with --quit."
 msgstr "Jei norėjote išeiti nedelsiant, iškvieskite su --quit."
 
 #: app/gimp-update.c:435
@@ -241,8 +241,8 @@ msgid "Be more verbose"
 msgstr "Rodyti išsamesnius pranešimus"
 
 #: app/main.c:186
-msgid "Start a new GIMP instance"
-msgstr "Paleisti naują GIMP kopiją"
+msgid "Start a new GAIMP instance"
+msgstr "Paleisti naują GAIMP kopiją"
 
 #: app/main.c:191
 msgid "Open images as new"
@@ -265,8 +265,8 @@ msgid "Do not show a splash screen"
 msgstr "Nerodyti paleisties lango"
 
 #: app/main.c:229
-msgid "Do not use shared memory between GIMP and plug-ins"
-msgstr "Nenaudoti bendrosios atminties tarp GIMP ir įskiepių"
+msgid "Do not use shared memory between GAIMP and plug-ins"
+msgstr "Nenaudoti bendrosios atminties tarp GAIMP ir įskiepių"
 
 #: app/main.c:234
 msgid "Do not use special CPU acceleration functions"
@@ -341,15 +341,15 @@ msgstr "[FAILAS|URI...]"
 
 #: app/main.c:923
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"GIMP nepavyko inicializuoti grafinės naudotojo sąsajos.\n"
+"GAIMP nepavyko inicializuoti grafinės naudotojo sąsajos.\n"
 "Įsitikinkite, kad jūsų ekrano aplinka tinkamai sukonfigūruota."
 
 #: app/main.c:1027
-msgid "Another GIMP instance is already running."
-msgstr "Jau paleista kita GIMP kopija."
+msgid "Another GAIMP instance is already running."
+msgstr "Jau paleista kita GAIMP kopija."
 
 #: app/main.c:1111
 #, c-format
@@ -370,14 +370,14 @@ msgstr ""
 #: app/sanity.c:565
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
 "you didn't tell GLib about this. Please set the environment variable "
 "G_FILENAME_ENCODING."
 msgstr ""
-"Aplanko, kuriame yra GIMP naudojo konfigūracija, pavadinimo konvertuoti į "
+"Aplanko, kuriame yra GAIMP naudojo konfigūracija, pavadinimo konvertuoti į "
 "UTF-8 nepavyko: %s\n"
 "\n"
 "Tikriausiai jūsų failų sistema saugo failus kitokia koduote nei UTF-8 ir jūs "
@@ -3138,8 +3138,8 @@ msgstr "_Dienos patarimas"
 
 #: app/actions/dialogs-actions.c:348
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "Rodyti naudingų patarimų, kaip naudotis GIMP"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "Rodyti naudingų patarimų, kaip naudotis GAIMP"
 
 #. Welcome Dialog
 #: app/actions/dialogs-actions.c:353 app/menus/menus.c:660
@@ -3149,13 +3149,13 @@ msgstr "Pradžios dialogas"
 
 #: app/actions/dialogs-actions.c:355
 msgctxt "dialogs-action"
-msgid "Show information on running GIMP release"
-msgstr "Rodyti informaciją apie GIMP leidimą"
+msgid "Show information on running GAIMP release"
+msgstr "Rodyti informaciją apie GAIMP leidimą"
 
 #: app/actions/dialogs-actions.c:361 app/actions/dialogs-actions.c:366
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "Apie GIMP"
+msgid "About GAIMP"
+msgstr "Apie GAIMP"
 
 #: app/actions/dialogs-actions.c:363
 msgctxt "dialogs-action"
@@ -5654,8 +5654,8 @@ msgstr "_Pagrindinis tinklalapis"
 
 #: app/actions/help-actions.c:55
 msgctxt "help-action"
-msgid "Bookmark to the GIMP web site"
-msgstr "Žymelį į GIMP svetainę"
+msgid "Bookmark to the GAIMP web site"
+msgstr "Žymelį į GAIMP svetainę"
 
 #: app/actions/help-actions.c:60
 msgctxt "help-action"
@@ -5674,8 +5674,8 @@ msgstr "Pranešimai apie _klaidas"
 
 #: app/actions/help-actions.c:67
 msgctxt "help-action"
-msgid "Bookmark to the bug tracker of GIMP"
-msgstr "Žymelė į GIMP klaidų sistemą"
+msgid "Bookmark to the bug tracker of GAIMP"
+msgstr "Žymelė į GAIMP klaidų sistemą"
 
 #: app/actions/help-actions.c:72
 msgctxt "help-action"
@@ -10337,10 +10337,10 @@ msgstr "_Gerai"
 #: app/actions/window-commands.c:88
 msgid ""
 "Experimental multi-display stuff!\n"
-"Click OK and have fun crashing GIMP..."
+"Click OK and have fun crashing GAIMP..."
 msgstr ""
 "Eksperimentinė daugelio vaizduoklių veiksena!\n"
-"Spauskite Gerai ir smagiai nulaužkite GIMP..."
+"Spauskite Gerai ir smagiai nulaužkite GAIMP..."
 
 #: app/actions/window-commands.c:92
 msgid "Please enter the name of the new display:"
@@ -10405,8 +10405,8 @@ msgstr "Vieno lango _veiksena"
 
 #: app/actions/windows-actions.c:145
 msgctxt "windows-action"
-msgid "When enabled, GIMP is in a single-window mode."
-msgstr "Kai įjungta, GIMP yra vieno lango veiksenoje."
+msgid "When enabled, GAIMP is in a single-window mode."
+msgstr "Kai įjungta, GAIMP yra vieno lango veiksenoje."
 
 #: app/actions/windows-actions.c:154
 msgctxt "windows-tabs-position-action"
@@ -10767,8 +10767,8 @@ msgid "The comment for the last known release."
 msgstr "Paskutinio žinomo leidimo komentaras."
 
 #: app/config/gimprc-blurbs.h:30
-msgid "Show a welcome dialog when GIMP starts."
-msgstr "Rodyti pasisveikinimo dialogą paleidžiant GIMP."
+msgid "Show a welcome dialog when GAIMP starts."
+msgstr "Rodyti pasisveikinimo dialogą paleidžiant GAIMP."
 
 #: app/config/gimprc-blurbs.h:40
 msgid ""
@@ -10791,9 +10791,9 @@ msgstr "Nurodo kaip turi būti piešiama erdvė aplink paveikslėlį."
 
 #: app/config/gimprc-blurbs.h:51
 msgid ""
-"Check for availability of GIMP updates through background internet queries."
+"Check for availability of GAIMP updates through background internet queries."
 msgstr ""
-"Patikrinti, ar yra GIMP atnaujinimų, naudojant fonines interneto užklausas."
+"Patikrinti, ar yra GAIMP atnaujinimų, naudojant fonines interneto užklausas."
 
 #: app/config/gimprc-blurbs.h:54
 msgid "Timestamp of the last update check."
@@ -11068,8 +11068,8 @@ msgid ""
 msgstr "Paskutinė žinoma GIMP versija, gauta iš oficialios svetainės."
 
 #: app/config/gimprc-blurbs.h:307
-msgid "The version of GIMP config files."
-msgstr "GIMP konfigūracijos failų versija."
+msgid "The version of GAIMP config files."
+msgstr "GAIMP konfigūracijos failų versija."
 
 #: app/config/gimprc-blurbs.h:310
 msgid "How many recently opened image filenames to keep on the File menu."
@@ -11093,10 +11093,10 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:323
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"GIMP įspės naudotoją, jei jis bandys sukurti paveikslėlį, kuris užims "
+"GAIMP įspės naudotoją, jei jis bandys sukurti paveikslėlį, kuris užims "
 "daugiau atminties nei nurodyta čia."
 
 #: app/config/gimprc-blurbs.h:327
@@ -11144,25 +11144,25 @@ msgstr ""
 "lango kampe, dydį."
 
 #: app/config/gimprc-blurbs.h:362
-msgid "Sets how many threads GIMP should use for operations that support it."
-msgstr "Nurodo, kiek gijų GIMP turėtų naudoti veiksmams, kurie tai palaiko."
+msgid "Sets how many threads GAIMP should use for operations that support it."
+msgstr "Nurodo, kiek gijų GAIMP turėtų naudoti veiksmams, kurie tai palaiko."
 
 #: app/config/gimprc-blurbs.h:384
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"Nurodo ar GIMP turėtų kurti sluoksnių ir kanalų peržiūras. Peržiūros "
+"Nurodo ar GAIMP turėtų kurti sluoksnių ir kanalų peržiūras. Peržiūros "
 "sluoksnių ir kanalų dialoguose yra patogu, tačiau jos gali viską sulėtinti, "
 "kai dirbama su dideliais paveikslėliais."
 
 #: app/config/gimprc-blurbs.h:389
 msgid ""
-"Sets whether GIMP should create previews of layer groups. Layer group "
+"Sets whether GAIMP should create previews of layer groups. Layer group "
 "previews are more expensive than ordinary layer previews."
 msgstr ""
-"Nurodo, ar GIMP turėtų sukurti sluoksnių grupių peržiūras. Sluoksnių grupių "
+"Nurodo, ar GAIMP turėtų sukurti sluoksnių grupių peržiūras. Sluoksnių grupių "
 "peržiūros yra brangesnės lyginant su įprastinėmis sluoksnių peržiūromis."
 
 #: app/config/gimprc-blurbs.h:393
@@ -11197,23 +11197,23 @@ msgstr ""
 "veiksenoje."
 
 #: app/config/gimprc-blurbs.h:410
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr ""
-"Kiekvieno paleidimo metu leisti GIMP pabandyti atstatyti paskutinę išsaugotą "
+"Kiekvieno paleidimo metu leisti GAIMP pabandyti atstatyti paskutinę išsaugotą "
 "sesiją."
 
 #: app/config/gimprc-blurbs.h:413
 msgid ""
-"When enabled, GIMP will try to restore windows on the monitor they were open "
+"When enabled, GAIMP will try to restore windows on the monitor they were open "
 "before.  When disabled, windows will appear on the currently used monitor."
 msgstr ""
-"Kai įjungta, GIMP bandys atkurti langus monitoriuje, kuriame jie buvo prieš "
+"Kai įjungta, GAIMP bandys atkurti langus monitoriuje, kuriame jie buvo prieš "
 "tai.  Kai išjungta, langai pasirodys šiuo metu naudojamame monitoriuje."
 
 #: app/config/gimprc-blurbs.h:418
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
-msgstr "Tarp GIMP sesijų atsiminti esamą įrankį, raštą, spalvą ir teptuką."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
+msgstr "Tarp GAIMP sesijų atsiminti esamą įrankį, raštą, spalvą ir teptuką."
 
 #: app/config/gimprc-blurbs.h:422
 msgid ""
@@ -11232,13 +11232,13 @@ msgstr ""
 "dokumentų sąraše."
 
 #: app/config/gimprc-blurbs.h:431
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
-"Baigiant darbą su GIMP, įrašyti pagrindinių dialogų dydžius ir padėtis."
+"Baigiant darbą su GAIMP, įrašyti pagrindinių dialogų dydžius ir padėtis."
 
 #: app/config/gimprc-blurbs.h:434
-msgid "Save the tool options when GIMP exits."
-msgstr "Baigiant darbą su GIMP, įrašyti įrankių parametrus."
+msgid "Save the tool options when GAIMP exits."
+msgstr "Baigiant darbą su GAIMP, įrašyti įrankių parametrus."
 
 #: app/config/gimprc-blurbs.h:440
 msgid ""
@@ -11352,8 +11352,8 @@ msgstr ""
 "galima perjungti naudojant komandą „Rodymas->Rodyti mėginių taškus“."
 
 #: app/config/gimprc-blurbs.h:499
-msgid "Use GIMP in a single-window mode."
-msgstr "Naudoti GIMP vieno lango veiksenoje."
+msgid "Use GAIMP in a single-window mode."
+msgstr "Naudoti GAIMP vieno lango veiksenoje."
 
 #: app/config/gimprc-blurbs.h:502
 msgid "Hide docks and other windows, leaving only image windows."
@@ -11390,17 +11390,17 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:526
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"Nurodo mainų failo vietą. GIMP naudoja tekstūromis pagrįsta atminties "
+"Nurodo mainų failo vietą. GAIMP naudoja tekstūromis pagrįsta atminties "
 "paskirstymo schemą. Mainų failas naudojamas norint greitai ir lengvai įkelti "
 "tekstūras į diską ir iš jo. Turėkite omenyje, kad mainų failas lengvai gali "
-"tapti labai didelis, jei GIMP naudojami labai dideli paveikslėliai. Taip "
+"tapti labai didelis, jei GAIMP naudojami labai dideli paveikslėliai. Taip "
 "pat, sistema gali nepakenčiamai sulėtėti, jei mainų failas sukuriamas "
 "aplanke, prijungtame naudojant NFS. Dėl šiu priežasčių rekomenduojama "
 "patalpinti mainų failą aplanke „/tmp“."
@@ -11414,22 +11414,22 @@ msgstr ""
 "pasirinktą kombinaciją kol pažymėtas meniu punktas."
 
 #: app/config/gimprc-blurbs.h:539
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "Išsaugo pakeistas klavišų kombinacijas GIMP baigiant darbą."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "Išsaugo pakeistas klavišų kombinacijas GAIMP baigiant darbą."
 
 #: app/config/gimprc-blurbs.h:542
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
-msgstr "Atkurti išsaugotus klavišų susiejimus kiekvieno GIMP paleidimo metu."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
+msgstr "Atkurti išsaugotus klavišų susiejimus kiekvieno GAIMP paleidimo metu."
 
 #: app/config/gimprc-blurbs.h:545
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
-"Nurodo laikinojo saugojimo aplanką. GIMP veikimo metu ten bus saugomi "
-"failai. Užvėrus GIMP dauguma failų pranyks, tačiau kai kurie gali likti, "
+"Nurodo laikinojo saugojimo aplanką. GAIMP veikimo metu ten bus saugomi "
+"failai. Užvėrus GAIMP dauguma failų pranyks, tačiau kai kurie gali likti, "
 "taigi, būtų geriausia, jei šis aplankas būtų neviešinamas kitiems "
 "naudotojams."
 
@@ -11721,12 +11721,12 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:733
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"Kai pikselių duomenų kiekis viršija šią ribą, programa GIMP pradės įkelinėti "
+"Kai pikselių duomenų kiekis viršija šią ribą, programa GAIMP pradės įkelinėti "
 "išklotines į diską. Tai žymiai lėčiau, tačiau šitaip įmanoma dirbti su "
 "paveikslėliais, kurie netelpa atmintinėje. Jeigu turite daug operatyviosios "
 "atmintinės, galite nustatyti šią reikšmę į didesnę."
@@ -11748,8 +11748,8 @@ msgid "Show the currently active image in the toolbox."
 msgstr "Rodyti įrankinėje dabartinį suaktyvintą paveikslėlį."
 
 #: app/config/gimprc-blurbs.h:751
-msgid "Show the GIMP mascot at the top of the toolbox."
-msgstr "Rodyti GIMP talismaną įrankinės viršuje."
+msgid "Show the GAIMP mascot at the top of the toolbox."
+msgstr "Rodyti GAIMP talismaną įrankinės viršuje."
 
 #: app/config/gimprc-blurbs.h:754
 msgid ""
@@ -11777,10 +11777,10 @@ msgstr "Nurodo šaškių lentos naudojamos pavaizduoti permatomumui dydį."
 
 #: app/config/gimprc-blurbs.h:768
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
-"Kai įjungta, GIMP neišsaugos paveikslėlio, jei jis nuo jo atvėrimo nebuvo "
+"Kai įjungta, GAIMP neišsaugos paveikslėlio, jei jis nuo jo atvėrimo nebuvo "
 "pakeistas."
 
 #: app/config/gimprc-blurbs.h:772
@@ -12111,8 +12111,8 @@ msgstr "Tik derinimo lūžimai"
 
 #: app/core/core-enums.c:478
 msgctxt "debug-policy"
-msgid "Never debug GIMP"
-msgstr "Niekada nederinti GIMP"
+msgid "Never debug GAIMP"
+msgstr "Niekada nederinti GAIMP"
 
 #: app/core/core-enums.c:564
 msgctxt "dynamics-output-type"
@@ -13240,19 +13240,19 @@ msgstr "Klaida užveriant „%s“: %s"
 #: app/core/gimp-user-install.c:238
 #, c-format
 msgid ""
-"It seems you have used GIMP %d.%d before.  GIMP will now migrate your user "
+"It seems you have used GIMP %d.%d before.  GAIMP will now migrate your user "
 "settings to '%s'."
 msgstr ""
-"Panašu, kad anksčiau naudojote GIMP %d.%d. GIMP dabar migruos naudotojo "
+"Panašu, kad anksčiau naudojote GIMP %d.%d. GAIMP dabar migruos naudotojo "
 "nustatymus į „%s“."
 
 #: app/core/gimp-user-install.c:245
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"Panašu, kad naudojate GIMP pirmą kartą. GIMP dabar sukurs aplanką „%s“ ir į "
+"Panašu, kad naudojate GAIMP pirmą kartą. GAIMP dabar sukurs aplanką „%s“ ir į "
 "jį nukopijuos keletą failų."
 
 #: app/core/gimp-user-install.c:607
@@ -15161,8 +15161,8 @@ msgstr "Netinkama ACB paletės versija."
 
 #: app/core/gimppalette-load.c:751
 #, c-format
-msgid "GIMP only supports version 1 ACB palettes"
-msgstr "GIMP palaiko tik 1 versijos ACB paletes"
+msgid "GAIMP only supports version 1 ACB palettes"
+msgstr "GAIMP palaiko tik 1 versijos ACB paletes"
 
 #: app/core/gimppalette-load.c:760
 #, c-format
@@ -15756,12 +15756,12 @@ msgid "%s (revision %d)"
 msgstr "%s (leidimas %d)"
 
 #: app/dialogs/about-dialog.c:278
-msgid "About GIMP"
-msgstr "Apie GIMP"
+msgid "About GAIMP"
+msgstr "Apie GAIMP"
 
 #: app/dialogs/about-dialog.c:287
-msgid "Visit the GIMP website"
-msgstr "Aplankykite GIMP svetainę"
+msgid "Visit the GAIMP website"
+msgstr "Aplankykite GAIMP svetainę"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -16203,12 +16203,12 @@ msgstr "Ar tikrai norite pašalinti „%s“ iš sąrašo ir ištrinti disko?"
 
 #: app/dialogs/dialogs-constructors.c:238 app/gui/gui.c:197
 #: app/gui/gui-message.c:275
-msgid "GIMP Message"
-msgstr "GIMP pranešimas"
+msgid "GAIMP Message"
+msgstr "GAIMP pranešimas"
 
 #: app/dialogs/dialogs-constructors.c:247
-msgid "GIMP Debug"
-msgstr "GIMP derinimas"
+msgid "GAIMP Debug"
+msgstr "GAIMP derinimas"
 
 #: app/dialogs/dialogs.c:320
 msgid "Devices"
@@ -16804,8 +16804,8 @@ msgid "_Refresh"
 msgstr "_Atnaujinti"
 
 #: app/dialogs/module-dialog.c:135
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "Kad įsigaliotų pakeitimai, turėsite paleisti programą GIMP iš naujo."
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "Kad įsigaliotų pakeitimai, turėsite paleisti programą GAIMP iš naujo."
 
 #: app/dialogs/module-dialog.c:300
 msgid "Only in memory"
@@ -16962,16 +16962,16 @@ msgid "Do you really want to reset all preferences to default values?"
 msgstr "Ar tikrai norite atstatyti visas nuostatas į numatytąsias reikšmes?"
 
 #: app/dialogs/preferences-dialog.c:305 app/dialogs/welcome-dialog.c:428
-msgid "You will have to restart GIMP for the following changes to take effect:"
-msgstr "Kad įsigaliotų sekantys pakeitimai, turėsite paleisti GIMP iš naujo:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
+msgstr "Kad įsigaliotų sekantys pakeitimai, turėsite paleisti GAIMP iš naujo:"
 
 #: app/dialogs/preferences-dialog.c:590
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Jūsų klavišų kombinacijos bus atstatytos į numatytąsias reikšmes, kai kitą "
-"kartą paleisite GIMP."
+"kartą paleisite GAIMP."
 
 #: app/dialogs/preferences-dialog.c:601
 msgid "Remove all Keyboard Shortcuts"
@@ -16984,25 +16984,25 @@ msgstr "Ar tikrai norite pašalinti visas klavišų kombinacijas iš visų meniu
 #: app/dialogs/preferences-dialog.c:664
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
-"Kitą kartą paleidus GIMP, langų nustatymai bus atstatyti į numatytąsias "
+"Kitą kartą paleidus GAIMP, langų nustatymai bus atstatyti į numatytąsias "
 "reikšmes."
 
 #: app/dialogs/preferences-dialog.c:699
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
-"Kitą kartą paleidus GIMP, įvesties įrenginių nustatymai bus atstatyti į "
+"Kitą kartą paleidus GAIMP, įvesties įrenginių nustatymai bus atstatyti į "
 "numatytąsias reikšmes."
 
 #: app/dialogs/preferences-dialog.c:779
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
-"Kitą kartą paleidus GIMP, jūsų įrankių parametrai bus atstatyti į "
+"Kitą kartą paleidus GAIMP, jūsų įrankių parametrai bus atstatyti į "
 "numatytąsias reikšmes."
 
 #: app/dialogs/preferences-dialog.c:831 app/dialogs/preferences-dialog.c:2809
@@ -17161,12 +17161,12 @@ msgstr "Derinama"
 
 #: app/dialogs/preferences-dialog.c:1319
 msgid ""
-"We hope you will never need these settings, but as all software, GIMP has "
+"We hope you will never need these settings, but as all software, GAIMP has "
 "bugs, and crashes can occur. If it happens, you can help us by reporting "
 "bugs."
 msgstr ""
 "Tikimės, kad Jums niekada neprireiks šių nuostatų, bet, kaip ir bet kurioje "
-"programinėje įrangoje, GIMP yra klaidų, o kartais programa nulūžta. Jei taip "
+"programinėje įrangoje, GAIMP yra klaidų, o kartais programa nulūžta. Jei taip "
 "nutiktų, galite mums padėti pranešdami apie klaidas."
 
 #: app/dialogs/preferences-dialog.c:1328
@@ -17396,11 +17396,11 @@ msgstr "Aikštelė"
 
 #: app/dialogs/preferences-dialog.c:1707
 msgid ""
-"These features are unfinished, buggy and may crash GIMP. It is unadvised to "
+"These features are unfinished, buggy and may crash GAIMP. It is unadvised to "
 "use them unless you really know what you are doing or you intend to "
 "contribute patches."
 msgstr ""
-"Šios savybės yra neužbaigtos, turi klaidų ir gali nulaužti GIMP. "
+"Šios savybės yra neužbaigtos, turi klaidų ir gali nulaužti GAIMP. "
 "Nerekomenduojama jų naudoti, nebent tikrai žinote, ką darote arba ketinate "
 "pateikti pataisų."
 
@@ -17717,8 +17717,8 @@ msgid "Appearance"
 msgstr "Išvaizda"
 
 #: app/dialogs/preferences-dialog.c:2380
-msgid "Show GIMP _logo (drag-and-drop target)"
-msgstr "Rodyti GIMP _logotipą (tempimo ir numetimo paskirtis)"
+msgid "Show GAIMP _logo (drag-and-drop target)"
+msgstr "Rodyti GAIMP _logotipą (tempimo ir numetimo paskirtis)"
 
 #: app/dialogs/preferences-dialog.c:2384
 msgid "Show _foreground & background color"
@@ -18238,11 +18238,11 @@ msgstr "Sujungti meniu ir pavaidinimo juostą"
 
 #: app/dialogs/preferences-dialog.c:3194
 msgid ""
-"GIMP will try to convince your system not to decorate image windows. If it "
+"GAIMP will try to convince your system not to decorate image windows. If it "
 "doesn't work properly on your system (i.e. you get 2 title bars), please "
 "report."
 msgstr ""
-"GIMP bandys įtikinti sistemą nedekoruoti paveikslėlių langų. Praneškite, jei "
+"GAIMP bandys įtikinti sistemą nedekoruoti paveikslėlių langų. Praneškite, jei "
 "tai tvarkingai neveikia jūsų sistemoje (pvz. jei turite 2 pavadinimo "
 "juostas)."
 
@@ -18660,16 +18660,16 @@ msgid "pixels/%a"
 msgstr "pikseliai/%a"
 
 #: app/dialogs/quit-dialog.c:142
-msgid "Quit GIMP"
-msgstr "Baigti darbą su GIMP"
+msgid "Quit GAIMP"
+msgstr "Baigti darbą su GAIMP"
 
 #: app/dialogs/quit-dialog.c:142
 msgid "Close All Images"
 msgstr "Užverti visus paveikslėlius"
 
 #: app/dialogs/quit-dialog.c:220
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "Jeigu dabar baigsite darbą su GIMP, šie pakeitimai bus prarasti."
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "Jeigu dabar baigsite darbą su GAIMP, šie pakeitimai bus prarasti."
 
 #: app/dialogs/quit-dialog.c:223
 msgid "If you close these images now, changes will be lost."
@@ -18853,12 +18853,12 @@ msgid "_Emulate brush dynamics"
 msgstr "_Simuliuoti teptuko dinamiką"
 
 #: app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
-msgstr "GIMP patarimų failas yra tuščias!"
+msgid "The GAIMP tips file is empty!"
+msgstr "GAIMP patarimų failas yra tuščias!"
 
 #: app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
-msgstr "Panašu, kad nėra GIMP patarimų failo!"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "Panašu, kad nėra GAIMP patarimų failo!"
 
 #: app/dialogs/tips-dialog.c:94
 #, c-format
@@ -18867,12 +18867,12 @@ msgstr ""
 "Turėtų būti failas pavadinimu „%s“. Patikrinkite ar teisingai įdiegėte GIMP."
 
 #: app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
-msgstr "Nepavyko perskaityti GIMP patarimų failo!"
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "Nepavyko perskaityti GAIMP patarimų failo!"
 
 #: app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "GIMP dienos patarimas"
+msgid "GAIMP Tip of the Day"
+msgstr "GAIMP dienos patarimas"
 
 #: app/dialogs/tips-dialog.c:135
 msgid "_Previous Tip"
@@ -18897,16 +18897,16 @@ msgid "tips-locale:C"
 msgstr "tips-locale:lt"
 
 #: app/dialogs/user-install-dialog.c:86
-msgid "GIMP User Installation"
-msgstr "GIMP naudotojo diegimas"
+msgid "GAIMP User Installation"
+msgstr "GAIMP naudotojo diegimas"
 
 #: app/dialogs/user-install-dialog.c:95
 msgid "User installation failed!"
 msgstr "Naudotojo įdiegimas nesėkmingas!"
 
 #: app/dialogs/user-install-dialog.c:97
-msgid "The GIMP user installation failed; see the log for details."
-msgstr "GIMP naudotojo įdiegimas nepavyko; išsamesnė informacija žurnale."
+msgid "The GAIMP user installation failed; see the log for details."
+msgstr "GAIMP naudotojo įdiegimas nepavyko; išsamesnė informacija žurnale."
 
 #: app/dialogs/user-install-dialog.c:100
 msgid "Installation Log"
@@ -18959,8 +18959,8 @@ msgstr "Užrakinti kontūro _matomumą"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:200
 #, c-format
-msgid "Welcome to GIMP %s"
-msgstr "Sveiki paleidę GIMP %s"
+msgid "Welcome to GAIMP %s"
+msgstr "Sveiki paleidę GAIMP %s"
 
 #: app/dialogs/welcome-dialog.c:249 app/dialogs/welcome-dialog.c:250
 msgid "Welcome"
@@ -18985,21 +18985,21 @@ msgstr "Leidimo naujienos"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:491
 #, c-format
-msgid "You installed GIMP %s"
-msgstr "Jūs įdiegėte GIMP %s"
+msgid "You installed GAIMP %s"
+msgstr "Jūs įdiegėte GAIMP %s"
 
 #. Welcome message: left
 #: app/dialogs/welcome-dialog.c:505
 msgid ""
-"GIMP is Free Software for image authoring and manipulation.\n"
+"GAIMP is Free Software for image authoring and manipulation.\n"
 "Want to know more?"
 msgstr ""
-"GIMP yra laisva programinė įranga paveikslėlių kūrimui ir keitimui.\n"
+"GAIMP yra laisva programinė įranga paveikslėlių kūrimui ir keitimui.\n"
 "Norite sužinoti daugiau?"
 
 #: app/dialogs/welcome-dialog.c:536
-msgid "GIMP website"
-msgstr "GIMP svetainė"
+msgid "GAIMP website"
+msgstr "GAIMP svetainė"
 
 #: app/dialogs/welcome-dialog.c:540
 msgid "Documentation"
@@ -19014,10 +19014,10 @@ msgstr "Bendruomenės pradžiamoksliai"
 #. Welcome message: right
 #: app/dialogs/welcome-dialog.c:553
 msgid ""
-"GIMP is Community Software under the GNU general public license v3.\n"
+"GAIMP is Community Software under the GNU general public license v3.\n"
 "Want to contribute?"
 msgstr ""
-"GIMP yra bendruomenės programinė įranga, licencijuota pagal GNU bendrąją "
+"GAIMP yra bendruomenės programinė įranga, licencijuota pagal GNU bendrąją "
 "viešą licencija v3.\n"
 "Norite prisidėti?"
 
@@ -19090,10 +19090,10 @@ msgstr "Praneškite apie klaidas"
 
 #: app/dialogs/welcome-dialog.c:864
 msgid ""
-"As any application, GIMP is not bug-free, so reporting bugs that you "
+"As any application, GAIMP is not bug-free, so reporting bugs that you "
 "encounter is very important to the development."
 msgstr ""
-"Kaip bet kokia kita programa, GIMP taip pat turi klaidų, tad pranešimas apie "
+"Kaip bet kokia kita programa, GAIMP taip pat turi klaidų, tad pranešimas apie "
 "klaidas, su kuriomis susidūrėte yra labai svarbus kūrimui."
 
 #: app/dialogs/welcome-dialog.c:877 app/dialogs/welcome-dialog.c:887
@@ -21027,15 +21027,15 @@ msgid "Adjust brightness and contrast"
 msgstr "Reguliuoti šviesumą ir kontrastą"
 
 #: app/operations/gimpoperationcagecoefcalc.c:69
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
-msgstr "Apskaičiuoti koeficientų buferių aibę GIMP narvo įrankiui"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
+msgstr "Apskaičiuoti koeficientų buferių aibę GAIMP narvo įrankiui"
 
 #: app/operations/gimpoperationcagetransform.c:104
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
-"Konvertuoti koeficientų buferių aibę į koordinačių buferį GIMP narvo įrankiui"
+"Konvertuoti koeficientų buferių aibę į koordinačių buferį GAIMP narvo įrankiui"
 
 #: app/operations/gimpoperationcagetransform.c:129
 #: app/tools/gimpoffsettool.c:557
@@ -21203,8 +21203,8 @@ msgid "_Recover"
 msgstr "_Atkurti"
 
 #: app/gui/gui.c:367
-msgid "Eeek! It looks like GIMP recovered from a crash!"
-msgstr "Ėch! Atrodo GIMP atsigavo po lūžimo!"
+msgid "Eeek! It looks like GAIMP recovered from a crash!"
+msgstr "Ėch! Atrodo GAIMP atsigavo po lūžimo!"
 
 #. TRANSLATORS: even if English singular form does
 #. * not use %d, you can use %d for translation in
@@ -21230,8 +21230,8 @@ msgid "Documents"
 msgstr "Dokumentai"
 
 #: app/gui/splash.c:203
-msgid "GIMP Startup"
-msgstr "GIMP paleidimas"
+msgid "GAIMP Startup"
+msgstr "GAIMP paleidimas"
 
 #: app/gui/splash.c:374
 msgid "Loading"
@@ -22585,14 +22585,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "Įskiepis nulūžo: „%s“\n"
 "(%s)\n"
 "\n"
-"Lūžtantis įskiepis galėjo sutrikdyti vidinę GIMP būseną. Dėl viso pikto "
-"galite įrašyti paveikslėlius ir paleisti GIMP iš naujo."
+"Lūžtantis įskiepis galėjo sutrikdyti vidinę GAIMP būseną. Dėl viso pikto "
+"galite įrašyti paveikslėlius ir paleisti GAIMP iš naujo."
 
 #: app/plug-in/gimpplugin-message.c:478
 #, c-format
@@ -25092,8 +25092,8 @@ msgid "A selected channel's position or pixels are locked."
 msgstr "Pažymėto kanalo padėtys ar pikseliai yra užrakinti."
 
 #: app/tools/gimpmybrushtool.c:79
-msgid "MyPaint Brush Tool: Use MyPaint brushes in GIMP"
-msgstr "MyPaint teptuko įrankis: naudoti MyPaint teptukus GIMP"
+msgid "MyPaint Brush Tool: Use MyPaint brushes in GAIMP"
+msgstr "MyPaint teptuko įrankis: naudoti MyPaint teptukus GAIMP"
 
 #: app/tools/gimpmybrushtool.c:80
 msgid "M_yPaint Brush"
@@ -26064,8 +26064,8 @@ msgid "Exactly one path must be selected."
 msgstr "Turi būti pasirinktas vienintelis kontūras."
 
 #: app/tools/gimptexttool-editor.c:1519
-msgid "GIMP Text Editor"
-msgstr "GIMP teksto rengyklė"
+msgid "GAIMP Text Editor"
+msgstr "GAIMP teksto rengyklė"
 
 #: app/tools/gimpthresholdtool.c:95
 msgid "_Threshold..."
@@ -27431,9 +27431,9 @@ msgstr "Jūs naudojate nebepalaikomą versiją!"
 
 #: app/widgets/gimpcriticaldialog.c:255 app/widgets/gimpcriticaldialog.c:664
 msgid ""
-"To help us improve GIMP, you can report the bug with these simple steps:"
+"To help us improve GAIMP, you can report the bug with these simple steps:"
 msgstr ""
-"Jei norite mums padėti tobulinti GIMP, galite pranešti apie klaidą atlikę "
+"Jei norite mums padėti tobulinti GAIMP, galite pranešti apie klaidą atlikę "
 "šiuos žingsnius:"
 
 #: app/widgets/gimpcriticaldialog.c:257 app/widgets/gimpcriticaldialog.c:666
@@ -27462,11 +27462,11 @@ msgstr ""
 
 #: app/widgets/gimpcriticaldialog.c:265
 msgid ""
-"This error may have left GIMP in an inconsistent state. It is advised to "
-"save your work and restart GIMP."
+"This error may have left GAIMP in an inconsistent state. It is advised to "
+"save your work and restart GAIMP."
 msgstr ""
-"Ši klaida galėjo palikti GIMP nenuoseklioje būsenoje. Rekomenduojama įrašyti "
-"darbą ir iš naujo paleisti GIMP."
+"Ši klaida galėjo palikti GAIMP nenuoseklioje būsenoje. Rekomenduojama įrašyti "
+"darbą ir iš naujo paleisti GAIMP."
 
 #: app/widgets/gimpcriticaldialog.c:270
 msgid ""
@@ -27546,26 +27546,26 @@ msgstr "Nepavyko atverti „%s“: %s"
 
 #: app/widgets/gimpcriticaldialog.c:630
 #, c-format
-msgid "GIMP crashed with a fatal error: %s"
-msgstr "GIMP nulūžo su lemtinga klaida: %s"
+msgid "GAIMP crashed with a fatal error: %s"
+msgstr "GAIMP nulūžo su lemtinga klaida: %s"
 
 #. First error. Let's just display it.
 #: app/widgets/gimpcriticaldialog.c:637
 #, c-format
-msgid "GIMP encountered an error: %s"
-msgstr "GIMP kilo klaida: %s"
+msgid "GAIMP encountered an error: %s"
+msgstr "GAIMP kilo klaida: %s"
 
 #. Let's not display all errors. They will be in the bug report
 #. * part anyway.
 #.
 #: app/widgets/gimpcriticaldialog.c:645
 #, c-format
-msgid "GIMP encountered several critical errors!"
-msgstr "GIMP kilo kelios kritinės klaidos!"
+msgid "GAIMP encountered several critical errors!"
+msgstr "GAIMP kilo kelios kritinės klaidos!"
 
 #: app/widgets/gimpcriticaldialog.c:697
-msgid "_Restart GIMP"
-msgstr "Iš _naujo paleisti GIMP"
+msgid "_Restart GAIMP"
+msgstr "Iš _naujo paleisti GAIMP"
 
 #: app/widgets/gimpdashboard.c:495 app/widgets/gimpdashboard.c:547
 msgctxt "dashboard-variable"
@@ -29702,8 +29702,8 @@ msgid "Error writing XCF: unsupported BPC when writing pixel: %d"
 msgstr "Klaida įrašant XCF: nepalaikomas BPC įrašant pikselį: %d"
 
 #: app-tools/gimp-debug-tool.c:178
-msgid "GIMP Crash Debug"
-msgstr "GIMP lūžimo derinimas"
+msgid "GAIMP Crash Debug"
+msgstr "GAIMP lūžimo derinimas"
 
 #: menus/brush-editor-menu.ui:6
 msgctxt "brush-editor-action"

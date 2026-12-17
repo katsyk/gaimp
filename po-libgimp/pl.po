@@ -1161,13 +1161,13 @@ msgstr "Przyrostowe"
 
 #: ../libgimpbase/gimpbaseenums.c:1389
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Wewnętrzna procedura programu GIMP"
+msgid "Internal GAIMP procedure"
+msgstr "Wewnętrzna procedura programu GAIMP"
 
 #: ../libgimpbase/gimpbaseenums.c:1390
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "Wtyczka programu GIMP"
+msgid "GAIMP Plug-In"
+msgstr "Wtyczka programu GAIMP"
 
 #: ../libgimpbase/gimpbaseenums.c:1391
 msgctxt "pdb-proc-type"
@@ -1607,11 +1607,11 @@ msgstr "Profil kolorów dla monitora (podstawowego)."
 
 #: ../libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Kiedy jest włączone, to program GIMP będzie próbował użyć profilu kolorów "
+"Kiedy jest włączone, to program GAIMP będzie próbował użyć profilu kolorów "
 "z menedżera okien. Skonfigurowany profil monitora jest używany w przypadku "
 "niepowodzenia."
 
@@ -2859,12 +2859,12 @@ msgid "MIDI Events"
 msgstr "Zdarzenia MIDI"
 
 #: ../modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: ../modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "Kontroler wprowadzania MIDI programu GIMP"
+msgid "GAIMP MIDI Input Controller"
+msgstr "Kontroler wprowadzania MIDI programu GAIMP"
 
 #: ../modules/display-filter-clip-warning.c:120
 msgid "Clip warning color display filter"

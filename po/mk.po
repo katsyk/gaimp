@@ -43,8 +43,8 @@ msgid "Create images and edit photographs"
 msgstr "Направи слики и уреди фотографии"
 
 #: ../app/about.h:23
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: ../app/about.h:30
@@ -122,8 +122,8 @@ msgid "Be more verbose"
 msgstr "Биди подетален"
 
 #: ../app/main.c:163
-msgid "Start a new GIMP instance"
-msgstr "Стартувај нова инстанца на GIMP"
+msgid "Start a new GAIMP instance"
+msgstr "Стартувај нова инстанца на GAIMP"
 
 #: ../app/main.c:168
 msgid "Open images as new"
@@ -210,15 +210,15 @@ msgstr "[ДАТОТЕКА|URI...]"
 
 #: ../app/main.c:405
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"GIMP не можеше да го иницијализира графичкиот интерфејс за корисникот.\n"
+"GAIMP не можеше да го иницијализира графичкиот интерфејс за корисникот.\n"
 "Проверете дали постојат правилни поставувања за Вашата околина за приказ."
 
 #: ../app/main.c:424
-msgid "Another GIMP instance is already running."
-msgstr "Друга инстанца на GIMP веќе се извршува."
+msgid "Another GAIMP instance is already running."
+msgstr "Друга инстанца на GAIMP веќе се извршува."
 
 #: ../app/main.c:494
 msgid "GIMP output. Type any character to close this window."
@@ -250,14 +250,14 @@ msgstr ""
 #: ../app/sanity.c:452
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
 "you didn't tell GLib about this. Please set the environment variable "
 "G_FILENAME_ENCODING."
 msgstr ""
-"Името на директориумот кој ги содржи конфигурациите на GIMP корисникот не "
+"Името на директориумот кој ги содржи конфигурациите на GAIMP корисникот не "
 "може да се конвертира во UTF-8: :%s\n"
 "\n"
 "Најверојатно Вашиот датотечен систем ги снима датотеките во енкодинг "
@@ -1518,8 +1518,8 @@ msgstr "Совет на _денот"
 #: ../app/actions/dialogs-actions.c:259
 #, fuzzy
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "Прикажи некои корисни совети за користење на GIMP"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "Прикажи некои корисни совети за користење на GAIMP"
 
 #: ../app/actions/dialogs-actions.c:264
 #, fuzzy
@@ -1530,8 +1530,8 @@ msgstr "_За"
 #: ../app/actions/dialogs-actions.c:265
 #, fuzzy
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "За GIMP"
+msgid "About GAIMP"
+msgstr "За GAIMP"
 
 #: ../app/actions/dialogs-actions.c:328
 #: ../app/dialogs/preferences-dialog.c:1945 ../app/widgets/gimptoolbox.c:556
@@ -7045,10 +7045,10 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:221
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"GIMP ќе го предупреди корисникот ако проба да направи слика која би зазела "
+"GAIMP ќе го предупреди корисникот ако проба да направи слика која би зазела "
 "повеќе меморија од големината која е зададена тука."
 
 #: ../app/config/gimprc-blurbs.h:231
@@ -7109,11 +7109,11 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:278
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"Одредува дали GIMP треба да прави прегледи на слоевите во каналот. Прегледи "
+"Одредува дали GAIMP треба да прави прегледи на слоевите во каналот. Прегледи "
 "во прозорците за слоеви и канали е фино да се имаат, но можат да ги забават "
 "работите кога се работи со големи слики."
 
@@ -7146,16 +7146,16 @@ msgstr ""
 "големина, кога се зумира сликата."
 
 #: ../app/config/gimprc-blurbs.h:298
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr ""
-"Дали GIMP треба да проба да ја враќа последната зачувана сесија при секое "
+"Дали GAIMP треба да проба да ја враќа последната зачувана сесија при секое "
 "подигнување."
 
 #: ../app/config/gimprc-blurbs.h:301
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr ""
-"Запамети ја тековната алатка, шаблон, боја или четка во сесиите на GIMP."
+"Запамети ја тековната алатка, шаблон, боја или четка во сесиите на GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:305
 msgid ""
@@ -7166,14 +7166,14 @@ msgstr ""
 "скорашни датотеки."
 
 #: ../app/config/gimprc-blurbs.h:309
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
-"Зачувај ја положбата и големината на главните прозорци кога GIMP ќе се "
+"Зачувај ја положбата и големината на главните прозорци кога GAIMP ќе се "
 "затвори."
 
 #: ../app/config/gimprc-blurbs.h:312
-msgid "Save the tool options when GIMP exits."
-msgstr "Зачувај ги опциите на алатките кога GIMP ќе се затвори."
+msgid "Save the tool options when GAIMP exits."
+msgstr "Зачувај ги опциите на алатките кога GAIMP ќе се затвори."
 
 #: ../app/config/gimprc-blurbs.h:318
 msgid ""
@@ -7278,7 +7278,7 @@ msgid "Show a tooltip when the pointer hovers over an item."
 msgstr "Прикажи совет кога стрелката се наоѓа над некој елемент."
 
 #: ../app/config/gimprc-blurbs.h:370
-msgid "Use GIMP in a single-window mode."
+msgid "Use GAIMP in a single-window mode."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:373
@@ -7292,17 +7292,17 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:379
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"Ја поставува локацијата на привремената (swap) датотека. GIMP користи шема "
+"Ја поставува локацијата на привремената (swap) датотека. GAIMP користи шема "
 "која се основа на делчиња за ракување со меморијата. Привремената датотека "
 "се користи за брза и лесна размена на делчињата на дискот и назад. Бидете "
-"свесни дека привремената датотека може да стане многу голема ако GIMP се "
+"свесни дека привремената датотека може да стане многу голема ако GAIMP се "
 "користи со големи слики. Исто така, работите може да станат ужасно бавни ако "
 "привремената датотека е креирана во директориум кој е монтиран преку NFS.  "
 "Од тие причини, пожелно е да ја сместите привремената датотека во \"/tmp\"."
@@ -7321,24 +7321,24 @@ msgstr ""
 "избранпредмет од менито."
 
 #: ../app/config/gimprc-blurbs.h:395
-msgid "Save changed keyboard shortcuts when GIMP exits."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
 msgstr ""
-"Зачувај ги променетите кратенки на тастатурата кога GIMP ќе се затвори."
+"Зачувај ги променетите кратенки на тастатурата кога GAIMP ќе се затвори."
 
 #: ../app/config/gimprc-blurbs.h:398
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
 msgstr ""
-"Враќај ги зачуваните кратенки за тастатурата при секое подигнување на GIMP."
+"Враќај ги зачуваните кратенки за тастатурата при секое подигнување на GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:401
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
 "Поставува папка за привремени датотеки. Датотеките ќе се појавуваат тука во "
-"текот на работењето во GIMP.  Повеќето датотеки ќе исчезнат кога GIMP ќе се "
+"текот на работењето во GAIMP.  Повеќето датотеки ќе исчезнат кога GAIMP ќе се "
 "затвори, но некои датотеки веројатно ќе останат, па најдобро е ова да биде "
 "директориум кој го делите со другите корисници."
 
@@ -7356,12 +7356,12 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:420
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"Кога количината на податоци за пикселите ќе го помине овој лимит, GIMP ќе "
+"Кога количината на податоци за пикселите ќе го помине овој лимит, GAIMP ќе "
 "почне да ги запишува делчињата на дискот.  Ова е многу побавно, но "
 "овозможува да работите на слики кои поинаку не би ги собрало во меморијата.  "
 "Ако имате многу RAM меморија, можеби ќе сакате да го поставите ова на "
@@ -7390,10 +7390,10 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:444
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
-"Кога е вклучено, GIMP нема да зачувува ако сликата не е менувана од "
+"Кога е вклучено, GAIMP нема да зачувува ако сликата не е менувана од "
 "последното отворање."
 
 #: ../app/config/gimprc-blurbs.h:448
@@ -10269,10 +10269,10 @@ msgstr ""
 #: ../app/core/gimp-user-install.c:165
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"Изгледа дека го користите GIMP за прв пат.  GIMP сега ќе создаде папка "
+"Изгледа дека го користите GAIMP за прв пат.  GAIMP сега ќе создаде папка "
 "именувана како '%s' и ќе копира некои датотеки во неа."
 
 #: ../app/core/gimp-user-install.c:317
@@ -10291,12 +10291,12 @@ msgid "Cannot create folder '%s': %s"
 msgstr "Не можам да направам директоријум '%s': %s"
 
 #: ../app/dialogs/about-dialog.c:115 ../app/gui/gui.c:493
-msgid "About GIMP"
-msgstr "За GIMP"
+msgid "About GAIMP"
+msgstr "За GAIMP"
 
 #: ../app/dialogs/about-dialog.c:124
-msgid "Visit the GIMP website"
-msgstr "Посетете ја страницата на GIMP"
+msgid "Visit the GAIMP website"
+msgstr "Посетете ја страницата на GAIMP"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -10439,8 +10439,8 @@ msgstr "FG/BG Бои"
 
 #: ../app/dialogs/dialogs-constructors.c:203 ../app/gui/gui.c:161
 #: ../app/gui/gui-message.c:149
-msgid "GIMP Message"
-msgstr "GIMP Порака"
+msgid "GAIMP Message"
+msgstr "GAIMP Порака"
 
 #: ../app/dialogs/fade-dialog.c:109
 #, c-format
@@ -10769,8 +10769,8 @@ msgid "Module Manager"
 msgstr "Управувач на модули"
 
 #: ../app/dialogs/module-dialog.c:150
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "Ќе морате да го рестартирате GIMP за да имаат ефект следниве промени."
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "Ќе морате да го рестартирате GAIMP за да имаат ефект следниве промени."
 
 #: ../app/dialogs/module-dialog.c:191
 msgid "Module"
@@ -10941,17 +10941,17 @@ msgstr ""
 "вредности?"
 
 #: ../app/dialogs/preferences-dialog.c:355
-msgid "You will have to restart GIMP for the following changes to take effect:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
 msgstr ""
-"Ќе морате повторно да го подигнете GIMP за да имаат ефект следниве промени:"
+"Ќе морате повторно да го подигнете GAIMP за да имаат ефект следниве промени:"
 
 #: ../app/dialogs/preferences-dialog.c:537
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Вашите кратенки на тастатурата ќе бидат вратени на предефинираните вредности "
-"следниот пат кога ќе го подигнете GIMP."
+"следниот пат кога ќе го подигнете GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:548
 msgid "Remove all Keyboard Shortcuts"
@@ -10966,26 +10966,26 @@ msgstr ""
 #: ../app/dialogs/preferences-dialog.c:611
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Вашите поставувања на прозорецот ќе бидат вратени на предефинираните "
-"вредности кога следниот пат ќе го подигнете GIMP."
+"вредности кога следниот пат ќе го подигнете GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:646
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Вашите поставувња за влезниот уред ќе бидат вратени на предефинираните "
-"вредности кога следниот пат ќе го подигнете GIMP."
+"вредности кога следниот пат ќе го подигнете GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:681
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Вашите поставувања на алатката ќе бидат вратени на предефинираните вредности "
-"кога следниот пат ќе го подигнете GIMP."
+"кога следниот пат ќе го подигнете GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:1267
 msgid "Show _menubar"
@@ -11795,16 +11795,16 @@ msgid "pixels/%a"
 msgstr "точки/%a"
 
 #: ../app/dialogs/quit-dialog.c:105
-msgid "Quit GIMP"
-msgstr "Напушти го GIMP"
+msgid "Quit GAIMP"
+msgstr "Напушти го GAIMP"
 
 #: ../app/dialogs/quit-dialog.c:105
 msgid "Close All Images"
 msgstr "Затвори ги сите слики"
 
 #: ../app/dialogs/quit-dialog.c:164
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "Ако го напуштите GIMP сега, овие промени ќе бидат изгубени."
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "Ако го напуштите GAIMP сега, овие промени ќе бидат изгубени."
 
 #: ../app/dialogs/quit-dialog.c:167
 msgid "If you close these images now, changes will be lost."
@@ -11885,12 +11885,12 @@ msgid "_Emulate brush dynamics"
 msgstr "_Емулирај динамика на четка"
 
 #: ../app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
-msgstr "Датотеката со совети за GIMP е празна!"
+msgid "The GAIMP tips file is empty!"
+msgstr "Датотеката со совети за GAIMP е празна!"
 
 #: ../app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
-msgstr "Изгледа дека датотеката со совети за GIMP недостасува!"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "Изгледа дека датотеката со совети за GAIMP недостасува!"
 
 #: ../app/dialogs/tips-dialog.c:94
 #, c-format
@@ -11900,12 +11900,12 @@ msgstr ""
 "инсталација."
 
 #: ../app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
-msgstr "Датотеката со совети за GIMP не можеше да се анализра!"
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "Датотеката со совети за GAIMP не можеше да се анализра!"
 
 #: ../app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "GIMP сoвет на денот"
+msgid "GAIMP Tip of the Day"
+msgstr "GAIMP сoвет на денот"
 
 #: ../app/dialogs/tips-dialog.c:134
 msgid "_Previous Tip"
@@ -11930,17 +11930,17 @@ msgid "tips-locale:C"
 msgstr "tips-locale:mk"
 
 #: ../app/dialogs/user-install-dialog.c:84
-msgid "GIMP User Installation"
-msgstr "GIMP корисничка инсталација"
+msgid "GAIMP User Installation"
+msgstr "GAIMP корисничка инсталација"
 
 #: ../app/dialogs/user-install-dialog.c:93
 msgid "User installation failed!"
 msgstr "Корисничката инсталација не успеа!"
 
 #: ../app/dialogs/user-install-dialog.c:95
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr ""
-"Корисничката инсталација на GIMP не успеа, видете го дневникот за детали."
+"Корисничката инсталација на GAIMP не успеа, видете го дневникот за детали."
 
 #: ../app/dialogs/user-install-dialog.c:98
 msgid "Installation Log"
@@ -12422,12 +12422,12 @@ msgid "not a GIMP Levels file"
 msgstr "не е GIMP датотеката за нивоа"
 
 #: ../app/gegl/gimpoperationcagecoefcalc.c:68
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
 msgstr ""
 
 #: ../app/gegl/gimpoperationcagetransform.c:106
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
 
@@ -12447,8 +12447,8 @@ msgid "Documents"
 msgstr "Документи"
 
 #: ../app/gui/splash.c:116
-msgid "GIMP Startup"
-msgstr "GIMP се подига"
+msgid "GAIMP Startup"
+msgstr "GAIMP се подига"
 
 #: ../app/paint/gimpairbrush.c:65 ../app/tools/gimpairbrushtool.c:55
 msgid "Airbrush"
@@ -13169,14 +13169,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "Додатокот откажа: \"%s\"\n"
 "(%s)\n"
 "\n"
-"Умирачкиот додаток можеби ја пореметил интерната состојба на GIMP. Можеби би "
-"требало да ги зачувате сликите и повторно да го подигнете GIMP за да бидете "
+"Умирачкиот додаток можеби ја пореметил интерната состојба на GAIMP. Можеби би "
+"требало да ги зачувате сликите и повторно да го подигнете GAIMP за да бидете "
 "сигурни дека се е во ред."
 
 #: ../app/plug-in/gimppluginmanager.c:296
@@ -15529,8 +15529,8 @@ msgstr ""
 "неговите текстуелни атрибути."
 
 #: ../app/tools/gimptexttool-editor.c:1172
-msgid "GIMP Text Editor"
-msgstr "GIMP уредувач на текст"
+msgid "GAIMP Text Editor"
+msgstr "GAIMP уредувач на текст"
 
 #: ../app/tools/gimpthresholdtool.c:88
 msgid "Threshold Tool: Reduce image to two colors using a threshold"

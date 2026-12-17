@@ -287,8 +287,8 @@ msgid "Save Python-Fu Console Output"
 msgstr "పైథాన్-ఫు కన్సోల్ యొక్క  ఫలితాంశాన్ని దాయు "
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:216ద్
-msgid "Interactive GIMP Python interpreter"
-msgstr "పరస్పర ప్రభావశీల GIMP పైథాన్   వ్యాఖ్యానము"
+msgid "Interactive GAIMP Python interpreter"
+msgstr "పరస్పర ప్రభావశీల GAIMP పైథాన్   వ్యాఖ్యానము"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:221
 msgid "_Console"

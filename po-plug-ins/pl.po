@@ -277,8 +277,8 @@ msgid "Optimizing animation"
 msgstr "Optymalizowanie animacji"
 
 #: ../plug-ins/common/animation-play.c:210
-msgid "Preview a GIMP layer-based animation"
-msgstr "Podgląd animacji programu GIMP na podstawie warstw"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Podgląd animacji programu GAIMP na podstawie warstw"
 
 #: ../plug-ins/common/animation-play.c:215
 msgid "_Playback..."
@@ -2348,14 +2348,14 @@ msgstr "„%s” nie jest plikiem DICOM."
 
 #: ../plug-ins/common/file-dicom.c:545
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "Składnia przesyłania %s nie jest obsługiwana przez program GIMP."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "Składnia przesyłania %s nie jest obsługiwana przez program GAIMP."
 
 #: ../plug-ins/common/file-dicom.c:600
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
 msgstr ""
-"%s nie jest obsługiwane przez program GIMP w połączeniu z próbkami na "
+"%s nie jest obsługiwane przez program GAIMP w połączeniu z próbkami na "
 "piksel: %d"
 
 #: ../plug-ins/common/file-dicom.c:1489
@@ -3463,16 +3463,16 @@ msgid "Invalid X resolution."
 msgstr "Nieprawidłowa pozioma rozdzielczość."
 
 #: ../plug-ins/common/file-pnm.c:627
-msgid "Image width is larger than GIMP can handle."
-msgstr "Szerokość obrazu jest większa, niż program GIMP może obsłużyć."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Szerokość obrazu jest większa, niż program GAIMP może obsłużyć."
 
 #: ../plug-ins/common/file-pnm.c:634
 msgid "Invalid Y resolution."
 msgstr "Nieprawidłowa pionowa rozdzielczość."
 
 #: ../plug-ins/common/file-pnm.c:636
-msgid "Image height is larger than GIMP can handle."
-msgstr "Wysokość obrazu jest większa, niż program GIMP może obsłużyć."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Wysokość obrazu jest większa, niż program GAIMP może obsłużyć."
 
 #: ../plug-ins/common/file-pnm.c:648
 msgid "Bogus scale factor."
@@ -4079,10 +4079,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "„%s”:\n"
-"Szerokość obrazu jest większa, niż program GIMP może obsłużyć"
+"Szerokość obrazu jest większa, niż program GAIMP może obsłużyć"
 
 #: ../plug-ins/common/file-sunras.c:518 ../plug-ins/common/file-xbm.c:851
 #: ../plug-ins/common/file-xwd.c:540
@@ -4099,10 +4099,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "„%s”:\n"
-"Wysokość obrazu jest większa, niż program GIMP może obsłużyć"
+"Wysokość obrazu jest większa, niż program GAIMP może obsłużyć"
 
 #: ../plug-ins/common/file-sunras.c:562
 msgid "This image depth is not supported"
@@ -6113,10 +6113,10 @@ msgstr "Zapisane"
 
 #: ../plug-ins/common/unit-editor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Definicja jednostki zostanie zapisana przed zakończeniem programu GIMP "
+"Definicja jednostki zostanie zapisana przed zakończeniem programu GAIMP "
 "tylko, jeśli zostanie ona zaznaczona w tej kolumnie."
 
 #: ../plug-ins/common/unit-editor.c:96
@@ -6198,8 +6198,8 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "Tworzy nową jednostkę za pomocą wybranej jednostki jako szablon"
 
 #: ../plug-ins/common/unit-editor.c:145
-msgid "Create or alter units used in GIMP"
-msgstr "Tworzy lub zmienia jednostki używane w programie GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Tworzy lub zmienia jednostki używane w programie GAIMP"
 
 #: ../plug-ins/common/unit-editor.c:150
 msgid "U_nits"
@@ -7266,9 +7266,9 @@ msgid "Failed to decompress data"
 msgstr "Dekompresja danych się nie powiodła"
 
 #: ../plug-ins/file-psd/psd-save.c:469
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr ""
-"Błąd: nie można konwertować podstawowego typu obrazu programu GIMP na tryb "
+"Błąd: nie można konwertować podstawowego typu obrazu programu GAIMP na tryb "
 "PSD"
 
 #: ../plug-ins/file-psd/psd-save.c:1861
@@ -11384,8 +11384,8 @@ msgid "Grid Settings..."
 msgstr "Ustawienia siatki…"
 
 #: ../plug-ins/imagemap/imap_menu.c:208
-msgid "Use GIMP Guides..."
-msgstr "Użycie prowadnic programu GIMP…"
+msgid "Use GAIMP Guides..."
+msgstr "Użycie prowadnic programu GAIMP…"
 
 #: ../plug-ins/imagemap/imap_menu.c:210
 msgid "Create Guides..."

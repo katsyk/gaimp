@@ -599,7 +599,7 @@ msgid "Python _Console"
 msgstr "Python コンソール(_C)"
 
 #: plug-ins/python/python-console/python-console.py:319
-msgid "Interactive GIMP Python interpreter"
+msgid "Interactive GAIMP Python interpreter"
 msgstr "Python インタープリターを起動します"
 
 #: plug-ins/python/python-console/python-console.py:320

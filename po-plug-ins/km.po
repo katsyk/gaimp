@@ -1929,8 +1929,8 @@ msgid "_Use the (invisible) bottom layer as the base"
 msgstr "ប្រើ​ស្រទាប់​ខាង​ក្រោម (មើល​មិន​ឃើញ) ជា​គោល"
 
 #: ../plug-ins/common/animationplay.c:163
-msgid "Preview a GIMP layer-based animation"
-msgstr "មើល​ចលនា​ដែល​មាន​មូលដ្ឋាន​លើ​ស្រទាប់​របស់​ GIMP ជា​មុន"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "មើល​ចលនា​ដែល​មាន​មូលដ្ឋាន​លើ​ស្រទាប់​របស់​ GAIMP ជា​មុន"
 
 #: ../plug-ins/common/animationplay.c:168
 msgid "_Playback..."
@@ -6213,16 +6213,16 @@ msgid "Invalid X resolution."
 msgstr "គុណភាព​បង្ហាញ​ X មិន​ត្រឹមត្រូវ ។"
 
 #: ../plug-ins/common/pnm.c:540
-msgid "Image width is larger than GIMP can handle."
-msgstr "ទទឹង​រូបភាព​គឺ​ធំជាង​អ្វី​ដែល​ GIMP អាច​គ្រប់គ្រង​បាន ។"
+msgid "Image width is larger than GAIMP can handle."
+msgstr "ទទឹង​រូបភាព​គឺ​ធំជាង​អ្វី​ដែល​ GAIMP អាច​គ្រប់គ្រង​បាន ។"
 
 #: ../plug-ins/common/pnm.c:547
 msgid "Invalid Y resolution."
 msgstr "គុណភាព​បង្ហាញ Y មិន​ត្រឹមត្រូវ ។"
 
 #: ../plug-ins/common/pnm.c:549
-msgid "Image height is larger than GIMP can handle."
-msgstr "កម្ពស់​រូបភាព​គឺ​ធំជាង​អ្វីដែល GIMP អាច​គ្រប់គ្រង ។"
+msgid "Image height is larger than GAIMP can handle."
+msgstr "កម្ពស់​រូបភាព​គឺ​ធំជាង​អ្វីដែល GAIMP អាច​គ្រប់គ្រង ។"
 
 #: ../plug-ins/common/pnm.c:561
 msgid "Invalid maximum value."
@@ -6610,8 +6610,8 @@ msgid ""
 msgstr "មិន​អាច​រក្សាទុក​ស្រទាប់​ដោយ​របៀប '%s' ។  មិន​គាំទ្រ​ទ្រង់ទ្រាយ​​ឯកសារ PSD ឬរក្សាទុក​កម្មវិធី​ជំនួយ ដែល​ប្រើ​របៀប​ធម្មតា​ជំនួស ។"
 
 #: ../plug-ins/common/psd-save.c:608
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "កំហុស ៖ មិន​អាច​បម្លែងប្រភេទ​រូបភាព​ដែល​មាន​មូលដ្ឋាន​លើ GIMP ទៅ​ជា​របៀប PSD"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "កំហុស ៖ មិន​អាច​បម្លែងប្រភេទ​រូបភាព​ដែល​មាន​មូលដ្ឋាន​លើ GAIMP ទៅ​ជា​របៀប PSD"
 
 #: ../plug-ins/common/psd-save.c:1525
 #, c-format
@@ -7794,10 +7794,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"ទទឹង​រូបភាព​ធំជាង​អ្វី​ដែល GIMP អាច​គ្រប់គ្រង​បាន"
+"ទទឹង​រូបភាព​ធំជាង​អ្វី​ដែល GAIMP អាច​គ្រប់គ្រង​បាន"
 
 #: ../plug-ins/common/sunras.c:456 ../plug-ins/common/xbm.c:824
 #: ../plug-ins/common/xwd.c:492
@@ -7814,10 +7814,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"កម្ពស់​រូបភាព​ធំជាង​អ្វី​ដែល​ GIMP អាច​គ្រប់គ្រង​បាន"
+"កម្ពស់​រូបភាព​ធំជាង​អ្វី​ដែល​ GAIMP អាច​គ្រប់គ្រង​បាន"
 
 #: ../plug-ins/common/sunras.c:502
 msgid "This image depth is not supported"
@@ -8154,9 +8154,9 @@ msgstr "បានរក្សា​ទុក"
 
 #: ../plug-ins/common/uniteditor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
-msgstr "និយមន័យ​ឯកតា​​បាន​តែ​រក្សា​ ​នៅមុន​ពេល​ចេញ​ពី GIMP ប៉ុណ្ណោះ ប្រសិនបើ​​ជួរឈរ​នេះ​ត្រូវបាន​ពិនិត្យ ។"
+msgstr "និយមន័យ​ឯកតា​​បាន​តែ​រក្សា​ ​នៅមុន​ពេល​ចេញ​ពី GAIMP ប៉ុណ្ណោះ ប្រសិនបើ​​ជួរឈរ​នេះ​ត្រូវបាន​ពិនិត្យ ។"
 
 #: ../plug-ins/common/uniteditor.c:96
 msgid "ID"
@@ -8232,8 +8232,8 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "បង្កើត​ឯកត្តា​ថ្មី​ដោយ​ប្រើ​​ឯកត្តា​ដែល​បាន​ជ្រើស​បច្ចុប្បន្ន​ជា​ពុម្ព"
 
 #: ../plug-ins/common/uniteditor.c:145
-msgid "Create or alter units used in GIMP"
-msgstr "បង្កើត ឬ​ប្ដូរ​ឯកត្តា​ដែល​បាន​ប្រើ​នៅ​ក្នុង GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "បង្កើត ឬ​ប្ដូរ​ឯកត្តា​ដែល​បាន​ប្រើ​នៅ​ក្នុង GAIMP"
 
 #: ../plug-ins/common/uniteditor.c:150
 msgid "_Unit Editor"
@@ -11097,8 +11097,8 @@ msgid "Grid Settings..."
 msgstr "ការ​កំណត់​ក្រឡាចត្រង្គ..."
 
 #: ../plug-ins/imagemap/imap_menu.c:194
-msgid "Use GIMP Guides..."
-msgstr "ប្រើ​មគ្គុទ្ទេសក៍​របស់ GIMP..."
+msgid "Use GAIMP Guides..."
+msgstr "ប្រើ​មគ្គុទ្ទេសក៍​របស់ GAIMP..."
 
 #: ../plug-ins/imagemap/imap_menu.c:196
 msgid "Create Guides..."

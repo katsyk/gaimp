@@ -24,8 +24,8 @@ msgstr ""
 "X-Generator: Poedit 3.8\n"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:15
-msgid "The GIMP team"
-msgstr "Ekipa GIMP"
+msgid "The GAIMP team"
+msgstr "Ekipa GAIMP"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:16 desktop/gimp.desktop.in.in:4
 #: app/about.h:25
@@ -59,16 +59,16 @@ msgstr ""
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:29
 msgid ""
-"GIMP is expandable and extensible. It is designed to be augmented with plug-"
+"GAIMP is expandable and extensible. It is designed to be augmented with plug-"
 "ins and extensions to do just about anything. The advanced scripting "
 "interface allows everything from the simplest task to the most complex image "
-"manipulation procedures to be easily scripted. GIMP is available for Linux, "
+"manipulation procedures to be easily scripted. GAIMP is available for Linux, "
 "Microsoft Windows and macOS."
 msgstr ""
-"GIMP je razširljiv. Zasnovan je tako, da ga je mogoče dopolnjevati z vstavki "
+"GAIMP je razširljiv. Zasnovan je tako, da ga je mogoče dopolnjevati z vstavki "
 "in razširitvami, da zmore pravzaprav vse. Napredni vmesnik skriptanja "
 "omogoča skriptanje vsega, od najenostavnejših nalog do najkompleksnejših "
-"procedur obdelave slik. GIMP je na voljo za sisteme Linux, Microsoft Windows "
+"procedur obdelave slik. GAIMP je na voljo za sisteme Linux, Microsoft Windows "
 "in macOS."
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:47
@@ -99,8 +99,8 @@ msgid "Scanned engraving being edited in GIMP. Artwork by Liam (CC0)"
 msgstr "Skenirana gravura, urejena v GIMP-u. Umetniško delo Liama (CC0)"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:67 app/about.h:22
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:68
 msgid "Photoshop"
@@ -121,8 +121,8 @@ msgstr "Ustvari slike in uredi fotografije"
 #. original acronym too, though you may add translated version of the
 #. name when relevant (it's OK if a localization has more keywords).
 #: desktop/gimp.desktop.in.in:13
-msgid "GIMP;graphic;design;illustration;painting;"
-msgstr "GIMP;grafika;oblikovanje;ilustracija;slikanje;"
+msgid "GAIMP;GIMP;graphic;design;illustration;painting;"
+msgstr "GAIMP;GIMP;grafika;oblikovanje;ilustracija;slikanje;"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: app/about.h:29
@@ -141,30 +141,30 @@ msgstr ""
 #.
 #: app/about.h:38
 msgid ""
-"GIMP is free software: you can redistribute it and/or modify it under the "
+"GAIMP is free software: you can redistribute it and/or modify it under the "
 "terms of the GNU General Public License as published by the Free Software "
 "Foundation; either version 3 of the License, or (at your option) any later "
 "version.\n"
 "\n"
-"GIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
+"GAIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
 "FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more "
 "details.\n"
 "\n"
 "You should have received a copy of the GNU General Public License along with "
-"GIMP. If not, see: https://www.gnu.org/licenses/"
+"GAIMP. If not, see: https://www.gnu.org/licenses/"
 msgstr ""
-"GIMP je prosta programska oprema: lahko jo razširjate in/ali spreminjate pod "
+"GAIMP je prosta programska oprema: lahko jo razširjate in/ali spreminjate pod "
 "pogoji Splošnega javnega dovoljenja GNU, ki ga je objavila Free Software "
 "Foundation; in sicer tako pod pogoji 3. različice dovoljenja kot (če želite) "
 "katere koli novejše različice.\n"
 "\n"
-"GIMP razširjamo v upanju, da bo uporaben, vendar BREZ KAKRŠNIH KOLI "
+"GAIMP razširjamo v upanju, da bo uporaben, vendar BREZ KAKRŠNIH KOLI "
 "ZAGOTOVIL ALI GARANCIJE; celo brez implicirane garancije PRODANEGA IZDELKA "
 "ali USTREZNOSTI ZA DOLOČEN NAMEN.  Če vas zanima več podrobnosti, si oglejte "
 "Splošno javno licenco GNU.\n"
 "\n"
-"Kopijo Splošne javne licence GIMP ste prejeli s programom GIMP; če je niste "
+"Kopijo Splošne javne licence GAIMP ste prejeli s programom GAIMP; če je niste "
 "prejeli, si oglejte https://www.gnu.org/licenses/"
 
 #. TRANSLATORS: title for info message in terminal window
@@ -175,16 +175,16 @@ msgstr "PODROBNOSTI"
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:571
 msgid ""
-"GIMP is now running as a background process. You can quit anytime with Ctrl-"
+"GAIMP is now running as a background process. You can quit anytime with Ctrl-"
 "C (SIGINT)."
 msgstr ""
-"GIMP se zdaj izvaja kot proces v ozadju. Kadarkoli lahko zaprete s krmilka-C "
+"GAIMP se zdaj izvaja kot proces v ozadju. Kadarkoli lahko zaprete s krmilka-C "
 "(SIGINT)."
 
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:574
-msgid "If you wanted to quit immediately instead, call GIMP with --quit."
-msgstr "Če želite namesto tega takoj prenehati, pokličite GIMP s --quit."
+msgid "If you wanted to quit immediately instead, call GAIMP with --quit."
+msgstr "Če želite namesto tega takoj prenehati, pokličite GAIMP s --quit."
 
 #: app/gimp-update.c:418
 #, c-format
@@ -230,8 +230,8 @@ msgid "Be more verbose"
 msgstr "Bolj opisno"
 
 #: app/main.c:186
-msgid "Start a new GIMP instance"
-msgstr "Zaženi še en program GIMP"
+msgid "Start a new GAIMP instance"
+msgstr "Zaženi še en program GAIMP"
 
 #: app/main.c:191
 msgid "Open images as new"
@@ -254,8 +254,8 @@ msgid "Do not show a splash screen"
 msgstr "Ne pokaži zagonskega okna"
 
 #: app/main.c:229
-msgid "Do not use shared memory between GIMP and plug-ins"
-msgstr "Ne uporabljaj deljenega pomnilnika med GIMP-om in vstavki"
+msgid "Do not use shared memory between GAIMP and plug-ins"
+msgstr "Ne uporabljaj deljenega pomnilnika med GAIMP-om in vstavki"
 
 #: app/main.c:234
 msgid "Do not use special CPU acceleration functions"
@@ -329,15 +329,15 @@ msgstr "[DATOTEKA|URI...]"
 
 #: app/main.c:920
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"GIMP ne more inicializirati grafičnega uporabniškega vmesnika.\n"
+"GAIMP ne more inicializirati grafičnega uporabniškega vmesnika.\n"
 "Prepričajte se, da obstaja prava nastavitev za vaše zaslonsko okolje."
 
 #: app/main.c:1024
-msgid "Another GIMP instance is already running."
-msgstr "GIMP je že zagnan."
+msgid "Another GAIMP instance is already running."
+msgstr "GAIMP je že zagnan."
 
 #: app/main.c:1108
 #, c-format
@@ -359,14 +359,14 @@ msgstr ""
 #: app/sanity.c:565
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
 "you didn't tell GLib about this. Please set the environment variable "
 "G_FILENAME_ENCODING."
 msgstr ""
-"Imena mape, ki vsebuje uporabniške prilagoditve GIMPa, ni mogoče pretvoriti "
+"Imena mape, ki vsebuje uporabniške prilagoditve GAIMPa, ni mogoče pretvoriti "
 "v UTF-8: %s\n"
 "\n"
 "Vaš datotečni sistem najverjetneje shranjuje datoteke v drugi kodni tabeli "
@@ -3129,8 +3129,8 @@ msgstr "_Nasvet dneva"
 
 #: app/actions/dialogs-actions.c:348
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "Pokaže priročne namige pri delu s programom GIMP"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "Pokaže priročne namige pri delu s programom GAIMP"
 
 #. Welcome Dialog
 #: app/actions/dialogs-actions.c:353 app/menus/menus.c:667
@@ -3140,13 +3140,13 @@ msgstr "Pogovorno okno dobrodošlice"
 
 #: app/actions/dialogs-actions.c:355
 msgctxt "dialogs-action"
-msgid "Show information on running GIMP release"
-msgstr "Pokaži informacije o zagonu izdaje GIMP"
+msgid "Show information on running GAIMP release"
+msgstr "Pokaži informacije o zagonu izdaje GAIMP"
 
 #: app/actions/dialogs-actions.c:361 app/actions/dialogs-actions.c:366
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "O programu GIMP"
+msgid "About GAIMP"
+msgstr "O programu GAIMP"
 
 #: app/actions/dialogs-actions.c:363
 msgctxt "dialogs-action"
@@ -5659,8 +5659,8 @@ msgstr "_Glavno spletišče"
 
 #: app/actions/help-actions.c:55
 msgctxt "help-action"
-msgid "Bookmark to the GIMP web site"
-msgstr "Zaznamek spletišča GIMP"
+msgid "Bookmark to the GAIMP web site"
+msgstr "Zaznamek spletišča GAIMP"
 
 #: app/actions/help-actions.c:60
 msgctxt "help-action"
@@ -5679,8 +5679,8 @@ msgstr "Poročanje o _hroščih"
 
 #: app/actions/help-actions.c:67
 msgctxt "help-action"
-msgid "Bookmark to the bug tracker of GIMP"
-msgstr "Zaznamek za sledilnik hroščev GIMP-a"
+msgid "Bookmark to the bug tracker of GAIMP"
+msgstr "Zaznamek za sledilnik hroščev GAIMP-a"
 
 #: app/actions/help-actions.c:72
 msgctxt "help-action"
@@ -10350,10 +10350,10 @@ msgstr "V _redu"
 #: app/actions/window-commands.c:88
 msgid ""
 "Experimental multi-display stuff!\n"
-"Click OK and have fun crashing GIMP..."
+"Click OK and have fun crashing GAIMP..."
 msgstr ""
 "Poskusna materija za več zaslonov\n"
-"Kliknite V redu in uživajte v sesuvanju GIMP-a …"
+"Kliknite V redu in uživajte v sesuvanju GAIMP-a …"
 
 #: app/actions/window-commands.c:92
 msgid "Please enter the name of the new display:"
@@ -10419,8 +10419,8 @@ msgstr "Enookenski _način"
 
 #: app/actions/windows-actions.c:145
 msgctxt "windows-action"
-msgid "When enabled, GIMP is in a single-window mode."
-msgstr "Če je vključeno, deluje GIMP v enookenskem načinu."
+msgid "When enabled, GAIMP is in a single-window mode."
+msgstr "Če je vključeno, deluje GAIMP v enookenskem načinu."
 
 #: app/actions/windows-actions.c:154
 msgctxt "windows-tabs-position-action"
@@ -10777,8 +10777,8 @@ msgid "The comment for the last known release."
 msgstr "Opomba k zadnji znani izdaji."
 
 #: app/config/gimprc-blurbs.h:30
-msgid "Show a welcome dialog when GIMP starts."
-msgstr "Ob zagonu programa GIMP prikaži pozdravno okno."
+msgid "Show a welcome dialog when GAIMP starts."
+msgstr "Ob zagonu programa GAIMP prikaži pozdravno okno."
 
 #: app/config/gimprc-blurbs.h:40
 msgid ""
@@ -10801,9 +10801,9 @@ msgstr "Določi način risanja območja okoli slike."
 
 #: app/config/gimprc-blurbs.h:51
 msgid ""
-"Check for availability of GIMP updates through background internet queries."
+"Check for availability of GAIMP updates through background internet queries."
 msgstr ""
-"Preveri dosegljivost nadgradenj GIMP prek internetnih poizvedb v ozadju."
+"Preveri dosegljivost nadgradenj GAIMP prek internetnih poizvedb v ozadju."
 
 #: app/config/gimprc-blurbs.h:54
 msgid "Timestamp of the last update check."
@@ -11081,8 +11081,8 @@ msgstr ""
 "Zadnja znana različica izdaje GIMP, kot je podana na uradnem spletišču."
 
 #: app/config/gimprc-blurbs.h:307
-msgid "The version of GIMP config files."
-msgstr "Različica prilagoditvenih datotek GIMP."
+msgid "The version of GAIMP config files."
+msgstr "Različica prilagoditvenih datotek GAIMP."
 
 #: app/config/gimprc-blurbs.h:310
 msgid "How many recently opened image filenames to keep on the File menu."
@@ -11108,10 +11108,10 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:323
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"GIMP uporabnika opozori, če poskuša ustvariti sliko, ki bi zahtevala več "
+"GAIMP uporabnika opozori, če poskuša ustvariti sliko, ki bi zahtevala več "
 "pomnilnika od tukaj nastavljene velikosti."
 
 #: app/config/gimprc-blurbs.h:327
@@ -11158,24 +11158,24 @@ msgstr ""
 "okna slike."
 
 #: app/config/gimprc-blurbs.h:362
-msgid "Sets how many threads GIMP should use for operations that support it."
-msgstr "Koliko niti naj GIMP uporablja za operacije, ki podpirajo večnitnost."
+msgid "Sets how many threads GAIMP should use for operations that support it."
+msgstr "Koliko niti naj GAIMP uporablja za operacije, ki podpirajo večnitnost."
 
 #: app/config/gimprc-blurbs.h:384
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"Nastavi, ali naj GIMP ustvari predoglede plasti in kanalov. Ti so uporabni, "
+"Nastavi, ali naj GAIMP ustvari predoglede plasti in kanalov. Ti so uporabni, "
 "a lahko ob delu z velikimi slikami upočasnijo delovanje."
 
 #: app/config/gimprc-blurbs.h:389
 msgid ""
-"Sets whether GIMP should create previews of layer groups. Layer group "
+"Sets whether GAIMP should create previews of layer groups. Layer group "
 "previews are more expensive than ordinary layer previews."
 msgstr ""
-"Nastavi, ali naj GIMP ustvari predoglede skupin plasti. Predogledi skupin "
+"Nastavi, ali naj GAIMP ustvari predoglede skupin plasti. Predogledi skupin "
 "plasti so bolj zahtevni od običajnih predogledov plasti."
 
 #: app/config/gimprc-blurbs.h:393
@@ -11208,23 +11208,23 @@ msgstr ""
 "slike. Ta nastavitev učinkuje le v več okenskem načinu."
 
 #: app/config/gimprc-blurbs.h:410
-msgid "Let GIMP try to restore your last saved session on each startup."
-msgstr "GIMP naj ob vsakem zagonu poskusi obnoviti nazadnje shranjeno sejo."
+msgid "Let GAIMP try to restore your last saved session on each startup."
+msgstr "GAIMP naj ob vsakem zagonu poskusi obnoviti nazadnje shranjeno sejo."
 
 #: app/config/gimprc-blurbs.h:413
 msgid ""
-"When enabled, GIMP will try to restore windows on the monitor they were open "
+"When enabled, GAIMP will try to restore windows on the monitor they were open "
 "before.  When disabled, windows will appear on the currently used monitor."
 msgstr ""
-"Če je vključeno, bo GIMP skušal okna na zaslonu obnoviti tako, da bodo enaka "
+"Če je vključeno, bo GAIMP skušal okna na zaslonu obnoviti tako, da bodo enaka "
 "kot pred zaprtjem. Če ni vključeno, se okna pojavijo na trenutno "
 "uporabljenem zaslonu."
 
 #: app/config/gimprc-blurbs.h:418
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr ""
-"GIMP si med sejami lahko zapomni trenutno uporabljeno orodje, vzorec, barvo "
+"GAIMP si med sejami lahko zapomni trenutno uporabljeno orodje, vzorec, barvo "
 "in čopič."
 
 #: app/config/gimprc-blurbs.h:422
@@ -11245,14 +11245,14 @@ msgstr ""
 "odprtih."
 
 #: app/config/gimprc-blurbs.h:431
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
-"Ob izhodu iz programa GIMP shrani položaje in velikosti glavnih pogovornih "
+"Ob izhodu iz programa GAIMP shrani položaje in velikosti glavnih pogovornih "
 "oken."
 
 #: app/config/gimprc-blurbs.h:434
-msgid "Save the tool options when GIMP exits."
-msgstr "Ob izhodu iz programa GIMP shrani spremenjene nastavitve orodja."
+msgid "Save the tool options when GAIMP exits."
+msgstr "Ob izhodu iz programa GAIMP shrani spremenjene nastavitve orodja."
 
 #: app/config/gimprc-blurbs.h:440
 msgid ""
@@ -11370,8 +11370,8 @@ msgstr ""
 "izključite tudi z ukazom »Pogled->Pokaži vzorčne točke«."
 
 #: app/config/gimprc-blurbs.h:499
-msgid "Use GIMP in a single-window mode."
-msgstr "Uporabljajte GIMP v enookenskem načinu."
+msgid "Use GAIMP in a single-window mode."
+msgstr "Uporabljajte GAIMP v enookenskem načinu."
 
 #: app/config/gimprc-blurbs.h:502
 msgid "Hide docks and other windows, leaving only image windows."
@@ -11409,14 +11409,14 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:526
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"Izberite mesto izmenjalne datoteke. GIMP uporablja porazdelitveno shemo "
+"Izberite mesto izmenjalne datoteke. GAIMP uporablja porazdelitveno shemo "
 "določanja pomnilnika. Uporablja izmenjalno datoteko za enostavnejše "
 "izbiranje delov z diska in nazaj. Vedite, da lahko izmenjalna datoteka hitro "
 "zelo naraste, če delate z velikimi slikami. Delo lahko postane izjemno "
@@ -11432,22 +11432,22 @@ msgstr ""
 "kombinacijo tipk, ko je izbira v meniju osvetljena."
 
 #: app/config/gimprc-blurbs.h:539
-msgid "Save changed keyboard shortcuts when GIMP exits."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
 msgstr "Ob izhodu iz programa shrani spremenjene tipke za bližnjice."
 
 #: app/config/gimprc-blurbs.h:542
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
-msgstr "Ob vsakem zagonu programa GIMP obnovi shranjene tipke za bližnjice."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
+msgstr "Ob vsakem zagonu programa GAIMP obnovi shranjene tipke za bližnjice."
 
 #: app/config/gimprc-blurbs.h:545
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
-"Nastavi mapo za začasno hrambo. Med poganjanjem GIMP-a se bodo v njej "
-"pojavile datoteke. Večina datotek bo ob zaprtju GIMP-a izginilo, nekatere pa "
+"Nastavi mapo za začasno hrambo. Med poganjanjem GAIMP-a se bodo v njej "
+"pojavile datoteke. Večina datotek bo ob zaprtju GAIMP-a izginilo, nekatere pa "
 "bodo tudi ostale, zato je najbolje, da ta mapa ni v souporabi z drugimi "
 "uporabniki."
 
@@ -11747,12 +11747,12 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:733
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"Ko število podatkov slikovnih točk preseže to mejo, bo GIMP pričel izmenjati "
+"Ko število podatkov slikovnih točk preseže to mejo, bo GAIMP pričel izmenjati "
 "tlakovce z diskom. To je veliko počasneje, vendar omogoča delo s slikami, ki "
 "sicer presegajo obseg pomnilnika. Če imate dovolj pomnilnika, je smiselno ta "
 "parameter nastaviti na višjo vrednost."
@@ -11774,8 +11774,8 @@ msgid "Show the currently active image in the toolbox."
 msgstr "Pokaži trenutno aktivno sliko v orodjarni."
 
 #: app/config/gimprc-blurbs.h:751
-msgid "Show the GIMP mascot at the top of the toolbox."
-msgstr "Pokaži maskoto GIMP v orodjarni."
+msgid "Show the GAIMP mascot at the top of the toolbox."
+msgstr "Pokaži maskoto GAIMP v orodjarni."
 
 #: app/config/gimprc-blurbs.h:754
 msgid ""
@@ -11803,10 +11803,10 @@ msgstr "Nastavi velikost kvadratov šahovnice, ki predstavlja prosojnost."
 
 #: app/config/gimprc-blurbs.h:768
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
-"Če je vključeno, GIMP ne shrani slike, če ni bila spremenjena, odkar ste jo "
+"Če je vključeno, GAIMP ne shrani slike, če ni bila spremenjena, odkar ste jo "
 "odprli."
 
 #: app/config/gimprc-blurbs.h:772
@@ -12136,8 +12136,8 @@ msgstr "Razhrošči le sesutja"
 
 #: app/core/core-enums.c:478
 msgctxt "debug-policy"
-msgid "Never debug GIMP"
-msgstr "Nikoli ne razhrošči GIMP-a"
+msgid "Never debug GAIMP"
+msgstr "Nikoli ne razhrošči GAIMP-a"
 
 #: app/core/core-enums.c:564
 msgctxt "dynamics-output-type"
@@ -13360,19 +13360,19 @@ msgstr "Napaka pri zapiranju »%s«: %s"
 #: app/core/gimp-user-install.c:238
 #, c-format
 msgid ""
-"It seems you have used GIMP %d.%d before.  GIMP will now migrate your user "
+"It seems you have used GIMP %d.%d before.  GAIMP will now migrate your user "
 "settings to '%s'."
 msgstr ""
-"Kot kaže, ste prej uporabljali GIMP %d.%d. GIMP bo zdaj prenesel vaše "
+"Kot kaže, ste prej uporabljali GIMP %d.%d. GAIMP bo zdaj prenesel vaše "
 "uporabniške nastavitve v »%s«."
 
 #: app/core/gimp-user-install.c:245
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"Kot kaže, uporabljate GIMP prvič.  GIMP bo ustvaril mapo »%s« in vanjo "
+"Kot kaže, uporabljate GAIMP prvič.  GAIMP bo ustvaril mapo »%s« in vanjo "
 "skopiral nekaj datotek."
 
 #: app/core/gimp-user-install.c:607
@@ -15288,8 +15288,8 @@ msgstr "Neveljavno različica palete ACB."
 
 #: app/core/gimppalette-load.c:751
 #, c-format
-msgid "GIMP only supports version 1 ACB palettes"
-msgstr "GIMP podpira le palete ACB različice 1"
+msgid "GAIMP only supports version 1 ACB palettes"
+msgstr "GAIMP podpira le palete ACB različice 1"
 
 #: app/core/gimppalette-load.c:760
 #, c-format
@@ -15881,12 +15881,12 @@ msgid "%s (revision %d)"
 msgstr "%s (rev. %d)"
 
 #: app/dialogs/about-dialog.c:278
-msgid "About GIMP"
-msgstr "O programu GIMP"
+msgid "About GAIMP"
+msgstr "O programu GAIMP"
 
 #: app/dialogs/about-dialog.c:287
-msgid "Visit the GIMP website"
-msgstr "Obiščite spletno stran GIMP"
+msgid "Visit the GAIMP website"
+msgstr "Obiščite spletno stran GAIMP"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -16321,12 +16321,12 @@ msgstr "Ste prepričani, da želite izbrisati »%s« s seznama in z diska?"
 
 #: app/dialogs/dialogs-constructors.c:238 app/gui/gui.c:210
 #: app/gui/gui-message.c:276
-msgid "GIMP Message"
-msgstr "Sporočilo GIMP"
+msgid "GAIMP Message"
+msgstr "Sporočilo GAIMP"
 
 #: app/dialogs/dialogs-constructors.c:247
-msgid "GIMP Debug"
-msgstr "Razhroščevanje GIMP"
+msgid "GAIMP Debug"
+msgstr "Razhroščevanje GAIMP"
 
 #: app/dialogs/dialogs.c:320
 msgid "Devices"
@@ -16962,9 +16962,9 @@ msgid "_Refresh"
 msgstr "Osve_ži"
 
 #: app/dialogs/module-dialog.c:135
-msgid "You will have to restart GIMP for the changes to take effect."
+msgid "You will have to restart GAIMP for the changes to take effect."
 msgstr ""
-"Morali boste ponovno zagnati GIMP, da bodo naslednje spremembe učinkovale."
+"Morali boste ponovno zagnati GAIMP, da bodo naslednje spremembe učinkovale."
 
 #: app/dialogs/module-dialog.c:300
 msgid "Only in memory"
@@ -17123,17 +17123,17 @@ msgid "Do you really want to reset all preferences to default values?"
 msgstr "Resnično želite ponastaviti vse možnosti na privzete vrednosti?"
 
 #: app/dialogs/preferences-dialog.c:305 app/dialogs/welcome-dialog.c:428
-msgid "You will have to restart GIMP for the following changes to take effect:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
 msgstr ""
-"Morali boste ponovno zagnati GIMP, da bodo naslednje spremembe učinkovale:"
+"Morali boste ponovno zagnati GAIMP, da bodo naslednje spremembe učinkovale:"
 
 #: app/dialogs/preferences-dialog.c:590
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Tipke za bližnjice bodo ponastavljene na privzete vrednosti ob naslednjem "
-"zagonu GIMP-a."
+"zagonu GAIMP-a."
 
 #: app/dialogs/preferences-dialog.c:601
 msgid "Remove all Keyboard Shortcuts"
@@ -17146,26 +17146,26 @@ msgstr "Resnično želite odstraniti vse tipke za bližnjice iz vseh menijev?"
 #: app/dialogs/preferences-dialog.c:664
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Nastavitve oken bodo ponastavljene na privzete vrednosti ob naslednjem "
-"zagonu GIMP-a."
+"zagonu GAIMP-a."
 
 #: app/dialogs/preferences-dialog.c:699
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Nastavitve vhodne naprave bodo ponastavljene na privzete vrednosti ob "
-"naslednjem zagonu GIMP-a."
+"naslednjem zagonu GAIMP-a."
 
 #: app/dialogs/preferences-dialog.c:779
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Nastavitve orodij bodo ponastavljene na privzete vrednosti ob naslednjem "
-"zagonu GIMP-a."
+"zagonu GAIMP-a."
 
 #: app/dialogs/preferences-dialog.c:831 app/dialogs/preferences-dialog.c:2811
 msgid "There's a local installation of the user manual."
@@ -17323,12 +17323,12 @@ msgstr "Razhroščevanje"
 
 #: app/dialogs/preferences-dialog.c:1321
 msgid ""
-"We hope you will never need these settings, but as all software, GIMP has "
+"We hope you will never need these settings, but as all software, GAIMP has "
 "bugs, and crashes can occur. If it happens, you can help us by reporting "
 "bugs."
 msgstr ""
 "Upamo, da ne boste potrebovali teh nastavitev, vendar kot vse programje ima "
-"tudi GIMP hrošče in do sesutja lahko pride. Če se to zgodi, nam lahko "
+"tudi GAIMP hrošče in do sesutja lahko pride. Če se to zgodi, nam lahko "
 "pomagate s poročanjem o hroščih."
 
 #: app/dialogs/preferences-dialog.c:1330
@@ -17560,11 +17560,11 @@ msgstr "Igrišče"
 
 #: app/dialogs/preferences-dialog.c:1709
 msgid ""
-"These features are unfinished, buggy and may crash GIMP. It is unadvised to "
+"These features are unfinished, buggy and may crash GAIMP. It is unadvised to "
 "use them unless you really know what you are doing or you intend to "
 "contribute patches."
 msgstr ""
-"Te funkcije so nedokončane, hroščate in lahko sesuvajo GIMP. Ne uporabljajte "
+"Te funkcije so nedokončane, hroščate in lahko sesuvajo GAIMP. Ne uporabljajte "
 "jih, razen če dejansko veste, kaj počnete ali nameravate prispevati popravke."
 
 #. Hardware Acceleration
@@ -17880,8 +17880,8 @@ msgid "Appearance"
 msgstr "Videz"
 
 #: app/dialogs/preferences-dialog.c:2382
-msgid "Show GIMP _logo (drag-and-drop target)"
-msgstr "Prikaži _logotip GIMP (tarča povleci-in-spusti)"
+msgid "Show GAIMP _logo (drag-and-drop target)"
+msgstr "Prikaži _logotip GAIMP (tarča povleci-in-spusti)"
 
 #: app/dialogs/preferences-dialog.c:2386
 msgid "Show _foreground & background color"
@@ -18400,11 +18400,11 @@ msgstr "Spoji menijsko in naslovno vrstico"
 
 #: app/dialogs/preferences-dialog.c:3196
 msgid ""
-"GIMP will try to convince your system not to decorate image windows. If it "
+"GAIMP will try to convince your system not to decorate image windows. If it "
 "doesn't work properly on your system (i.e. you get 2 title bars), please "
 "report."
 msgstr ""
-"GIMP bo skušal prepričati vaš sistem, da ne okrašuje okna slik. Če ne deluje "
+"GAIMP bo skušal prepričati vaš sistem, da ne okrašuje okna slik. Če ne deluje "
 "pravilno na vašem sistemu (npr. povzroči dve naslovni vrstici namesto ene), "
 "poročajte o napaki."
 
@@ -18821,16 +18821,16 @@ msgid "pixels/%a"
 msgstr "slik. točk/%a"
 
 #: app/dialogs/quit-dialog.c:142
-msgid "Quit GIMP"
-msgstr "Zapri GIMP"
+msgid "Quit GAIMP"
+msgstr "Zapri GAIMP"
 
 #: app/dialogs/quit-dialog.c:142
 msgid "Close All Images"
 msgstr "Zapri vse slike"
 
 #: app/dialogs/quit-dialog.c:220
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "Če boste zdaj zaprli GIMP, bodo te spremembe izgubljene."
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "Če boste zdaj zaprli GAIMP, bodo te spremembe izgubljene."
 
 #: app/dialogs/quit-dialog.c:223
 msgid "If you close these images now, changes will be lost."
@@ -19016,12 +19016,12 @@ msgid "_Emulate brush dynamics"
 msgstr "_Oponašaj dinamiko čopiča"
 
 #: app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
-msgstr "Datoteka z nasveti za GIMP je prazna!"
+msgid "The GAIMP tips file is empty!"
+msgstr "Datoteka z nasveti za GAIMP je prazna!"
 
 #: app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
-msgstr "Zdi se, da manjka datoteka z nasveti za GIMP!"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "Zdi se, da manjka datoteka z nasveti za GAIMP!"
 
 #: app/dialogs/tips-dialog.c:94
 #, c-format
@@ -19029,12 +19029,12 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "Obstajati bi morala datoteka »%s«. Preverite namestitev."
 
 #: app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
-msgstr "Datoteke z nasveti za GIMP ni mogoče razčleniti!"
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "Datoteke z nasveti za GAIMP ni mogoče razčleniti!"
 
 #: app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "GIMPov nasvet dneva"
+msgid "GAIMP Tip of the Day"
+msgstr "GAIMPov nasvet dneva"
 
 #: app/dialogs/tips-dialog.c:135
 msgid "_Previous Tip"
@@ -19059,17 +19059,17 @@ msgid "tips-locale:C"
 msgstr "tips-locale:sl"
 
 #: app/dialogs/user-install-dialog.c:86
-msgid "GIMP User Installation"
-msgstr "Uporabniška namestitev GIMP-a"
+msgid "GAIMP User Installation"
+msgstr "Uporabniška namestitev GAIMP-a"
 
 #: app/dialogs/user-install-dialog.c:95
 msgid "User installation failed!"
 msgstr "Uporabniška namestitev ni uspela!"
 
 #: app/dialogs/user-install-dialog.c:97
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr ""
-"Uporabniška namestitev GIMP ni uspela; oglejte si zapisnik s podrobnostmi."
+"Uporabniška namestitev GAIMP ni uspela; oglejte si zapisnik s podrobnostmi."
 
 #: app/dialogs/user-install-dialog.c:100
 msgid "Installation Log"
@@ -19126,8 +19126,8 @@ msgstr "Zakleni _vidljivost poti"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:200
 #, c-format
-msgid "Welcome to GIMP %s"
-msgstr "Dobrodošli v GIMP %s"
+msgid "Welcome to GAIMP %s"
+msgstr "Dobrodošli v GAIMP %s"
 
 #: app/dialogs/welcome-dialog.c:249 app/dialogs/welcome-dialog.c:250
 msgid "Welcome"
@@ -19152,21 +19152,21 @@ msgstr "Opombe ob izdaji"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:491
 #, c-format
-msgid "You installed GIMP %s"
-msgstr "Namestili ste GIMP %s"
+msgid "You installed GAIMP %s"
+msgstr "Namestili ste GAIMP %s"
 
 #. Welcome message: left
 #: app/dialogs/welcome-dialog.c:505
 msgid ""
-"GIMP is Free Software for image authoring and manipulation.\n"
+"GAIMP is Free Software for image authoring and manipulation.\n"
 "Want to know more?"
 msgstr ""
-"GIMP je prosto programje za izdelavo slik in ravnanje z njimi.\n"
+"GAIMP je prosto programje za izdelavo slik in ravnanje z njimi.\n"
 "Ali želite izvedeti več?"
 
 #: app/dialogs/welcome-dialog.c:536
-msgid "GIMP website"
-msgstr "Spletišče GIMP"
+msgid "GAIMP website"
+msgstr "Spletišče GAIMP"
 
 #: app/dialogs/welcome-dialog.c:540
 msgid "Documentation"
@@ -19181,10 +19181,10 @@ msgstr "Vadnice iz skupnosti"
 #. Welcome message: right
 #: app/dialogs/welcome-dialog.c:553
 msgid ""
-"GIMP is Community Software under the GNU general public license v3.\n"
+"GAIMP is Community Software under the GNU general public license v3.\n"
 "Want to contribute?"
 msgstr ""
-"GIMP je programska oprema skupnosti, izdana pod splošnim javnim dovoljenjem "
+"GAIMP je programska oprema skupnosti, izdana pod splošnim javnim dovoljenjem "
 "GNU v3.\n"
 "Ali želite tudi sami prispevati?"
 
@@ -19260,10 +19260,10 @@ msgstr "Prijavite napake"
 
 #: app/dialogs/welcome-dialog.c:864
 msgid ""
-"As any application, GIMP is not bug-free, so reporting bugs that you "
+"As any application, GAIMP is not bug-free, so reporting bugs that you "
 "encounter is very important to the development."
 msgstr ""
-"Kot vsak program tudi GIMP ni brez hroščev, zato je poročanje o napakah, na "
+"Kot vsak program tudi GAIMP ni brez hroščev, zato je poročanje o napakah, na "
 "katere naletite, zelo pomembno za razvoj."
 
 #: app/dialogs/welcome-dialog.c:877 app/dialogs/welcome-dialog.c:887
@@ -21132,16 +21132,16 @@ msgid "Adjust brightness and contrast"
 msgstr "Prilagodi svetlost in kontrast"
 
 #: app/operations/gimpoperationcagecoefcalc.c:69
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
-msgstr "Izračunaj nabor koeficientnega medpomnilnika za orodje kletke v Gimpu"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
+msgstr "Izračunaj nabor koeficientnega medpomnilnika za orodje kletke v Gaimpu"
 
 #: app/operations/gimpoperationcagetransform.c:104
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
 "Pretvori nabor koeficientnega medpomnilnika v koordinatni medpomnilnik za "
-"orodje kletke v Gimpu"
+"orodje kletke v Gaimpu"
 
 #: app/operations/gimpoperationcagetransform.c:129
 #: app/tools/gimpoffsettool.c:557
@@ -21311,8 +21311,8 @@ msgid "_Recover"
 msgstr "_Obnovi"
 
 #: app/gui/gui.c:380
-msgid "Eeek! It looks like GIMP recovered from a crash!"
-msgstr "Ojoj! Videti je, da se je GIMP obnovil iz sesutja!"
+msgid "Eeek! It looks like GAIMP recovered from a crash!"
+msgstr "Ojoj! Videti je, da se je GAIMP obnovil iz sesutja!"
 
 #. TRANSLATORS: even if English singular form does
 #. * not use %d, you can use %d for translation in
@@ -21343,8 +21343,8 @@ msgid "Documents"
 msgstr "Dokumenti"
 
 #: app/gui/splash.c:203
-msgid "GIMP Startup"
-msgstr "Zagon GIMP-a"
+msgid "GAIMP Startup"
+msgstr "Zagon GAIMP-a"
 
 #: app/gui/splash.c:374
 msgid "Loading"
@@ -22691,15 +22691,15 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "Vtičnik se je sesul: »%s«\n"
 "(%s)\n"
 "\n"
-"Vtičnik je ob sesutju morda pokvaril notranje stanje GIMP-a. Morda je "
+"Vtičnik je ob sesutju morda pokvaril notranje stanje GAIMP-a. Morda je "
 "smiselno, da iz varnostnih razlogov shranite svoje slike in ponovno poženete "
-"GIMP-a."
+"GAIMP-a."
 
 #: app/plug-in/gimpplugin-message.c:478
 #, c-format
@@ -25189,8 +25189,8 @@ msgid "A selected channel's position or pixels are locked."
 msgstr "Položaj izbranega kanala ali slikovne točke so zaklenjene."
 
 #: app/tools/gimpmybrushtool.c:79
-msgid "MyPaint Brush Tool: Use MyPaint brushes in GIMP"
-msgstr "Orodje Čopič MyPaint: uporabi čopiče MyPaint v programu GIMP"
+msgid "MyPaint Brush Tool: Use MyPaint brushes in GAIMP"
+msgstr "Orodje Čopič MyPaint: uporabi čopiče MyPaint v programu GAIMP"
 
 #: app/tools/gimpmybrushtool.c:80
 msgid "M_yPaint Brush"
@@ -26159,8 +26159,8 @@ msgid "Exactly one path must be selected."
 msgstr "Izbrana mora biti natanko ena pot."
 
 #: app/tools/gimptexttool-editor.c:1565
-msgid "GIMP Text Editor"
-msgstr "Urejevalnik besedila GIMP"
+msgid "GAIMP Text Editor"
+msgstr "Urejevalnik besedila GAIMP"
 
 #: app/tools/gimpthresholdtool.c:95
 msgid "_Threshold..."
@@ -27525,9 +27525,9 @@ msgstr "Poganjate nepodprto različico!"
 
 #: app/widgets/gimpcriticaldialog.c:255 app/widgets/gimpcriticaldialog.c:664
 msgid ""
-"To help us improve GIMP, you can report the bug with these simple steps:"
+"To help us improve GAIMP, you can report the bug with these simple steps:"
 msgstr ""
-"Da bi nam pomagali izboljšati GIMP, lahko poročate o hrošču s temi "
+"Da bi nam pomagali izboljšati GAIMP, lahko poročate o hrošču s temi "
 "preprostimi koraki:"
 
 #: app/widgets/gimpcriticaldialog.c:257 app/widgets/gimpcriticaldialog.c:666
@@ -27556,11 +27556,11 @@ msgstr ""
 
 #: app/widgets/gimpcriticaldialog.c:265
 msgid ""
-"This error may have left GIMP in an inconsistent state. It is advised to "
-"save your work and restart GIMP."
+"This error may have left GAIMP in an inconsistent state. It is advised to "
+"save your work and restart GAIMP."
 msgstr ""
-"Ta napaka je lahko pustila GIMP v nedoslednem stanju. Priporočljivo je, da "
-"shranite delo in znova zaženete GIMP."
+"Ta napaka je lahko pustila GAIMP v nedoslednem stanju. Priporočljivo je, da "
+"shranite delo in znova zaženete GAIMP."
 
 #: app/widgets/gimpcriticaldialog.c:270
 msgid ""
@@ -27642,26 +27642,26 @@ msgstr "Odpiranje »%s« je spodletelo: %s"
 
 #: app/widgets/gimpcriticaldialog.c:630
 #, c-format
-msgid "GIMP crashed with a fatal error: %s"
-msgstr "GIMP se je sesul z usodno napako: %s"
+msgid "GAIMP crashed with a fatal error: %s"
+msgstr "GAIMP se je sesul z usodno napako: %s"
 
 #. First error. Let's just display it.
 #: app/widgets/gimpcriticaldialog.c:637
 #, c-format
-msgid "GIMP encountered an error: %s"
-msgstr "GIMP je naletel na napako: %s"
+msgid "GAIMP encountered an error: %s"
+msgstr "GAIMP je naletel na napako: %s"
 
 #. Let's not display all errors. They will be in the bug report
 #. * part anyway.
 #.
 #: app/widgets/gimpcriticaldialog.c:645
 #, c-format
-msgid "GIMP encountered several critical errors!"
-msgstr "GIMP je naletel na več kritičnih napak!"
+msgid "GAIMP encountered several critical errors!"
+msgstr "GAIMP je naletel na več kritičnih napak!"
 
 #: app/widgets/gimpcriticaldialog.c:697
-msgid "_Restart GIMP"
-msgstr "_Ponovno zaženi GIMP"
+msgid "_Restart GAIMP"
+msgstr "_Ponovno zaženi GAIMP"
 
 #: app/widgets/gimpdashboard.c:495 app/widgets/gimpdashboard.c:547
 msgctxt "dashboard-variable"
@@ -29804,8 +29804,8 @@ msgid "Error writing XCF: unsupported BPC when writing pixel: %d"
 msgstr "Napaka pri zapisovanju XCF: nepodprt BPC pri pisanju slikovnih pik: %d"
 
 #: app-tools/gimp-debug-tool.c:178
-msgid "GIMP Crash Debug"
-msgstr "Razhroščevanje sesutja GIMP"
+msgid "GAIMP Crash Debug"
+msgstr "Razhroščevanje sesutja GAIMP"
 
 #: menus/brush-editor-menu.ui:6
 msgctxt "brush-editor-action"

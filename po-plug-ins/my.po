@@ -423,8 +423,8 @@ msgid "Optimizing animation"
 msgstr "သက်၀င်မှုကို သင့်လျှော်စေခြင်း"
 
 #: ../plug-ins/common/animation-play.c:162
-msgid "Preview a GIMP layer-based animation"
-msgstr "GIMP အလွှာ-အခြေပြု သက်၀င်မှု တခုကို အစမ်းကြည့်ရှုပါ"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "GAIMP အလွှာ-အခြေပြု သက်၀င်မှု တခုကို အစမ်းကြည့်ရှုပါ"
 
 #: ../plug-ins/common/animation-play.c:167
 msgid "_Playback..."
@@ -3896,16 +3896,16 @@ msgid "Invalid X resolution."
 msgstr "မမှန်တဲ့ X ​ထင်ရှားပြတ်သားမှု။"
 
 #: ../plug-ins/common/file-pnm.c:554
-msgid "Image width is larger than GIMP can handle."
-msgstr "GIMP ကိုင်တွယ်နိုင်တဲ့ ပမာဏထက် ကြီးတဲ့ ရုပ်ပုံအကျယ်။"
+msgid "Image width is larger than GAIMP can handle."
+msgstr "GAIMP ကိုင်တွယ်နိုင်တဲ့ ပမာဏထက် ကြီးတဲ့ ရုပ်ပုံအကျယ်။"
 
 #: ../plug-ins/common/file-pnm.c:561
 msgid "Invalid Y resolution."
 msgstr "မမှန်တဲ့ Y ​ထင်ရှားပြတ်သားမှု။"
 
 #: ../plug-ins/common/file-pnm.c:563
-msgid "Image height is larger than GIMP can handle."
-msgstr "GIMP ကိုင်တွယ်နိုင်တဲ့ ပမာဏထက် ကြီးတဲ့ ရုပ်ပုံအမြင့်။"
+msgid "Image height is larger than GAIMP can handle."
+msgstr "GAIMP ကိုင်တွယ်နိုင်တဲ့ ပမာဏထက် ကြီးတဲ့ ရုပ်ပုံအမြင့်။"
 
 #: ../plug-ins/common/file-pnm.c:575
 msgid "Unsupported maximum value."
@@ -4256,10 +4256,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"ရုပ်ပုံ အကျယ်ဟာ GIMP ကိုင်တွယ်နိုင်တာထက် ပိုကြီးတယ်"
+"ရုပ်ပုံ အကျယ်ဟာ GAIMP ကိုင်တွယ်နိုင်တာထက် ပိုကြီးတယ်"
 
 #: ../plug-ins/common/file-sunras.c:471 ../plug-ins/common/file-xbm.c:840
 #: ../plug-ins/common/file-xwd.c:505
@@ -4276,10 +4276,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"ရုပ်ပုံ အမြင့်ဟာ GIMP ကိုင်တွယ်နိုင်တာထက် ပိုကြီးတယ်"
+"ရုပ်ပုံ အမြင့်ဟာ GAIMP ကိုင်တွယ်နိုင်တာထက် ပိုကြီးတယ်"
 
 #: ../plug-ins/common/file-sunras.c:517
 msgid "This image depth is not supported"
@@ -7638,9 +7638,9 @@ msgstr "သိမ်းဆည်းချက်"
 
 #: ../plug-ins/common/unit-editor.c:93
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
-msgstr "ဒီကော်လံကို ရွေးထားရင် GIMP မပိတ်ခင်မှာသာ ယူနစ် အနက်ပြန်ချက် တခုကို သိမ်းဆည်းလိမ့်မယ်။"
+msgstr "ဒီကော်လံကို ရွေးထားရင် GAIMP မပိတ်ခင်မှာသာ ယူနစ် အနက်ပြန်ချက် တခုကို သိမ်းဆည်းလိမ့်မယ်။"
 
 #: ../plug-ins/common/unit-editor.c:95
 msgid "ID"
@@ -7717,8 +7717,8 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "လတ်တလော ရွေးချယ်တဲ့ ယူနစ်ကို ပုံစံခွက်အဖြစ် အသုံးပြုပြီး ယူနစ်အသစ် တခုကို ဖန်တီးပါ"
 
 #: ../plug-ins/common/unit-editor.c:144
-msgid "Create or alter units used in GIMP"
-msgstr "GIMP မှာ သုံးစွဲမဲ့ ယူနစ်များကို ဖန်တီး (သို့) ပြောင်းလဲပါ"
+msgid "Create or alter units used in GAIMP"
+msgstr "GAIMP မှာ သုံးစွဲမဲ့ ယူနစ်များကို ဖန်တီး (သို့) ပြောင်းလဲပါ"
 
 #: ../plug-ins/common/unit-editor.c:149
 msgid "U_nits"
@@ -8738,8 +8738,8 @@ msgstr ""
 "အဲဒါကို မပံ့ပိုးဘူး၊ သာမန် စနစ်ကို အစားထိုး သုံးပါ။"
 
 #: ../plug-ins/file-psd/psd-save.c:633
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "အမှားအယွင်း - GIMP အရင်းခံ ရုပ်ပုံအမျိုးအစားကို PSD စနစ်သို့ မပြောင်းနိုင်ဘူး"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "အမှားအယွင်း - GAIMP အရင်းခံ ရုပ်ပုံအမျိုးအစားကို PSD စနစ်သို့ မပြောင်းနိုင်ဘူး"
 
 #: ../plug-ins/file-psd/psd-save.c:1607
 #, c-format
@@ -11547,8 +11547,8 @@ msgid "Grid Settings..."
 msgstr "ဂရစ်ကွက် တပ်ဆင်ချက်များ..."
 
 #: ../plug-ins/imagemap/imap_menu.c:193
-msgid "Use GIMP Guides..."
-msgstr "GIMP လမ်းညွှန်များကို သုံးစွဲပါ..."
+msgid "Use GAIMP Guides..."
+msgstr "GAIMP လမ်းညွှန်များကို သုံးစွဲပါ..."
 
 #: ../plug-ins/imagemap/imap_menu.c:195
 msgid "Create Guides..."

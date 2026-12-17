@@ -830,13 +830,13 @@ msgstr "Escapça segons l'aspecte"
 
 #: ../libgimpbase/gimpbaseenums.c:935
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Procediment intern del GIMP"
+msgid "Internal GAIMP procedure"
+msgstr "Procediment intern del GAIMP"
 
 #: ../libgimpbase/gimpbaseenums.c:936
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "Connector del GIMP"
+msgid "GAIMP Plug-In"
+msgstr "Connector del GAIMP"
 
 #: ../libgimpbase/gimpbaseenums.c:937
 msgctxt "pdb-proc-type"
@@ -922,11 +922,11 @@ msgstr "El perfil de color del vostre monitor (primari)."
 
 #: ../libgimpconfig/gimpcolorconfig.c:56
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Si es marca l'opció, el GIMP intentarà fer servir el perfil de color del "
+"Si es marca l'opció, el GAIMP intentarà fer servir el perfil de color del "
 "sistema. El perfil configurat del monitor només es faria servir com a última "
 "opció."
 
@@ -1957,12 +1957,12 @@ msgid "MIDI Events"
 msgstr "Senyals MIDI"
 
 #: ../modules/controller-midi.c:425
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: ../modules/controller-midi.c:427
-msgid "GIMP MIDI Input Controller"
-msgstr "Controlador d'entrada MIDI del GIMP"
+msgid "GAIMP MIDI Input Controller"
+msgstr "Controlador d'entrada MIDI del GAIMP"
 
 #: ../modules/display-filter-color-blind.c:67
 msgid "Protanopia (insensitivity to red)"

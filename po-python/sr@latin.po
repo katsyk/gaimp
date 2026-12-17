@@ -428,8 +428,8 @@ msgid "Python _Console"
 msgstr "Pitonova _konzola"
 
 #: ../plug-ins/python/python-console/python-console.py:281
-msgid "Interactive GIMP Python interpreter"
-msgstr "Pokreće interaktivni interpreter za Gimpov Piton"
+msgid "Interactive GAIMP Python interpreter"
+msgstr "Pokreće interaktivni interpreter za Gaimpov Piton"
 
 #: ../plug-ins/python/spyro-plus.py:50
 msgid "Spyro Layer"

@@ -19,8 +19,8 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:15
-msgid "The GIMP team"
-msgstr "GIMP тобы"
+msgid "The GAIMP team"
+msgstr "GAIMP тобы"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:16 desktop/gimp.desktop.in.in:4 app/about.h:25
 msgid "GNU Image Manipulation Program"
@@ -50,14 +50,14 @@ msgstr ""
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:29
 msgid ""
-"GIMP is expandable and extensible. It is designed to be augmented with plug-ins and "
+"GAIMP is expandable and extensible. It is designed to be augmented with plug-ins and "
 "extensions to do just about anything. The advanced scripting interface allows everything "
 "from the simplest task to the most complex image manipulation procedures to be easily "
-"scripted. GIMP is available for Linux, Microsoft Windows and macOS."
+"scripted. GAIMP is available for Linux, Microsoft Windows and macOS."
 msgstr ""
-"GIMP-тің мүмкіндіктерін кеңейтуге болады. Плагиндер мен кеңейтулер арқылы оған сан алуан "
+"GAIMP-тің мүмкіндіктерін кеңейтуге болады. Плагиндер мен кеңейтулер арқылы оған сан алуан "
 "мүмкіндік қосуға болады. Скрипттеу интерфейсі қарапайым тапсырмалардан бастап ең күрделі "
-"өңдеу әрекеттеріне дейін оңай автоматтандыруға мүмкіндік береді. GIMP Linux, Microsoft "
+"өңдеу әрекеттеріне дейін оңай автоматтандыруға мүмкіндік береді. GAIMP Linux, Microsoft "
 "Windows және macOS жүйелерінде қолжетімді."
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:47
@@ -85,8 +85,8 @@ msgid "Scanned engraving being edited in GIMP. Artwork by Liam (CC0)"
 msgstr "GIMP-те түзетіліп жатқан сканерленген гравюра. Туынды авторы: Liam (CC0)"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:67 app/about.h:22
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:68
 msgid "Photoshop"
@@ -107,8 +107,8 @@ msgstr "Сурет жасау және фотосуреттерді түзету
 #. original acronym too, though you may add translated version of the
 #. name when relevant (it's OK if a localization has more keywords).
 #: desktop/gimp.desktop.in.in:13
-msgid "GIMP;graphic;design;illustration;painting;"
-msgstr "GIMP;графика;дизайн;иллюстрация;бояу;"
+msgid "GAIMP;GIMP;graphic;design;illustration;painting;"
+msgstr "GAIMP;GIMP;графика;дизайн;иллюстрация;бояу;"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: app/about.h:29
@@ -127,26 +127,26 @@ msgstr ""
 #.
 #: app/about.h:38
 msgid ""
-"GIMP is free software: you can redistribute it and/or modify it under the terms of the GNU "
+"GAIMP is free software: you can redistribute it and/or modify it under the terms of the GNU "
 "General Public License as published by the Free Software Foundation; either version 3 of "
 "the License, or (at your option) any later version.\n"
 "\n"
-"GIMP is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without "
+"GAIMP is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without "
 "even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the "
 "GNU General Public License for more details.\n"
 "\n"
-"You should have received a copy of the GNU General Public License along with GIMP. If not, "
+"You should have received a copy of the GNU General Public License along with GAIMP. If not, "
 "see: https://www.gnu.org/licenses/"
 msgstr ""
-"GIMP — еркін бағдарламалық қамтама: оны Free Software Foundation жариялаған GNU General "
+"GAIMP — еркін бағдарламалық қамтама: оны Free Software Foundation жариялаған GNU General "
 "Public License шарттары бойынша қайта таратуға және/немесе өзгертуге болады; лицензияның 3-"
 "нұсқасы немесе (өз таңдауыңыз бойынша) кез келген кейінгі нұсқасы қолданылуы мүмкін.\n"
 "\n"
-"GIMP ол пайдалы болады деген үмітпен таратылады, бірақ ЕШҚАНДАЙ КЕПІЛДІК берілмейді; тіпті "
+"GAIMP ол пайдалы болады деген үмітпен таратылады, бірақ ЕШҚАНДАЙ КЕПІЛДІК берілмейді; тіпті "
 "САТУҒА ЖАРАМДЫЛЫҚ немесе БЕЛГІЛІ БІР МАҚСАТҚА СӘЙКЕСТІК туралы жанама кепілдік те жоқ. "
 "Толығырақ ақпаратты GNU General Public License лицензиясынан қараңыз.\n"
 "\n"
-"Сіз GIMP-пен бірге GNU General Public License лицензиясының көшірмесін алуыңыз керек еді. "
+"Сіз GAIMP-пен бірге GNU General Public License лицензиясының көшірмесін алуыңыз керек еді. "
 "Олай болмаса, мынаны қараңыз: https://www.gnu.org/licenses/"
 
 #. TRANSLATORS: title for info message in terminal window
@@ -157,15 +157,15 @@ msgstr "АҚПАРАТ"
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:571
 msgid ""
-"GIMP is now running as a background process. You can quit anytime with Ctrl-C (SIGINT)."
+"GAIMP is now running as a background process. You can quit anytime with Ctrl-C (SIGINT)."
 msgstr ""
-"GIMP қазір фондық процесс ретінде орындалуда. Ctrl-C (SIGINT) көмегімен кез келген уақытта "
+"GAIMP қазір фондық процесс ретінде орындалуда. Ctrl-C (SIGINT) көмегімен кез келген уақытта "
 "шығуға болады."
 
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:574
-msgid "If you wanted to quit immediately instead, call GIMP with --quit."
-msgstr "Бірден шығу үшін GIMP-ті --quit опциясымен іске қосыңыз."
+msgid "If you wanted to quit immediately instead, call GAIMP with --quit."
+msgstr "Бірден шығу үшін GAIMP-ті --quit опциясымен іске қосыңыз."
 
 #: app/gimp-update.c:435
 msgid "Perhaps you are missing GIO backends and need to install GVFS?"
@@ -219,8 +219,8 @@ msgid "Be more verbose"
 msgstr "Толығырақ ақпарат шығару"
 
 #: app/main.c:186
-msgid "Start a new GIMP instance"
-msgstr "Жаңа GIMP данасын іске қосу"
+msgid "Start a new GAIMP instance"
+msgstr "Жаңа GAIMP данасын іске қосу"
 
 #: app/main.c:191
 msgid "Open images as new"
@@ -243,8 +243,8 @@ msgid "Do not show a splash screen"
 msgstr "Қарсы алу экранын көрсетпеу"
 
 #: app/main.c:229
-msgid "Do not use shared memory between GIMP and plug-ins"
-msgstr "GIMP және плагиндер арасында ортақ жадты пайдаланбау"
+msgid "Do not use shared memory between GAIMP and plug-ins"
+msgstr "GAIMP және плагиндер арасында ортақ жадты пайдаланбау"
 
 #: app/main.c:234
 msgid "Do not use special CPU acceleration functions"
@@ -318,15 +318,15 @@ msgstr "[ФАЙЛ|URI...]"
 
 #: app/main.c:920
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"GIMP графикалық пайдаланушы интерфейсін іске қоса алмады.\n"
+"GAIMP графикалық пайдаланушы интерфейсін іске қоса алмады.\n"
 "Дисплей ортасы дұрыс бапталғанын тексеріңіз."
 
 #: app/main.c:1024
-msgid "Another GIMP instance is already running."
-msgstr "Басқа GIMP данасы қазірдің өзінде жұмыс істеп тұр."
+msgid "Another GAIMP instance is already running."
+msgstr "Басқа GAIMP данасы қазірдің өзінде жұмыс істеп тұр."
 
 #: app/main.c:1108
 #, c-format
@@ -347,13 +347,13 @@ msgstr ""
 #: app/sanity.c:565
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be converted to "
+"The name of the directory holding the GAIMP user configuration cannot be converted to "
 "UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and you didn't tell "
 "GLib about this. Please set the environment variable G_FILENAME_ENCODING."
 msgstr ""
-"GIMP пайдаланушы конфигурациясы сақталған бума атауын UTF-8 кодтауына түрлендіру мүмкін "
+"GAIMP пайдаланушы конфигурациясы сақталған бума атауын UTF-8 кодтауына түрлендіру мүмкін "
 "емес: %s\n"
 "\n"
 "Файлдық жүйе файл атауларын басқа кодтауда сақтауы мүмкін. Осы кодтауды GLib-ке көрсету "
@@ -3083,8 +3083,8 @@ msgstr "Күннің _кеңесі"
 
 #: app/actions/dialogs-actions.c:348
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "GIMP қолдануға арналған пайдалы кеңестерді көрсету"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "GAIMP қолдануға арналған пайдалы кеңестерді көрсету"
 
 #. Welcome Dialog
 #: app/actions/dialogs-actions.c:353 app/menus/menus.c:660
@@ -3094,13 +3094,13 @@ msgstr "Сәлемдесу терезесі"
 
 #: app/actions/dialogs-actions.c:355
 msgctxt "dialogs-action"
-msgid "Show information on running GIMP release"
-msgstr "Қазір қолданылып жатқан GIMP шығарылымы туралы ақпаратты көрсету"
+msgid "Show information on running GAIMP release"
+msgstr "Қазір қолданылып жатқан GAIMP шығарылымы туралы ақпаратты көрсету"
 
 #: app/actions/dialogs-actions.c:361 app/actions/dialogs-actions.c:366
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "GIMP туралы"
+msgid "About GAIMP"
+msgstr "GAIMP туралы"
 
 #: app/actions/dialogs-actions.c:363
 msgctxt "dialogs-action"
@@ -5588,8 +5588,8 @@ msgstr "_Негізгі веб-сайт"
 
 #: app/actions/help-actions.c:55
 msgctxt "help-action"
-msgid "Bookmark to the GIMP web site"
-msgstr "GIMP веб-сайтына бетбелгі"
+msgid "Bookmark to the GAIMP web site"
+msgstr "GAIMP веб-сайтына бетбелгі"
 
 #: app/actions/help-actions.c:60
 msgctxt "help-action"
@@ -5608,8 +5608,8 @@ msgstr "Қателер туралы _есептер"
 
 #: app/actions/help-actions.c:67
 msgctxt "help-action"
-msgid "Bookmark to the bug tracker of GIMP"
-msgstr "GIMP қателерін бақылау жүйесіне бетбелгі"
+msgid "Bookmark to the bug tracker of GAIMP"
+msgstr "GAIMP қателерін бақылау жүйесіне бетбелгі"
 
 #: app/actions/help-actions.c:72
 msgctxt "help-action"
@@ -10209,10 +10209,10 @@ msgstr "_ОК"
 #: app/actions/window-commands.c:88
 msgid ""
 "Experimental multi-display stuff!\n"
-"Click OK and have fun crashing GIMP..."
+"Click OK and have fun crashing GAIMP..."
 msgstr ""
 "Бірнеше дисплейге арналған эксперименттік мүмкіндіктер!\n"
-"ОК батырмасын шертіңіз де, GIMP-тің апатты түрде тоқтауын тамашалаңыз..."
+"ОК батырмасын шертіңіз де, GAIMP-тің апатты түрде тоқтауын тамашалаңыз..."
 
 #: app/actions/window-commands.c:92
 msgid "Please enter the name of the new display:"
@@ -10277,8 +10277,8 @@ msgstr "Бір терезелі ре_жим"
 
 #: app/actions/windows-actions.c:145
 msgctxt "windows-action"
-msgid "When enabled, GIMP is in a single-window mode."
-msgstr "Бұл опция қосылса, GIMP бір терезелі режимде жұмыс істейді."
+msgid "When enabled, GAIMP is in a single-window mode."
+msgstr "Бұл опция қосылса, GAIMP бір терезелі режимде жұмыс істейді."
 
 #: app/actions/windows-actions.c:154
 msgctxt "windows-tabs-position-action"
@@ -10629,8 +10629,8 @@ msgid "The comment for the last known release."
 msgstr "Соңғы белгілі шығарылым туралы түсініктеме."
 
 #: app/config/gimprc-blurbs.h:30
-msgid "Show a welcome dialog when GIMP starts."
-msgstr "GIMP іске қосылғанда сәлемдесу терезесін көрсету."
+msgid "Show a welcome dialog when GAIMP starts."
+msgstr "GAIMP іске қосылғанда сәлемдесу терезесін көрсету."
 
 #: app/config/gimprc-blurbs.h:40
 msgid "Sets the canvas padding color used if the padding mode is set to custom color."
@@ -10647,8 +10647,8 @@ msgid "Specifies how the area around the image should be drawn."
 msgstr "Сурет айналасындағы аймақтың қалай көрсетілетінін анықтайды."
 
 #: app/config/gimprc-blurbs.h:51
-msgid "Check for availability of GIMP updates through background internet queries."
-msgstr "GIMP жаңартуларының бар-жоғын интернет арқылы фондық режимде тексеру."
+msgid "Check for availability of GAIMP updates through background internet queries."
+msgstr "GAIMP жаңартуларының бар-жоғын интернет арқылы фондық режимде тексеру."
 
 #: app/config/gimprc-blurbs.h:54
 msgid "Timestamp of the last update check."
@@ -10902,8 +10902,8 @@ msgid "The last known release version of GIMP as queried from official website."
 msgstr "Ресми веб-сайттан алынған GIMP-тің соңғы белгілі шығарылым нұсқасы."
 
 #: app/config/gimprc-blurbs.h:307
-msgid "The version of GIMP config files."
-msgstr "GIMP конфигурациясы файлдарының нұсқасы."
+msgid "The version of GAIMP config files."
+msgstr "GAIMP конфигурациясы файлдарының нұсқасы."
 
 #: app/config/gimprc-blurbs.h:310
 msgid "How many recently opened image filenames to keep on the File menu."
@@ -10927,9 +10927,9 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:323
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would take more "
+"GAIMP will warn the user if an attempt is made to create an image that would take more "
 "memory than the size specified here."
-msgstr "Сурет жасауға мұнда көрсетілгеннен көп жады қажет болса, GIMP ескерту көрсетеді."
+msgstr "Сурет жасауға мұнда көрсетілгеннен көп жады қажет болса, GAIMP ескерту көрсетеді."
 
 #: app/config/gimprc-blurbs.h:327
 msgid "How to handle \"Orientation\" metadata when opening a file."
@@ -10970,12 +10970,12 @@ msgid ""
 msgstr "Сурет терезесінің төменгі оң жақ бұрышындағы навигация нобайының өлшемін орнатады."
 
 #: app/config/gimprc-blurbs.h:362
-msgid "Sets how many threads GIMP should use for operations that support it."
-msgstr "Бірнеше ағынды қолдайтын операцияларда GIMP пайдаланатын ағындар санын орнатады."
+msgid "Sets how many threads GAIMP should use for operations that support it."
+msgstr "Бірнеше ағынды қолдайтын операцияларда GAIMP пайдаланатын ағындар санын орнатады."
 
 #: app/config/gimprc-blurbs.h:384
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in the layers "
+"Sets whether GAIMP should create previews of layers and channels. Previews in the layers "
 "and channels dialog are nice to have but they can slow things down when working with large "
 "images."
 msgstr ""
@@ -10985,7 +10985,7 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:389
 msgid ""
-"Sets whether GIMP should create previews of layer groups. Layer group previews are more "
+"Sets whether GAIMP should create previews of layer groups. Layer group previews are more "
 "expensive than ordinary layer previews."
 msgstr ""
 "Қабаттар тобы үшін алдын ала қарау нобайларын жасау-жасамауды белгілейді. Топ нобайларын "
@@ -11018,21 +11018,21 @@ msgstr ""
 "өзгереді. Баптау тек көп терезелі режимде қолданылады."
 
 #: app/config/gimprc-blurbs.h:410
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr "Іске қосылған сайын соңғы сақталған сеансты қалпына келтіріп көру."
 
 #: app/config/gimprc-blurbs.h:413
 msgid ""
-"When enabled, GIMP will try to restore windows on the monitor they were open before.  When "
+"When enabled, GAIMP will try to restore windows on the monitor they were open before.  When "
 "disabled, windows will appear on the currently used monitor."
 msgstr ""
-"Бұл опция қосылса, GIMP терезелерді бұрын ашылған мониторда қалпына келтіріп көреді. "
+"Бұл опция қосылса, GAIMP терезелерді бұрын ашылған мониторда қалпына келтіріп көреді. "
 "Сөндірілсе, терезелер қазір қолданылып тұрған мониторда ашылады."
 
 #: app/config/gimprc-blurbs.h:418
-msgid "Remember the current tool, pattern, color, and brush across GIMP sessions."
+msgid "Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr ""
-"GIMP сеанстары арасында ағымдағы сайманды, өрнекті, түсті және қылқаламды сақтап қалу."
+"GAIMP сеанстары арасында ағымдағы сайманды, өрнекті, түсті және қылқаламды сақтап қалу."
 
 #: app/config/gimprc-blurbs.h:422
 msgid ""
@@ -11048,13 +11048,13 @@ msgstr ""
 "Барлық ашылған және сақталған файлды «Соңғы құжаттар» тізімінде тұрақты түрде тіркеу."
 
 #: app/config/gimprc-blurbs.h:431
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
-"GIMP жұмысын аяқтаған кезде негізгі сұхбат терезелерінің орындары мен өлшемдерін сақтау."
+"GAIMP жұмысын аяқтаған кезде негізгі сұхбат терезелерінің орындары мен өлшемдерін сақтау."
 
 #: app/config/gimprc-blurbs.h:434
-msgid "Save the tool options when GIMP exits."
-msgstr "GIMP жұмысын аяқтаған кезде сайман опцияларын сақтау."
+msgid "Save the tool options when GAIMP exits."
+msgstr "GAIMP жұмысын аяқтаған кезде сайман опцияларын сақтау."
 
 #: app/config/gimprc-blurbs.h:440
 msgid "When enabled, all paint tools will show a preview of the current brush's outline."
@@ -11163,8 +11163,8 @@ msgstr ""
 "нүктелерін көрсету» командасымен де ауыстырып-қосуға болады."
 
 #: app/config/gimprc-blurbs.h:499
-msgid "Use GIMP in a single-window mode."
-msgstr "GIMP-ті бір терезелі режимде қолдану."
+msgid "Use GAIMP in a single-window mode."
+msgstr "GAIMP-ті бір терезелі режимде қолдану."
 
 #: app/config/gimprc-blurbs.h:502
 msgid "Hide docks and other windows, leaving only image windows."
@@ -11200,13 +11200,13 @@ msgstr "Алмастыру файлында сақталған тайл дере
 
 #: app/config/gimprc-blurbs.h:526
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation scheme. The swap "
+"Sets the swap file location. GAIMP uses a tile based memory allocation scheme. The swap "
 "file is used to quickly and easily swap tiles out to disk and back in. Be aware that the "
-"swap file can easily get very large if GIMP is used with large images. Also, things can "
+"swap file can easily get very large if GAIMP is used with large images. Also, things can "
 "get horribly slow if the swap file is created on a folder that is mounted over NFS.  For "
 "these reasons, it may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"Алмастыру файлының орнын орнатады. GIMP жадыны тайлдарға бөліп пайдаланады. Алмастыру "
+"Алмастыру файлының орнын орнатады. GAIMP жадыны тайлдарға бөліп пайдаланады. Алмастыру "
 "файлы тайлдарды дискіге жылдам жазып, қажет кезде қайта оқуға мүмкіндік береді. Үлкен "
 "суреттермен жұмыс істегенде алмастыру файлы едәуір ұлғаюы мүмкін. Файл NFS арқылы "
 "жалғанған бумада болса, жұмыс қатты баяулауы мүмкін. Осы себептерге байланысты алмастыру "
@@ -11221,21 +11221,21 @@ msgstr ""
 "мәзір элементтерінің пернелер тіркесімдерін өзгертуге болады."
 
 #: app/config/gimprc-blurbs.h:539
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "GIMP жұмысын аяқтаған кезде өзгертілген пернелер тіркесімдерін сақтау."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "GAIMP жұмысын аяқтаған кезде өзгертілген пернелер тіркесімдерін сақтау."
 
 #: app/config/gimprc-blurbs.h:542
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
-msgstr "GIMP-тің әрбір іске қосылуында сақталған пернелер тіркесімдерін қалпына келтіру."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
+msgstr "GAIMP-тің әрбір іске қосылуында сақталған пернелер тіркесімдерін қалпына келтіру."
 
 #: app/config/gimprc-blurbs.h:545
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the course of running "
-"GIMP.  Most files will disappear when GIMP exits, but some files are likely to remain, so "
+"GAIMP.  Most files will disappear when GAIMP exits, but some files are likely to remain, so "
 "it is best if this folder not be one that is shared by other users."
 msgstr ""
-"Уақытша файлдар сақталатын буманы орнатады. Файлдар GIMP жұмыс істеп тұрғанда жасалады. "
-"GIMP жабылғанда олардың көбі өшіріледі, бірақ кейбірі қалып қоюы мүмкін. Сондықтан басқа "
+"Уақытша файлдар сақталатын буманы орнатады. Файлдар GAIMP жұмыс істеп тұрғанда жасалады. "
+"GAIMP жабылғанда олардың көбі өшіріледі, бірақ кейбірі қалып қоюы мүмкін. Сондықтан басқа "
 "пайдаланушылармен ортақ буманы таңдамаған жөн."
 
 #: app/config/gimprc-blurbs.h:551
@@ -11554,11 +11554,11 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:733
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap tiles to disk.  "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap tiles to disk.  "
 "This is a lot slower but it makes it possible to work on images that wouldn't fit into "
 "memory otherwise.  If you have a lot of RAM, you may want to set this to a higher value."
 msgstr ""
-"Пиксель деректерінің көлемі осы шектен асса, GIMP тайлдарды дискіге жаза бастайды. Бұл "
+"Пиксель деректерінің көлемі осы шектен асса, GAIMP тайлдарды дискіге жаза бастайды. Бұл "
 "жұмысты баяулатады, бірақ жадыға сыймайтын суреттерді өңдеуге мүмкіндік береді. Жедел жады "
 "(RAM) жеткілікті болса, бұл шекті арттыруға болады."
 
@@ -11579,8 +11579,8 @@ msgid "Show the currently active image in the toolbox."
 msgstr "Белсенді суретті саймандар тақтасында көрсету."
 
 #: app/config/gimprc-blurbs.h:751
-msgid "Show the GIMP mascot at the top of the toolbox."
-msgstr "Саймандар тақтасының жоғарғы жағында GIMP бойтұмарын көрсету."
+msgid "Show the GAIMP mascot at the top of the toolbox."
+msgstr "Саймандар тақтасының жоғарғы жағында GAIMP бойтұмарын көрсету."
 
 #: app/config/gimprc-blurbs.h:754
 msgid ""
@@ -11606,8 +11606,8 @@ msgstr "Мөлдірлікті көрсететін шахмат торы ұяш
 
 #: app/config/gimprc-blurbs.h:768
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since it was opened."
-msgstr "Бұл опция қосылса, GIMP ашылғаннан бері өзгертілмеген суретті қайта сақтамайды."
+"When enabled, GAIMP will not save an image if it has not been changed since it was opened."
+msgstr "Бұл опция қосылса, GAIMP ашылғаннан бері өзгертілмеген суретті қайта сақтамайды."
 
 #: app/config/gimprc-blurbs.h:772
 msgid ""
@@ -11936,8 +11936,8 @@ msgstr "Тек апатты тоқтауларды жөндеу"
 
 #: app/core/core-enums.c:478
 msgctxt "debug-policy"
-msgid "Never debug GIMP"
-msgstr "GIMP-ті ешқашан жөндемеу"
+msgid "Never debug GAIMP"
+msgstr "GAIMP-ті ешқашан жөндемеу"
 
 #: app/core/core-enums.c:564
 msgctxt "dynamics-output-type"
@@ -13050,7 +13050,7 @@ msgstr "«%s» жабу қатесі: %s"
 #: app/core/gimp-user-install.c:238
 #, c-format
 msgid ""
-"It seems you have used GIMP %d.%d before.  GIMP will now migrate your user settings to "
+"It seems you have used GIMP %d.%d before.  GAIMP will now migrate your user settings to "
 "'%s'."
 msgstr ""
 "Бұған дейін GIMP %d.%d қолданылған сияқты. Пайдаланушы баптаулары «%s» бумасына көшіріледі."
@@ -13058,10 +13058,10 @@ msgstr ""
 #: app/core/gimp-user-install.c:245
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create a folder "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create a folder "
 "named '%s' and copy some files to it."
 msgstr ""
-"Сіз GIMP бағдарламасын бірінші рет пайдаланып жатқан сияқтысыз. Енді GIMP «%s» атты буманы "
+"Сіз GAIMP бағдарламасын бірінші рет пайдаланып жатқан сияқтысыз. Енді GAIMP «%s» атты буманы "
 "жасап, оған бірнеше файлдарды көшіреді."
 
 #: app/core/gimp-user-install.c:607
@@ -14915,8 +14915,8 @@ msgstr "ACB палитрасының нұсқасы жарамсыз."
 
 #: app/core/gimppalette-load.c:751
 #, c-format
-msgid "GIMP only supports version 1 ACB palettes"
-msgstr "GIMP тек 1-нұсқалы ACB палитраларын қолдайды"
+msgid "GAIMP only supports version 1 ACB palettes"
+msgstr "GAIMP тек 1-нұсқалы ACB палитраларын қолдайды"
 
 #: app/core/gimppalette-load.c:760
 #, c-format
@@ -15507,12 +15507,12 @@ msgid "%s (revision %d)"
 msgstr "%s (%d-түзетім)"
 
 #: app/dialogs/about-dialog.c:278
-msgid "About GIMP"
-msgstr "GIMP туралы"
+msgid "About GAIMP"
+msgstr "GAIMP туралы"
 
 #: app/dialogs/about-dialog.c:287
-msgid "Visit the GIMP website"
-msgstr "GIMP веб-сайтына өту"
+msgid "Visit the GAIMP website"
+msgstr "GAIMP веб-сайтына өту"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -15932,12 +15932,12 @@ msgid "Are you sure you want to remove '%s' from the list and delete it on disk?
 msgstr "«%s» элементін тізімнен алып тастап, дискіден өшіру керек пе?"
 
 #: app/dialogs/dialogs-constructors.c:238 app/gui/gui.c:197 app/gui/gui-message.c:275
-msgid "GIMP Message"
-msgstr "GIMP хабарламасы"
+msgid "GAIMP Message"
+msgstr "GAIMP хабарламасы"
 
 #: app/dialogs/dialogs-constructors.c:247
-msgid "GIMP Debug"
-msgstr "GIMP жөндеуі"
+msgid "GAIMP Debug"
+msgstr "GAIMP жөндеуі"
 
 #: app/dialogs/dialogs.c:320
 msgid "Devices"
@@ -16517,8 +16517,8 @@ msgid "_Refresh"
 msgstr "_Жаңарту"
 
 #: app/dialogs/module-dialog.c:135
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "Өзгерістер күшіне енуі үшін GIMP-ті қайта іске қосу керек."
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "Өзгерістер күшіне енуі үшін GAIMP-ті қайта іске қосу керек."
 
 #: app/dialogs/module-dialog.c:300
 msgid "Only in memory"
@@ -16676,13 +16676,13 @@ msgid "Do you really want to reset all preferences to default values?"
 msgstr "Барлық баптауды үнсіз келісім бойынша орнатылған мәндеріне қайтару керек пе?"
 
 #: app/dialogs/preferences-dialog.c:305 app/dialogs/welcome-dialog.c:428
-msgid "You will have to restart GIMP for the following changes to take effect:"
-msgstr "Келесі өзгерістер күшіне енуі үшін GIMP-ті қайта іске қосу керек:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
+msgstr "Келесі өзгерістер күшіне енуі үшін GAIMP-ті қайта іске қосу керек:"
 
 #: app/dialogs/preferences-dialog.c:590
-msgid "Your keyboard shortcuts will be reset to default values the next time you start GIMP."
+msgid "Your keyboard shortcuts will be reset to default values the next time you start GAIMP."
 msgstr ""
-"GIMP келесі рет іске қосылғанда, пернелер тіркесімдерінің үнсіз келісім бойынша орнатылған "
+"GAIMP келесі рет іске қосылғанда, пернелер тіркесімдерінің үнсіз келісім бойынша орнатылған "
 "мәндері қалпына келтіріледі."
 
 #: app/dialogs/preferences-dialog.c:601
@@ -16694,22 +16694,22 @@ msgid "Do you really want to remove all keyboard shortcuts from all menus?"
 msgstr "Барлық мәзірдегі пернелер тіркесімдерін өшіру керек пе?"
 
 #: app/dialogs/preferences-dialog.c:664
-msgid "Your window setup will be reset to default values the next time you start GIMP."
+msgid "Your window setup will be reset to default values the next time you start GAIMP."
 msgstr ""
-"GIMP келесі рет іске қосылғанда, терезелердің үнсіз келісім бойынша орнатылған орналасуы "
+"GAIMP келесі рет іске қосылғанда, терезелердің үнсіз келісім бойынша орнатылған орналасуы "
 "қалпына келтіріледі."
 
 #: app/dialogs/preferences-dialog.c:699
 msgid ""
-"Your input device settings will be reset to default values the next time you start GIMP."
+"Your input device settings will be reset to default values the next time you start GAIMP."
 msgstr ""
-"GIMP келесі рет іске қосылғанда, енгізу құрылғыларының үнсіз келісім бойынша орнатылған "
+"GAIMP келесі рет іске қосылғанда, енгізу құрылғыларының үнсіз келісім бойынша орнатылған "
 "баптаулары қалпына келтіріледі."
 
 #: app/dialogs/preferences-dialog.c:779
-msgid "Your tool options will be reset to default values the next time you start GIMP."
+msgid "Your tool options will be reset to default values the next time you start GAIMP."
 msgstr ""
-"GIMP келесі рет іске қосылғанда, сайманның үнсіз келісім бойынша орнатылған опциялары "
+"GAIMP келесі рет іске қосылғанда, сайманның үнсіз келісім бойынша орнатылған опциялары "
 "қалпына келтіріледі."
 
 #: app/dialogs/preferences-dialog.c:831 app/dialogs/preferences-dialog.c:2811
@@ -16868,10 +16868,10 @@ msgstr "Жөндеу"
 
 #: app/dialogs/preferences-dialog.c:1321
 msgid ""
-"We hope you will never need these settings, but as all software, GIMP has bugs, and "
+"We hope you will never need these settings, but as all software, GAIMP has bugs, and "
 "crashes can occur. If it happens, you can help us by reporting bugs."
 msgstr ""
-"Бұл баптаулар қажет болмауы мүмкін. Кез келген бағдарламалық қамтамадағы сияқты, GIMP-те "
+"Бұл баптаулар қажет болмауы мүмкін. Кез келген бағдарламалық қамтамадағы сияқты, GAIMP-те "
 "де қателер кездесіп, бағдарлама апатты түрде тоқтауы мүмкін. Осындай жағдай болса, қате "
 "туралы хабарлау арқылы көмектесе аласыз."
 
@@ -17098,10 +17098,10 @@ msgstr "Сынақ алаңы"
 
 #: app/dialogs/preferences-dialog.c:1709
 msgid ""
-"These features are unfinished, buggy and may crash GIMP. It is unadvised to use them "
+"These features are unfinished, buggy and may crash GAIMP. It is unadvised to use them "
 "unless you really know what you are doing or you intend to contribute patches."
 msgstr ""
-"Бұл мүмкіндіктер әлі аяқталмаған, қателері бар және GIMP жұмысын тоқтатуы мүмкін. Оларды "
+"Бұл мүмкіндіктер әлі аяқталмаған, қателері бар және GAIMP жұмысын тоқтатуы мүмкін. Оларды "
 "қолдану үшін жұмысын жақсы білу немесе түзетулер әзірлеуге қатысу ұсынылады."
 
 #. Hardware Acceleration
@@ -17414,8 +17414,8 @@ msgid "Appearance"
 msgstr "Сыртқы көрініс"
 
 #: app/dialogs/preferences-dialog.c:2382
-msgid "Show GIMP _logo (drag-and-drop target)"
-msgstr "GIMP _логотипін көрсету (сүйреп апару нысаны)"
+msgid "Show GAIMP _logo (drag-and-drop target)"
+msgstr "GAIMP _логотипін көрсету (сүйреп апару нысаны)"
 
 #: app/dialogs/preferences-dialog.c:2386
 msgid "Show _foreground & background color"
@@ -17934,10 +17934,10 @@ msgstr "Мәзір мен тақырып жолағын біріктіру"
 
 #: app/dialogs/preferences-dialog.c:3196
 msgid ""
-"GIMP will try to convince your system not to decorate image windows. If it doesn't work "
+"GAIMP will try to convince your system not to decorate image windows. If it doesn't work "
 "properly on your system (i.e. you get 2 title bars), please report."
 msgstr ""
-"GIMP жүйеден сурет терезелерін безендірмеуді сұрайды. Бұл дұрыс жұмыс істемесе, мысалы, "
+"GAIMP жүйеден сурет терезелерін безендірмеуді сұрайды. Бұл дұрыс жұмыс істемесе, мысалы, "
 "екі тақырып жолағы көрінсе, қате туралы хабарлаңыз."
 
 #: app/dialogs/preferences-dialog.c:3206
@@ -18353,16 +18353,16 @@ msgid "pixels/%a"
 msgstr "пиксель/%a"
 
 #: app/dialogs/quit-dialog.c:142
-msgid "Quit GIMP"
-msgstr "GIMP бағдарламасынан шығу"
+msgid "Quit GAIMP"
+msgstr "GAIMP бағдарламасынан шығу"
 
 #: app/dialogs/quit-dialog.c:142
 msgid "Close All Images"
 msgstr "Барлық суреттерді жабу"
 
 #: app/dialogs/quit-dialog.c:220
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "Егер қазір GIMP бағдарламасынан шықсаңыз, бұл өзгерістер жоғалады."
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "Егер қазір GAIMP бағдарламасынан шықсаңыз, бұл өзгерістер жоғалады."
 
 #: app/dialogs/quit-dialog.c:223
 msgid "If you close these images now, changes will be lost."
@@ -18544,12 +18544,12 @@ msgid "_Emulate brush dynamics"
 msgstr "Қылқалам динамикасын э_муляциялау"
 
 #: app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
-msgstr "GIMP кеңестерінің файлы бос!"
+msgid "The GAIMP tips file is empty!"
+msgstr "GAIMP кеңестерінің файлы бос!"
 
 #: app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
-msgstr "GIMP кеңестерінің файлы жоқ сияқты!"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "GAIMP кеңестерінің файлы жоқ сияқты!"
 
 #: app/dialogs/tips-dialog.c:94
 #, c-format
@@ -18557,12 +18557,12 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "«%s» атты файл болуы керек. GIMP дұрыс орнатылғанын тексеріңіз."
 
 #: app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
-msgstr "GIMP кеңестерінің файлын талдау мүмкін болмады!"
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "GAIMP кеңестерінің файлын талдау мүмкін болмады!"
 
 #: app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "GIMP-тің күн кеңесі"
+msgid "GAIMP Tip of the Day"
+msgstr "GAIMP-тің күн кеңесі"
 
 #: app/dialogs/tips-dialog.c:135
 msgid "_Previous Tip"
@@ -18587,16 +18587,16 @@ msgid "tips-locale:C"
 msgstr "tips-locale:kk"
 
 #: app/dialogs/user-install-dialog.c:86
-msgid "GIMP User Installation"
-msgstr "GIMP пайдаланушы ортасын орнату"
+msgid "GAIMP User Installation"
+msgstr "GAIMP пайдаланушы ортасын орнату"
 
 #: app/dialogs/user-install-dialog.c:95
 msgid "User installation failed!"
 msgstr "Пайдаланушы ортасын орнату сәтсіз аяқталды!"
 
 #: app/dialogs/user-install-dialog.c:97
-msgid "The GIMP user installation failed; see the log for details."
-msgstr "GIMP пайдаланушы ортасын орнату сәтсіз аяқталды. Толық ақпаратты журналдан қараңыз."
+msgid "The GAIMP user installation failed; see the log for details."
+msgstr "GAIMP пайдаланушы ортасын орнату сәтсіз аяқталды. Толық ақпаратты журналдан қараңыз."
 
 #: app/dialogs/user-install-dialog.c:100
 msgid "Installation Log"
@@ -18653,8 +18653,8 @@ msgstr "Жолдың _көрінуін құлыптау"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:200
 #, c-format
-msgid "Welcome to GIMP %s"
-msgstr "GIMP %s бағдарламасына қош келдіңіз"
+msgid "Welcome to GAIMP %s"
+msgstr "GAIMP %s бағдарламасына қош келдіңіз"
 
 #: app/dialogs/welcome-dialog.c:249 app/dialogs/welcome-dialog.c:250
 msgid "Welcome"
@@ -18679,21 +18679,21 @@ msgstr "Шығарылым ескертпелері"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:491
 #, c-format
-msgid "You installed GIMP %s"
-msgstr "GIMP %s орнатылды"
+msgid "You installed GAIMP %s"
+msgstr "GAIMP %s орнатылды"
 
 #. Welcome message: left
 #: app/dialogs/welcome-dialog.c:505
 msgid ""
-"GIMP is Free Software for image authoring and manipulation.\n"
+"GAIMP is Free Software for image authoring and manipulation.\n"
 "Want to know more?"
 msgstr ""
-"GIMP — сурет жасауға және өңдеуге арналған еркін бағдарламалық қамтама.\n"
+"GAIMP — сурет жасауға және өңдеуге арналған еркін бағдарламалық қамтама.\n"
 "Толығырақ білгіңіз келе ме?"
 
 #: app/dialogs/welcome-dialog.c:536
-msgid "GIMP website"
-msgstr "GIMP веб-сайты"
+msgid "GAIMP website"
+msgstr "GAIMP веб-сайты"
 
 #: app/dialogs/welcome-dialog.c:540
 msgid "Documentation"
@@ -18708,10 +18708,10 @@ msgstr "Қауымдастық нұсқаулықтары"
 #. Welcome message: right
 #: app/dialogs/welcome-dialog.c:553
 msgid ""
-"GIMP is Community Software under the GNU general public license v3.\n"
+"GAIMP is Community Software under the GNU general public license v3.\n"
 "Want to contribute?"
 msgstr ""
-"GIMP — қауымдастық әзірлейтін, GNU General Public License v3 лицензиясымен таратылатын "
+"GAIMP — қауымдастық әзірлейтін, GNU General Public License v3 лицензиясымен таратылатын "
 "бағдарламалық қамтама.\n"
 "Үлес қосқыңыз келе ме?"
 
@@ -18783,10 +18783,10 @@ msgstr "Қате туралы хабарлау"
 
 #: app/dialogs/welcome-dialog.c:864
 msgid ""
-"As any application, GIMP is not bug-free, so reporting bugs that you encounter is very "
+"As any application, GAIMP is not bug-free, so reporting bugs that you encounter is very "
 "important to the development."
 msgstr ""
-"GIMP-те де қателер кездеседі. Оларды хабарлау әзірлеушілерге бағдарламаны жақсартуға "
+"GAIMP-те де қателер кездеседі. Оларды хабарлау әзірлеушілерге бағдарламаны жақсартуға "
 "көмектеседі."
 
 #: app/dialogs/welcome-dialog.c:877 app/dialogs/welcome-dialog.c:887
@@ -20657,13 +20657,13 @@ msgid "Adjust brightness and contrast"
 msgstr "Жарықтық пен контрастты реттеу"
 
 #: app/operations/gimpoperationcagecoefcalc.c:69
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
-msgstr "GIMP тор сайманы үшін коэффициенттер буферінің жиынтығын есептеу"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
+msgstr "GAIMP тор сайманы үшін коэффициенттер буферінің жиынтығын есептеу"
 
 #: app/operations/gimpoperationcagetransform.c:104
-msgid "Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage tool"
+msgid "Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage tool"
 msgstr ""
-"GIMP тор сайманы үшін коэффициенттер буферінің жиынтығын координаталар буферіне түрлендіру"
+"GAIMP тор сайманы үшін коэффициенттер буферінің жиынтығын координаталар буферіне түрлендіру"
 
 #: app/operations/gimpoperationcagetransform.c:129 app/tools/gimpoffsettool.c:557
 msgid "Fill with plain color"
@@ -20826,8 +20826,8 @@ msgid "_Recover"
 msgstr "Қал_пына келтіру"
 
 #: app/gui/gui.c:367
-msgid "Eeek! It looks like GIMP recovered from a crash!"
-msgstr "Ой! GIMP апатты түрде тоқтағаннан кейін қалпына келген сияқты!"
+msgid "Eeek! It looks like GAIMP recovered from a crash!"
+msgstr "Ой! GAIMP апатты түрде тоқтағаннан кейін қалпына келген сияқты!"
 
 #. TRANSLATORS: even if English singular form does
 #. * not use %d, you can use %d for translation in
@@ -20851,8 +20851,8 @@ msgid "Documents"
 msgstr "Құжаттар"
 
 #: app/gui/splash.c:203
-msgid "GIMP Startup"
-msgstr "GIMP іске қосылуда"
+msgid "GAIMP Startup"
+msgstr "GAIMP іске қосылуда"
 
 #: app/gui/splash.c:374
 msgid "Loading"
@@ -22172,14 +22172,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to save your "
-"images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to save your "
+"images and restart GAIMP to be on the safe side."
 msgstr ""
 "«%s» плагині апатты түрде тоқтады\n"
 "(%s)\n"
 "\n"
-"Плагиннің тоқтауы GIMP-тің ішкі күйін бұзуы мүмкін. Қауіпсіздік үшін суреттерді сақтап, "
-"GIMP-ті қайта іске қосқан жөн."
+"Плагиннің тоқтауы GAIMP-тің ішкі күйін бұзуы мүмкін. Қауіпсіздік үшін суреттерді сақтап, "
+"GAIMP-ті қайта іске қосқан жөн."
 
 #: app/plug-in/gimpplugin-message.c:478
 #, c-format
@@ -24598,8 +24598,8 @@ msgid "A selected channel's position or pixels are locked."
 msgstr "Таңдалған арнаның орны немесе пиксельдері құлыпталған."
 
 #: app/tools/gimpmybrushtool.c:79
-msgid "MyPaint Brush Tool: Use MyPaint brushes in GIMP"
-msgstr "MyPaint қылқалам сайманы: GIMP-те MyPaint қылқаламдарын пайдалану"
+msgid "MyPaint Brush Tool: Use MyPaint brushes in GAIMP"
+msgstr "MyPaint қылқалам сайманы: GAIMP-те MyPaint қылқаламдарын пайдалану"
 
 #: app/tools/gimpmybrushtool.c:80
 msgid "M_yPaint Brush"
@@ -25551,8 +25551,8 @@ msgid "Exactly one path must be selected."
 msgstr "Бір ғана жол таңдаңыз."
 
 #: app/tools/gimptexttool-editor.c:1563
-msgid "GIMP Text Editor"
-msgstr "GIMP мәтін өңдегіші"
+msgid "GAIMP Text Editor"
+msgstr "GAIMP мәтін өңдегіші"
 
 #: app/tools/gimpthresholdtool.c:95
 msgid "_Threshold..."
@@ -26881,8 +26881,8 @@ msgid "You are running an unsupported version!"
 msgstr "Бұл нұсқаға қолдау көрсетілмейді!"
 
 #: app/widgets/gimpcriticaldialog.c:255 app/widgets/gimpcriticaldialog.c:664
-msgid "To help us improve GIMP, you can report the bug with these simple steps:"
-msgstr "GIMP-ті жақсартуға көмектесу үшін мына қадамдар арқылы қате туралы хабарлаңыз:"
+msgid "To help us improve GAIMP, you can report the bug with these simple steps:"
+msgstr "GAIMP-ті жақсартуға көмектесу үшін мына қадамдар арқылы қате туралы хабарлаңыз:"
 
 #: app/widgets/gimpcriticaldialog.c:257 app/widgets/gimpcriticaldialog.c:666
 msgid "Copy the bug information to the clipboard by clicking: "
@@ -26910,10 +26910,10 @@ msgstr ""
 
 #: app/widgets/gimpcriticaldialog.c:265
 msgid ""
-"This error may have left GIMP in an inconsistent state. It is advised to save your work "
-"and restart GIMP."
+"This error may have left GAIMP in an inconsistent state. It is advised to save your work "
+"and restart GAIMP."
 msgstr ""
-"Қате GIMP-тің ішкі күйін бұзған болуы мүмкін. Жұмысты сақтап, GIMP-ті қайта іске қосқан "
+"Қате GAIMP-тің ішкі күйін бұзған болуы мүмкін. Жұмысты сақтап, GAIMP-ті қайта іске қосқан "
 "жөн."
 
 #: app/widgets/gimpcriticaldialog.c:270
@@ -26994,26 +26994,26 @@ msgstr "«%s» файлын ашу мүмкін болмады: %s"
 
 #: app/widgets/gimpcriticaldialog.c:630
 #, c-format
-msgid "GIMP crashed with a fatal error: %s"
-msgstr "GIMP жұмысы апатты қатеге байланысты тоқтады: %s"
+msgid "GAIMP crashed with a fatal error: %s"
+msgstr "GAIMP жұмысы апатты қатеге байланысты тоқтады: %s"
 
 #. First error. Let's just display it.
 #: app/widgets/gimpcriticaldialog.c:637
 #, c-format
-msgid "GIMP encountered an error: %s"
-msgstr "GIMP жұмысында қате шықты: %s"
+msgid "GAIMP encountered an error: %s"
+msgstr "GAIMP жұмысында қате шықты: %s"
 
 #. Let's not display all errors. They will be in the bug report
 #. * part anyway.
 #.
 #: app/widgets/gimpcriticaldialog.c:645
 #, c-format
-msgid "GIMP encountered several critical errors!"
-msgstr "GIMP жұмысында бірнеше күрделі қате шықты!"
+msgid "GAIMP encountered several critical errors!"
+msgstr "GAIMP жұмысында бірнеше күрделі қате шықты!"
 
 #: app/widgets/gimpcriticaldialog.c:697
-msgid "_Restart GIMP"
-msgstr "GIMP-ті қайта іс_ке қосу"
+msgid "_Restart GAIMP"
+msgstr "GAIMP-ті қайта іс_ке қосу"
 
 #: app/widgets/gimpdashboard.c:495 app/widgets/gimpdashboard.c:547
 msgctxt "dashboard-variable"
@@ -29119,8 +29119,8 @@ msgstr ""
 "көрсетілмейді"
 
 #: app-tools/gimp-debug-tool.c:178
-msgid "GIMP Crash Debug"
-msgstr "GIMP-тің апатты тоқтауын жөндеу"
+msgid "GAIMP Crash Debug"
+msgstr "GAIMP-тің апатты тоқтауын жөндеу"
 
 #: menus/brush-editor-menu.ui:6
 msgctxt "brush-editor-action"

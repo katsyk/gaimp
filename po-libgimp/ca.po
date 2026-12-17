@@ -263,8 +263,8 @@ msgid "Background"
 msgstr "Fons"
 
 #: libgimp/gimpimagemetadata-save.c:773 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:271 libgimp/gimpvectorloadprocedure.c:445
 #, c-format
@@ -1379,18 +1379,18 @@ msgstr "Incremental"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Procediment intern del GIMP"
+msgid "Internal GAIMP procedure"
+msgstr "Procediment intern del GAIMP"
 
 #: libgimpbase/gimpbaseenums.c:1257
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "Connector del GIMP"
+msgid "GAIMP Plug-In"
+msgstr "Connector del GAIMP"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "Connector persistent del GIMP"
+msgid "GAIMP Persistent Plug-In"
+msgstr "Connector persistent del GAIMP"
 
 #: libgimpbase/gimpbaseenums.c:1259
 msgctxt "pdb-proc-type"
@@ -1887,11 +1887,11 @@ msgstr "El perfil de color del vostre monitor (primari)."
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Si es marca l'opció, el GIMP intentarà fer servir el perfil de color del "
+"Si es marca l'opció, el GAIMP intentarà fer servir el perfil de color del "
 "sistema. El perfil configurat del monitor només es faria servir com a última "
 "opció."
 
@@ -3100,8 +3100,8 @@ msgid "MIDI Events"
 msgstr "Senyals MIDI"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "Controlador d'entrada MIDI del GIMP"
+msgid "GAIMP MIDI Input Controller"
+msgstr "Controlador d'entrada MIDI del GAIMP"
 
 #: modules/display-filter-aces-rrt.c:84
 msgid ""

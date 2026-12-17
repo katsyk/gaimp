@@ -260,8 +260,8 @@ msgid "Background"
 msgstr "Nền"
 
 #: libgimp/gimpimagemetadata-save.c:867 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:276 libgimp/gimpvectorloadprocedure.c:448
 #, c-format
@@ -1388,18 +1388,18 @@ msgstr "Tăng dần"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Thủ tục GIMP nội bộ"
+msgid "Internal GAIMP procedure"
+msgstr "Thủ tục GAIMP nội bộ"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "Phần bổ sung GIMP"
+msgid "GAIMP Plug-In"
+msgstr "Phần bổ sung GAIMP"
 
 #: libgimpbase/gimpbaseenums.c:1257
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "Phần bổ sung GIMP cố định"
+msgid "GAIMP Persistent Plug-In"
+msgstr "Phần bổ sung GAIMP cố định"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1924,11 +1924,11 @@ msgstr "Hồ sơ màu của màn hình (chính) của bạn."
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Khi bật, GIMP sẽ thử dùng hồ sơ màu bộ trình bày từ hệ thống cửa sổ. Hồ sơ "
+"Khi bật, GAIMP sẽ thử dùng hồ sơ màu bộ trình bày từ hệ thống cửa sổ. Hồ sơ "
 "bộ trình bày đã cấu hình thì chỉ dùng là sự chọn phòng bị."
 
 #: libgimpconfig/gimpcolorconfig.c:63
@@ -3135,7 +3135,7 @@ msgid "MIDI Events"
 msgstr "Sự kiện MIDI"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr "Bộ điều khiển nhận MIDI"
 
 #: modules/display-filter-aces-rrt.c:84

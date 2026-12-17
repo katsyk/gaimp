@@ -127,7 +127,7 @@ msgid "Welcome to TinyScheme"
 msgstr "Tervetuloa TinySchemeen"
 
 #: plug-ins/script-fu/console/script-fu-console-total.c:93
-msgid "Scripting GIMP in the Scheme language"
+msgid "Scripting GAIMP in the Scheme language"
 msgstr ""
 
 #: plug-ins/script-fu/server/script-fu-server.c:918

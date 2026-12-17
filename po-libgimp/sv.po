@@ -258,8 +258,8 @@ msgid "Background"
 msgstr "Bakgrund"
 
 #: libgimp/gimpimagemetadata-save.c:851 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:276 libgimp/gimpvectorloadprocedure.c:448
 #, c-format
@@ -1388,18 +1388,18 @@ msgstr "Inkrementell"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Intern GIMP-procedur"
+msgid "Internal GAIMP procedure"
+msgstr "Intern GAIMP-procedur"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMP-insticksmodul"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP-insticksmodul"
 
 #: libgimpbase/gimpbaseenums.c:1257
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "Beständig GIMP-insticksmodul"
+msgid "GAIMP Persistent Plug-In"
+msgstr "Beständig GAIMP-insticksmodul"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1924,11 +1924,11 @@ msgstr "Färgprofilen för din (primära) skärm."
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"När aktiverad kommer GIMP att försöka använda färgprofilen för skärmen från "
+"När aktiverad kommer GAIMP att försöka använda färgprofilen för skärmen från "
 "fönstersystemet. Den konfigurerade skärmprofilen kommer då endast att "
 "användas för att falla tillbaka på."
 
@@ -3139,8 +3139,8 @@ msgid "MIDI Events"
 msgstr "MIDI-händelser"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "MIDI-inmatningskontroller för GIMP"
+msgid "GAIMP MIDI Input Controller"
+msgstr "MIDI-inmatningskontroller för GAIMP"
 
 #: modules/display-filter-aces-rrt.c:84
 msgid ""

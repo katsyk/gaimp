@@ -129,8 +129,8 @@ msgid "Welcome to TinyScheme"
 msgstr "Þér er velkomið að nota TinyScheme"
 
 #: plug-ins/script-fu/console/script-fu-console-total.c:93
-msgid "Scripting GIMP in the Scheme language"
-msgstr "Skriftur í GIMP með Scheme-forritunarmálinu"
+msgid "Scripting GAIMP in the Scheme language"
+msgstr "Skriftur í GAIMP með Scheme-forritunarmálinu"
 
 #: plug-ins/script-fu/server/script-fu-server.c:918
 msgid "Script-Fu Server Options"

@@ -951,12 +951,12 @@ msgstr "تزايدي"
 
 #: ../libgimpbase/gimpbaseenums.c:1283
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
+msgid "Internal GAIMP procedure"
 msgstr "إجراء جِمب داخلي"
 
 #: ../libgimpbase/gimpbaseenums.c:1284
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
+msgid "GAIMP Plug-In"
 msgstr "ملحقة جِمب"
 
 #: ../libgimpbase/gimpbaseenums.c:1285
@@ -1327,7 +1327,7 @@ msgstr "ملف الألوان لشاشتك (الأولية)."
 
 #: ../libgimpconfig/gimpcolorconfig.c:60
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
@@ -2379,11 +2379,11 @@ msgid "MIDI Events"
 msgstr "أحداث MIDI"
 
 #: ../modules/controller-midi.c:426
-msgid "GIMP"
+msgid "GAIMP"
 msgstr "جِمب"
 
 #: ../modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr "متحكم دخْل جِمب MIDI"
 
 #: ../modules/display-filter-color-blind.c:68

@@ -249,8 +249,8 @@ msgid "Background"
 msgstr "Фон"
 
 #: libgimp/gimpimagemetadata-save.c:867 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:276 libgimp/gimpvectorloadprocedure.c:448
 #, c-format
@@ -1365,19 +1365,19 @@ msgstr "Інкрэментны"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Унутраная працэдура GIMP"
+msgid "Internal GAIMP procedure"
+msgstr "Унутраная працэдура GAIMP"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "Убудова GIMP"
+msgid "GAIMP Plug-In"
+msgstr "Убудова GAIMP"
 
 #: libgimpbase/gimpbaseenums.c:1257
 #| msgctxt "pdb-proc-type"
 #| msgid "GIMP Plug-In"
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
+msgid "GAIMP Persistent Plug-In"
 msgstr ""
 
 #: libgimpbase/gimpbaseenums.c:1258
@@ -1903,11 +1903,11 @@ msgstr "Колеравы профіль вашага (асноўнагша) ма
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Калі ўключана, GIMP паспрабуе выкарыстаць колеравы профіль дысплэя ад "
+"Калі ўключана, GAIMP паспрабуе выкарыстаць колеравы профіль дысплэя ад "
 "аконнай сістэмы. Канфігурацыя профілю манітора будзе выкарыстоўвацца ў "
 "якасці запаснога варыянта."
 
@@ -3118,7 +3118,7 @@ msgid "MIDI Events"
 msgstr "Падзеі MIDI"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr "Кантролер уводу MIDI"
 
 #: modules/display-filter-aces-rrt.c:84

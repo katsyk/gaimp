@@ -3603,16 +3603,16 @@ msgid "Invalid X resolution."
 msgstr "Neispravna X rezolucija."
 
 #: ../plug-ins/common/file-pnm.c:706
-msgid "Image width is larger than GIMP can handle."
-msgstr "Širina slike je veća od one koju podržava Gimp."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Širina slike je veća od one koju podržava Gaimp."
 
 #: ../plug-ins/common/file-pnm.c:713
 msgid "Invalid Y resolution."
 msgstr "Neispravna Y rezolucija."
 
 #: ../plug-ins/common/file-pnm.c:715
-msgid "Image height is larger than GIMP can handle."
-msgstr "Visina slike je veća od one koju podržava Gimp."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Visina slike je veća od one koju podržava Gaimp."
 
 #: ../plug-ins/common/file-pnm.c:727
 msgid "Bogus scale factor."
@@ -4294,10 +4294,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "„%s“:\n"
-"Širina slike je veća nego što Gimp podržava"
+"Širina slike je veća nego što Gaimp podržava"
 
 #: ../plug-ins/common/file-sunras.c:540 ../plug-ins/common/file-xbm.c:851
 #: ../plug-ins/common/file-xwd.c:569
@@ -4314,10 +4314,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "„%s“:\n"
-"Visina slike je veća nego što Gimp podržava"
+"Visina slike je veća nego što Gaimp podržava"
 
 #: ../plug-ins/common/file-sunras.c:584
 msgid "This image depth is not supported"
@@ -6112,11 +6112,11 @@ msgstr "Sačuvano"
 
 #: ../plug-ins/common/unit-editor.c:111
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
 "Definicija mere će biti sačuvana samo ako je ovo polje označeno pre izlaska "
-"iz Gimpa."
+"iz Gaimpa."
 
 #: ../plug-ins/common/unit-editor.c:113
 msgid "ID"
@@ -6200,8 +6200,8 @@ msgid "U_nits"
 msgstr "_Jedinice"
 
 #: ../plug-ins/common/unit-editor.c:187
-msgid "Create or alter units used in GIMP"
-msgstr "Napravi ili izmeni jedinice koje koristi Gimp"
+msgid "Create or alter units used in GAIMP"
+msgstr "Napravi ili izmeni jedinice koje koristi Gaimp"
 
 #: ../plug-ins/common/unit-editor.c:237
 msgid "Add a New Unit"
@@ -6724,12 +6724,12 @@ msgstr "Upi_ši podatke o prostoru boja"
 #| "file."
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Neki programi ne mogu da čitaju BMP slike koje sadrže podatke o prostoru "
-"boja. Gimp podrazumevano upisuje podatke o prostoru boja. Isključite ovo "
-"ukoliko želite da Gimp ne upisuje te podatke unutar datoteke sa slikom."
+"boja. Gaimp podrazumevano upisuje podatke o prostoru boja. Isključite ovo "
+"ukoliko želite da Gaimp ne upisuje te podatke unutar datoteke sa slikom."
 
 #. RGB Encoding Pptions
 #: ../plug-ins/file-bmp/bmp-save.c:1008
@@ -7316,8 +7316,8 @@ msgid "Failed to decompress data"
 msgstr "Ne mogu da raspakujem komprimovane podatke"
 
 #: ../plug-ins/file-psd/psd-save.c:463
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Greška: Ne mogu da prevedem sliku iz Gimpa u PSD režim"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Greška: Ne mogu da prevedem sliku iz Gaimpa u PSD režim"
 
 #: ../plug-ins/file-psd/psd-save.c:1709
 #, c-format
@@ -11274,8 +11274,8 @@ msgstr "Podešavanja mreže…"
 
 #
 #: ../plug-ins/imagemap/imap_menu.c:208
-msgid "Use GIMP Guides..."
-msgstr "Koristi Gimpove vođice…"
+msgid "Use GAIMP Guides..."
+msgstr "Koristi Gaimpove vođice…"
 
 #
 #: ../plug-ins/imagemap/imap_menu.c:210

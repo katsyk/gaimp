@@ -822,13 +822,13 @@ msgstr "Odsijeci s omjerom"
 
 #: ../libgimpbase/gimpbaseenums.c:937
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Interne GIMP procedure"
+msgid "Internal GAIMP procedure"
+msgstr "Interne GAIMP procedure"
 
 #: ../libgimpbase/gimpbaseenums.c:938
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMP dodaci"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP dodaci"
 
 #: ../libgimpbase/gimpbaseenums.c:939
 msgctxt "pdb-proc-type"
@@ -914,11 +914,11 @@ msgstr "Boju svog profila (osnovna) monitora."
 
 #: ../libgimpconfig/gimpcolorconfig.c:57
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Kada je omogućena, GIMP će pokušati koristiti zaslon u boji profila iz "
+"Kada je omogućena, GAIMP će pokušati koristiti zaslon u boji profila iz "
 "windowing sistema. U konfiguraciji monitor profila se tada koristi samo kao "
 "fallback."
 
@@ -1944,12 +1944,12 @@ msgid "MIDI Events"
 msgstr "MIDI događanja"
 
 #: ../modules/controller-midi.c:425
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: ../modules/controller-midi.c:427
-msgid "GIMP MIDI Input Controller"
-msgstr "GIMP MIDI upisni kontroler"
+msgid "GAIMP MIDI Input Controller"
+msgstr "GAIMP MIDI upisni kontroler"
 
 #: ../modules/display-filter-color-blind.c:68
 msgid "Protanopia (insensitivity to red)"

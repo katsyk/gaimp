@@ -718,11 +718,11 @@ msgstr "வெட்டு இதனால்"
 
 #: ../libgimpbase/gimpbaseenums.c:909
 #, fuzzy
-msgid "Internal GIMP procedure"
+msgid "Internal GAIMP procedure"
 msgstr "கிம்ப்"
 
 #: ../libgimpbase/gimpbaseenums.c:910
-msgid "GIMP Plug-In"
+msgid "GAIMP Plug-In"
 msgstr "கிம்ப் சொருகி"
 
 #: ../libgimpbase/gimpbaseenums.c:911
@@ -777,7 +777,7 @@ msgstr "நிறம் இதில்."
 #: ../libgimpconfig/gimpcolorconfig.c:46
 #, fuzzy
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr "கிம்ப் வரை நிறம் இருக்கிறது பயன்பட்டது a."
@@ -1952,12 +1952,12 @@ msgid "MIDI Events"
 msgstr "நிகழ்வுகள்"
 
 #: ../modules/controller-midi.c:426
-msgid "GIMP"
+msgid "GAIMP"
 msgstr "கிம்ப்"
 
 #: ../modules/controller-midi.c:428
 #, fuzzy
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr "கிம்ப் உள்ளீடு"
 
 

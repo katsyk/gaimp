@@ -413,7 +413,7 @@ msgid "Save Python-Fu Console Output"
 msgstr "पायथॉन-फू आज्ञापटल आउटपुट जतन करा"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:232
-msgid "Interactive GIMP Python interpreter"
+msgid "Interactive GAIMP Python interpreter"
 msgstr "परस्परांवर क्रिया करू शकणारे गिम्प पायथॉन दुभाषा"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:237

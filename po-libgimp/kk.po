@@ -250,8 +250,8 @@ msgid "Background"
 msgstr "Фон"
 
 #: libgimp/gimpimagemetadata-save.c:867 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:248 libgimp/gimpvectorloadprocedure.c:420
 #, c-format
@@ -1328,18 +1328,18 @@ msgstr "Біртіндеп күшейту"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "GIMP-тің ішкі процедурасы"
+msgid "Internal GAIMP procedure"
+msgstr "GAIMP-тің ішкі процедурасы"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMP плагині"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP плагині"
 
 #: libgimpbase/gimpbaseenums.c:1257
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "GIMP-тің тұрақты плагині"
+msgid "GAIMP Persistent Plug-In"
+msgstr "GAIMP-тің тұрақты плагині"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1863,8 +1863,8 @@ msgid "The color profile of your (primary) monitor."
 msgstr "(Негізгі) монитордың түс профилі."
 
 #: libgimpconfig/gimpcolorconfig.c:58
-msgid "When enabled, GIMP will try to use the display color profile from the windowing system.  The configured monitor profile is then only used as a fallback."
-msgstr "Бұл опция қосылса, GIMP дисплейдің түс профилін терезелік жүйеден алуға тырысады. Бапталған монитор профилі жүйелік профильді алу мүмкін болмаса ғана қолданылады."
+msgid "When enabled, GAIMP will try to use the display color profile from the windowing system.  The configured monitor profile is then only used as a fallback."
+msgstr "Бұл опция қосылса, GAIMP дисплейдің түс профилін терезелік жүйеден алуға тырысады. Бапталған монитор профилі жүйелік профильді алу мүмкін болмаса ғана қолданылады."
 
 #: libgimpconfig/gimpcolorconfig.c:63
 msgid "The preferred RGB working space color profile. It will be offered next to the built-in RGB profile when a color profile can be chosen."
@@ -2989,8 +2989,8 @@ msgid "MIDI Events"
 msgstr "MIDI оқиғалары"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "GIMP MIDI енгізу контроллері"
+msgid "GAIMP MIDI Input Controller"
+msgstr "GAIMP MIDI енгізу контроллері"
 
 #: modules/display-filter-aces-rrt.c:84
 msgid "ACES RRT (RRT = Reference Rendering Transform). An HDR to SDR proof color display filter, using a luminance-only approximation of the ACES RRT, a pre-defined filmic look to be used before ODT (display or output space ICC profile)"

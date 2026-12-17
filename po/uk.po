@@ -22,8 +22,8 @@ msgstr ""
 "X-Generator: Lokalize 25.12.1\n"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:15
-msgid "The GIMP team"
-msgstr "Команда GIMP"
+msgid "The GAIMP team"
+msgstr "Команда GAIMP"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:16 desktop/gimp.desktop.in.in:4
 #: app/about.h:25
@@ -57,16 +57,16 @@ msgstr ""
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:29
 msgid ""
-"GIMP is expandable and extensible. It is designed to be augmented with plug-"
+"GAIMP is expandable and extensible. It is designed to be augmented with plug-"
 "ins and extensions to do just about anything. The advanced scripting "
 "interface allows everything from the simplest task to the most complex image "
-"manipulation procedures to be easily scripted. GIMP is available for Linux, "
+"manipulation procedures to be easily scripted. GAIMP is available for Linux, "
 "Microsoft Windows and macOS."
 msgstr ""
-"GIMP легко розбирається і розширюється. Вона розроблена, щоби через "
+"GAIMP легко розбирається і розширюється. Вона розроблена, щоби через "
 "доповнення модулями і розширеннями робити усе, що завгодно. Додатковий "
 "інтерфейс сценаріїв дозволяє легко запрограмувати усе від найпростіших "
-"завдань до найскладніших процедур обробки зображень. GIMP доступний для "
+"завдань до найскладніших процедур обробки зображень. GAIMP доступний для "
 "Linux, Microsoft Windows та macOS."
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:47
@@ -99,8 +99,8 @@ msgstr ""
 "Редагування сканованого гравірування у GIMP. Художня робота Liam (CC0)"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:67 app/about.h:22
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:68
 msgid "Photoshop"
@@ -121,9 +121,9 @@ msgstr "Створення зображень та редагування фот
 #. original acronym too, though you may add translated version of the
 #. name when relevant (it's OK if a localization has more keywords).
 #: desktop/gimp.desktop.in.in:13
-msgid "GIMP;graphic;design;illustration;painting;"
+msgid "GAIMP;GIMP;graphic;design;illustration;painting;"
 msgstr ""
-"GIMP;graphic;design;illustration;painting;гімп;ґімп;графіка;дизайн;ілюстрації"
+"GAIMP;GIMP;graphic;design;illustration;painting;гімп;ґімп;графіка;дизайн;ілюстрації"
 ";малювання;"
 
 #. The year of the last commit (UTC) will be inserted into this string.
@@ -143,20 +143,20 @@ msgstr ""
 #.
 #: app/about.h:38
 msgid ""
-"GIMP is free software: you can redistribute it and/or modify it under the "
+"GAIMP is free software: you can redistribute it and/or modify it under the "
 "terms of the GNU General Public License as published by the Free Software "
 "Foundation; either version 3 of the License, or (at your option) any later "
 "version.\n"
 "\n"
-"GIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
+"GAIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
 "FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more "
 "details.\n"
 "\n"
 "You should have received a copy of the GNU General Public License along with "
-"GIMP. If not, see: https://www.gnu.org/licenses/"
+"GAIMP. If not, see: https://www.gnu.org/licenses/"
 msgstr ""
-"GIMP є вільним програмним забезпеченням; ви можете поширювати та/або "
+"GAIMP є вільним програмним забезпеченням; ви можете поширювати та/або "
 "змінювати його відповідно до умов Стандартної Публічної Ліцензії GNU (GNU "
 "GPL), що опублікована Фондом вільного програмного забезпечення (FSF), або "
 "Ліцензії версії 3, або (на ваш розсуд) будь-якою пізнішою версією.\n"
@@ -177,17 +177,17 @@ msgstr "ВІДОМОСТІ"
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:571
 msgid ""
-"GIMP is now running as a background process. You can quit anytime with Ctrl-"
+"GAIMP is now running as a background process. You can quit anytime with Ctrl-"
 "C (SIGINT)."
 msgstr ""
-"GIMP тепер працює як фоновий процес. Ви будь-коли можете завершити роботу "
+"GAIMP тепер працює як фоновий процес. Ви будь-коли можете завершити роботу "
 "програми за допомогою Ctrl-C (SIGINT)."
 
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:574
-msgid "If you wanted to quit immediately instead, call GIMP with --quit."
+msgid "If you wanted to quit immediately instead, call GAIMP with --quit."
 msgstr ""
-"Якщо ви хочете негайно завершити роботу програми, запустіть GIMP з "
+"Якщо ви хочете негайно завершити роботу програми, запустіть GAIMP з "
 "параметром --quit."
 
 #: app/gimp-update.c:413
@@ -234,8 +234,8 @@ msgid "Be more verbose"
 msgstr "Виводити докладнішу інформацію"
 
 #: app/main.c:186
-msgid "Start a new GIMP instance"
-msgstr "Запустити нову копію GIMP"
+msgid "Start a new GAIMP instance"
+msgstr "Запустити нову копію GAIMP"
 
 #: app/main.c:191
 msgid "Open images as new"
@@ -258,8 +258,8 @@ msgid "Do not show a splash screen"
 msgstr "Не показувати вікно вітання "
 
 #: app/main.c:229
-msgid "Do not use shared memory between GIMP and plug-ins"
-msgstr "Не використовувати спільну пам'ять між GIMP та додатками"
+msgid "Do not use shared memory between GAIMP and plug-ins"
+msgstr "Не використовувати спільну пам'ять між GAIMP та додатками"
 
 #: app/main.c:234
 msgid "Do not use special CPU acceleration functions"
@@ -333,15 +333,15 @@ msgstr "[ФАЙЛ|URI...]"
 
 #: app/main.c:920
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"GIMP не може ініціалізувати графічний інтерфейс.\n"
+"GAIMP не може ініціалізувати графічний інтерфейс.\n"
 "Перевірте правильність параметрів вашого графічного середовища."
 
 #: app/main.c:1024
-msgid "Another GIMP instance is already running."
-msgstr "Вже запущена інша копія GIMP"
+msgid "Another GAIMP instance is already running."
+msgstr "Вже запущена інша копія GAIMP"
 
 #: app/main.c:1108
 #, c-format
@@ -362,14 +362,14 @@ msgstr ""
 #: app/sanity.c:565
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
 "you didn't tell GLib about this. Please set the environment variable "
 "G_FILENAME_ENCODING."
 msgstr ""
-"Назву каталогу, що містить параметри користувача GIMP, не вдалось "
+"Назву каталогу, що містить параметри користувача GAIMP, не вдалось "
 "перекодувати у UTF-8: %s\n"
 "\n"
 "Швидше за все, у вашій файловій системі використовується кодування, відмінне "
@@ -3133,8 +3133,8 @@ msgstr "По_рада дня"
 
 #: app/actions/dialogs-actions.c:348
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "Показати збірку корисних порід з використання GIMP"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "Показати збірку корисних порід з використання GAIMP"
 
 #. Welcome Dialog
 #: app/actions/dialogs-actions.c:353 app/menus/menus.c:667
@@ -3144,13 +3144,13 @@ msgstr "Вікно вітання"
 
 #: app/actions/dialogs-actions.c:355
 msgctxt "dialogs-action"
-msgid "Show information on running GIMP release"
-msgstr "Показати відомості щодо запущеного випуску GIMP"
+msgid "Show information on running GAIMP release"
+msgstr "Показати відомості щодо запущеного випуску GAIMP"
 
 #: app/actions/dialogs-actions.c:361 app/actions/dialogs-actions.c:366
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "Про програму GIMP"
+msgid "About GAIMP"
+msgstr "Про програму GAIMP"
 
 #: app/actions/dialogs-actions.c:363
 msgctxt "dialogs-action"
@@ -5668,8 +5668,8 @@ msgstr "_Головна вебсторінка"
 
 #: app/actions/help-actions.c:55
 msgctxt "help-action"
-msgid "Bookmark to the GIMP web site"
-msgstr "Посилання на вебсайт GIMP"
+msgid "Bookmark to the GAIMP web site"
+msgstr "Посилання на вебсайт GAIMP"
 
 #: app/actions/help-actions.c:60
 msgctxt "help-action"
@@ -5688,8 +5688,8 @@ msgstr "З_віти щодо вад"
 
 #: app/actions/help-actions.c:67
 msgctxt "help-action"
-msgid "Bookmark to the bug tracker of GIMP"
-msgstr "Закладка для сторінки системи стеження за вадами у GIMP"
+msgid "Bookmark to the bug tracker of GAIMP"
+msgstr "Закладка для сторінки системи стеження за вадами у GAIMP"
 
 #: app/actions/help-actions.c:72
 msgctxt "help-action"
@@ -10372,10 +10372,10 @@ msgstr "_Гаразд"
 #: app/actions/window-commands.c:88
 msgid ""
 "Experimental multi-display stuff!\n"
-"Click OK and have fun crashing GIMP..."
+"Click OK and have fun crashing GAIMP..."
 msgstr ""
 "Експериментальний код для показу на декількох дисплеях!\n"
-"Натисніть «Гаразд» і насолоджуйтеся аваріями GIMP..."
+"Натисніть «Гаразд» і насолоджуйтеся аваріями GAIMP..."
 
 #: app/actions/window-commands.c:92
 msgid "Please enter the name of the new display:"
@@ -10441,8 +10441,8 @@ msgstr "_Одновіконний режим"
 
 #: app/actions/windows-actions.c:145
 msgctxt "windows-action"
-msgid "When enabled, GIMP is in a single-window mode."
-msgstr "При увімкненні GIMP - у одновіконному режимі."
+msgid "When enabled, GAIMP is in a single-window mode."
+msgstr "При увімкненні GAIMP - у одновіконному режимі."
 
 #: app/actions/windows-actions.c:154
 msgctxt "windows-tabs-position-action"
@@ -10799,8 +10799,8 @@ msgid "The comment for the last known release."
 msgstr "Коментар до найсвіжішого відомого випуску."
 
 #: app/config/gimprc-blurbs.h:30
-msgid "Show a welcome dialog when GIMP starts."
-msgstr "Показувати вікно вітання при запуску GIMP."
+msgid "Show a welcome dialog when GAIMP starts."
+msgstr "Показувати вікно вітання при запуску GAIMP."
 
 #: app/config/gimprc-blurbs.h:40
 msgid ""
@@ -10824,9 +10824,9 @@ msgstr "Визначає колір тла навколо зображення."
 
 #: app/config/gimprc-blurbs.h:51
 msgid ""
-"Check for availability of GIMP updates through background internet queries."
+"Check for availability of GAIMP updates through background internet queries."
 msgstr ""
-"Перевірити доступність оновлень GIMP за допомогою фонових запитів до "
+"Перевірити доступність оновлень GAIMP за допомогою фонових запитів до "
 "інтернету."
 
 #: app/config/gimprc-blurbs.h:54
@@ -11116,8 +11116,8 @@ msgstr ""
 "Найсвіжіша відома версія випуску GIMP за даними з офіційного сайта програми."
 
 #: app/config/gimprc-blurbs.h:307
-msgid "The version of GIMP config files."
-msgstr "Версія файлів налаштувань GIMP."
+msgid "The version of GAIMP config files."
+msgstr "Версія файлів налаштувань GAIMP."
 
 #: app/config/gimprc-blurbs.h:310
 msgid "How many recently opened image filenames to keep on the File menu."
@@ -11141,11 +11141,11 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:323
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
 "При спробі створення файла, розмір якого перевищує вказане тут значення, "
-"GIMP буде виводити попередження."
+"GAIMP буде виводити попередження."
 
 #: app/config/gimprc-blurbs.h:327
 msgid "How to handle \"Orientation\" metadata when opening a file."
@@ -11191,14 +11191,14 @@ msgstr ""
 "вікна зображення."
 
 #: app/config/gimprc-blurbs.h:362
-msgid "Sets how many threads GIMP should use for operations that support it."
+msgid "Sets how many threads GAIMP should use for operations that support it."
 msgstr ""
-"Встановити кількість потоків обробки, які має використовувати GIMP у "
+"Встановити кількість потоків обробки, які має використовувати GAIMP у "
 "операціях, де передбачено багатопотоковість."
 
 #: app/config/gimprc-blurbs.h:384
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
@@ -11208,10 +11208,10 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:389
 msgid ""
-"Sets whether GIMP should create previews of layer groups. Layer group "
+"Sets whether GAIMP should create previews of layer groups. Layer group "
 "previews are more expensive than ordinary layer previews."
 msgstr ""
-"Встановлює, чи слід GIMP створювати зображення попереднього перегляду груп "
+"Встановлює, чи слід GAIMP створювати зображення попереднього перегляду груп "
 "шарів. Створення попереднього перегляду групи шарів є більш витратною з "
 "обчислювального боку операцією за створення зображень попереднього перегляду "
 "звичайних шарів."
@@ -11244,20 +11244,20 @@ msgstr ""
 "вигляду зображення. Цей параметр діє лише у багатовіконному режимі."
 
 #: app/config/gimprc-blurbs.h:410
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr "Відновлювати позицію вікон від попереднього сеансу роботи."
 
 #: app/config/gimprc-blurbs.h:413
 msgid ""
-"When enabled, GIMP will try to restore windows on the monitor they were open "
+"When enabled, GAIMP will try to restore windows on the monitor they were open "
 "before.  When disabled, windows will appear on the currently used monitor."
 msgstr ""
-"При вмиканні GIMP намагатиметься відновити вікно на моніторі, де вони були "
+"При вмиканні GAIMP намагатиметься відновити вікно на моніторі, де вони були "
 "відкриті востаннє. При вимкненні вікна з'являтимуться на поточному моніторі."
 
 #: app/config/gimprc-blurbs.h:418
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr ""
 "Запам'ятовувати поточні інструменти, текстури, кольори та пензлі у сеансі."
 
@@ -11279,12 +11279,12 @@ msgstr ""
 "зображень."
 
 #: app/config/gimprc-blurbs.h:431
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
-msgstr "Зберігати позиції та розміри головних вікон при завершенні GIMP."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
+msgstr "Зберігати позиції та розміри головних вікон при завершенні GAIMP."
 
 #: app/config/gimprc-blurbs.h:434
-msgid "Save the tool options when GIMP exits."
-msgstr "Зберігати параметри інструментів при виході з GIMP."
+msgid "Save the tool options when GAIMP exits."
+msgstr "Зберігати параметри інструментів при виході з GAIMP."
 
 #: app/config/gimprc-blurbs.h:440
 msgid ""
@@ -11399,8 +11399,8 @@ msgstr ""
 "командою \"Перегляд→Показувати зразкові точки\"."
 
 #: app/config/gimprc-blurbs.h:499
-msgid "Use GIMP in a single-window mode."
-msgstr "Використовувати GIMP у режимі з одним вікном"
+msgid "Use GAIMP in a single-window mode."
+msgstr "Використовувати GAIMP у режимі з одним вікном"
 
 #: app/config/gimprc-blurbs.h:502
 msgid "Hide docks and other windows, leaving only image windows."
@@ -11438,17 +11438,17 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:526
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"Вказує адресу файла свопінгу. GIMP використовує мозаїчну схему вибирання "
+"Вказує адресу файла свопінгу. GAIMP використовує мозаїчну схему вибирання "
 "пам'яті. Файл свопінгу використовується для швидкого та простого свопінгу "
 "блоків з диску. Зауважте, файл свопінгу може швидко досягнути великого "
-"розміру, якщо GIMP обробляє великі зображення. Крім того, робота значно "
+"розміру, якщо GAIMP обробляє великі зображення. Крім того, робота значно "
 "сповільнюється, якщо файл свопінгу створений у каталозі, під'єднаному через "
 "NFS. У цьому випадку бажано помістити файл свопінгу у \"/tmp\"."
 
@@ -11461,23 +11461,23 @@ msgstr ""
 "змінювати безпосередньо у меню."
 
 #: app/config/gimprc-blurbs.h:539
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "Зберігати змінені комбінації клавіш при виході з GIMP."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "Зберігати змінені комбінації клавіш при виході з GAIMP."
 
 #: app/config/gimprc-blurbs.h:542
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
-msgstr "Відновлювати збережені комбінації клавіш при кожному запуску GIMP."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
+msgstr "Відновлювати збережені комбінації клавіш при кожному запуску GAIMP."
 
 #: app/config/gimprc-blurbs.h:545
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
-"Визначає тимчасовий каталог. Тут зберігатимуться файли, які GIMP обробляє "
+"Визначає тимчасовий каталог. Тут зберігатимуться файли, які GAIMP обробляє "
 "протягом сеансу. Більшість з них стираються одразу при завершенні роботи з "
-"GIMP, але деякі можуть залишатись, тому не слід давати іншим користувачам на "
+"GAIMP, але деякі можуть залишатись, тому не слід давати іншим користувачам на "
 "перегляд та зміну цього каталогу."
 
 #: app/config/gimprc-blurbs.h:551
@@ -11785,12 +11785,12 @@ msgstr ""
 
 #: app/config/gimprc-blurbs.h:733
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"Коли обсяг растрових даних перевищує встановлене значення, GIMP починає "
+"Коли обсяг растрових даних перевищує встановлене значення, GAIMP починає "
 "зберігати дані на диск. Це дещо сповільнює роботу, але дозволяє обробляти "
 "дані, що не уміщуються у оперативній пам'яті. Якщо оперативної пам'яті "
 "вдосталь, це значення краще збільшити."
@@ -11817,8 +11817,8 @@ msgid "Show the currently active image in the toolbox."
 msgstr "Показувати активне зображення у панелі інструментів."
 
 #: app/config/gimprc-blurbs.h:751
-msgid "Show the GIMP mascot at the top of the toolbox."
-msgstr "Показувати маскот GIMP над набором інструментів."
+msgid "Show the GAIMP mascot at the top of the toolbox."
+msgstr "Показувати маскот GAIMP над набором інструментів."
 
 #: app/config/gimprc-blurbs.h:754
 msgid ""
@@ -11846,7 +11846,7 @@ msgstr "Встановлює розмір шахових клітин, що по
 
 #: app/config/gimprc-blurbs.h:768
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
 "Якщо увімкнено, файли, що не змінилися після завантаження не зберігатимуться."
@@ -12181,8 +12181,8 @@ msgstr "Діагностика лише для аварій"
 
 #: app/core/core-enums.c:478
 msgctxt "debug-policy"
-msgid "Never debug GIMP"
-msgstr "Не виконувати діагностику GIMP"
+msgid "Never debug GAIMP"
+msgstr "Не виконувати діагностику GAIMP"
 
 #: app/core/core-enums.c:564
 msgctxt "dynamics-output-type"
@@ -13413,19 +13413,19 @@ msgstr "Помилка закривання '%s': %s"
 #: app/core/gimp-user-install.c:238
 #, c-format
 msgid ""
-"It seems you have used GIMP %d.%d before.  GIMP will now migrate your user "
+"It seems you have used GIMP %d.%d before.  GAIMP will now migrate your user "
 "settings to '%s'."
 msgstr ""
-"Схоже, ви вже використовували GIMP %d.%d раніше.  GIMP перенесе ваші "
+"Схоже, ви вже використовували GIMP %d.%d раніше.  GAIMP перенесе ваші "
 "параметри користувача до «%s»."
 
 #: app/core/gimp-user-install.c:245
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"Схоже, що ви вперше використовуєте GIMP. Зараз програма створить каталог з "
+"Схоже, що ви вперше використовуєте GAIMP. Зараз програма створить каталог з "
 "назвою «%s» та скопіює туди деякі файли."
 
 #: app/core/gimp-user-install.c:607
@@ -15343,8 +15343,8 @@ msgstr "Некоректна версія палітри ACB."
 
 #: app/core/gimppalette-load.c:751
 #, c-format
-msgid "GIMP only supports version 1 ACB palettes"
-msgstr "У GIMP передбачено підтримку лише версії 1 палітр ACB"
+msgid "GAIMP only supports version 1 ACB palettes"
+msgstr "У GAIMP передбачено підтримку лише версії 1 палітр ACB"
 
 #: app/core/gimppalette-load.c:760
 #, c-format
@@ -15936,12 +15936,12 @@ msgid "%s (revision %d)"
 msgstr "%s (модифікація %d)"
 
 #: app/dialogs/about-dialog.c:278
-msgid "About GIMP"
-msgstr "Про програму GIMP"
+msgid "About GAIMP"
+msgstr "Про програму GAIMP"
 
 #: app/dialogs/about-dialog.c:287
-msgid "Visit the GIMP website"
-msgstr "Відвідайте сайт GIMP"
+msgid "Visit the GAIMP website"
+msgstr "Відвідайте сайт GAIMP"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -16381,12 +16381,12 @@ msgstr "Вилучити «%s» зі списку зображень на дис
 
 #: app/dialogs/dialogs-constructors.c:238 app/gui/gui.c:210
 #: app/gui/gui-message.c:276
-msgid "GIMP Message"
-msgstr "Повідомлення GIMP"
+msgid "GAIMP Message"
+msgstr "Повідомлення GAIMP"
 
 #: app/dialogs/dialogs-constructors.c:247
-msgid "GIMP Debug"
-msgstr "Діагностика GIMP"
+msgid "GAIMP Debug"
+msgstr "Діагностика GAIMP"
 
 #: app/dialogs/dialogs.c:320
 msgid "Devices"
@@ -17026,8 +17026,8 @@ msgid "_Refresh"
 msgstr "_Оновити"
 
 #: app/dialogs/module-dialog.c:135
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "Щоб зміни вступили в дію, необхідно перезапустити GIMP."
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "Щоб зміни вступили в дію, необхідно перезапустити GAIMP."
 
 #: app/dialogs/module-dialog.c:300
 msgid "Only in memory"
@@ -17187,15 +17187,15 @@ msgstr "Дійсно бажаєте повернутись до початков
 
 #: app/dialogs/preferences-dialog.c:305 app/dialogs/welcome-dialog.c:428
 msgid ""
-"You will have to restart GIMP for the following changes to take effect:"
-msgstr "Щоб зміни вступили в дію, необхідно перезапустити GIMP."
+"You will have to restart GAIMP for the following changes to take effect:"
+msgstr "Щоб зміни вступили в дію, необхідно перезапустити GAIMP."
 
 #: app/dialogs/preferences-dialog.c:590
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
-"При наступному запуску GIMP будуть використовуватись клавіші типові "
+"При наступному запуску GAIMP будуть використовуватись клавіші типові "
 "комбінації клавіш."
 
 #: app/dialogs/preferences-dialog.c:601
@@ -17209,25 +17209,25 @@ msgstr "Вилучити всі клавіатурні скорочення з �
 #: app/dialogs/preferences-dialog.c:664
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
-"При наступному запуску GIMP значення параметрів вікна будуть скинуті на "
+"При наступному запуску GAIMP значення параметрів вікна будуть скинуті на "
 "типові."
 
 #: app/dialogs/preferences-dialog.c:699
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
-"При наступному запуску GIMP значення параметрів пристрою вводу будуть "
+"При наступному запуску GAIMP значення параметрів пристрою вводу будуть "
 "скинуті на типові."
 
 #: app/dialogs/preferences-dialog.c:779
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
-"При наступному запуску GIMP для параметрів інструментів будуть використані "
+"При наступному запуску GAIMP для параметрів інструментів будуть використані "
 "типові значення."
 
 #: app/dialogs/preferences-dialog.c:831 app/dialogs/preferences-dialog.c:2811
@@ -17386,12 +17386,12 @@ msgstr "Діагностика"
 
 #: app/dialogs/preferences-dialog.c:1321
 msgid ""
-"We hope you will never need these settings, but as all software, GIMP has "
+"We hope you will never need these settings, but as all software, GAIMP has "
 "bugs, and crashes can occur. If it happens, you can help us by reporting "
 "bugs."
 msgstr ""
 "Сподіваємося, ці параметри вам ніколи не знадобляться, але, які і у будь-"
-"якій програмі, у GIMP є вади, програма може завершувати роботу в аварійному "
+"якій програмі, у GAIMP є вади, програма може завершувати роботу в аварійному "
 "режимі. Якщо таке станеться, ви можете допомогти в усуванні вад, повідомивши "
 "розробникам про помилку."
 
@@ -17622,13 +17622,13 @@ msgstr "Площадка"
 
 #: app/dialogs/preferences-dialog.c:1709
 msgid ""
-"These features are unfinished, buggy and may crash GIMP. It is unadvised to "
+"These features are unfinished, buggy and may crash GAIMP. It is unadvised to "
 "use them unless you really know what you are doing or you intend to "
 "contribute patches."
 msgstr ""
 "Роботу над реалізацією цих можливостей ще не завершено, у ній можуть бути "
 "вади, використання цих можливостей може призвести до аварійного завершення "
-"роботи GIMP. Не радимо користуватися цими можливостями, якщо у вас немає "
+"роботи GAIMP. Не радимо користуватися цими можливостями, якщо у вас немає "
 "відповідного досвіду, і ви не маєте наміру брати участь у розробці програми."
 
 #. Hardware Acceleration
@@ -17944,8 +17944,8 @@ msgid "Appearance"
 msgstr "Зовнішній вигляд"
 
 #: app/dialogs/preferences-dialog.c:2382
-msgid "Show GIMP _logo (drag-and-drop target)"
-msgstr "Показувати _логотип GIMP (на нього можна перетягувати зображення)"
+msgid "Show GAIMP _logo (drag-and-drop target)"
+msgstr "Показувати _логотип GAIMP (на нього можна перетягувати зображення)"
 
 #: app/dialogs/preferences-dialog.c:2386
 msgid "Show _foreground & background color"
@@ -18465,11 +18465,11 @@ msgstr "Об'єднати меню і смужку заголовка"
 
 #: app/dialogs/preferences-dialog.c:3196
 msgid ""
-"GIMP will try to convince your system not to decorate image windows. If it "
+"GAIMP will try to convince your system not to decorate image windows. If it "
 "doesn't work properly on your system (i.e. you get 2 title bars), please "
 "report."
 msgstr ""
-"GIMP спробує переконати вашу систему не обрамляти вікна зображень. Якщо це "
+"GAIMP спробує переконати вашу систему не обрамляти вікна зображень. Якщо це "
 "не спрацює належним чином у вашій системі (тобто ви отримаєте дві смужки "
 "заголовка), будь ласка, повідомте про це розробникам програми."
 
@@ -18887,15 +18887,15 @@ msgid "pixels/%a"
 msgstr "точок/%a"
 
 #: app/dialogs/quit-dialog.c:142
-msgid "Quit GIMP"
-msgstr "Вийти з GIMP"
+msgid "Quit GAIMP"
+msgstr "Вийти з GAIMP"
 
 #: app/dialogs/quit-dialog.c:142
 msgid "Close All Images"
 msgstr "Закрити всі зображення"
 
 #: app/dialogs/quit-dialog.c:220
-msgid "If you quit GIMP now, these changes will be lost."
+msgid "If you quit GAIMP now, these changes will be lost."
 msgstr "Незбережені зміни будуть втрачені."
 
 #: app/dialogs/quit-dialog.c:223
@@ -19081,12 +19081,12 @@ msgid "_Emulate brush dynamics"
 msgstr "_Імітувати динаміку пензля"
 
 #: app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
-msgstr "Файл порад GIMP порожній!"
+msgid "The GAIMP tips file is empty!"
+msgstr "Файл порад GAIMP порожній!"
 
 #: app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
-msgstr "Не знайдено файл порад GIMP!"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "Не знайдено файл порад GAIMP!"
 
 #: app/dialogs/tips-dialog.c:94
 #, c-format
@@ -19094,12 +19094,12 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "Це має бути файл «%s». Перевірте встановлення."
 
 #: app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
+msgid "The GAIMP tips file could not be parsed!"
 msgstr "Файл, що містить підказки не вдалось розібрати!"
 
 #: app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "Порада дня GIMP"
+msgid "GAIMP Tip of the Day"
+msgstr "Порада дня GAIMP"
 
 #: app/dialogs/tips-dialog.c:135
 msgid "_Previous Tip"
@@ -19128,17 +19128,17 @@ msgid "tips-locale:C"
 msgstr "tips-locale:uk"
 
 #: app/dialogs/user-install-dialog.c:86
-msgid "GIMP User Installation"
-msgstr "Встановлення GIMP для користувача"
+msgid "GAIMP User Installation"
+msgstr "Встановлення GAIMP для користувача"
 
 #: app/dialogs/user-install-dialog.c:95
 msgid "User installation failed!"
 msgstr "Помилка при встановленні!"
 
 #: app/dialogs/user-install-dialog.c:97
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr ""
-"Не вдалось провести користувацьке встановлення GIMP; подробиці у журналі."
+"Не вдалось провести користувацьке встановлення GAIMP; подробиці у журналі."
 
 #: app/dialogs/user-install-dialog.c:100
 msgid "Installation Log"
@@ -19195,8 +19195,8 @@ msgstr "Заблокувати видимість _шляху"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:200
 #, c-format
-msgid "Welcome to GIMP %s"
-msgstr "Вітаємо у GIMP %s"
+msgid "Welcome to GAIMP %s"
+msgstr "Вітаємо у GAIMP %s"
 
 #: app/dialogs/welcome-dialog.c:249 app/dialogs/welcome-dialog.c:250
 msgid "Welcome"
@@ -19221,22 +19221,22 @@ msgstr "Нотатки щодо випуску"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:491
 #, c-format
-msgid "You installed GIMP %s"
-msgstr "Вами встановлено GIMP %s"
+msgid "You installed GAIMP %s"
+msgstr "Вами встановлено GAIMP %s"
 
 #. Welcome message: left
 #: app/dialogs/welcome-dialog.c:505
 msgid ""
-"GIMP is Free Software for image authoring and manipulation.\n"
+"GAIMP is Free Software for image authoring and manipulation.\n"
 "Want to know more?"
 msgstr ""
-"GIMP є вільним програмним забезпеченням для редагування та керування "
+"GAIMP є вільним програмним забезпеченням для редагування та керування "
 "зображеннями.\n"
 "Хочете дізнатися більше?"
 
 #: app/dialogs/welcome-dialog.c:536
-msgid "GIMP website"
-msgstr "Сайт GIMP"
+msgid "GAIMP website"
+msgstr "Сайт GAIMP"
 
 #: app/dialogs/welcome-dialog.c:540
 msgid "Documentation"
@@ -19251,10 +19251,10 @@ msgstr "Підручники спільноти"
 #. Welcome message: right
 #: app/dialogs/welcome-dialog.c:553
 msgid ""
-"GIMP is Community Software under the GNU general public license v3.\n"
+"GAIMP is Community Software under the GNU general public license v3.\n"
 "Want to contribute?"
 msgstr ""
-"GIMP є створеним спільнотою розробників програмним забезпеченням, яке "
+"GAIMP є створеним спільнотою розробників програмним забезпеченням, яке "
 "випущено за умов дотримання GNU general public license v3.\n"
 "Хочете взяти участь у розробці?"
 
@@ -19329,10 +19329,10 @@ msgstr "Звітування про вади"
 
 #: app/dialogs/welcome-dialog.c:864
 msgid ""
-"As any application, GIMP is not bug-free, so reporting bugs that you "
+"As any application, GAIMP is not bug-free, so reporting bugs that you "
 "encounter is very important to the development."
 msgstr ""
-"Як будь-яка програма, GIMP не позбавлений вад, тому звітування про вади, які "
+"Як будь-яка програма, GAIMP не позбавлений вад, тому звітування про вади, які "
 "вам трапилися, є дуже важливим для розробки програми."
 
 #: app/dialogs/welcome-dialog.c:877 app/dialogs/welcome-dialog.c:887
@@ -21219,16 +21219,16 @@ msgid "Adjust brightness and contrast"
 msgstr "Коригування яскравості та контрастності"
 
 #: app/operations/gimpoperationcagecoefcalc.c:69
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
-msgstr "Обчислити набір коефіцієнтів буфера для інструменту клітки GIMP"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
+msgstr "Обчислити набір коефіцієнтів буфера для інструменту клітки GAIMP"
 
 #: app/operations/gimpoperationcagetransform.c:104
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
 "Перетворити набір коефіцієнтів буфера, щоб координувати буфер для "
-"інструменту клітки GIMP"
+"інструменту клітки GAIMP"
 
 #: app/operations/gimpoperationcagetransform.c:129
 #: app/tools/gimpoffsettool.c:557
@@ -21397,9 +21397,9 @@ msgid "_Recover"
 msgstr "Від_новити"
 
 #: app/gui/gui.c:380
-msgid "Eeek! It looks like GIMP recovered from a crash!"
+msgid "Eeek! It looks like GAIMP recovered from a crash!"
 msgstr ""
-"Оце тобі! Здається, роботу GIMP відновлено після аварійного завершення!"
+"Оце тобі! Здається, роботу GAIMP відновлено після аварійного завершення!"
 
 #. TRANSLATORS: even if English singular form does
 #. * not use %d, you can use %d for translation in
@@ -21430,8 +21430,8 @@ msgid "Documents"
 msgstr "Документи"
 
 #: app/gui/splash.c:203
-msgid "GIMP Startup"
-msgstr "Запуск GIMP"
+msgid "GAIMP Startup"
+msgstr "Запуск GAIMP"
 
 #: app/gui/splash.c:374
 msgid "Loading"
@@ -22789,14 +22789,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "Помилка у доповненні: \"%s\"\n"
 "(%s)\n"
 "\n"
-"Доповнення, що викликало помилку може зіпсувати внутрішній стан GIMP.\n"
-"Можливо, для безпеки вам слід зберегти зображення та перезапустити GIMP."
+"Доповнення, що викликало помилку може зіпсувати внутрішній стан GAIMP.\n"
+"Можливо, для безпеки вам слід зберегти зображення та перезапустити GAIMP."
 
 #: app/plug-in/gimpplugin-message.c:478
 #, c-format
@@ -25297,8 +25297,8 @@ msgid "A selected channel's position or pixels are locked."
 msgstr "Позначену позицію або пікселі каналу заблоковано."
 
 #: app/tools/gimpmybrushtool.c:79
-msgid "MyPaint Brush Tool: Use MyPaint brushes in GIMP"
-msgstr "Пензель MyPaint: скористайтеся пензлями MyPaint у GIMP"
+msgid "MyPaint Brush Tool: Use MyPaint brushes in GAIMP"
+msgstr "Пензель MyPaint: скористайтеся пензлями MyPaint у GAIMP"
 
 #: app/tools/gimpmybrushtool.c:80
 msgid "M_yPaint Brush"
@@ -26272,8 +26272,8 @@ msgid "Exactly one path must be selected."
 msgstr "Слід позначити точно один контур."
 
 #: app/tools/gimptexttool-editor.c:1565
-msgid "GIMP Text Editor"
-msgstr "Текстовий редактор GIMP"
+msgid "GAIMP Text Editor"
+msgstr "Текстовий редактор GAIMP"
 
 #: app/tools/gimpthresholdtool.c:95
 msgid "_Threshold..."
@@ -27643,9 +27643,9 @@ msgstr "Ви працюєте з версією, підтримка якої н�
 
 #: app/widgets/gimpcriticaldialog.c:255 app/widgets/gimpcriticaldialog.c:664
 msgid ""
-"To help us improve GIMP, you can report the bug with these simple steps:"
+"To help us improve GAIMP, you can report the bug with these simple steps:"
 msgstr ""
-"Щоб допомогти нам поліпшити GIMP, ви можете створити звіт щодо вади, "
+"Щоб допомогти нам поліпшити GAIMP, ви можете створити звіт щодо вади, "
 "виконавши такі кроки:"
 
 #: app/widgets/gimpcriticaldialog.c:257 app/widgets/gimpcriticaldialog.c:666
@@ -27674,11 +27674,11 @@ msgstr ""
 
 #: app/widgets/gimpcriticaldialog.c:265
 msgid ""
-"This error may have left GIMP in an inconsistent state. It is advised to "
-"save your work and restart GIMP."
+"This error may have left GAIMP in an inconsistent state. It is advised to "
+"save your work and restart GAIMP."
 msgstr ""
-"Ця помилка може призвести до неузгодженості у даних GIMP. Радимо вам "
-"зберегти результати вашої роботи і перезапустити GIMP."
+"Ця помилка може призвести до неузгодженості у даних GAIMP. Радимо вам "
+"зберегти результати вашої роботи і перезапустити GAIMP."
 
 #: app/widgets/gimpcriticaldialog.c:270
 msgid ""
@@ -27757,27 +27757,27 @@ msgstr "Не вдалося відкрити «%s»: %s"
 
 #: app/widgets/gimpcriticaldialog.c:630
 #, c-format
-msgid "GIMP crashed with a fatal error: %s"
+msgid "GAIMP crashed with a fatal error: %s"
 msgstr ""
-"Програма GIMP аварійно завершила роботу внаслідок критичної помилки: %s"
+"Програма GAIMP аварійно завершила роботу внаслідок критичної помилки: %s"
 
 #. First error. Let's just display it.
 #: app/widgets/gimpcriticaldialog.c:637
 #, c-format
-msgid "GIMP encountered an error: %s"
-msgstr "Сталася помилка у GIMP: %s"
+msgid "GAIMP encountered an error: %s"
+msgstr "Сталася помилка у GAIMP: %s"
 
 #. Let's not display all errors. They will be in the bug report
 #. * part anyway.
 #.
 #: app/widgets/gimpcriticaldialog.c:645
 #, c-format
-msgid "GIMP encountered several critical errors!"
-msgstr "Сталося декілька критичних помилок у GIMP!"
+msgid "GAIMP encountered several critical errors!"
+msgstr "Сталося декілька критичних помилок у GAIMP!"
 
 #: app/widgets/gimpcriticaldialog.c:697
-msgid "_Restart GIMP"
-msgstr "Пе_резапустити GIMP"
+msgid "_Restart GAIMP"
+msgstr "Пе_резапустити GAIMP"
 
 #: app/widgets/gimpdashboard.c:495 app/widgets/gimpdashboard.c:547
 msgctxt "dashboard-variable"
@@ -29921,8 +29921,8 @@ msgstr ""
 "час запису пікселя: %d"
 
 #: app-tools/gimp-debug-tool.c:178
-msgid "GIMP Crash Debug"
-msgstr "Діагностика аварій GIMP"
+msgid "GAIMP Crash Debug"
+msgstr "Діагностика аварій GAIMP"
 
 #: menus/brush-editor-menu.ui:6
 msgctxt "brush-editor-action"

@@ -31,8 +31,8 @@ msgid "Create images and edit photographs"
 msgstr "Wujudkan dan edit imej atau gambar"
 
 #: ../app/about.h:23
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: ../app/about.h:30
@@ -95,7 +95,7 @@ msgid "Be more verbose"
 msgstr ""
 
 #: ../app/main.c:163
-msgid "Start a new GIMP instance"
+msgid "Start a new GAIMP instance"
 msgstr ""
 
 #: ../app/main.c:168
@@ -198,14 +198,14 @@ msgstr ""
 
 #: ../app/main.c:405
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"GIMP tidak dapat memberikan awalan bagi antara muka pengguna grafik.\n"
+"GAIMP tidak dapat memberikan awalan bagi antara muka pengguna grafik.\n"
 "Pastikan persediaan yang betul bagi persekitaran paparan anda wujud."
 
 #: ../app/main.c:424
-msgid "Another GIMP instance is already running."
+msgid "Another GAIMP instance is already running."
 msgstr ""
 
 #: ../app/main.c:494
@@ -232,7 +232,7 @@ msgstr ""
 #: ../app/sanity.c:452
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
@@ -1499,7 +1499,7 @@ msgstr "/Bantuan/_Tip Hari Ini"
 
 #: ../app/actions/dialogs-actions.c:259
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
+msgid "Show some helpful tips on using GAIMP"
 msgstr ""
 
 #: ../app/actions/dialogs-actions.c:264
@@ -1511,8 +1511,8 @@ msgstr "_Auto"
 #: ../app/actions/dialogs-actions.c:265
 #, fuzzy
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "Tentang GIMP"
+msgid "About GAIMP"
+msgstr "Tentang GAIMP"
 
 #: ../app/actions/dialogs-actions.c:328
 #: ../app/dialogs/preferences-dialog.c:1945 ../app/widgets/gimptoolbox.c:556
@@ -6934,10 +6934,10 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:221
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"GIMP akan memberikan amaran kepada pengguna jika cuba mewujudkan imej yang "
+"GAIMP akan memberikan amaran kepada pengguna jika cuba mewujudkan imej yang "
 "menggunakan banyak memori daripada saiz yang ditetapkan di sini."
 
 #: ../app/config/gimprc-blurbs.h:231
@@ -6989,11 +6989,11 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:278
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"Setkan sama ada GIMP perlu mewujudkan pralihat bagi lapisan dan saluran atau "
+"Setkan sama ada GAIMP perlu mewujudkan pralihat bagi lapisan dan saluran atau "
 "tidak. Pralihat dalam dialog lapisan dan saluran memang digalakkan tetapi "
 "cara ini akan memperlahankan pemprosesan semasa melukis imej besar."
 
@@ -7027,15 +7027,15 @@ msgstr ""
 "automatik, apabila mengezum imej ke dalam dan ke luar."
 
 #: ../app/config/gimprc-blurbs.h:298
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr ""
-"Biarkan GIMP cuba menyimpan semula sesi terakhir anda yang disimpan pada "
+"Biarkan GAIMP cuba menyimpan semula sesi terakhir anda yang disimpan pada "
 "setiap pemula."
 
 #: ../app/config/gimprc-blurbs.h:301
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
-msgstr "Ingat tentang alat, corak, warna dan berus semasa sepanjang sesi GIMP."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
+msgstr "Ingat tentang alat, corak, warna dan berus semasa sepanjang sesi GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:305
 msgid ""
@@ -7045,14 +7045,14 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:309
 #, fuzzy
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
-"Simpan kedudukan dan saiz dialog utama apabila GIMP keluar dari sistem."
+"Simpan kedudukan dan saiz dialog utama apabila GAIMP keluar dari sistem."
 
 #: ../app/config/gimprc-blurbs.h:312
 #, fuzzy
-msgid "Save the tool options when GIMP exits."
-msgstr "Simpan kekunci pintas yang diubah apabila GIMP ditamatkan"
+msgid "Save the tool options when GAIMP exits."
+msgstr "Simpan kekunci pintas yang diubah apabila GAIMP ditamatkan"
 
 #: ../app/config/gimprc-blurbs.h:318
 msgid ""
@@ -7156,7 +7156,7 @@ msgid "Show a tooltip when the pointer hovers over an item."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:370
-msgid "Use GIMP in a single-window mode."
+msgid "Use GAIMP in a single-window mode."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:373
@@ -7170,17 +7170,17 @@ msgstr ""
 #: ../app/config/gimprc-blurbs.h:379
 #, fuzzy
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"Setkan lokasi fail silih. Gimp menggunakan jubin berasaskan skema peruntukan "
+"Setkan lokasi fail silih. Gaimp menggunakan jubin berasaskan skema peruntukan "
 "memori. Fail silih digunakan untuk menyilih jubin dengan cepat dan mudah ke "
 "cakera dan kembali semula ke dalamnya. Berhati-hati bahawa fail silih boleh "
-"menjadi sangat besar dengan mudah jika GIMP digunakan dengan imej yang "
+"menjadi sangat besar dengan mudah jika GAIMP digunakan dengan imej yang "
 "besar. Keadaan mungkin juga menjadi sangat perlahan jika fail silih "
 "diwujudkan dalam direktori yang dilekapkan NFS. Oleh itu, disyorkan untuk "
 "menempatkan fail silih anda dalam \"/tmp\"."
@@ -7200,23 +7200,23 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:395
 #, fuzzy
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "Simpan kekunci pintas yang diubah apabila GIMP ditamatkan"
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "Simpan kekunci pintas yang diubah apabila GAIMP ditamatkan"
 
 #: ../app/config/gimprc-blurbs.h:398
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
-msgstr "Simpan semula kekunci pintas yang disimpan pada setiap pemula GIMP."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
+msgstr "Simpan semula kekunci pintas yang disimpan pada setiap pemula GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:401
 #, fuzzy
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
-"Setkan direktori storan sementara. Fail akan muncul di sini semasa GIMP "
-"dijalankan.  Kebanyakan fail akan hilang apabila GIMP keluar dari sistem, "
+"Setkan direktori storan sementara. Fail akan muncul di sini semasa GAIMP "
+"dijalankan.  Kebanyakan fail akan hilang apabila GAIMP keluar dari sistem, "
 "tetapi sesetengah fail mungkin kekal di situ, maka disyorkan agar direktori "
 "ini tidak dikongsi dengan pengguna lain."
 
@@ -7233,7 +7233,7 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:420
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
@@ -7264,11 +7264,11 @@ msgstr "Setkan saiz papan dam yang digunakan untuk memaparkan kelutsinaran."
 #: ../app/config/gimprc-blurbs.h:444
 #, fuzzy
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
-"Apabila dibolehkan, GIMP tidak akan menyimpan imej jika ia tidak diubah "
-"sejak GIMP membukanya."
+"Apabila dibolehkan, GAIMP tidak akan menyimpan imej jika ia tidak diubah "
+"sejak GAIMP membukanya."
 
 #: ../app/config/gimprc-blurbs.h:448
 msgid ""
@@ -10132,7 +10132,7 @@ msgstr ""
 #: ../app/core/gimp-user-install.c:165
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
 
@@ -10153,11 +10153,11 @@ msgstr "Tidak dapat mewujudkan folder '%s': %s"
 
 #: ../app/dialogs/about-dialog.c:115 ../app/gui/gui.c:493
 #, fuzzy
-msgid "About GIMP"
-msgstr "Tentang GIMP"
+msgid "About GAIMP"
+msgstr "Tentang GAIMP"
 
 #: ../app/dialogs/about-dialog.c:124
-msgid "Visit the GIMP website"
+msgid "Visit the GAIMP website"
 msgstr ""
 
 #. Translators: insert your names here,
@@ -10313,8 +10313,8 @@ msgstr "Warna FG/BG"
 
 #: ../app/dialogs/dialogs-constructors.c:203 ../app/gui/gui.c:161
 #: ../app/gui/gui-message.c:149
-msgid "GIMP Message"
-msgstr "Mesej GIMP"
+msgid "GAIMP Message"
+msgstr "Mesej GAIMP"
 
 #: ../app/dialogs/fade-dialog.c:109
 #, fuzzy, c-format
@@ -10657,9 +10657,9 @@ msgstr "Pengurus Modul"
 
 #: ../app/dialogs/module-dialog.c:150
 #, fuzzy
-msgid "You will have to restart GIMP for the changes to take effect."
+msgid "You will have to restart GAIMP for the changes to take effect."
 msgstr ""
-"Anda perlu memulakan semula GIMP supaya\n"
+"Anda perlu memulakan semula GAIMP supaya\n"
 "perubahan berikut dilaksanakan:"
 
 #: ../app/dialogs/module-dialog.c:191
@@ -10849,15 +10849,15 @@ msgstr ""
 
 #: ../app/dialogs/preferences-dialog.c:355
 #, fuzzy
-msgid "You will have to restart GIMP for the following changes to take effect:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
 msgstr ""
-"Anda perlu memulakan semula GIMP supaya\n"
+"Anda perlu memulakan semula GAIMP supaya\n"
 "perubahan berikut dilaksanakan:"
 
 #: ../app/dialogs/preferences-dialog.c:537
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 
 #: ../app/dialogs/preferences-dialog.c:548
@@ -10875,19 +10875,19 @@ msgstr ""
 #: ../app/dialogs/preferences-dialog.c:611
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 
 #: ../app/dialogs/preferences-dialog.c:646
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 
 #: ../app/dialogs/preferences-dialog.c:681
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 
 #: ../app/dialogs/preferences-dialog.c:1267
@@ -11786,8 +11786,8 @@ msgstr "piksel/%a"
 
 #: ../app/dialogs/quit-dialog.c:105
 #, fuzzy
-msgid "Quit GIMP"
-msgstr "Keluar GIMP?"
+msgid "Quit GAIMP"
+msgstr "Keluar GAIMP?"
 
 #: ../app/dialogs/quit-dialog.c:105
 #, fuzzy
@@ -11795,7 +11795,7 @@ msgid "Close All Images"
 msgstr "/_Tutup Tab"
 
 #: ../app/dialogs/quit-dialog.c:164
-msgid "If you quit GIMP now, these changes will be lost."
+msgid "If you quit GAIMP now, these changes will be lost."
 msgstr ""
 
 #: ../app/dialogs/quit-dialog.c:167
@@ -11881,13 +11881,13 @@ msgstr ""
 
 #: ../app/dialogs/tips-dialog.c:88
 #, fuzzy
-msgid "The GIMP tips file is empty!"
-msgstr "<b>Fail tip GIMP tidak dapat dihuraikan dengan betul!</b>"
+msgid "The GAIMP tips file is empty!"
+msgstr "<b>Fail tip GAIMP tidak dapat dihuraikan dengan betul!</b>"
 
 #: ../app/dialogs/tips-dialog.c:92
 #, fuzzy
-msgid "The GIMP tips file appears to be missing!"
-msgstr "<b>Fail GIMP tip anda nampaknya hilang!</b>"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "<b>Fail GAIMP tip anda nampaknya hilang!</b>"
 
 #: ../app/dialogs/tips-dialog.c:94
 #, c-format
@@ -11896,12 +11896,12 @@ msgstr "Fail '%s' seharusnya ada. Sila semak pemasangan anda."
 
 #: ../app/dialogs/tips-dialog.c:100
 #, fuzzy
-msgid "The GIMP tips file could not be parsed!"
-msgstr "<b>Fail tip GIMP tidak dapat dihuraikan dengan betul!</b>"
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "<b>Fail tip GAIMP tidak dapat dihuraikan dengan betul!</b>"
 
 #: ../app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "Tip Hari Ini GIMP"
+msgid "GAIMP Tip of the Day"
+msgstr "Tip Hari Ini GAIMP"
 
 #: ../app/dialogs/tips-dialog.c:134
 #, fuzzy
@@ -11928,8 +11928,8 @@ msgid "tips-locale:C"
 msgstr "tips-locale:ms"
 
 #: ../app/dialogs/user-install-dialog.c:84
-msgid "GIMP User Installation"
-msgstr "Pemasangan Pengguna GIMP"
+msgid "GAIMP User Installation"
+msgstr "Pemasangan Pengguna GAIMP"
 
 #: ../app/dialogs/user-install-dialog.c:93
 #, fuzzy
@@ -11937,7 +11937,7 @@ msgid "User installation failed!"
 msgstr "Log Pemasangan Pengguna"
 
 #: ../app/dialogs/user-install-dialog.c:95
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr ""
 
 #: ../app/dialogs/user-install-dialog.c:98
@@ -12428,12 +12428,12 @@ msgid "not a GIMP Levels file"
 msgstr "Bukan fail biasa"
 
 #: ../app/gegl/gimpoperationcagecoefcalc.c:68
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
 msgstr ""
 
 #: ../app/gegl/gimpoperationcagetransform.c:106
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
 
@@ -12453,8 +12453,8 @@ msgid "Documents"
 msgstr "Dokument"
 
 #: ../app/gui/splash.c:116
-msgid "GIMP Startup"
-msgstr "Pemula GIMP"
+msgid "GAIMP Startup"
+msgstr "Pemula GAIMP"
 
 #: ../app/paint/gimpairbrush.c:65 ../app/tools/gimpairbrushtool.c:55
 msgid "Airbrush"
@@ -13165,14 +13165,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "Plug-In rosak: \"%s\"\n"
 "(%s)\n"
 "\n"
-"Plug-In yang hampir mati mungkin mencelarukan keadaan dalaman GIMP.\n"
-"Anda mungkin mahu menyimpan imej anda dan memulakan semula GIMP\n"
+"Plug-In yang hampir mati mungkin mencelarukan keadaan dalaman GAIMP.\n"
+"Anda mungkin mahu menyimpan imej anda dan memulakan semula GAIMP\n"
 "supaya selamat."
 
 #: ../app/plug-in/gimppluginmanager.c:296
@@ -15694,8 +15694,8 @@ msgid ""
 msgstr ""
 
 #: ../app/tools/gimptexttool-editor.c:1172
-msgid "GIMP Text Editor"
-msgstr "Editor Teks GIMP"
+msgid "GAIMP Text Editor"
+msgstr "Editor Teks GAIMP"
 
 #: ../app/tools/gimpthresholdtool.c:88
 #, fuzzy

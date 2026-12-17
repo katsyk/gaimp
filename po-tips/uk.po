@@ -22,19 +22,19 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
-"Контекстну довідку для більшості функцій та меню GIMP можна викликати "
+"Контекстну довідку для більшості функцій та меню GAIMP можна викликати "
 "клавішею F1."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"Для створення складного зображення у GIMP використовує шари. Щоб отримати "
+"Для створення складного зображення у GAIMP використовує шари. Щоб отримати "
 "про них уяву, уявіть стопку прозорих плівок із зображеннями, так що при "
 "перегляді видимий вміст одразу всіх плівок."
 
@@ -89,11 +89,11 @@ msgstr "Super"
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"У GIMP можна перетягувати мишею багато елементів. Наприклад, перетягування "
+"У GAIMP можна перетягувати мишею багато елементів. Наприклад, перетягування "
 "кольору з панелі інструментів або з палітри на зображення призводить до "
 "заповнення цим кольором зображення (або його виділеної ділянки)."
 

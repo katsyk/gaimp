@@ -20,19 +20,19 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
-"Vajadzīga palīdzība? Nospiežot F1 taustiņu jebkurā GIMP dialogā vai izvēlnē, "
+"Vajadzīga palīdzība? Nospiežot F1 taustiņu jebkurā GAIMP dialogā vai izvēlnē, "
 "tiks atvērta atbilstošā rokasgrāmatas sadaļa."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"GIMP atbalsta slāņus, kas palīdz attēla kompozīcijas veidošanā. Slāņi ir kā "
+"GAIMP atbalsta slāņus, kas palīdz attēla kompozīcijas veidošanā. Slāņi ir kā "
 "viens uz otra salikti filtri vai kodoskopa plēves, kas veido vienu kombinētu "
 "attēlu."
 
@@ -101,11 +101,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"Daudzas darbības GIMP var veikt ar vilkšanas un nomešanas paņēmienu. "
+"Daudzas darbības GAIMP var veikt ar vilkšanas un nomešanas paņēmienu. "
 "Piemēram, nometot krāsu no paletes vai rīku kastes uz attēla, ar šo krāsu "
 "tiks aizpildīts aktīvais iezīmējums."
 
@@ -153,13 +153,13 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"GIMP atbalsta tūlītēju gzip saspiešanu. Vienkārši pievienojiet faila "
+"GAIMP atbalsta tūlītēju gzip saspiešanu. Vienkārši pievienojiet faila "
 "nosaukumam paplašinājumu <tt>.gz</tt> (vai <tt>.bz2</tt>, ja jums ir bzip2), "
-"un attēls tiks saglabāts kā arhīvs. Protams, GIMP prot arī atvērt šādi "
+"un attēls tiks saglabāts kā arhīvs. Protams, GAIMP prot arī atvērt šādi "
 "saglabātus attēlus."
 
 #: data/tips/gimp-tips.xml.in:124

@@ -414,8 +414,8 @@ msgid "_Playback..."
 msgstr "回放(_P)..."
 
 #: plug-ins/common/animation-play.c:341
-msgid "Preview a GIMP layer-based animation"
-msgstr "预览一个基于 GIMP 图层的动画"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "预览一个基于 GAIMP 图层的动画"
 
 #: plug-ins/common/animation-play.c:375
 #, c-format
@@ -2961,28 +2961,28 @@ msgstr "“%s”具有错误的域大小数值。图像可能已损坏。"
 
 #: plug-ins/common/file-dicom.c:570
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "GIMP 不支持转移语法 %s。"
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "GAIMP 不支持转移语法 %s。"
 
 #: plug-ins/common/file-dicom.c:625
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
-msgstr "在与每像素采样组合中 GIMP 不支持 %s：%d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
+msgstr "在与每像素采样组合中 GAIMP 不支持 %s：%d"
 
 #: plug-ins/common/file-dicom.c:708
 #, c-format
-msgid "'%s' has a bpp of %d which GIMP cannot handle."
-msgstr "“%s”为 %d bpp 超出 GIMP 能处理的范围。"
+msgid "'%s' has a bpp of %d which GAIMP cannot handle."
+msgstr "“%s”为 %d bpp 超出 GAIMP 能处理的范围。"
 
 #: plug-ins/common/file-dicom.c:719 plug-ins/file-fits/fits.c:484
 #, c-format
-msgid "'%s' has a larger image size (%d x %d) than GIMP can handle."
-msgstr "“%s”的图像大小（%d x %d）超出 GIMP 能处理的范围。"
+msgid "'%s' has a larger image size (%d x %d) than GAIMP can handle."
+msgstr "“%s”的图像大小（%d x %d）超出 GAIMP 能处理的范围。"
 
 #: plug-ins/common/file-dicom.c:730
 #, c-format
-msgid "'%s' has samples per pixel of %d which GIMP cannot handle."
-msgstr "“%s”为 %d 每像素采样超出 GIMP 能处理的范围。"
+msgid "'%s' has samples per pixel of %d which GAIMP cannot handle."
+msgstr "“%s”为 %d 每像素采样超出 GAIMP 能处理的范围。"
 
 #: plug-ins/common/file-dicom.c:741
 #, c-format
@@ -3471,10 +3471,10 @@ msgstr "未知的合成类型“%d”。%s"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 "无法处理非透明 RGB 帧。\n"
-"请在 https://gitlab.gnome.org/GNOME/gimp/issues 提交缺陷报告"
+"请在 https://github.com/katsyk/gaimp/issues 提交缺陷报告"
 
 #: plug-ins/common/file-gif-load.c:1496
 msgid "Too much compressed data, ignoring extra..."
@@ -3864,8 +3864,8 @@ msgid "GIMP Table Magic"
 msgstr "GIMP 表格魔法"
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
-msgstr "允许您在 GIMP 中绘制 HTML 表格。查阅帮助获取更多信息。"
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
+msgstr "允许您在 GAIMP 中绘制 HTML 表格。查阅帮助获取更多信息。"
 
 #: plug-ins/common/file-html-table.c:180
 msgid "Use c_aption"
@@ -4354,9 +4354,9 @@ msgstr "跟随指向 .lnk 文件中图像的链接"
 
 #: plug-ins/common/file-lnk.c:128
 msgid ""
-"Opens a .lnk file and if it points to an image, it asks GIMP to open the "
+"Opens a .lnk file and if it points to an image, it asks GAIMP to open the "
 "linked image."
-msgstr "打开 .lnk 文件且如果其指向图像，将会使 GIMP 打开该链接的图像。"
+msgstr "打开 .lnk 文件且如果其指向图像，将会使 GAIMP 打开该链接的图像。"
 
 #: plug-ins/common/file-lnk.c:210 plug-ins/common/file-lnk.c:225
 #: plug-ins/common/file-lnk.c:234 plug-ins/common/file-lnk.c:247
@@ -5373,16 +5373,16 @@ msgid "Invalid X resolution."
 msgstr "无效的 X 分辨率。"
 
 #: plug-ins/common/file-pnm.c:765 plug-ins/common/file-pnm.c:939
-msgid "Image width is larger than GIMP can handle."
-msgstr "图像宽度超出 GIMP 能够处理的范围。"
+msgid "Image width is larger than GAIMP can handle."
+msgstr "图像宽度超出 GAIMP 能够处理的范围。"
 
 #: plug-ins/common/file-pnm.c:772
 msgid "Invalid Y resolution."
 msgstr "无效的 Y 分辨率。"
 
 #: plug-ins/common/file-pnm.c:774
-msgid "Image height is larger than GIMP can handle."
-msgstr "图像高度超出 GIMP 能够处理的范围。"
+msgid "Image height is larger than GAIMP can handle."
+msgstr "图像高度超出 GAIMP 能够处理的范围。"
 
 #: plug-ins/common/file-pnm.c:788
 msgid "Bogus scale factor."
@@ -6478,10 +6478,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "“%s”：\n"
-"图像宽度大于 GIMP 所能处理的范围"
+"图像宽度大于 GAIMP 所能处理的范围"
 
 #: plug-ins/common/file-sunras.c:518 plug-ins/common/file-xbm.c:833
 #: plug-ins/common/file-xwd.c:586
@@ -6498,10 +6498,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "“%s”：\n"
-"图像高度大于 GIMP 所能处理的范围"
+"图像高度大于 GAIMP 所能处理的范围"
 
 #: plug-ins/common/file-sunras.c:562
 msgid "This image depth is not supported"
@@ -7954,9 +7954,9 @@ msgstr "非线性瑞士军刀滤波器"
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
-msgstr "这是套上了 GIMP 外衣的 pnmnlfilt。查看 pnmnlfilt 手册获取详情。"
+msgstr "这是套上了 GAIMP 外衣的 pnmnlfilt。查看 pnmnlfilt 手册获取详情。"
 
 #: plug-ins/common/nl-filter.c:173
 msgid "_Alpha"
@@ -8824,9 +8824,9 @@ msgstr "保存"
 
 #: plug-ins/common/unit-editor.c:113
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
-msgstr "只有此列被选中，GIMP 退出时才会保存这个单位。"
+msgstr "只有此列被选中，GAIMP 退出时才会保存这个单位。"
 
 #: plug-ins/common/unit-editor.c:115
 msgid "The name to be used to identify this unit in the graphical interface"
@@ -8878,8 +8878,8 @@ msgid "U_nits"
 msgstr "单位(_N)"
 
 #: plug-ins/common/unit-editor.c:179
-msgid "Create or alter units used in GIMP"
-msgstr "创建或改动 GIMP 中使用的单位"
+msgid "Create or alter units used in GAIMP"
+msgstr "创建或改动 GAIMP 中使用的单位"
 
 #: plug-ins/common/unit-editor.c:231 plug-ins/common/unit-editor.c:253
 msgid "Unit Editor"
@@ -9312,11 +9312,11 @@ msgstr "兼容性"
 #: plug-ins/file-bmp/bmp-export.c:1053
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
-"一些应用程序无法读取包含色彩空间信息的 BMP 图像。GIMP 默认写入色彩空间信息。"
-"禁用该选项将使 GIMP 不对文件写入色彩空间信息。"
+"一些应用程序无法读取包含色彩空间信息的 BMP 图像。GAIMP 默认写入色彩空间信息。"
+"禁用该选项将使 GAIMP 不对文件写入色彩空间信息。"
 
 #: plug-ins/file-bmp/bmp-load.c:169
 msgid "Bad colormap"
@@ -10637,8 +10637,8 @@ msgstr ""
 "将 Photoshop 图像资源（路径、参考线等）存储在 JPEG APP13 标签（Photoshop）内"
 
 #: plug-ins/file-psd/psd-export.c:586
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "出错：无法将 GIMP 基础图像类型转换为 PSD 模式"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "出错：无法将 GAIMP 基础图像类型转换为 PSD 模式"
 
 #: plug-ins/file-psd/psd-export.c:2459 plug-ins/file-psd/psd-export.c:2629
 #, c-format
@@ -10877,9 +10877,9 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:6332
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
-"该 PSD 文件包含 GIMP\n"
+"该 PSD 文件包含 GAIMP\n"
 "尚未完全支持的特性："
 
 #: plug-ins/file-psd/psd-util.c:1128
@@ -10936,10 +10936,10 @@ msgstr "以 Photoshop (TM) PSD 格式导出文件"
 #: plug-ins/file-psd/psd.c:230
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) native PSD format. These "
-"files may be of any image type supported by GIMP, with or without layers, "
+"files may be of any image type supported by GAIMP, with or without layers, "
 "layer masks, aux channels and guides."
 msgstr ""
-"该插件将文件导出为 Adobe Photoshop (TM) 原生 PSD 格式。这些文件可以为 GIMP 支"
+"该插件将文件导出为 Adobe Photoshop (TM) 原生 PSD 格式。这些文件可以为 GAIMP 支"
 "持的任何图像类型，带或不带图层、蒙板、辅助通道和参考线。"
 
 #: plug-ins/file-psd/psd.c:244 plug-ins/file-psd/psd.c:246
@@ -10953,11 +10953,11 @@ msgstr "以 Photoshop (TM) 大型 PSB 格式导出文件"
 #: plug-ins/file-psd/psd.c:251
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) Large native PSB format. "
-"These files may be of any image type supported by GIMP, with or without "
+"These files may be of any image type supported by GAIMP, with or without "
 "layers, layer masks, aux channels and guides."
 msgstr ""
 "该插件将文件导出为 Adobe Photoshop (TM) 原生大型 PSB 格式。这些文件可以为 "
-"GIMP 支持的任何图像类型，带或不带图层、蒙板、辅助通道和参考线。"
+"GAIMP 支持的任何图像类型，带或不带图层、蒙板、辅助通道和参考线。"
 
 #: plug-ins/file-psd/psd.c:279
 msgid "Assign a Clipping _Path"
@@ -11236,7 +11236,7 @@ msgstr "Raw 阿莱 ARI"
 msgid ""
 "There is no RAW loader installed to open '%s' files.\n"
 "\n"
-"GIMP currently supports these RAW loaders:\n"
+"GAIMP currently supports these RAW loaders:\n"
 "- darktable (https://www.darktable.org/), at least 5.6\n"
 "- RawTherapee (https://rawtherapee.com/), at least 5.2\n"
 "- ART (https://artraweditor.github.io/)\n"
@@ -11245,7 +11245,7 @@ msgid ""
 msgstr ""
 "没有安装用以打开“%s”文件的 RAW 加载器。\n"
 "\n"
-"GIMP 目前支持这些 RAW 加载器：\n"
+"GAIMP 目前支持这些 RAW 加载器：\n"
 "- darktable（https://www.darktable.org/），至少为 5.6 版本\n"
 "- RawTherapee（https://rawtherapee.com/），至少为 5.2 版本\n"
 "- ART（https://artraweditor.github.io/）\n"
@@ -12054,9 +12054,9 @@ msgstr "显示关于可用 GEGL 操作的信息（如滤镜等）。"
 msgid ""
 "Shows a list of all GEGL operations, their details and what parameters they "
 "are configured with. The list contains operations provided by GEGL itself, "
-"GIMP and plug-ins loaded by GEGL."
+"GAIMP and plug-ins loaded by GEGL."
 msgstr ""
-"显示列出所有 GEGL 操作、其详情和配置参数的列表。该列表包含由 GEGL 自身、GIMP "
+"显示列出所有 GEGL 操作、其详情和配置参数的列表。该列表包含由 GEGL 自身、GAIMP "
 "和 GEGL 加载插件等提供的操作。"
 
 #: plug-ins/flame/flame.c:179
@@ -14306,8 +14306,8 @@ msgstr "编辑对象"
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:116
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:146
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:253
-msgid "Use GIMP Guides"
-msgstr "使用 GIMP 参考线"
+msgid "Use GAIMP Guides"
+msgstr "使用 GAIMP 参考线"
 
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:159
 msgid "Al_ternate"
@@ -14974,8 +14974,8 @@ msgid "Grid Settings..."
 msgstr "网格设置…"
 
 #: plug-ins/imagemap/imap-menu.ui.in:199
-msgid "Use GIMP Guides..."
-msgstr "使用 GIMP 参考线…"
+msgid "Use GAIMP Guides..."
+msgstr "使用 GAIMP 参考线…"
 
 #: plug-ins/imagemap/imap-menu.ui.in:203 plug-ins/imagemap/imap-menu.ui.in:289
 msgid "Create Guides..."

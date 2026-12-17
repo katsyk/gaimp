@@ -829,13 +829,13 @@ msgstr "Recortar con aspecto"
 
 #: ../libgimpbase/gimpbaseenums.c:935
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Procedemento interno do GIMP"
+msgid "Internal GAIMP procedure"
+msgstr "Procedemento interno do GAIMP"
 
 #: ../libgimpbase/gimpbaseenums.c:936
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "Complemento do GIMP"
+msgid "GAIMP Plug-In"
+msgstr "Complemento do GAIMP"
 
 #: ../libgimpbase/gimpbaseenums.c:937
 msgctxt "pdb-proc-type"
@@ -921,11 +921,11 @@ msgstr "O perfil de cor do seu monitor (principal)."
 
 #: ../libgimpconfig/gimpcolorconfig.c:56
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Cando se active, o GIMP tentará usar o perfil de cor da pantalla do xestor "
+"Cando se active, o GAIMP tentará usar o perfil de cor da pantalla do xestor "
 "de ventás. O perfil configurado do monitor usarase só como último recurso."
 
 #: ../libgimpconfig/gimpcolorconfig.c:60
@@ -1958,12 +1958,12 @@ msgid "MIDI Events"
 msgstr "Eventos MIDI"
 
 #: ../modules/controller-midi.c:425
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: ../modules/controller-midi.c:427
-msgid "GIMP MIDI Input Controller"
-msgstr "Controlador de entrada de MIDI para GIMP"
+msgid "GAIMP MIDI Input Controller"
+msgstr "Controlador de entrada de MIDI para GAIMP"
 
 #: ../modules/display-filter-color-blind.c:67
 msgid "Protanopia (insensitivity to red)"

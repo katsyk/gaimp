@@ -231,7 +231,7 @@ msgid "Background"
 msgstr "پس‌زمینه"
 
 #: libgimp/gimpimagemetadata-save.c:760 modules/controller-midi.c:426
-msgid "GIMP"
+msgid "GAIMP"
 msgstr "گیمپ"
 
 #. procedure executed successfully
@@ -1383,14 +1383,14 @@ msgstr "فزاینده"
 #, fuzzy
 #| msgid "Internal GIMP procedure"
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
+msgid "Internal GAIMP procedure"
 msgstr "گیمپ"
 
 #: libgimpbase/gimpbaseenums.c:1257
 #, fuzzy
 #| msgid "GIMP Plug-In"
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
+msgid "GAIMP Plug-In"
 msgstr "افزایه"
 
 #: libgimpbase/gimpbaseenums.c:1258
@@ -1949,7 +1949,7 @@ msgstr "مجموعه تنظیمات رنگی نمایشگر (اصلی) شما."
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the windowing "
+"When enabled, GAIMP will try to use the display color profile from the windowing "
 "system.  The configured monitor profile is then only used as a fallback."
 msgstr ""
 "اگر فعال شود، گیمپ سعی می‌کند که از مجموعهٔ تنظیمات رنگی نمایشگر سیستم پنجره‌های "
@@ -3153,7 +3153,7 @@ msgid "MIDI Events"
 msgstr "رویدادهای MIDI"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr "کنترلر ورودی MIDI گیمپ"
 
 #: modules/display-filter-aces-rrt.c:84

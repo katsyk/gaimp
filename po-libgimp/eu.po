@@ -249,8 +249,8 @@ msgid "Background"
 msgstr "Atzeko planoa"
 
 #: libgimp/gimpimagemetadata-save.c:796 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:276 libgimp/gimpvectorloadprocedure.c:448
 #, c-format
@@ -1360,18 +1360,18 @@ msgstr "Inkrementala"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "GIMPen barne-prozedura"
+msgid "Internal GAIMP procedure"
+msgstr "GAIMPen barne-prozedura"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMPen plugina"
+msgid "GAIMP Plug-In"
+msgstr "GAIMPen plugina"
 
 #: libgimpbase/gimpbaseenums.c:1257
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "GIMPen plugin iraunkorra"
+msgid "GAIMP Persistent Plug-In"
+msgstr "GAIMPen plugin iraunkorra"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1896,10 +1896,10 @@ msgstr "(Lehen) monitorearen kolore-profila."
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
-msgstr "Gaituta dagoenean GIMPek leiho-sistemako pantailaren kolore-profila erabiltzen saiatuko da.  Konfiguratutako monitorearen profila modu seguruan soilik erabiliko da."
+msgstr "Gaituta dagoenean GAIMPek leiho-sistemako pantailaren kolore-profila erabiltzen saiatuko da.  Konfiguratutako monitorearen profila modu seguruan soilik erabiliko da."
 
 #: libgimpconfig/gimpcolorconfig.c:63
 msgid ""
@@ -3073,8 +3073,8 @@ msgid "MIDI Events"
 msgstr "MIDIko gertaerak"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "GIMP MIDI sarreraren kontroladorea"
+msgid "GAIMP MIDI Input Controller"
+msgstr "GAIMP MIDI sarreraren kontroladorea"
 
 #: modules/display-filter-aces-rrt.c:84
 msgid ""

@@ -313,8 +313,8 @@ msgid "_Playback..."
 msgstr "_Ойнату..."
 
 #: plug-ins/common/animation-play.c:341
-msgid "Preview a GIMP layer-based animation"
-msgstr "Қабаттардан құралған GIMP анимациясын алдын ала қарау"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Қабаттардан құралған GAIMP анимациясын алдын ала қарау"
 
 #: plug-ins/common/animation-play.c:375
 #, c-format
@@ -2585,28 +2585,28 @@ msgstr "«%s» файлындағы өріс өлшемінің мәні жар�
 
 #: plug-ins/common/file-dicom.c:571
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "GIMP %s тасымалдау синтаксисін қолдамайды."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "GAIMP %s тасымалдау синтаксисін қолдамайды."
 
 #: plug-ins/common/file-dicom.c:626
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
-msgstr "GIMP %s және бір пиксельге %d үлгі тіркесімін қолдамайды"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
+msgstr "GAIMP %s және бір пиксельге %d үлгі тіркесімін қолдамайды"
 
 #: plug-ins/common/file-dicom.c:709
 #, c-format
-msgid "'%s' has a bpp of %d which GIMP cannot handle."
-msgstr "'%s' файлының bpp мәні %d, оны GIMP өңдей алмайды."
+msgid "'%s' has a bpp of %d which GAIMP cannot handle."
+msgstr "'%s' файлының bpp мәні %d, оны GAIMP өңдей алмайды."
 
 #: plug-ins/common/file-dicom.c:720 plug-ins/file-fits/fits.c:484
 #, c-format
-msgid "'%s' has a larger image size (%d x %d) than GIMP can handle."
-msgstr "'%s' суретінің өлшемі (%d x %d) GIMP өңдей алатын өлшемнен үлкен."
+msgid "'%s' has a larger image size (%d x %d) than GAIMP can handle."
+msgstr "'%s' суретінің өлшемі (%d x %d) GAIMP өңдей алатын өлшемнен үлкен."
 
 #: plug-ins/common/file-dicom.c:731
 #, c-format
-msgid "'%s' has samples per pixel of %d which GIMP cannot handle."
-msgstr "'%s' файлының бір пиксельге шаққандағы үлгілер саны %d, оны GIMP өңдей алмайды."
+msgid "'%s' has samples per pixel of %d which GAIMP cannot handle."
+msgstr "'%s' файлының бір пиксельге шаққандағы үлгілер саны %d, оны GAIMP өңдей алмайды."
 
 #: plug-ins/common/file-dicom.c:745
 #, c-format
@@ -3046,10 +3046,10 @@ msgstr "Кадрларды біріктірудің %d режимі белгіс
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 "Альфа-арнасы жоқ RGB кадрларын өңдеу мүмкін емес.\n"
-"Қате туралы https://gitlab.gnome.org/GNOME/gimp/issues сайтында хабарлаңыз"
+"Қате туралы https://github.com/katsyk/gaimp/issues сайтында хабарлаңыз"
 
 #: plug-ins/common/file-gif-load.c:1506
 msgid "Too much compressed data, ignoring extra..."
@@ -3409,8 +3409,8 @@ msgid "GIMP Table Magic"
 msgstr "GIMP Table Magic"
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
-msgstr "GIMP ішінде HTML кестесін сызуға мүмкіндік береді. Толығырақ ақпаратты көмек бөлімінен қараңыз."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
+msgstr "GAIMP ішінде HTML кестесін сызуға мүмкіндік береді. Толығырақ ақпаратты көмек бөлімінен қараңыз."
 
 #: plug-ins/common/file-html-table.c:180
 msgid "Use c_aption"
@@ -3862,8 +3862,8 @@ msgid "Follows a link to an image in a .lnk file"
 msgstr ".lnk файлындағы сурет сілтемесін ашады"
 
 #: plug-ins/common/file-lnk.c:128
-msgid "Opens a .lnk file and if it points to an image, it asks GIMP to open the linked image."
-msgstr ".lnk файлын ашады. Сілтеме суретке апарса, GIMP сол суретті ашады."
+msgid "Opens a .lnk file and if it points to an image, it asks GAIMP to open the linked image."
+msgstr ".lnk файлын ашады. Сілтеме суретке апарса, GAIMP сол суретті ашады."
 
 #: plug-ins/common/file-lnk.c:210 plug-ins/common/file-lnk.c:225 plug-ins/common/file-lnk.c:234 plug-ins/common/file-lnk.c:247 plug-ins/common/file-lnk.c:262 plug-ins/common/file-lnk.c:272 plug-ins/common/file-pnm.c:730 plug-ins/common/file-raw-data.c:825 plug-ins/common/file-seattle-filmworks.c:242 plug-ins/common/file-seattle-filmworks.c:283 plug-ins/common/file-seattle-filmworks.c:293 plug-ins/common/file-seattle-filmworks.c:306 plug-ins/common/file-seattle-filmworks.c:328 plug-ins/common/file-seattle-filmworks.c:377 plug-ins/common/file-seattle-filmworks.c:397 plug-ins/common/file-seattle-filmworks.c:409 plug-ins/common/file-seattle-filmworks.c:420 plug-ins/common/file-seattle-filmworks.c:560 plug-ins/common/file-seattle-filmworks.c:568
 #, c-format
@@ -4809,16 +4809,16 @@ msgid "Invalid X resolution."
 msgstr "Жарамсыз X ажыратымдылығы."
 
 #: plug-ins/common/file-pnm.c:765 plug-ins/common/file-pnm.c:939
-msgid "Image width is larger than GIMP can handle."
-msgstr "Сурет ені GIMP өңдей алатын шамадан үлкен."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Сурет ені GAIMP өңдей алатын шамадан үлкен."
 
 #: plug-ins/common/file-pnm.c:772
 msgid "Invalid Y resolution."
 msgstr "Жарамсыз Y ажыратымдылығы."
 
 #: plug-ins/common/file-pnm.c:774
-msgid "Image height is larger than GIMP can handle."
-msgstr "Сурет биіктігі GIMP өңдей алатын шамадан үлкен."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Сурет биіктігі GAIMP өңдей алатын шамадан үлкен."
 
 #: plug-ins/common/file-pnm.c:788
 msgid "Bogus scale factor."
@@ -5856,10 +5856,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"Сурет ені GIMP өңдей алатын шамадан үлкен"
+"Сурет ені GAIMP өңдей алатын шамадан үлкен"
 
 #: plug-ins/common/file-sunras.c:518 plug-ins/common/file-xbm.c:833 plug-ins/common/file-xwd.c:586
 #, c-format
@@ -5874,10 +5874,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"Сурет биіктігі GIMP өңдей алатын шамадан үлкен"
+"Сурет биіктігі GAIMP өңдей алатын шамадан үлкен"
 
 #: plug-ins/common/file-sunras.c:562
 msgid "This image depth is not supported"
@@ -7249,8 +7249,8 @@ msgid "Nonlinear swiss army knife filter"
 msgstr "Әмбебап сызықтық емес сүзгі"
 
 #: plug-ins/common/nl-filter.c:162
-msgid "This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for details."
-msgstr "Бұл — GIMP-ке бейімделген pnmnlfilt сүзгісі. Толығырақ pnmnlfilt нұсқаулық бетінен қараңыз."
+msgid "This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for details."
+msgstr "Бұл — GAIMP-ке бейімделген pnmnlfilt сүзгісі. Толығырақ pnmnlfilt нұсқаулық бетінен қараңыз."
 
 #: plug-ins/common/nl-filter.c:173
 msgid "_Alpha"
@@ -8056,8 +8056,8 @@ msgid "Saved"
 msgstr "Сақталған"
 
 #: plug-ins/common/unit-editor.c:113
-msgid "A unit definition will only be saved before GIMP exits if this column is checked."
-msgstr "Бұл баған белгіленген болса ғана, GIMP жабылар алдында юнит анықтамасын сақтайды."
+msgid "A unit definition will only be saved before GAIMP exits if this column is checked."
+msgstr "Бұл баған белгіленген болса ғана, GAIMP жабылар алдында юнит анықтамасын сақтайды."
 
 #: plug-ins/common/unit-editor.c:115
 msgid "The name to be used to identify this unit in the graphical interface"
@@ -8100,8 +8100,8 @@ msgid "U_nits"
 msgstr "Ю_ниттер"
 
 #: plug-ins/common/unit-editor.c:179
-msgid "Create or alter units used in GIMP"
-msgstr "GIMP ішінде пайдаланылатын юниттерді жасау немесе өзгерту"
+msgid "Create or alter units used in GAIMP"
+msgstr "GAIMP ішінде пайдаланылатын юниттерді жасау немесе өзгерту"
 
 #: plug-ins/common/unit-editor.c:231 plug-ins/common/unit-editor.c:253
 msgid "Unit Editor"
@@ -8522,8 +8522,8 @@ msgid "Compatibility"
 msgstr "Үйлесімділік"
 
 #: plug-ins/file-bmp/bmp-export.c:1053
-msgid "Some applications can not read BMP images that include color space information. GIMP writes color space information by default. Disabling this option will cause GIMP to not write color space information to the file."
-msgstr "Кейбір қолданбалар түс кеңістігі туралы ақпараты бар BMP суреттерін оқи алмайды. GIMP бұл ақпаратты үнсіз келісім бойынша жазады. Түс кеңістігі туралы ақпаратты файлға жазбау үшін осы параметрді сөндіріңіз."
+msgid "Some applications can not read BMP images that include color space information. GAIMP writes color space information by default. Disabling this option will cause GAIMP to not write color space information to the file."
+msgstr "Кейбір қолданбалар түс кеңістігі туралы ақпараты бар BMP суреттерін оқи алмайды. GAIMP бұл ақпаратты үнсіз келісім бойынша жазады. Түс кеңістігі туралы ақпаратты файлға жазбау үшін осы параметрді сөндіріңіз."
 
 #: plug-ins/file-bmp/bmp-load.c:169
 msgid "Bad colormap"
@@ -9767,8 +9767,8 @@ msgid "Store Photoshop image resources (paths, guides, ...) in JPEG APP13 tag (P
 msgstr "Photoshop сурет ресурстарын (жолдар, бағыттауыштар, ...) JPEG APP13 тегінде (Photoshop) сақтау"
 
 #: plug-ins/file-psd/psd-export.c:586
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Қате: GIMP негізгі сурет түрін PSD режиміне түрлендіру мүмкін емес"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Қате: GAIMP негізгі сурет түрін PSD режиміне түрлендіру мүмкін емес"
 
 #: plug-ins/file-psd/psd-export.c:2459 plug-ins/file-psd/psd-export.c:2629
 #, c-format
@@ -9983,9 +9983,9 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:6338
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
-"Бұл PSD файлында GIMP әлі толық қолдамайтын\n"
+"Бұл PSD файлында GAIMP әлі толық қолдамайтын\n"
 "мүмкіндіктер бар:"
 
 #: plug-ins/file-psd/psd-util.c:1128
@@ -10034,8 +10034,8 @@ msgid "Exports files in the Photoshop (TM) PSD file format"
 msgstr "Файлдарды Photoshop (TM) PSD файл пішімінде экспорттау"
 
 #: plug-ins/file-psd/psd.c:230
-msgid "This plug-in exports files of Adobe Photoshop (TM) native PSD format. These files may be of any image type supported by GIMP, with or without layers, layer masks, aux channels and guides."
-msgstr "Бұл плагин файлдарды Adobe Photoshop (TM) бағдарламасының меншікті PSD пішімінде экспорттайды. GIMP қолдайтын кез келген сурет түрін экспорттауға болады. Қабаттарды, қабат маскаларын, қосымша арналар мен бағыттауыштарды да сақтауға болады."
+msgid "This plug-in exports files of Adobe Photoshop (TM) native PSD format. These files may be of any image type supported by GAIMP, with or without layers, layer masks, aux channels and guides."
+msgstr "Бұл плагин файлдарды Adobe Photoshop (TM) бағдарламасының меншікті PSD пішімінде экспорттайды. GAIMP қолдайтын кез келген сурет түрін экспорттауға болады. Қабаттарды, қабат маскаларын, қосымша арналар мен бағыттауыштарды да сақтауға болады."
 
 #: plug-ins/file-psd/psd.c:244 plug-ins/file-psd/psd.c:246
 msgid "Photoshop Large image"
@@ -10046,8 +10046,8 @@ msgid "Exports files in the Photoshop (TM) Large PSB file format"
 msgstr "Файлдарды Photoshop (TM) үлкен PSB файл пішімінде экспорттау"
 
 #: plug-ins/file-psd/psd.c:251
-msgid "This plug-in exports files of Adobe Photoshop (TM) Large native PSB format. These files may be of any image type supported by GIMP, with or without layers, layer masks, aux channels and guides."
-msgstr "Бұл плагин файлдарды Adobe Photoshop (TM) бағдарламасының үлкен суреттерге арналған меншікті PSB пішімінде экспорттайды. GIMP қолдайтын кез келген сурет түрін экспорттауға болады. Қабаттарды, қабат маскаларын, қосымша арналар мен бағыттауыштарды да сақтауға болады."
+msgid "This plug-in exports files of Adobe Photoshop (TM) Large native PSB format. These files may be of any image type supported by GAIMP, with or without layers, layer masks, aux channels and guides."
+msgstr "Бұл плагин файлдарды Adobe Photoshop (TM) бағдарламасының үлкен суреттерге арналған меншікті PSB пішімінде экспорттайды. GAIMP қолдайтын кез келген сурет түрін экспорттауға болады. Қабаттарды, қабат маскаларын, қосымша арналар мен бағыттауыштарды да сақтауға болады."
 
 #: plug-ins/file-psd/psd.c:279
 msgid "Assign a Clipping _Path"
@@ -10317,7 +10317,7 @@ msgstr "Arriflex ARI RAW суреті"
 msgid ""
 "There is no RAW loader installed to open '%s' files.\n"
 "\n"
-"GIMP currently supports these RAW loaders:\n"
+"GAIMP currently supports these RAW loaders:\n"
 "- darktable (https://www.darktable.org/), at least 5.6\n"
 "- RawTherapee (https://rawtherapee.com/), at least 5.2\n"
 "- ART (https://artraweditor.github.io/)\n"
@@ -10326,7 +10326,7 @@ msgid ""
 msgstr ""
 "'%s' файлдарын ашу үшін орнатылған RAW жүктегіші жоқ.\n"
 "\n"
-"GIMP қазіргі уақытта келесі RAW жүктегіштеріне қолдау көрсетеді:\n"
+"GAIMP қазіргі уақытта келесі RAW жүктегіштеріне қолдау көрсетеді:\n"
 "- darktable (https://www.darktable.org/), кемінде 5.6\n"
 "- RawTherapee (https://rawtherapee.com/), кемінде 5.2\n"
 "- ART (https://artraweditor.github.io/)\n"
@@ -11069,8 +11069,8 @@ msgid "Display information about available GEGL operations (i.e., filters)."
 msgstr "Қолжетімді GEGL операциялары (яғни, сүзгілер) туралы ақпаратты көрсету."
 
 #: plug-ins/filter-browser/filter-browser.c:858
-msgid "Shows a list of all GEGL operations, their details and what parameters they are configured with. The list contains operations provided by GEGL itself, GIMP and plug-ins loaded by GEGL."
-msgstr "Барлық GEGL операцияларын, олардың сипаттамалары мен баптау параметрлерін көрсетеді. Тізімге GEGL, GIMP және GEGL жүктеген плагиндер ұсынатын операциялар кіреді."
+msgid "Shows a list of all GEGL operations, their details and what parameters they are configured with. The list contains operations provided by GEGL itself, GAIMP and plug-ins loaded by GEGL."
+msgstr "Барлық GEGL операцияларын, олардың сипаттамалары мен баптау параметрлерін көрсетеді. Тізімге GEGL, GAIMP және GEGL жүктеген плагиндер ұсынатын операциялар кіреді."
 
 #: plug-ins/flame/flame.c:179
 msgid "_Flame..."
@@ -13212,8 +13212,8 @@ msgstr "Объектіні түзету"
 
 #. Create the areas
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:116 plug-ins/imagemap/imap_cmd_gimp_guides.c:146 plug-ins/imagemap/imap_cmd_gimp_guides.c:253
-msgid "Use GIMP Guides"
-msgstr "GIMP бағыттауыштарын пайдалану"
+msgid "Use GAIMP Guides"
+msgstr "GAIMP бағыттауыштарын пайдалану"
 
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:159
 msgid "Al_ternate"
@@ -13860,8 +13860,8 @@ msgid "Grid Settings..."
 msgstr "Тор баптаулары..."
 
 #: plug-ins/imagemap/imap-menu.ui.in:199
-msgid "Use GIMP Guides..."
-msgstr "GIMP бағыттауыштарын пайдалану..."
+msgid "Use GAIMP Guides..."
+msgstr "GAIMP бағыттауыштарын пайдалану..."
 
 #: plug-ins/imagemap/imap-menu.ui.in:203 plug-ins/imagemap/imap-menu.ui.in:289
 msgid "Create Guides..."

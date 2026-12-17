@@ -1181,13 +1181,13 @@ msgstr "Alkremente"
 
 #: ../libgimpbase/gimpbaseenums.c:1353
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Interna proceduro de GIMPo"
+msgid "Internal GAIMP procedure"
+msgstr "Interna proceduro de GAIMPo"
 
 #: ../libgimpbase/gimpbaseenums.c:1354
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "Kromprogramo de GIMPo"
+msgid "GAIMP Plug-In"
+msgstr "Kromprogramo de GAIMPo"
 
 #: ../libgimpbase/gimpbaseenums.c:1355
 msgctxt "pdb-proc-type"
@@ -1624,11 +1624,11 @@ msgstr "Profilo de koloro por (ĉefa) ekrano."
 
 #: ../libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Se ĝi estas enŝaltite, GIMPo provos uzi profilon de koloro por ekrano el "
+"Se ĝi estas enŝaltite, GAIMPo provos uzi profilon de koloro por ekrano el "
 "grafika sistemo.  Profilo de ekrano, kiu estis agordita, estos uzita nur se "
 "tiu el la grafika sistemo malsukcesis."
 
@@ -2800,11 +2800,11 @@ msgid "MIDI Events"
 msgstr "MIDI-eventoj"
 
 #: ../modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMPo"
+msgid "GAIMP"
+msgstr "GAIMPo"
 
 #: ../modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr ""
 
 #: ../modules/display-filter-clip-warning.c:120

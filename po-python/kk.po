@@ -585,8 +585,8 @@ msgid "Python _Console"
 msgstr "Python _консолі"
 
 #: plug-ins/python/python-console/python-console.py:319
-msgid "Interactive GIMP Python interpreter"
-msgstr "GIMP-тің интерактивті Python интерпретаторы"
+msgid "Interactive GAIMP Python interpreter"
+msgstr "GAIMP-тің интерактивті Python интерпретаторы"
 
 #: plug-ins/python/python-console/python-console.py:320
 msgid "Type in commands and see results"

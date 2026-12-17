@@ -2154,13 +2154,13 @@ msgstr "« %s » n’est pas un fichier DICOM."
 
 #: ../plug-ins/common/file-dicom.c:576
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
+msgid "Transfer syntax %s is not supported by GAIMP."
 msgstr ""
-"La syntaxe de transfert %s n’est pas prise en charge par GIMP."
+"La syntaxe de transfert %s n’est pas prise en charge par GAIMP."
 
 #: ../plug-ins/common/file-dicom.c:631
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
 msgstr ""
 
 #: ../plug-ins/common/file-dicom.c:1524
@@ -3542,16 +3542,16 @@ msgid "Invalid X resolution."
 msgstr "Résolution X non valide."
 
 #: ../plug-ins/common/file-pnm.c:706
-msgid "Image width is larger than GIMP can handle."
-msgstr "L’image est plus large que GIMP ne peut prendre en charge."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "L’image est plus large que GAIMP ne peut prendre en charge."
 
 #: ../plug-ins/common/file-pnm.c:713
 msgid "Invalid Y resolution."
 msgstr "Résolution Y non valide."
 
 #: ../plug-ins/common/file-pnm.c:715
-msgid "Image height is larger than GIMP can handle."
-msgstr "L’image est plus haute que GIMP ne peut prendre en charge."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "L’image est plus haute que GAIMP ne peut prendre en charge."
 
 #: ../plug-ins/common/file-pnm.c:727
 msgid "Bogus scale factor."
@@ -4184,10 +4184,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "« %s » :\n"
-"La largeur de l’image est supérieure à celle prise en charge par GIMP"
+"La largeur de l’image est supérieure à celle prise en charge par GAIMP"
 
 #: ../plug-ins/common/file-sunras.c:537 ../plug-ins/common/file-xbm.c:851
 #: ../plug-ins/common/file-xwd.c:566
@@ -4204,10 +4204,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "« %s » :\n"
-"La hauteur de l’image est supérieure à celle prise en charge par GIMP"
+"La hauteur de l’image est supérieure à celle prise en charge par GAIMP"
 
 #: ../plug-ins/common/file-sunras.c:581
 msgid "This image depth is not supported"
@@ -5888,10 +5888,10 @@ msgstr "Enregistré"
 
 #: ../plug-ins/common/unit-editor.c:111
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Une définition d’unité sera enregistrée uniquement lorsque GIMP quittera si "
+"Une définition d’unité sera enregistrée uniquement lorsque GAIMP quittera si "
 "la colonne est cochée."
 
 #: ../plug-ins/common/unit-editor.c:113
@@ -5976,8 +5976,8 @@ msgid "U_nits"
 msgstr "U_nités"
 
 #: ../plug-ins/common/unit-editor.c:187
-msgid "Create or alter units used in GIMP"
-msgstr "Crée ou modifie les unités utilisées par GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Crée ou modifie les unités utilisées par GAIMP"
 
 #: ../plug-ins/common/unit-editor.c:237
 msgid "Add a New Unit"
@@ -6468,12 +6468,12 @@ msgstr "_Inscrire l’information d’espace couleur"
 #: ../plug-ins/file-bmp/bmp-save.c:1016
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Certaines applications ne peuvent pas lire les images BMP incluant une "
-"information d’espace couleur. Or, GIMP inscrit par défaut cette information. "
-"En désactivant cette option, GIMP ne l’inscrira pas dans le fichier."
+"information d’espace couleur. Or, GAIMP inscrit par défaut cette information. "
+"En désactivant cette option, GAIMP ne l’inscrira pas dans le fichier."
 
 #. RGB Encoding Pptions
 #: ../plug-ins/file-bmp/bmp-save.c:1025
@@ -7052,9 +7052,9 @@ msgid "Failed to decompress data"
 msgstr "Échec de décompression des données"
 
 #: ../plug-ins/file-psd/psd-save.c:470
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr ""
-"Erreur : impossible de convertir le type d’image de base GIMP en mode PSD"
+"Erreur : impossible de convertir le type d’image de base GAIMP en mode PSD"
 
 #: ../plug-ins/file-psd/psd-save.c:1770
 #, c-format
@@ -10912,8 +10912,8 @@ msgid "Grid Settings..."
 msgstr "Paramètres de la grille…"
 
 #: ../plug-ins/imagemap/imap_menu.c:208
-msgid "Use GIMP Guides..."
-msgstr "Utiliser les Guides GIMP…"
+msgid "Use GAIMP Guides..."
+msgstr "Utiliser les Guides GAIMP…"
 
 #: ../plug-ins/imagemap/imap_menu.c:210
 msgid "Create Guides..."

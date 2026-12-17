@@ -1111,15 +1111,15 @@ msgstr "Edytor obrazów"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: ../desktop/gimp.desktop.in.in.h:5
-msgid "GIMP;graphic;design;illustration;painting;"
+msgid "GAIMP;GIMP;graphic;design;illustration;painting;"
 msgstr ""
-"GIMP;grafika;graficzny;design;dizajn;projektowanie;wzornictwo;ilustracja;"
+"GAIMP;GIMP;grafika;graficzny;design;dizajn;projektowanie;wzornictwo;ilustracja;"
 "ilustrowanie;rysunek;rysowanie;rysownictwo;malowanie;malarstwo;obrazy;"
 "obrazki;fotografia;zdjęcia;retuszowanie;renderowanie;wtyczki;"
 
 #: ../app/about.h:23
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: ../app/about.h:30
@@ -1138,20 +1138,20 @@ msgstr ""
 #.
 #: ../app/about.h:39
 msgid ""
-"GIMP is free software: you can redistribute it and/or modify it under the "
+"GAIMP is free software: you can redistribute it and/or modify it under the "
 "terms of the GNU General Public License as published by the Free Software "
 "Foundation; either version 3 of the License, or (at your option) any later "
 "version.\n"
 "\n"
-"GIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
+"GAIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
 "FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more "
 "details.\n"
 "\n"
 "You should have received a copy of the GNU General Public License along with "
-"GIMP. If not, see: https://www.gnu.org/licenses/"
+"GAIMP. If not, see: https://www.gnu.org/licenses/"
 msgstr ""
-"Program GIMP jest wolnym oprogramowaniem; można go rozprowadzać dalej i/lub "
+"Program GAIMP jest wolnym oprogramowaniem; można go rozprowadzać dalej i/lub "
 "modyfikować na warunkach Powszechnej Licencji Publicznej GNU, wydanej przez "
 "Fundację Wolnego Oprogramowania — według wersji trzeciej tej Licencji lub "
 "którejś z późniejszych wersji.\n"
@@ -1198,8 +1198,8 @@ msgid "Be more verbose"
 msgstr "Wyświetla więcej informacji"
 
 #: ../app/main.c:181
-msgid "Start a new GIMP instance"
-msgstr "Uruchamia nowe wystąpienie programu GIMP"
+msgid "Start a new GAIMP instance"
+msgstr "Uruchamia nowe wystąpienie programu GAIMP"
 
 #: ../app/main.c:186
 msgid "Open images as new"
@@ -1222,8 +1222,8 @@ msgid "Do not show a splash screen"
 msgstr "Nie wyświetla ekranu powitalnego"
 
 #: ../app/main.c:211
-msgid "Do not use shared memory between GIMP and plug-ins"
-msgstr "Nie wykorzystuje pamięci dzielonej pomiędzy programem GIMP a wtyczkami"
+msgid "Do not use shared memory between GAIMP and plug-ins"
+msgstr "Nie wykorzystuje pamięci dzielonej pomiędzy programem GAIMP a wtyczkami"
 
 #: ../app/main.c:216
 msgid "Do not use special CPU acceleration functions"
@@ -1294,15 +1294,15 @@ msgstr "[PLIK|URI…]"
 
 #: ../app/main.c:730
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"Program GIMP nie może zainicjować interfejsu graficznego.\n"
+"Program GAIMP nie może zainicjować interfejsu graficznego.\n"
 "Proszę się upewnić, że ustawienia środowiska wyświetlania są poprawne."
 
 #: ../app/main.c:749
-msgid "Another GIMP instance is already running."
-msgstr "Inne wystąpienie programu GIMP jest już uruchomione."
+msgid "Another GAIMP instance is already running."
+msgstr "Inne wystąpienie programu GAIMP jest już uruchomione."
 
 #: ../app/main.c:840
 msgid "GIMP output. Type any character to close this window."
@@ -1334,7 +1334,7 @@ msgstr ""
 #: ../app/sanity.c:565
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
@@ -1342,7 +1342,7 @@ msgid ""
 "G_FILENAME_ENCODING."
 msgstr ""
 "Nie można konwertować nazwy katalogu przechowującego konfigurację "
-"użytkownika programu GIMP na kodowanie UTF-8: %s\n"
+"użytkownika programu GAIMP na kodowanie UTF-8: %s\n"
 "\n"
 "Prawdopodobnie nazwy plików zapisane w systemie plików są na podstawie "
 "kodowania innego niż UTF-8, a jednocześnie nie udostępniono informacji o tym "
@@ -4008,13 +4008,13 @@ msgstr "_Porada dnia"
 
 #: ../app/actions/dialogs-actions.c:275
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "Wyświetla porady przydatne podczas używania programu GIMP"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "Wyświetla porady przydatne podczas używania programu GAIMP"
 
 #: ../app/actions/dialogs-actions.c:281 ../app/actions/dialogs-actions.c:288
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "O programie GIMP"
+msgid "About GAIMP"
+msgstr "O programie GAIMP"
 
 #: ../app/actions/dialogs-actions.c:283
 msgctxt "dialogs-action"
@@ -10975,8 +10975,8 @@ msgstr "_Tryb jednego okna"
 
 #: ../app/actions/windows-actions.c:142
 msgctxt "windows-action"
-msgid "When enabled, GIMP is in a single-window mode."
-msgstr "Kiedy jest włączone, program GIMP działa w trybie jednego okna."
+msgid "When enabled, GAIMP is in a single-window mode."
+msgstr "Kiedy jest włączone, program GAIMP działa w trybie jednego okna."
 
 #: ../app/actions/windows-actions.c:151
 msgctxt "windows-tabs-position-action"
@@ -11326,9 +11326,9 @@ msgstr "Określa sposób rysowania obszaru wokół obrazu."
 
 #: ../app/config/gimprc-blurbs.h:44
 msgid ""
-"Check for availability of GIMP updates through background internet queries."
+"Check for availability of GAIMP updates through background internet queries."
 msgstr ""
-"Sprawdza dostępność aktualizacji programu GIMP za pomocą zapytań przez "
+"Sprawdza dostępność aktualizacji programu GAIMP za pomocą zapytań przez "
 "Internet w tle."
 
 #: ../app/config/gimprc-blurbs.h:47
@@ -11577,10 +11577,10 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:284
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"Program GIMP wyświetli ostrzeżenie, jeżeli ilość pamięci niezbędna do "
+"Program GAIMP wyświetli ostrzeżenie, jeżeli ilość pamięci niezbędna do "
 "utworzenia obrazu przekroczy podaną tutaj wartość."
 
 #: ../app/config/gimprc-blurbs.h:294
@@ -11623,27 +11623,27 @@ msgstr ""
 "obrazu."
 
 #: ../app/config/gimprc-blurbs.h:320
-msgid "Sets how many threads GIMP should use for operations that support it."
+msgid "Sets how many threads GAIMP should use for operations that support it."
 msgstr ""
-"Ustawia liczbę wątków, jaką program GIMP może używać dla działań "
+"Ustawia liczbę wątków, jaką program GAIMP może używać dla działań "
 "obsługujących wielowątkowość."
 
 #: ../app/config/gimprc-blurbs.h:342
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"Ustawia, czy program GIMP ma tworzyć podglądy warstw i kanałów. Podglądy "
+"Ustawia, czy program GAIMP ma tworzyć podglądy warstw i kanałów. Podglądy "
 "w oknie warstw i kanałów ułatwiają pracę, jednak przy pracy z dużymi "
 "obrazami mogą negatywnie wpłynąć na prędkość działania programu."
 
 #: ../app/config/gimprc-blurbs.h:347
 msgid ""
-"Sets whether GIMP should create previews of layer groups. Layer group "
+"Sets whether GAIMP should create previews of layer groups. Layer group "
 "previews are more expensive than ordinary layer previews."
 msgstr ""
-"Ustawia, czy program GIMP ma tworzyć podgląd grup warstw. Podgląd grup "
+"Ustawia, czy program GAIMP ma tworzyć podgląd grup warstw. Podgląd grup "
 "warstw używa więcej zasobów niż zwykły podgląd warstw."
 
 #: ../app/config/gimprc-blurbs.h:351
@@ -11678,26 +11678,26 @@ msgstr ""
 "okien."
 
 #: ../app/config/gimprc-blurbs.h:368
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr ""
-"Powoduje, że przy każdym uruchomieniu programu GIMP przywracana jest "
+"Powoduje, że przy każdym uruchomieniu programu GAIMP przywracana jest "
 "poprzednia zapisana sesja."
 
 #: ../app/config/gimprc-blurbs.h:371
 msgid ""
-"When enabled, GIMP will try to restore windows on the monitor they were open "
+"When enabled, GAIMP will try to restore windows on the monitor they were open "
 "before.  When disabled, windows will appear on the currently used monitor."
 msgstr ""
-"Powoduje, że program GIMP będzie próbował przywracać okna na tym monitorze, "
+"Powoduje, że program GAIMP będzie próbował przywracać okna na tym monitorze, "
 "na którym były poprzednio otwarte. Wyłączenie powoduje, że okna będą "
 "otwierane na obecnie używanym monitorze."
 
 #: ../app/config/gimprc-blurbs.h:376
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr ""
 "Powoduje zapamiętywanie aktywnego narzędzia, desenia, koloru oraz pędzla "
-"między sesjami programu GIMP."
+"między sesjami programu GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:380
 msgid ""
@@ -11717,16 +11717,16 @@ msgstr ""
 "dokumentów."
 
 #: ../app/config/gimprc-blurbs.h:389
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
 "Powoduje zapisywanie położeń i rozmiarów głównych okien dialogowych przed "
-"zakończeniem działania programu GIMP."
+"zakończeniem działania programu GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:392
-msgid "Save the tool options when GIMP exits."
+msgid "Save the tool options when GAIMP exits."
 msgstr ""
 "Powoduje zapisywanie opcji narzędzi przed zakończeniem działania program "
-"GIMP."
+"GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:398
 msgid ""
@@ -11845,8 +11845,8 @@ msgid "Show a tooltip when the pointer hovers over an item."
 msgstr "Wyświetla podpowiedź, kiedy kursor jest nad narzędziem."
 
 #: ../app/config/gimprc-blurbs.h:458
-msgid "Use GIMP in a single-window mode."
-msgstr "Uruchamia program GIMP w trybie jednego okna."
+msgid "Use GAIMP in a single-window mode."
+msgstr "Uruchamia program GAIMP w trybie jednego okna."
 
 #: ../app/config/gimprc-blurbs.h:461
 msgid "Hide docks and other windows, leaving only image windows."
@@ -11887,14 +11887,14 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:488
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"Ustawia położenie pliku wymiany. Program GIMP używa pamięci stronicowanej. "
+"Ustawia położenie pliku wymiany. Program GAIMP używa pamięci stronicowanej. "
 "Plik wymiany służy do szybkiego zapisu pamięci stronicowej na dysk "
 "i z powrotem. Należy pamiętać o tym, że przy pracy z dużymi obrazami, plik "
 "wymiany może szybko osiągnąć ogromne rozmiary. Ze względu na prędkość "
@@ -11916,26 +11916,26 @@ msgstr ""
 "aktywna."
 
 #: ../app/config/gimprc-blurbs.h:504
-msgid "Save changed keyboard shortcuts when GIMP exits."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
 msgstr ""
 "Powoduje zapisywanie skrótów klawiszowych przed zakończeniem działania "
-"programu GIMP."
+"programu GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:507
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
 msgstr ""
 "Powoduje przywracanie zapisanych skrótów klawiszowych przy uruchamianiu "
-"programu GIMP."
+"programu GAIMP."
 
 #: ../app/config/gimprc-blurbs.h:510
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
 "Ustawia katalog przeznaczony na tymczasowe przechowywanie danych. Będą się "
-"w nim pojawiały pliki tworzone w czasie działania programu GIMP. Większość "
+"w nim pojawiały pliki tworzone w czasie działania programu GAIMP. Większość "
 "z plików zostanie usunięta przed zakończeniem działania programu, jednak "
 "istnieje możliwość, że część plików pozostanie, więc zaleca się, aby katalog "
 "ten nie był współdzielony z innymi użytkownikami."
@@ -12221,12 +12221,12 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:677
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"Kiedy ilość danych pikseli przekroczy to ograniczenie, program GIMP uruchomi "
+"Kiedy ilość danych pikseli przekroczy to ograniczenie, program GAIMP uruchomi "
 "pamięć wymiany. Jest ona o wiele wolniejsza, ale umożliwia pracę na obrazach "
 "niemieszczących się w pamięci. Jeżeli w komputerze jest dużą ilość pamięci "
 "RAM, to można zwiększyć tę wartość."
@@ -12253,8 +12253,8 @@ msgid "Show the currently active image in the toolbox."
 msgstr "Wyświetla obecnie aktywny obraz w przyborniku."
 
 #: ../app/config/gimprc-blurbs.h:698
-msgid "Show the GIMP mascot at the top of the toolbox."
-msgstr "Wyświetla maskotkę GIMP-a na górze przybornika."
+msgid "Show the GAIMP mascot at the top of the toolbox."
+msgstr "Wyświetla maskotkę GAIMP-a na górze przybornika."
 
 #: ../app/config/gimprc-blurbs.h:701
 msgid "Sets the manner in which transparency is displayed in images."
@@ -12267,10 +12267,10 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:707
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
-"Powoduje, że program GIMP nie zapisuje obrazu, dopóki nie zostanie zmieniony "
+"Powoduje, że program GAIMP nie zapisuje obrazu, dopóki nie zostanie zmieniony "
 "(odkąd zostanie otwarty)."
 
 #: ../app/config/gimprc-blurbs.h:711
@@ -12542,7 +12542,7 @@ msgstr "Tylko awarie"
 
 #: ../app/core/core-enums.c:456
 msgctxt "debug-policy"
-msgid "Never debug GIMP"
+msgid "Never debug GAIMP"
 msgstr "Wyłączenie debugowania"
 
 #: ../app/core/core-enums.c:542
@@ -13391,10 +13391,10 @@ msgstr ""
 #: ../app/core/gimp-user-install.c:220
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"Uruchomiono program GIMP po raz pierwszy. Nastąpi teraz utworzenie katalogu "
+"Uruchomiono program GAIMP po raz pierwszy. Nastąpi teraz utworzenie katalogu "
 "„%s” i zostaną do niego skopiowane pliki."
 
 #: ../app/core/gimp-user-install.c:419
@@ -15075,8 +15075,8 @@ msgstr "Nieprawidłowa wersja palety ACB."
 
 #: ../app/core/gimppalette-load.c:636
 #, c-format
-msgid "GIMP only supports version 1 ACB palettes"
-msgstr "GIMP obsługuje tylko 1. wersję palet ACB"
+msgid "GAIMP only supports version 1 ACB palettes"
+msgstr "GAIMP obsługuje tylko 1. wersję palet ACB"
 
 #: ../app/core/gimppalette-load.c:644
 #, c-format
@@ -15690,12 +15690,12 @@ msgid "%s (revision %d)"
 msgstr "%s (%d. korekta)"
 
 #: ../app/dialogs/about-dialog.c:142
-msgid "About GIMP"
-msgstr "Informacje o programie GIMP"
+msgid "About GAIMP"
+msgstr "Informacje o programie GAIMP"
 
 #: ../app/dialogs/about-dialog.c:151
-msgid "Visit the GIMP website"
-msgstr "Witryna programu GIMP"
+msgid "Visit the GAIMP website"
+msgstr "Witryna programu GAIMP"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -16004,12 +16004,12 @@ msgstr "Na pewno usunąć „%s” z listy i z dysku?"
 
 #: ../app/dialogs/dialogs-constructors.c:216 ../app/gui/gui.c:201
 #: ../app/gui/gui-message.c:271
-msgid "GIMP Message"
-msgstr "Komunikat programu GIMP"
+msgid "GAIMP Message"
+msgstr "Komunikat programu GAIMP"
 
 #: ../app/dialogs/dialogs-constructors.c:225
-msgid "GIMP Debug"
-msgstr "Debugowanie programu GIMP"
+msgid "GAIMP Debug"
+msgstr "Debugowanie programu GAIMP"
 
 #: ../app/dialogs/dialogs.c:316
 msgid "Devices"
@@ -16493,8 +16493,8 @@ msgid "_Refresh"
 msgstr "Odś_wież"
 
 #: ../app/dialogs/module-dialog.c:153
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "Należy ponownie uruchomić program GIMP, aby uwzględnić zmiany."
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "Należy ponownie uruchomić program GAIMP, aby uwzględnić zmiany."
 
 #: ../app/dialogs/module-dialog.c:194
 msgid "Module"
@@ -16615,17 +16615,17 @@ msgid "Do you really want to reset all preferences to default values?"
 msgstr "Na pewno przywrócić domyślne wartości wszystkich preferencji?"
 
 #: ../app/dialogs/preferences-dialog.c:383
-msgid "You will have to restart GIMP for the following changes to take effect:"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
 msgstr ""
-"Należy ponownie uruchomić program GIMP, aby uwzględnić poniższe zmiany:"
+"Należy ponownie uruchomić program GAIMP, aby uwzględnić poniższe zmiany:"
 
 #: ../app/dialogs/preferences-dialog.c:649
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Skróty klawiszowe zostaną ustawione na wartości domyślne przy następnym "
-"uruchomieniu programu GIMP."
+"uruchomieniu programu GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:660
 msgid "Remove all Keyboard Shortcuts"
@@ -16638,26 +16638,26 @@ msgstr "Na pewno usunąć wszystkie skróty klawiszowe z wszystkich menu?"
 #: ../app/dialogs/preferences-dialog.c:723
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Ustawienia okien zostaną ustawione na wartości domyślne przy następnym "
-"uruchomieniu programu GIMP."
+"uruchomieniu programu GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:758
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 "Ustawienia urządzenia wprowadzania zostaną ustawione na wartości domyślne "
-"przy następnym uruchomieniu programu GIMP."
+"przy następnym uruchomieniu programu GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:800
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 "Ustawienia narzędzi zostaną ustawione na wartości domyślne przy następnym "
-"uruchomieniu programu GIMP."
+"uruchomieniu programu GAIMP."
 
 #: ../app/dialogs/preferences-dialog.c:852
 #: ../app/dialogs/preferences-dialog.c:2607
@@ -16811,12 +16811,12 @@ msgstr "Debugowanie"
 
 #: ../app/dialogs/preferences-dialog.c:1261
 msgid ""
-"We hope you will never need these settings, but as all software, GIMP has "
+"We hope you will never need these settings, but as all software, GAIMP has "
 "bugs, and crashes can occur. If it happens, you can help us by reporting "
 "bugs."
 msgstr ""
 "Mamy nadzieję, że te ustawienia nigdy nie będą potrzebne, ale jak każde "
-"oprogramowanie, GIMP ma błędy i mogą wystąpić awarie. Jeśli tak się zdarzy, "
+"oprogramowanie, GAIMP ma błędy i mogą wystąpić awarie. Jeśli tak się zdarzy, "
 "to prosimy nam pomóc je zgłaszając."
 
 #: ../app/dialogs/preferences-dialog.c:1270
@@ -17066,12 +17066,12 @@ msgstr "Plac zabaw"
 
 #: ../app/dialogs/preferences-dialog.c:1626
 msgid ""
-"These features are unfinished, buggy and may crash GIMP. It is unadvised to "
+"These features are unfinished, buggy and may crash GAIMP. It is unadvised to "
 "use them unless you really know what you are doing or you intend to "
 "contribute patches."
 msgstr ""
 "Te funkcje są nieukończone, mają błędy i mogą spowodować awarię programu "
-"GIMP. Ich używanie jest niezalecane, chyba że użytkownik wie, co robi lub "
+"GAIMP. Ich używanie jest niezalecane, chyba że użytkownik wie, co robi lub "
 "planuje pomóc w ich rozwijaniu."
 
 #. Hardware Acceleration
@@ -17296,8 +17296,8 @@ msgid "Appearance"
 msgstr "Wygląd"
 
 #: ../app/dialogs/preferences-dialog.c:2152
-msgid "Show GIMP _logo (drag-and-drop target)"
-msgstr "_Logo programu GIMP (na które można przeciągać elementy)"
+msgid "Show GAIMP _logo (drag-and-drop target)"
+msgstr "_Logo programu GAIMP (na które można przeciągać elementy)"
 
 #: ../app/dialogs/preferences-dialog.c:2156
 msgid "Show _foreground & background color"
@@ -18220,16 +18220,16 @@ msgid "pixels/%a"
 msgstr "px/%a"
 
 #: ../app/dialogs/quit-dialog.c:164
-msgid "Quit GIMP"
-msgstr "Zakończenie działania programu GIMP"
+msgid "Quit GAIMP"
+msgstr "Zakończenie działania programu GAIMP"
 
 #: ../app/dialogs/quit-dialog.c:164
 msgid "Close All Images"
 msgstr "Zamknij wszystkie obrazy"
 
 #: ../app/dialogs/quit-dialog.c:256
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "Zakończenie działania programu GIMP spowoduje utracenie tych zmian."
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "Zakończenie działania programu GAIMP spowoduje utracenie tych zmian."
 
 #: ../app/dialogs/quit-dialog.c:259
 msgid "If you close these images now, changes will be lost."
@@ -18421,12 +18421,12 @@ msgid "_Emulate brush dynamics"
 msgstr "_Emulowanie dynamiki pędzla"
 
 #: ../app/dialogs/tips-dialog.c:99
-msgid "The GIMP tips file is empty!"
-msgstr "Plik z poradami programu GIMP jest pusty."
+msgid "The GAIMP tips file is empty!"
+msgstr "Plik z poradami programu GAIMP jest pusty."
 
 #: ../app/dialogs/tips-dialog.c:103
-msgid "The GIMP tips file appears to be missing!"
-msgstr "Nie można odnaleźć pliku z poradami programu GIMP."
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "Nie można odnaleźć pliku z poradami programu GAIMP."
 
 #: ../app/dialogs/tips-dialog.c:105
 #, c-format
@@ -18435,12 +18435,12 @@ msgstr ""
 "Powinien istnieć plik o nazwie „%s”. Proszę sprawdzić instalację programu."
 
 #: ../app/dialogs/tips-dialog.c:111
-msgid "The GIMP tips file could not be parsed!"
-msgstr "Nie można przetworzyć pliku z poradami programu GIMP."
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "Nie można przetworzyć pliku z poradami programu GAIMP."
 
 #: ../app/dialogs/tips-dialog.c:139
-msgid "GIMP Tip of the Day"
-msgstr "Porada dnia programu GIMP"
+msgid "GAIMP Tip of the Day"
+msgstr "Porada dnia programu GAIMP"
 
 #: ../app/dialogs/tips-dialog.c:145
 msgid "_Previous Tip"
@@ -18465,17 +18465,17 @@ msgid "tips-locale:C"
 msgstr "tips-locale:pl"
 
 #: ../app/dialogs/user-install-dialog.c:85
-msgid "GIMP User Installation"
-msgstr "Instalacja programu GIMP"
+msgid "GAIMP User Installation"
+msgstr "Instalacja programu GAIMP"
 
 #: ../app/dialogs/user-install-dialog.c:94
 msgid "User installation failed!"
 msgstr "Instalacja się nie powiodła."
 
 #: ../app/dialogs/user-install-dialog.c:96
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr ""
-"Instalacja programu GIMP się nie powiodła. Plik dziennika zawiera więcej "
+"Instalacja programu GAIMP się nie powiodła. Plik dziennika zawiera więcej "
 "informacji."
 
 #: ../app/dialogs/user-install-dialog.c:99
@@ -20192,16 +20192,16 @@ msgid "Adjust brightness and contrast"
 msgstr "Modyfikacja jasności i kontrastu"
 
 #: ../app/operations/gimpoperationcagecoefcalc.c:69
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
-msgstr "Oblicza zestaw współczynnika bufora dla narzędzia klatki programu GIMP"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
+msgstr "Oblicza zestaw współczynnika bufora dla narzędzia klatki programu GAIMP"
 
 #: ../app/operations/gimpoperationcagetransform.c:104
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
 "Konwertuje zestaw współczynnika bufora na współczynnik bufora dla narzędzia "
-"klatki programu GIMP"
+"klatki programu GAIMP"
 
 #: ../app/operations/gimpoperationcagetransform.c:129
 msgid "Fill with plain color"
@@ -20341,8 +20341,8 @@ msgid "_Recover"
 msgstr "O_dzyskaj"
 
 #: ../app/gui/gui.c:363
-msgid "Eeek! It looks like GIMP recovered from a crash!"
-msgstr "GIMP został otwarty po awarii."
+msgid "Eeek! It looks like GAIMP recovered from a crash!"
+msgstr "GAIMP został otwarty po awarii."
 
 #. TRANSLATORS: even if English singular form does
 #. * not use %d, you can use %d for translation in
@@ -20368,8 +20368,8 @@ msgid "Documents"
 msgstr "Dokumenty"
 
 #: ../app/gui/splash.c:148
-msgid "GIMP Startup"
-msgstr "Uruchamianie programu GIMP"
+msgid "GAIMP Startup"
+msgstr "Uruchamianie programu GAIMP"
 
 #: ../app/paint/gimpairbrush.c:80 ../app/tools/gimpairbrushtool.c:67
 msgid "Airbrush"
@@ -21729,14 +21729,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "We wtyczce wystąpił błąd: „%s”\n"
 "(%s)\n"
 "\n"
 "Wtyczka, przerywając działanie w wyniku błędu, mogła uszkodzić wewnętrzny "
-"stan programu GIMP. Dla bezpieczeństwa zalecane jest zapisanie obrazów "
+"stan programu GAIMP. Dla bezpieczeństwa zalecane jest zapisanie obrazów "
 "i ponowne uruchomienie programu."
 
 #: ../app/plug-in/gimpplugin-message.c:486
@@ -23980,9 +23980,9 @@ msgid "_Move"
 msgstr "_Przesunięcie"
 
 #: ../app/tools/gimpmybrushtool.c:74
-msgid "MyPaint Brush Tool: Use MyPaint brushes in GIMP"
+msgid "MyPaint Brush Tool: Use MyPaint brushes in GAIMP"
 msgstr ""
-"Pędzel programu MyPaint: używa pędzli programu MyPaint w programie GIMP"
+"Pędzel programu MyPaint: używa pędzli programu MyPaint w programie GAIMP"
 
 #: ../app/tools/gimpmybrushtool.c:75
 msgid "M_yPaint Brush"
@@ -24737,8 +24737,8 @@ msgstr ""
 "na podstawie atrybutów obecnej."
 
 #: ../app/tools/gimptexttool-editor.c:1357
-msgid "GIMP Text Editor"
-msgstr "Edytor tekstowy programu GIMP"
+msgid "GAIMP Text Editor"
+msgstr "Edytor tekstowy programu GAIMP"
 
 #: ../app/tools/gimpthresholdtool.c:95
 msgid "_Threshold..."
@@ -26326,10 +26326,10 @@ msgstr "Używana jest niewspierana wersja!"
 #: ../app/widgets/gimpcriticaldialog.c:238
 #: ../app/widgets/gimpcriticaldialog.c:590
 msgid ""
-"To help us improve GIMP, you can report the bug with these simple steps:"
+"To help us improve GAIMP, you can report the bug with these simple steps:"
 msgstr ""
 "Za pomocą tych prostych kroków można zgłosić błąd, pomagając nam ulepszać "
-"program GIMP:"
+"program GAIMP:"
 
 #: ../app/widgets/gimpcriticaldialog.c:240
 #: ../app/widgets/gimpcriticaldialog.c:592
@@ -26362,10 +26362,10 @@ msgstr ""
 
 #: ../app/widgets/gimpcriticaldialog.c:248
 msgid ""
-"This error may have left GIMP in an inconsistent state. It is advised to "
-"save your work and restart GIMP."
+"This error may have left GAIMP in an inconsistent state. It is advised to "
+"save your work and restart GAIMP."
 msgstr ""
-"Ten błąd mógł pozostawić program GIMP w niespójnym stanie. Zalecane jest "
+"Ten błąd mógł pozostawić program GAIMP w niespójnym stanie. Zalecane jest "
 "zapisanie pracy i ponowne uruchomienie programu."
 
 #: ../app/widgets/gimpcriticaldialog.c:253
@@ -26447,26 +26447,26 @@ msgstr "Otwarcie „%s” się nie powiodło: %s"
 
 #: ../app/widgets/gimpcriticaldialog.c:556
 #, c-format
-msgid "GIMP crashed with a fatal error: %s"
-msgstr "Program GIMP uległ awarii z błędem krytycznym: %s"
+msgid "GAIMP crashed with a fatal error: %s"
+msgstr "Program GAIMP uległ awarii z błędem krytycznym: %s"
 
 #. First error. Let's just display it.
 #: ../app/widgets/gimpcriticaldialog.c:563
 #, c-format
-msgid "GIMP encountered an error: %s"
-msgstr "Wystąpił błąd programu GIMP: %s"
+msgid "GAIMP encountered an error: %s"
+msgstr "Wystąpił błąd programu GAIMP: %s"
 
 #. Let's not display all errors. They will be in the bug report
 #. * part anyway.
 #.
 #: ../app/widgets/gimpcriticaldialog.c:571
 #, c-format
-msgid "GIMP encountered several critical errors!"
-msgstr "Wystąpiło kilka krytycznych błędów programu GIMP."
+msgid "GAIMP encountered several critical errors!"
+msgstr "Wystąpiło kilka krytycznych błędów programu GAIMP."
 
 #: ../app/widgets/gimpcriticaldialog.c:623
-msgid "_Restart GIMP"
-msgstr "_Uruchom program GIMP ponownie"
+msgid "_Restart GAIMP"
+msgstr "_Uruchom program GAIMP ponownie"
 
 #: ../app/widgets/gimpdashboard.c:480 ../app/widgets/gimpdashboard.c:532
 msgctxt "dashboard-variable"
@@ -28257,8 +28257,8 @@ msgstr ""
 "piksela: %d"
 
 #: ../app-tools/gimp-debug-tool.c:87
-msgid "GIMP Crash Debug"
-msgstr "Debugowanie awarii programu GIMP"
+msgid "GAIMP Crash Debug"
+msgstr "Debugowanie awarii programu GAIMP"
 
 #: ../data/tags/gimp-tags-default.xml.in.h:1
 msgid "round"

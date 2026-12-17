@@ -238,8 +238,8 @@ msgid "Background"
 msgstr "Agilal"
 
 #: ../libgimp/gimpimagemetadata-save.c:512 ../modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: ../libgimp/gimppaletteselectbutton.c:136
 msgid "Palette Selection"
@@ -1187,13 +1187,13 @@ msgstr ""
 
 #: ../libgimpbase/gimpbaseenums.c:1249
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
+msgid "Internal GAIMP procedure"
 msgstr ""
 
 #: ../libgimpbase/gimpbaseenums.c:1250
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "Asiɣzef n GIMP"
+msgid "GAIMP Plug-In"
+msgstr "Asiɣzef n GAIMP"
 
 #: ../libgimpbase/gimpbaseenums.c:1251
 msgctxt "pdb-proc-type"
@@ -1663,7 +1663,7 @@ msgstr ""
 
 #: ../libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
@@ -2759,7 +2759,7 @@ msgid "MIDI Events"
 msgstr ""
 
 #: ../modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr ""
 
 #: ../modules/display-filter-aces-rrt.c:84

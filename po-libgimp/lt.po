@@ -267,8 +267,8 @@ msgid "Background"
 msgstr "Fonas"
 
 #: libgimp/gimpimagemetadata-save.c:867 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:276 libgimp/gimpvectorloadprocedure.c:448
 #, c-format
@@ -1397,18 +1397,18 @@ msgstr "Didėjantis"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Vidinė GIMP procedūra"
+msgid "Internal GAIMP procedure"
+msgstr "Vidinė GAIMP procedūra"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMP įskiepis"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP įskiepis"
 
 #: libgimpbase/gimpbaseenums.c:1257
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "GIMP pastovusis įskiepis"
+msgid "GAIMP Persistent Plug-In"
+msgstr "GAIMP pastovusis įskiepis"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1933,11 +1933,11 @@ msgstr "Jūsų (pirminio) monitoriaus spalvų profilis."
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Kai įjungta, GIMP bandys naudoti ekrano spalvų profilį gautą iš langų "
+"Kai įjungta, GAIMP bandys naudoti ekrano spalvų profilį gautą iš langų "
 "sistemos. Tuo atveju sukonfigūruotas monitoriaus profilis bus naudojamas tik "
 "kaip atsarginis variantas."
 
@@ -3149,8 +3149,8 @@ msgid "MIDI Events"
 msgstr "MIDI įvykiai"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "GIMP MIDI įvesties kontroleris"
+msgid "GAIMP MIDI Input Controller"
+msgstr "GAIMP MIDI įvesties kontroleris"
 
 #: modules/display-filter-aces-rrt.c:84
 msgid ""

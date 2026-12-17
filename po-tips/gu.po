@@ -84,17 +84,17 @@ msgstr "GIMP તમને ચિત્રના મોટા ભાગના ફ
 
 #: ../tips/gimp-tips.xml.in.h:11
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
-msgstr "GIMP એ મુક્ત રીતે gzip સંકોચનને આધાર આપે છે. ફાઈલનામમાં ખાલી <tt>.gz</tt> (અથવા <tt>.bz2</tt>, જો તમે bzip2 સ્થાપિત કરેલ હોય) ઉમેરો અને તમારું ચિત્ર સંકોચાઈને સંગ્રહાશે. ખરેખર સંકુચિત ચિત્ર લાવવાનું કામ પણ કરશે."
+msgstr "GAIMP એ મુક્ત રીતે gzip સંકોચનને આધાર આપે છે. ફાઈલનામમાં ખાલી <tt>.gz</tt> (અથવા <tt>.bz2</tt>, જો તમે bzip2 સ્થાપિત કરેલ હોય) ઉમેરો અને તમારું ચિત્ર સંકોચાઈને સંગ્રહાશે. ખરેખર સંકુચિત ચિત્ર લાવવાનું કામ પણ કરશે."
 
 #: ../tips/gimp-tips.xml.in.h:12
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
-msgstr "GIMP તમને તમારું ચિત્ર આયોજિત કરવા માટે સ્તરો વાપરે છે. તેમના વિસે તકતીઓ અથવા ગાળકોના સ્ટેકની જેમ વિચારો, જેમ કે તેમના મારફતે જોવાનું તમને તેમના સમાવિષ્ટોનું જોડાણ બતાવે છે."
+msgstr "GAIMP તમને તમારું ચિત્ર આયોજિત કરવા માટે સ્તરો વાપરે છે. તેમના વિસે તકતીઓ અથવા ગાળકોના સ્ટેકની જેમ વિચારો, જેમ કે તેમના મારફતે જોવાનું તમને તેમના સમાવિષ્ટોનું જોડાણ બતાવે છે."
 
 #: ../tips/gimp-tips.xml.in.h:13
 msgid ""

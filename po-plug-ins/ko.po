@@ -424,7 +424,7 @@ msgid "Optimizing animation"
 msgstr "애니메이션 최적화"
 
 #: ../plug-ins/common/animation-play.c:169
-msgid "Preview a GIMP layer-based animation"
+msgid "Preview a GAIMP layer-based animation"
 msgstr "김프 레이어 기반 애니메이션 미리 보기"
 
 #: ../plug-ins/common/animation-play.c:174
@@ -4027,7 +4027,7 @@ msgid "Invalid X resolution."
 msgstr "잘못된  X 해상도"
 
 #: ../plug-ins/common/file-pnm.c:555
-msgid "Image width is larger than GIMP can handle."
+msgid "Image width is larger than GAIMP can handle."
 msgstr "이미지의 너비가 너무 큽니다."
 
 #: ../plug-ins/common/file-pnm.c:562
@@ -4035,7 +4035,7 @@ msgid "Invalid Y resolution."
 msgstr "잘못된 Y 해상도"
 
 #: ../plug-ins/common/file-pnm.c:564
-msgid "Image height is larger than GIMP can handle."
+msgid "Image height is larger than GAIMP can handle."
 msgstr "이미지의 높이가 너무 큽니다."
 
 #: ../plug-ins/common/file-pnm.c:574
@@ -4383,7 +4383,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
 "이미지 너비가 너무 큽니다."
@@ -4403,7 +4403,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
 "이미지 높이가 너무 큽니다."
@@ -7730,7 +7730,7 @@ msgstr "저장"
 
 #: ../plug-ins/common/unit-editor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr "이 항목을 선택하면 김프 종료 시 정의된 단위를 저장합니다."
 
@@ -7807,7 +7807,7 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "현재 선택된 단위를 서식으로 새 단위 만들기"
 
 #: ../plug-ins/common/unit-editor.c:145
-msgid "Create or alter units used in GIMP"
+msgid "Create or alter units used in GAIMP"
 msgstr "김프에서 사용할 단위를 생성하거나 변경"
 
 #: ../plug-ins/common/unit-editor.c:150
@@ -9011,7 +9011,7 @@ msgstr ""
 "하지 않을 경우, 일반 모드로 저장하십시오."
 
 #: ../plug-ins/file-psd/psd-save.c:634
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr "오류: 김프 기반 이미지형식을 PSD 모드로 변환할 수 없습니다."
 
 #: ../plug-ins/file-psd/psd-save.c:1622
@@ -11942,7 +11942,7 @@ msgid "Grid Settings..."
 msgstr "격자 설정..."
 
 #: ../plug-ins/imagemap/imap_menu.c:193
-msgid "Use GIMP Guides..."
+msgid "Use GAIMP Guides..."
 msgstr "김프 안내선 사용..."
 
 #: ../plug-ins/imagemap/imap_menu.c:195

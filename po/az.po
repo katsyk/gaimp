@@ -31,8 +31,8 @@ msgstr ""
 
 #: ../app/about.h:23
 #, fuzzy
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: ../app/about.h:30
@@ -94,7 +94,7 @@ msgid "Be more verbose"
 msgstr ""
 
 #: ../app/main.c:163
-msgid "Start a new GIMP instance"
+msgid "Start a new GAIMP instance"
 msgstr ""
 
 #: ../app/main.c:168
@@ -196,12 +196,12 @@ msgstr ""
 
 #: ../app/main.c:405
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
 
 #: ../app/main.c:424
-msgid "Another GIMP instance is already running."
+msgid "Another GAIMP instance is already running."
 msgstr ""
 
 #: ../app/main.c:494
@@ -228,7 +228,7 @@ msgstr ""
 #: ../app/sanity.c:452
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
@@ -1445,7 +1445,7 @@ msgstr "GIMP Günün Tövsiyyəsi"
 
 #: ../app/actions/dialogs-actions.c:259
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
+msgid "Show some helpful tips on using GAIMP"
 msgstr ""
 
 #: ../app/actions/dialogs-actions.c:264
@@ -1456,8 +1456,8 @@ msgstr ""
 #: ../app/actions/dialogs-actions.c:265
 #, fuzzy
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "GIMP haqqında"
+msgid "About GAIMP"
+msgstr "GAIMP haqqında"
 
 #: ../app/actions/dialogs-actions.c:328
 #: ../app/dialogs/preferences-dialog.c:1945 ../app/widgets/gimptoolbox.c:556
@@ -6717,7 +6717,7 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:221
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
 
@@ -6762,7 +6762,7 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:278
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
@@ -6790,12 +6790,12 @@ msgid ""
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:298
-msgid "Let GIMP try to restore your last saved session on each startup."
+msgid "Let GAIMP try to restore your last saved session on each startup."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:301
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:305
@@ -6805,11 +6805,11 @@ msgid ""
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:309
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:312
-msgid "Save the tool options when GIMP exits."
+msgid "Save the tool options when GAIMP exits."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:318
@@ -6890,7 +6890,7 @@ msgid "Show a tooltip when the pointer hovers over an item."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:370
-msgid "Use GIMP in a single-window mode."
+msgid "Use GAIMP in a single-window mode."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:373
@@ -6903,9 +6903,9 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:379
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
@@ -6922,17 +6922,17 @@ msgid ""
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:395
-msgid "Save changed keyboard shortcuts when GIMP exits."
+msgid "Save changed keyboard shortcuts when GAIMP exits."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:398
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:401
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
@@ -6949,7 +6949,7 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:420
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
@@ -6977,7 +6977,7 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:444
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
 msgstr ""
 
@@ -9755,7 +9755,7 @@ msgstr ""
 #: ../app/core/gimp-user-install.c:165
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
 
@@ -9776,11 +9776,11 @@ msgstr ""
 
 #: ../app/dialogs/about-dialog.c:115 ../app/gui/gui.c:493
 #, fuzzy
-msgid "About GIMP"
-msgstr "GIMP haqqında"
+msgid "About GAIMP"
+msgstr "GAIMP haqqında"
 
 #: ../app/dialogs/about-dialog.c:124
-msgid "Visit the GIMP website"
+msgid "Visit the GAIMP website"
 msgstr ""
 
 #. Translators: insert your names here,
@@ -9944,8 +9944,8 @@ msgstr "RGB rəngi"
 
 #: ../app/dialogs/dialogs-constructors.c:203 ../app/gui/gui.c:161
 #: ../app/gui/gui-message.c:149
-msgid "GIMP Message"
-msgstr "GIMP ismarışı"
+msgid "GAIMP Message"
+msgstr "GAIMP ismarışı"
 
 #: ../app/dialogs/fade-dialog.c:109
 #, fuzzy, c-format
@@ -10287,8 +10287,8 @@ msgstr "Modul xətası"
 
 #: ../app/dialogs/module-dialog.c:150
 #, fuzzy
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "Dəyişikliklərin fəallaşmağı üçün GIMP yenidən başladılmalıdır."
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "Dəyişikliklərin fəallaşmağı üçün GAIMP yenidən başladılmalıdır."
 
 #: ../app/dialogs/module-dialog.c:191
 #, fuzzy
@@ -10487,13 +10487,13 @@ msgstr ""
 
 #: ../app/dialogs/preferences-dialog.c:355
 #, fuzzy
-msgid "You will have to restart GIMP for the following changes to take effect:"
-msgstr "Dəyişikliklərin fəallaşmağı üçün GIMP yenidən başladılmalıdır."
+msgid "You will have to restart GAIMP for the following changes to take effect:"
+msgstr "Dəyişikliklərin fəallaşmağı üçün GAIMP yenidən başladılmalıdır."
 
 #: ../app/dialogs/preferences-dialog.c:537
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 
 #: ../app/dialogs/preferences-dialog.c:548
@@ -10507,19 +10507,19 @@ msgstr ""
 #: ../app/dialogs/preferences-dialog.c:611
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 
 #: ../app/dialogs/preferences-dialog.c:646
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
 
 #: ../app/dialogs/preferences-dialog.c:681
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
 
 #: ../app/dialogs/preferences-dialog.c:1267
@@ -11409,7 +11409,7 @@ msgstr "piksel/%a"
 
 #: ../app/dialogs/quit-dialog.c:105
 #, fuzzy
-msgid "Quit GIMP"
+msgid "Quit GAIMP"
 msgstr "Çıx"
 
 #: ../app/dialogs/quit-dialog.c:105
@@ -11417,7 +11417,7 @@ msgid "Close All Images"
 msgstr ""
 
 #: ../app/dialogs/quit-dialog.c:164
-msgid "If you quit GIMP now, these changes will be lost."
+msgid "If you quit GAIMP now, these changes will be lost."
 msgstr ""
 
 #: ../app/dialogs/quit-dialog.c:167
@@ -11504,13 +11504,13 @@ msgid "_Emulate brush dynamics"
 msgstr ""
 
 #: ../app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
+msgid "The GAIMP tips file is empty!"
 msgstr ""
 
 #: ../app/dialogs/tips-dialog.c:92
 #, fuzzy
-msgid "The GIMP tips file appears to be missing!"
-msgstr "GIMP fırça faylı deyəsən parçalanıb: \"%s\"."
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "GAIMP fırça faylı deyəsən parçalanıb: \"%s\"."
 
 #: ../app/dialogs/tips-dialog.c:94
 #, c-format
@@ -11518,12 +11518,12 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr ""
 
 #: ../app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
+msgid "The GAIMP tips file could not be parsed!"
 msgstr ""
 
 #: ../app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "GIMP Günün Tövsiyyəsi"
+msgid "GAIMP Tip of the Day"
+msgstr "GAIMP Günün Tövsiyyəsi"
 
 #: ../app/dialogs/tips-dialog.c:134
 #, fuzzy
@@ -11550,8 +11550,8 @@ msgid "tips-locale:C"
 msgstr ""
 
 #: ../app/dialogs/user-install-dialog.c:84
-msgid "GIMP User Installation"
-msgstr "GIMP İstifadəçi Qurulumu"
+msgid "GAIMP User Installation"
+msgstr "GAIMP İstifadəçi Qurulumu"
 
 #: ../app/dialogs/user-install-dialog.c:93
 #, fuzzy
@@ -11559,7 +11559,7 @@ msgid "User installation failed!"
 msgstr "İstifadəçi Qurulum Qeydi"
 
 #: ../app/dialogs/user-install-dialog.c:95
-msgid "The GIMP user installation failed; see the log for details."
+msgid "The GAIMP user installation failed; see the log for details."
 msgstr ""
 
 #: ../app/dialogs/user-install-dialog.c:98
@@ -12038,12 +12038,12 @@ msgid "not a GIMP Levels file"
 msgstr ""
 
 #: ../app/gegl/gimpoperationcagecoefcalc.c:68
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
 msgstr ""
 
 #: ../app/gegl/gimpoperationcagetransform.c:106
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
 
@@ -12064,8 +12064,8 @@ msgid "Documents"
 msgstr "Sənəd İndeksi"
 
 #: ../app/gui/splash.c:116
-msgid "GIMP Startup"
-msgstr "GIMP başlanğıcı"
+msgid "GAIMP Startup"
+msgstr "GAIMP başlanğıcı"
 
 #: ../app/paint/gimpairbrush.c:65 ../app/tools/gimpairbrushtool.c:55
 msgid "Airbrush"
@@ -12777,14 +12777,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "Əlavə dağıldı: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying Plug-In may have messed up GIMP's internal state.\n"
-"You may want to save your images and restart GIMP\n"
+"The dying Plug-In may have messed up GAIMP's internal state.\n"
+"You may want to save your images and restart GAIMP\n"
 "to be on the safe side."
 
 #: ../app/plug-in/gimppluginmanager.c:296
@@ -15263,7 +15263,7 @@ msgstr ""
 
 #: ../app/tools/gimptexttool-editor.c:1172
 #, fuzzy
-msgid "GIMP Text Editor"
+msgid "GAIMP Text Editor"
 msgstr "Qradiyent Editoru"
 
 #: ../app/tools/gimpthresholdtool.c:88

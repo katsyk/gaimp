@@ -412,8 +412,8 @@ msgid "_Playback..."
 msgstr "_Erreproduzitu..."
 
 #: plug-ins/common/animation-play.c:341
-msgid "Preview a GIMP layer-based animation"
-msgstr "Aurreikusi geruzetan oinarritutako GIMP animazio bat"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Aurreikusi geruzetan oinarritutako GAIMP animazio bat"
 
 #: plug-ins/common/animation-play.c:376
 #, c-format
@@ -2901,28 +2901,28 @@ msgstr "'%s' fitxategiak zuzena ez den balioa du eremu-tamainarako. Agian hondat
 
 #: plug-ins/common/file-dicom.c:574
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "%s transferentzia-sintaxia ez da onartzen GIMPen."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "%s transferentzia-sintaxia ez da onartzen GAIMPen."
 
 #: plug-ins/common/file-dicom.c:629
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
-msgstr "GIMPek ez du %s onartzen pixeleko laginekin batera: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
+msgstr "GAIMPek ez du %s onartzen pixeleko laginekin batera: %d"
 
 #: plug-ins/common/file-dicom.c:712
 #, c-format
-msgid "'%s' has a bpp of %d which GIMP cannot handle."
-msgstr "'%s' fitxategiaren bpp-a %d da, eta GIMPek ezin du hori maneiatu."
+msgid "'%s' has a bpp of %d which GAIMP cannot handle."
+msgstr "'%s' fitxategiaren bpp-a %d da, eta GAIMPek ezin du hori maneiatu."
 
 #: plug-ins/common/file-dicom.c:723 plug-ins/file-fits/fits.c:484
 #, c-format
-msgid "'%s' has a larger image size (%d x %d) than GIMP can handle."
-msgstr "'%s' fitxategiak GIMPek maneiatu dezakeena baino handiagoa den irudi-tamaina (%d x %d) dauka."
+msgid "'%s' has a larger image size (%d x %d) than GAIMP can handle."
+msgstr "'%s' fitxategiak GAIMPek maneiatu dezakeena baino handiagoa den irudi-tamaina (%d x %d) dauka."
 
 #: plug-ins/common/file-dicom.c:734
 #, c-format
-msgid "'%s' has samples per pixel of %d which GIMP cannot handle."
-msgstr "'%s' fitxategiaren %d lagin pixeleko dauzka eta GIMPek ezin du hori maneiatu."
+msgid "'%s' has samples per pixel of %d which GAIMP cannot handle."
+msgstr "'%s' fitxategiaren %d lagin pixeleko dauzka eta GAIMPek ezin du hori maneiatu."
 
 #: plug-ins/common/file-dicom.c:745
 #, c-format
@@ -3395,9 +3395,10 @@ msgstr "Konposatu mota ezezaguna: %d. %s"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
-msgstr "Ezin dira alfa ez diren RGB markoak maneiatu.\n"
-"Bete akatsaren jakinarazpena https://gitlab.gnome.org/GNOME/gimp/issues gunean"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
+msgstr ""
+"Ezin dira alfa ez diren RGB markoak maneiatu.\n"
+"Bete akatsaren jakinarazpena https://github.com/katsyk/gaimp/issues gunean"
 
 #: plug-ins/common/file-gif-load.c:1498
 msgid "Too much compressed data, ignoring extra..."
@@ -3783,8 +3784,8 @@ msgid "GIMP Table Magic"
 msgstr "GIMP taulen magia"
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
-msgstr "GIMPen HTML taula bat marraztea ahalbidetzen du. Ikusi laguntza informazio gehiagorako."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
+msgstr "GAIMPen HTML taula bat marraztea ahalbidetzen du. Ikusi laguntza informazio gehiagorako."
 
 #: plug-ins/common/file-html-table.c:180
 msgid "Use c_aption"
@@ -4277,9 +4278,9 @@ msgstr ".lnk fitxategi batean irudi batek duen esteka jarraitzen du"
 
 #: plug-ins/common/file-lnk.c:128
 msgid ""
-"Opens a .lnk file and if it points to an image, it asks GIMP to open the "
+"Opens a .lnk file and if it points to an image, it asks GAIMP to open the "
 "linked image."
-msgstr ".lnk fitxategi bat irekitzen du eta irudi batekin lotuta badago, GIMPi eskatzen dio estekatutako irudia irekitzeko."
+msgstr ".lnk fitxategi bat irekitzen du eta irudi batekin lotuta badago, GAIMPi eskatzen dio estekatutako irudia irekitzeko."
 
 #: plug-ins/common/file-lnk.c:210 plug-ins/common/file-lnk.c:225
 #: plug-ins/common/file-lnk.c:234 plug-ins/common/file-lnk.c:247
@@ -5298,16 +5299,16 @@ msgid "Invalid X resolution."
 msgstr "X bereizmen baliogabea."
 
 #: plug-ins/common/file-pnm.c:763 plug-ins/common/file-pnm.c:937
-msgid "Image width is larger than GIMP can handle."
-msgstr "Irudiaren zabalera handiegia GIMPek maneiatzeko."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Irudiaren zabalera handiegia GAIMPek maneiatzeko."
 
 #: plug-ins/common/file-pnm.c:770
 msgid "Invalid Y resolution."
 msgstr "Y bereizmen baliogabea."
 
 #: plug-ins/common/file-pnm.c:772
-msgid "Image height is larger than GIMP can handle."
-msgstr "Irudiaren altuera handiegia GIMPek maneiatzeko."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Irudiaren altuera handiegia GAIMPek maneiatzeko."
 
 #: plug-ins/common/file-pnm.c:786
 msgid "Bogus scale factor."
@@ -6393,9 +6394,9 @@ msgstr "'%s':\n"
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr "'%s':\n"
-"Irudiaren zabalera handiegia da GIMPek maneiatzeko"
+"Irudiaren zabalera handiegia da GAIMPek maneiatzeko"
 
 #: plug-ins/common/file-sunras.c:519 plug-ins/common/file-xbm.c:833
 #: plug-ins/common/file-xwd.c:586
@@ -6411,9 +6412,9 @@ msgstr "'%s':\n"
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr "'%s':\n"
-"Irudiaren altuera handiegia da GIMPek maneiatzeko"
+"Irudiaren altuera handiegia da GAIMPek maneiatzeko"
 
 #: plug-ins/common/file-sunras.c:563
 msgid "This image depth is not supported"
@@ -7827,9 +7828,9 @@ msgstr "Erabilera ugariko iragazki ez-lineala"
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
-msgstr "Hau pnmnlfilt da, baina GIMPez jantzita. Begiratu pnmnlfilt-en laguntza-orriak xehetasun gehiagorako."
+msgstr "Hau pnmnlfilt da, baina GAIMPez jantzita. Begiratu pnmnlfilt-en laguntza-orriak xehetasun gehiagorako."
 
 #: plug-ins/common/nl-filter.c:173
 msgid "_Alpha"
@@ -8694,9 +8695,9 @@ msgstr "Gordeta"
 
 #: plug-ins/common/unit-editor.c:112
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
-msgstr "GIMPetik irten aurretik unitate-definizio bat gordetzeko, beharrezkoa da zutabe hau hautatuta egotea."
+msgstr "GAIMPetik irten aurretik unitate-definizio bat gordetzeko, beharrezkoa da zutabe hau hautatuta egotea."
 
 #: plug-ins/common/unit-editor.c:114
 msgid "The name to be used to identify this unit in the graphical interface"
@@ -8744,8 +8745,8 @@ msgid "U_nits"
 msgstr "_Unitateak"
 
 #: plug-ins/common/unit-editor.c:175
-msgid "Create or alter units used in GIMP"
-msgstr "Sortu edo eraldatu GIMPen erabilitako unitateak"
+msgid "Create or alter units used in GAIMP"
+msgstr "Sortu edo eraldatu GAIMPen erabilitako unitateak"
 
 #: plug-ins/common/unit-editor.c:227 plug-ins/common/unit-editor.c:249
 msgid "Unit Editor"
@@ -9171,9 +9172,9 @@ msgstr "Bateragarritasuna"
 #: plug-ins/file-bmp/bmp-export.c:1053
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
-msgstr "Zenbait aplikaziok ezin dituzte kolore-espazioaren informazioa daukaten BPM irudiak irakurri. Lehenetsi gisa, GIMPek kolore-espazioaren informazioa idazten du. Aukera hau desgaitzean GIMPek ez du kolore-espazioaren informaziorik idatziko fitxategian."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
+msgstr "Zenbait aplikaziok ezin dituzte kolore-espazioaren informazioa daukaten BPM irudiak irakurri. Lehenetsi gisa, GAIMPek kolore-espazioaren informazioa idazten du. Aukera hau desgaitzean GAIMPek ez du kolore-espazioaren informaziorik idatziko fitxategian."
 
 #: plug-ins/file-bmp/bmp-load.c:169
 msgid "Bad colormap"
@@ -10467,8 +10468,8 @@ msgid ""
 msgstr "Biltegiratu Photoshop irudi-baliabideak (bideak, gidak...) JPEG APP13 etiketan (Photoshop)"
 
 #: plug-ins/file-psd/psd-export.c:586
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Errorea: ezin da GIMP oinarriko irudi mota PSD modura bihurtu"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Errorea: ezin da GAIMP oinarriko irudi mota PSD modura bihurtu"
 
 #: plug-ins/file-psd/psd-export.c:2459 plug-ins/file-psd/psd-export.c:2629
 #, c-format
@@ -10699,8 +10700,8 @@ msgstr "Irudia gris-eskalan inportatuko da.\n"
 #: plug-ins/file-psd/psd-load.c:5964
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
-msgstr "PSD fitxategi honek GIMPek oraindik\n"
+"are not yet fully supported in GAIMP:"
+msgstr "PSD fitxategi honek GAIMPek oraindik\n"
 "onartzen ez dituen elementuak ditu:"
 
 #: plug-ins/file-psd/psd-util.c:1128
@@ -10757,9 +10758,9 @@ msgstr "Photoshop (TM) PSD formatuko fitxategiak esportatzen ditu"
 #: plug-ins/file-psd/psd.c:230
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) native PSD format. These "
-"files may be of any image type supported by GIMP, with or without layers, "
+"files may be of any image type supported by GAIMP, with or without layers, "
 "layer masks, aux channels and guides."
-msgstr "Gehigarri honek Adobe Photoshop (TM) aplikazioaren PSD formatuko fitxategiak esportatzen ditu. Fitxategiak GIMPek onartutako edozein irudi motakoak izan daitezke, geruzak, geruza-maskarak, kanal laguntzaileak eta gidak dituztenak barne."
+msgstr "Gehigarri honek Adobe Photoshop (TM) aplikazioaren PSD formatuko fitxategiak esportatzen ditu. Fitxategiak GAIMPek onartutako edozein irudi motakoak izan daitezke, geruzak, geruza-maskarak, kanal laguntzaileak eta gidak dituztenak barne."
 
 #: plug-ins/file-psd/psd.c:244 plug-ins/file-psd/psd.c:246
 msgid "Photoshop Large image"
@@ -10772,9 +10773,9 @@ msgstr "Photoshop (TM) PSB formatuko fitxategiak esportatzen ditu"
 #: plug-ins/file-psd/psd.c:251
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) Large native PSB format. "
-"These files may be of any image type supported by GIMP, with or without "
+"These files may be of any image type supported by GAIMP, with or without "
 "layers, layer masks, aux channels and guides."
-msgstr "Gehigarri honek Adobe Photoshop (TM) aplikazioaren PSB formatuko fitxategiak esportatzen ditu. Fitxategiak GIMPek onartutako edozein irudi motakoak izan daitezke, geruzak, geruza-maskarak, kanal laguntzaileak eta gidak dituztenak barne."
+msgstr "Gehigarri honek Adobe Photoshop (TM) aplikazioaren PSB formatuko fitxategiak esportatzen ditu. Fitxategiak GAIMPek onartutako edozein irudi motakoak izan daitezke, geruzak, geruza-maskarak, kanal laguntzaileak eta gidak dituztenak barne."
 
 #: plug-ins/file-psd/psd.c:279
 msgid "Assign a Clipping _Path"
@@ -10951,7 +10952,7 @@ msgstr "Raw Arriflex ARI"
 msgid ""
 "There is no RAW loader installed to open '%s' files.\n"
 "\n"
-"GIMP currently supports these RAW loaders:\n"
+"GAIMP currently supports these RAW loaders:\n"
 "- darktable (https://www.darktable.org/), at least 5.6\n"
 "- RawTherapee (https://rawtherapee.com/), at least 5.2\n"
 "- ART (https://artraweditor.github.io/)\n"
@@ -10959,7 +10960,7 @@ msgid ""
 "Please install one of them in order to load RAW files."
 msgstr "Ez dago '%s' fitxategiak irekiko dituen RAW kargatzailerik instalatuta.\n"
 "\n"
-"GIMPek momentuz honako RAW kargatzaileak onartzen ditu:\n"
+"GAIMPek momentuz honako RAW kargatzaileak onartzen ditu:\n"
 "- darktable (https://www.darktable.org/), gutxienez 5.6\n"
 "- RawTherapee (https://rawtherapee.com/), gutxienez 5.2\n"
 "- ART (https://artraweditor.github.io/)\n"
@@ -11755,8 +11756,8 @@ msgstr "Bistaratu erabilgarri dauden GEGL eragiketen (iragazkien) informazioa"
 msgid ""
 "Shows a list of all GEGL operations, their details and what parameters they "
 "are configured with. The list contains operations provided by GEGL itself, "
-"GIMP and plug-ins loaded by GEGL."
-msgstr "GEGL eragiketa guztien, beren xehetasunen eta erabiltzen dituzten parametroen zerrenda bat erakusten du. Zerrendan GEGL liburutegiak berak eskainitako eragiketak, GIMPenak eta GEGL bidez kargatutakoak ageri dira."
+"GAIMP and plug-ins loaded by GEGL."
+msgstr "GEGL eragiketa guztien, beren xehetasunen eta erabiltzen dituzten parametroen zerrenda bat erakusten du. Zerrendan GEGL liburutegiak berak eskainitako eragiketak, GAIMPenak eta GEGL bidez kargatutakoak ageri dira."
 
 #: plug-ins/flame/flame.c:179
 msgid "_Flame..."
@@ -14008,8 +14009,8 @@ msgstr "Editatu objektua"
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:116
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:146
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:253
-msgid "Use GIMP Guides"
-msgstr "Erabili GIMPen gidak"
+msgid "Use GAIMP Guides"
+msgstr "Erabili GAIMPen gidak"
 
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:159
 msgid "Al_ternate"
@@ -14677,8 +14678,8 @@ msgid "Grid Settings..."
 msgstr "Saretaren ezarpenak..."
 
 #: plug-ins/imagemap/imap-menu.ui.in:199
-msgid "Use GIMP Guides..."
-msgstr "Erabili GIMPeko gidak..."
+msgid "Use GAIMP Guides..."
+msgstr "Erabili GAIMPeko gidak..."
 
 #: plug-ins/imagemap/imap-menu.ui.in:203 plug-ins/imagemap/imap-menu.ui.in:289
 msgid "Create Guides..."

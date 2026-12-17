@@ -279,8 +279,8 @@ msgid "Save Python-Fu Console Output"
 msgstr "ပိုင်တွန်-ဖူ ထိန်းချုပ်ခလုတ်ခုံ ရလဒ်ကို သိမ်းဆည်းပါ"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:216
-msgid "Interactive GIMP Python interpreter"
-msgstr "ပြန်လည်တုံ့ပြန်တဲ့ GIMP ပိုင်တွန် ဘာသာပြန်ကိရိယာ"
+msgid "Interactive GAIMP Python interpreter"
+msgstr "ပြန်လည်တုံ့ပြန်တဲ့ GAIMP ပိုင်တွန် ဘာသာပြန်ကိရိယာ"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:221
 msgid "_Console"

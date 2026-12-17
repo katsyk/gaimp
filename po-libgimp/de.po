@@ -274,8 +274,8 @@ msgid "Background"
 msgstr "Hintergrund"
 
 #: libgimp/gimpimagemetadata-save.c:867 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:276 libgimp/gimpvectorloadprocedure.c:448
 #, c-format
@@ -1410,18 +1410,18 @@ msgstr "Steigernd"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "Interne GIMP-Prozedur"
+msgid "Internal GAIMP procedure"
+msgstr "Interne GAIMP-Prozedur"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMP-Plugin"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP-Plugin"
 
 #: libgimpbase/gimpbaseenums.c:1257
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "Persistentes GIMP-Plugin"
+msgid "GAIMP Persistent Plug-In"
+msgstr "Persistentes GAIMP-Plugin"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1946,11 +1946,11 @@ msgstr "Das Farbprofil für Ihren (primären) Bildschirm."
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Wenn diese Option ausgewählt ist, versucht GIMP das Bildschirmfarbprofil des "
+"Wenn diese Option ausgewählt ist, versucht GAIMP das Bildschirmfarbprofil des "
 "Fenstersystems zu verwenden. Das konfigurierte Monitorprofil wird dann nur "
 "als Ausweichlösung verwendet."
 
@@ -3169,8 +3169,8 @@ msgid "MIDI Events"
 msgstr "MIDI-Ereignisse"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "GIMP-MIDI-Eingangssteuerung"
+msgid "GAIMP MIDI Input Controller"
+msgstr "GAIMP-MIDI-Eingangssteuerung"
 
 #: modules/display-filter-aces-rrt.c:84
 msgid ""

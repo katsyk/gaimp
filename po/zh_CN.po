@@ -35,8 +35,8 @@ msgstr ""
 "X-Generator: Gtranslator 51.0\n"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:15
-msgid "The GIMP team"
-msgstr "GIMP 团队"
+msgid "The GAIMP team"
+msgstr "GAIMP 团队"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:16 desktop/gimp.desktop.in.in:4
 #: app/about.h:25
@@ -67,14 +67,14 @@ msgstr ""
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:29
 msgid ""
-"GIMP is expandable and extensible. It is designed to be augmented with plug-"
+"GAIMP is expandable and extensible. It is designed to be augmented with plug-"
 "ins and extensions to do just about anything. The advanced scripting "
 "interface allows everything from the simplest task to the most complex image "
-"manipulation procedures to be easily scripted. GIMP is available for Linux, "
+"manipulation procedures to be easily scripted. GAIMP is available for Linux, "
 "Microsoft Windows and macOS."
 msgstr ""
-"GIMP 可扩张亦可拓展。全功能的插件和扩展使其用途广泛。无论是最简单的任务还是最"
-"复杂的图像处理过程，GIMP 的先进脚本接口都允许你将它们轻松写成脚本。GIMP 可用"
+"GAIMP 可扩张亦可拓展。全功能的插件和扩展使其用途广泛。无论是最简单的任务还是最"
+"复杂的图像处理过程，GAIMP 的先进脚本接口都允许你将它们轻松写成脚本。GAIMP 可用"
 "于 Linux、Microsoft Windows 和 macOS。"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:47
@@ -104,8 +104,8 @@ msgid "Scanned engraving being edited in GIMP. Artwork by Liam (CC0)"
 msgstr "GIMP 中正在编辑的扫描版画。创作者 Liam（CC0）"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:67 app/about.h:22
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: desktop/org.gimp.GIMP.appdata.xml.in.in.in:68
 msgid "Photoshop"
@@ -126,9 +126,9 @@ msgstr "创建图像或编辑照片"
 #. original acronym too, though you may add translated version of the
 #. name when relevant (it's OK if a localization has more keywords).
 #: desktop/gimp.desktop.in.in:13
-msgid "GIMP;graphic;design;illustration;painting;"
+msgid "GAIMP;GIMP;graphic;design;illustration;painting;"
 msgstr ""
-"GIMP;graphic;design;illustration;painting;图形;图像;图片;照片;设计;绘画;绘制;"
+"GAIMP;GIMP;graphic;design;illustration;painting;图形;图像;图片;照片;设计;绘画;绘制;"
 "幻想;想象;想像;ps;"
 
 #. The year of the last commit (UTC) will be inserted into this string.
@@ -148,27 +148,27 @@ msgstr ""
 #.
 #: app/about.h:38
 msgid ""
-"GIMP is free software: you can redistribute it and/or modify it under the "
+"GAIMP is free software: you can redistribute it and/or modify it under the "
 "terms of the GNU General Public License as published by the Free Software "
 "Foundation; either version 3 of the License, or (at your option) any later "
 "version.\n"
 "\n"
-"GIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
+"GAIMP is distributed in the hope that it will be useful, but WITHOUT ANY "
 "WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS "
 "FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more "
 "details.\n"
 "\n"
 "You should have received a copy of the GNU General Public License along with "
-"GIMP. If not, see: https://www.gnu.org/licenses/"
+"GAIMP. If not, see: https://www.gnu.org/licenses/"
 msgstr ""
-"GIMP 是自由软件：您可以在遵守由自由软件基金会发布的 GNU 通用公共许可协议的情"
+"GAIMP 是自由软件：您可以在遵守由自由软件基金会发布的 GNU 通用公共许可协议的情"
 "况下重新分发且或修改软件；或第三版许可协议，或（根据您的选择）任何更新版"
 "本。\n"
 "\n"
-"GIMP 本着可用的意愿分发，但不作任何担保；甚至没有商业性的或对特定目的适用性的"
+"GAIMP 本着可用的意愿分发，但不作任何担保；甚至没有商业性的或对特定目的适用性的"
 "暗指。更多细节请参看 GNU 通用公共许可协议。\n"
 "\n"
-"您应该随 GIMP 收到一份 GNU 通用公共许可协议。否则请参阅：http://www.gnu.org/"
+"您应该随 GAIMP 收到一份 GNU 通用公共许可协议。否则请参阅：http://www.gnu.org/"
 "licenses/"
 
 #. TRANSLATORS: title for info message in terminal window
@@ -179,14 +179,14 @@ msgstr "信息"
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:571
 msgid ""
-"GIMP is now running as a background process. You can quit anytime with Ctrl-"
+"GAIMP is now running as a background process. You can quit anytime with Ctrl-"
 "C (SIGINT)."
-msgstr "GIMP 现在作为后台进程运行。您可以随时按 Ctrl-C（SIGINT）退出。"
+msgstr "GAIMP 现在作为后台进程运行。您可以随时按 Ctrl-C（SIGINT）退出。"
 
 #. TRANSLATORS: info message displayed in terminal window.
 #: app/app.c:574
-msgid "If you wanted to quit immediately instead, call GIMP with --quit."
-msgstr "如果您想要立即退出，可以带 --quit 命令选项调用 GIMP。"
+msgid "If you wanted to quit immediately instead, call GAIMP with --quit."
+msgstr "如果您想要立即退出，可以带 --quit 命令选项调用 GAIMP。"
 
 #: app/gimp-update.c:434
 msgid "Perhaps you are missing GIO backends and need to install GVFS?"
@@ -240,8 +240,8 @@ msgid "Be more verbose"
 msgstr "输出更详细信息"
 
 #: app/main.c:186
-msgid "Start a new GIMP instance"
-msgstr "启动一个新的 GIMP 实例"
+msgid "Start a new GAIMP instance"
+msgstr "启动一个新的 GAIMP 实例"
 
 #: app/main.c:191
 msgid "Open images as new"
@@ -264,8 +264,8 @@ msgid "Do not show a splash screen"
 msgstr "不显示启动画面"
 
 #: app/main.c:229
-msgid "Do not use shared memory between GIMP and plug-ins"
-msgstr "不在 GIMP 和插件之间使用共享内存"
+msgid "Do not use shared memory between GAIMP and plug-ins"
+msgstr "不在 GAIMP 和插件之间使用共享内存"
 
 #: app/main.c:234
 msgid "Do not use special CPU acceleration functions"
@@ -339,15 +339,15 @@ msgstr "[文件|URI…]"
 
 #: app/main.c:920
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"GIMP 无法初始化图形用户界面。\n"
+"GAIMP 无法初始化图形用户界面。\n"
 "请确定您已正确安装和配置显示环境。"
 
 #: app/main.c:1024
-msgid "Another GIMP instance is already running."
-msgstr "另一个 GIMP 实例已在运行。"
+msgid "Another GAIMP instance is already running."
+msgstr "另一个 GAIMP 实例已在运行。"
 
 #: app/main.c:1108
 #, c-format
@@ -368,14 +368,14 @@ msgstr ""
 #: app/sanity.c:565
 #, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
 "you didn't tell GLib about this. Please set the environment variable "
 "G_FILENAME_ENCODING."
 msgstr ""
-"保存有 GIMP 用户配置的目录的名字无法转换到 UTF-8：%s\n"
+"保存有 GAIMP 用户配置的目录的名字无法转换到 UTF-8：%s\n"
 "\n"
 "多数可能是您的文件系统储存文件所用的编码不是 UTF-8 但 GLib 对此不知情。请设置"
 "环境变量 G_FILENAME_ENCODING。"
@@ -3123,8 +3123,8 @@ msgstr "日积月累(_T)"
 
 #: app/actions/dialogs-actions.c:348
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "显示一些关于 GIMP 的小窍门"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "显示一些关于 GAIMP 的小窍门"
 
 #. Welcome Dialog
 #: app/actions/dialogs-actions.c:353 app/menus/menus.c:667
@@ -3134,13 +3134,13 @@ msgstr "欢迎对话框"
 
 #: app/actions/dialogs-actions.c:355
 msgctxt "dialogs-action"
-msgid "Show information on running GIMP release"
-msgstr "在正在运行的 GIMP 版本上显示信息"
+msgid "Show information on running GAIMP release"
+msgstr "在正在运行的 GAIMP 版本上显示信息"
 
 #: app/actions/dialogs-actions.c:361 app/actions/dialogs-actions.c:366
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "关于 GIMP"
+msgid "About GAIMP"
+msgstr "关于 GAIMP"
 
 #: app/actions/dialogs-actions.c:363
 msgctxt "dialogs-action"
@@ -5632,8 +5632,8 @@ msgstr "主网站(_M)"
 
 #: app/actions/help-actions.c:55
 msgctxt "help-action"
-msgid "Bookmark to the GIMP web site"
-msgstr "指向 GIMP 网站的书签"
+msgid "Bookmark to the GAIMP web site"
+msgstr "指向 GAIMP 网站的书签"
 
 #: app/actions/help-actions.c:60
 msgctxt "help-action"
@@ -5652,8 +5652,8 @@ msgstr "缺陷报告(_B)"
 
 #: app/actions/help-actions.c:67
 msgctxt "help-action"
-msgid "Bookmark to the bug tracker of GIMP"
-msgstr "指向 GIMP 缺陷追踪系统的书签"
+msgid "Bookmark to the bug tracker of GAIMP"
+msgstr "指向 GAIMP 缺陷追踪系统的书签"
 
 #: app/actions/help-actions.c:72
 msgctxt "help-action"
@@ -10262,10 +10262,10 @@ msgstr "确定(_O)"
 #: app/actions/window-commands.c:88
 msgid ""
 "Experimental multi-display stuff!\n"
-"Click OK and have fun crashing GIMP..."
+"Click OK and have fun crashing GAIMP..."
 msgstr ""
 "试验性的多显示器功能！点击确定\n"
-"并使 GIMP 崩溃过程中尽情玩乐……"
+"并使 GAIMP 崩溃过程中尽情玩乐……"
 
 #: app/actions/window-commands.c:92
 msgid "Please enter the name of the new display:"
@@ -10329,8 +10329,8 @@ msgstr "单窗口模式(_M)"
 
 #: app/actions/windows-actions.c:145
 msgctxt "windows-action"
-msgid "When enabled, GIMP is in a single-window mode."
-msgstr "当启用时，GIMP 处于单窗口模式。"
+msgid "When enabled, GAIMP is in a single-window mode."
+msgstr "当启用时，GAIMP 处于单窗口模式。"
 
 #: app/actions/windows-actions.c:154
 msgctxt "windows-tabs-position-action"
@@ -10679,8 +10679,8 @@ msgid "The comment for the last known release."
 msgstr "最近已知发布的注释。"
 
 #: app/config/gimprc-blurbs.h:30
-msgid "Show a welcome dialog when GIMP starts."
-msgstr "GIMP 启动时显示欢迎对话框。"
+msgid "Show a welcome dialog when GAIMP starts."
+msgstr "GAIMP 启动时显示欢迎对话框。"
 
 #: app/config/gimprc-blurbs.h:40
 msgid ""
@@ -10700,8 +10700,8 @@ msgstr "指定显示图像四周的区域的方式。"
 
 #: app/config/gimprc-blurbs.h:51
 msgid ""
-"Check for availability of GIMP updates through background internet queries."
-msgstr "通过后台网络查询检查可用的 GIMP 更新。"
+"Check for availability of GAIMP updates through background internet queries."
+msgstr "通过后台网络查询检查可用的 GAIMP 更新。"
 
 #: app/config/gimprc-blurbs.h:54
 msgid "Timestamp of the last update check."
@@ -10950,8 +10950,8 @@ msgid ""
 msgstr "从官方网站查询到的最近已知发布版本的 GIMP。"
 
 #: app/config/gimprc-blurbs.h:307
-msgid "The version of GIMP config files."
-msgstr "GIMP 配置文件的版本。"
+msgid "The version of GAIMP config files."
+msgstr "GAIMP 配置文件的版本。"
 
 #: app/config/gimprc-blurbs.h:310
 msgid "How many recently opened image filenames to keep on the File menu."
@@ -10973,10 +10973,10 @@ msgstr "选区轮廓蚂蚁线的循环速度。该值以毫秒（时间越短速
 
 #: app/config/gimprc-blurbs.h:323
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"如果试图创建一幅所需内存比此处指定的数值还要大的图像，GIMP 将警告用户。"
+"如果试图创建一幅所需内存比此处指定的数值还要大的图像，GAIMP 将警告用户。"
 
 #: app/config/gimprc-blurbs.h:327
 msgid "How to handle \"Orientation\" metadata when opening a file."
@@ -11019,23 +11019,23 @@ msgid ""
 msgstr "设置图像窗口右下角的导航预览的大小。"
 
 #: app/config/gimprc-blurbs.h:362
-msgid "Sets how many threads GIMP should use for operations that support it."
-msgstr "对支持多线程的操作设置 GIMP 应该使用多少个线程。"
+msgid "Sets how many threads GAIMP should use for operations that support it."
+msgstr "对支持多线程的操作设置 GAIMP 应该使用多少个线程。"
 
 #: app/config/gimprc-blurbs.h:384
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"指定 GIMP 是否应该创建图层和通道的预览。在图层和通道对话框中显示预览有利于工"
+"指定 GAIMP 是否应该创建图层和通道的预览。在图层和通道对话框中显示预览有利于工"
 "作效率，但图像很大时将会降低性能。"
 
 #: app/config/gimprc-blurbs.h:389
 msgid ""
-"Sets whether GIMP should create previews of layer groups. Layer group "
+"Sets whether GAIMP should create previews of layer groups. Layer group "
 "previews are more expensive than ordinary layer previews."
-msgstr "设置 GIMP 是否创建图层组预览。图层组预览比普通图层预览耗费更多资源。"
+msgstr "设置 GAIMP 是否创建图层组预览。图层组预览比普通图层预览耗费更多资源。"
 
 #: app/config/gimprc-blurbs.h:393
 msgid ""
@@ -11064,21 +11064,21 @@ msgstr ""
 "当启用时，每次缩放图像时，图像窗口大小都将自动改变（仅多窗口模式有效）。"
 
 #: app/config/gimprc-blurbs.h:410
-msgid "Let GIMP try to restore your last saved session on each startup."
-msgstr "每次启动时让 GIMP 尝试恢复您上次保存的会话。"
+msgid "Let GAIMP try to restore your last saved session on each startup."
+msgstr "每次启动时让 GAIMP 尝试恢复您上次保存的会话。"
 
 #: app/config/gimprc-blurbs.h:413
 msgid ""
-"When enabled, GIMP will try to restore windows on the monitor they were open "
+"When enabled, GAIMP will try to restore windows on the monitor they were open "
 "before.  When disabled, windows will appear on the currently used monitor."
 msgstr ""
-"当启用时，GIMP 将尝试在各个显示器上恢复之前打开的窗口。当禁用时，这些窗口将恢"
+"当启用时，GAIMP 将尝试在各个显示器上恢复之前打开的窗口。当禁用时，这些窗口将恢"
 "复到当前使用的显示器上。"
 
 #: app/config/gimprc-blurbs.h:418
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
-msgstr "在多个 GIMP 会话间共享当前的工具、图案、颜色和笔刷设置。"
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
+msgstr "在多个 GAIMP 会话间共享当前的工具、图案、颜色和笔刷设置。"
 
 #: app/config/gimprc-blurbs.h:422
 msgid ""
@@ -11095,12 +11095,12 @@ msgid ""
 msgstr "为最近文档列表中的全部打开和保存过的文件保存一份永久记录。"
 
 #: app/config/gimprc-blurbs.h:431
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
-msgstr "GIMP 退出时保存主要对话框的位置和大小。"
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
+msgstr "GAIMP 退出时保存主要对话框的位置和大小。"
 
 #: app/config/gimprc-blurbs.h:434
-msgid "Save the tool options when GIMP exits."
-msgstr "GIMP 退出时保存工具选项。"
+msgid "Save the tool options when GAIMP exits."
+msgstr "GAIMP 退出时保存工具选项。"
 
 #: app/config/gimprc-blurbs.h:440
 msgid ""
@@ -11194,8 +11194,8 @@ msgid ""
 msgstr "当启用时，采样点将默认可见。这也可以通过“视图->显示采样点”命令切换。"
 
 #: app/config/gimprc-blurbs.h:499
-msgid "Use GIMP in a single-window mode."
-msgstr "以单窗口模式使用 GIMP。"
+msgid "Use GAIMP in a single-window mode."
+msgstr "以单窗口模式使用 GAIMP。"
 
 #: app/config/gimprc-blurbs.h:502
 msgid "Hide docks and other windows, leaving only image windows."
@@ -11231,15 +11231,15 @@ msgstr "用于交换文件中储存的分块数据的压缩方式。"
 
 #: app/config/gimprc-blurbs.h:526
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"设置交换文件的位置。GIMP 使用基于平铺的内存分配机制。交换文件用于快速方便地与"
-"硬盘交换数据。需要注意的是，当 GIMP 处理大图像时，交换文件会很容易变得很大。"
+"设置交换文件的位置。GAIMP 使用基于平铺的内存分配机制。交换文件用于快速方便地与"
+"硬盘交换数据。需要注意的是，当 GAIMP 处理大图像时，交换文件会很容易变得很大。"
 "另外，如果交换文件所在目录通过 NFS 挂载，程序会变得极为缓慢。因此最好将交换文"
 "件放在“/tmp”目录。"
 
@@ -11250,21 +11250,21 @@ msgid ""
 msgstr "当启用时，您只要按一个按键组合就可以改变突出显示的菜单项的快捷键。"
 
 #: app/config/gimprc-blurbs.h:539
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "GIMP 退出时保存已改变的快捷键。"
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "GAIMP 退出时保存已改变的快捷键。"
 
 #: app/config/gimprc-blurbs.h:542
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
-msgstr "GIMP 启动时恢复已保存的快捷键。"
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
+msgstr "GAIMP 启动时恢复已保存的快捷键。"
 
 #: app/config/gimprc-blurbs.h:545
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
-"设置临时存储目录。GIMP 运行过程中生成的文件将出现在这里。大多数文件在 GIMP 退"
+"设置临时存储目录。GAIMP 运行过程中生成的文件将出现在这里。大多数文件在 GAIMP 退"
 "出以后将消失，但是个别文件可能会留下来，因此最好不要把这个目录与别的用户共"
 "享。"
 
@@ -11520,12 +11520,12 @@ msgstr "如果预览的文件小于这里设置的大小，打开对话框中的
 
 #: app/config/gimprc-blurbs.h:733
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"当像素数据量超过限制时，GIMP 将开始交换数据到硬盘。这将使速度极大减慢但却使处"
+"当像素数据量超过限制时，GAIMP 将开始交换数据到硬盘。这将使速度极大减慢但却使处"
 "理无法载入计算机内存 (RAM) 的超大图像成为可能。如果您的计算机内存(RAM)很大，"
 "您可能希望设置一个更大的数值。"
 
@@ -11546,8 +11546,8 @@ msgid "Show the currently active image in the toolbox."
 msgstr "在工具箱中显示当前活动的图像。"
 
 #: app/config/gimprc-blurbs.h:751
-msgid "Show the GIMP mascot at the top of the toolbox."
-msgstr "在工具箱顶部显示 GIMP 吉祥物。"
+msgid "Show the GAIMP mascot at the top of the toolbox."
+msgstr "在工具箱顶部显示 GAIMP 吉祥物。"
 
 #: app/config/gimprc-blurbs.h:754
 msgid ""
@@ -11571,9 +11571,9 @@ msgstr "设置用于表示透明的棋盘格子的大小。"
 
 #: app/config/gimprc-blurbs.h:768
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
-msgstr "当启用时，如果图像自打开以来没有被修改，GIMP 将不会保存。"
+msgstr "当启用时，如果图像自打开以来没有被修改，GAIMP 将不会保存。"
 
 #: app/config/gimprc-blurbs.h:772
 msgid ""
@@ -11900,8 +11900,8 @@ msgstr "仅调试崩溃"
 
 #: app/core/core-enums.c:478
 msgctxt "debug-policy"
-msgid "Never debug GIMP"
-msgstr "从不调试 GIMP"
+msgid "Never debug GAIMP"
+msgstr "从不调试 GAIMP"
 
 #: app/core/core-enums.c:564
 msgctxt "dynamics-output-type"
@@ -13110,17 +13110,17 @@ msgstr "关闭“%s”时出错：%s"
 #: app/core/gimp-user-install.c:238
 #, c-format
 msgid ""
-"It seems you have used GIMP %d.%d before.  GIMP will now migrate your user "
+"It seems you have used GIMP %d.%d before.  GAIMP will now migrate your user "
 "settings to '%s'."
-msgstr "看来您曾经使用过 GIMP %d.%d。GIMP 现在将要把您的用户设置迁移到“%s”。"
+msgstr "看来您曾经使用过 GIMP %d.%d。GAIMP 现在将要把您的用户设置迁移到“%s”。"
 
 #: app/core/gimp-user-install.c:245
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"看来您是第一次使用 GIMP。GIMP 现在将创建名为“%s”的文件夹并复制一些文件到其"
+"看来您是第一次使用 GAIMP。GAIMP 现在将创建名为“%s”的文件夹并复制一些文件到其"
 "中。"
 
 #: app/core/gimp-user-install.c:607
@@ -14978,8 +14978,8 @@ msgstr "无效的 ACB 色板版本。"
 
 #: app/core/gimppalette-load.c:751
 #, c-format
-msgid "GIMP only supports version 1 ACB palettes"
-msgstr "GIMP 仅支持版本 1 的 ACB 色板"
+msgid "GAIMP only supports version 1 ACB palettes"
+msgstr "GAIMP 仅支持版本 1 的 ACB 色板"
 
 #: app/core/gimppalette-load.c:760
 #, c-format
@@ -15567,12 +15567,12 @@ msgid "%s (revision %d)"
 msgstr "%s（修订版本 %d）"
 
 #: app/dialogs/about-dialog.c:278
-msgid "About GIMP"
-msgstr "关于 GIMP"
+msgid "About GAIMP"
+msgstr "关于 GAIMP"
 
 #: app/dialogs/about-dialog.c:287
-msgid "Visit the GIMP website"
-msgstr "访问 GIMP 网站"
+msgid "Visit the GAIMP website"
+msgstr "访问 GAIMP 网站"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -16020,12 +16020,12 @@ msgstr "您确定要从列表移除“%s”并在硬盘上删除它吗？"
 
 #: app/dialogs/dialogs-constructors.c:238 app/gui/gui.c:210
 #: app/gui/gui-message.c:276
-msgid "GIMP Message"
-msgstr "GIMP 消息"
+msgid "GAIMP Message"
+msgstr "GAIMP 消息"
 
 #: app/dialogs/dialogs-constructors.c:247
-msgid "GIMP Debug"
-msgstr "GIMP 调试"
+msgid "GAIMP Debug"
+msgstr "GAIMP 调试"
 
 #: app/dialogs/dialogs.c:320
 msgid "Devices"
@@ -16636,8 +16636,8 @@ msgid "_Refresh"
 msgstr "刷新(_R)"
 
 #: app/dialogs/module-dialog.c:135
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "您需要重启 GIMP 以使改变生效。"
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "您需要重启 GAIMP 以使改变生效。"
 
 #: app/dialogs/module-dialog.c:300
 msgid "Only in memory"
@@ -16796,14 +16796,14 @@ msgid "Do you really want to reset all preferences to default values?"
 msgstr "您真的要将所有首选项重置到默认值吗？"
 
 #: app/dialogs/preferences-dialog.c:305 app/dialogs/welcome-dialog.c:428
-msgid "You will have to restart GIMP for the following changes to take effect:"
-msgstr "您需要重启 GIMP 以使下列改变生效："
+msgid "You will have to restart GAIMP for the following changes to take effect:"
+msgstr "您需要重启 GAIMP 以使下列改变生效："
 
 #: app/dialogs/preferences-dialog.c:590
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
-msgstr "您的快捷键将在下次您启动 GIMP 的时候重置到默认值。"
+"start GAIMP."
+msgstr "您的快捷键将在下次您启动 GAIMP 的时候重置到默认值。"
 
 #: app/dialogs/preferences-dialog.c:601
 msgid "Remove all Keyboard Shortcuts"
@@ -16816,20 +16816,20 @@ msgstr "您真的要从所有菜单中移除所有的键盘快捷键吗？"
 #: app/dialogs/preferences-dialog.c:664
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
-msgstr "您的窗口设置将在下次您启动 GIMP 的时候重置到默认值。"
+"GAIMP."
+msgstr "您的窗口设置将在下次您启动 GAIMP 的时候重置到默认值。"
 
 #: app/dialogs/preferences-dialog.c:699
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
-msgstr "您的输入设备设置将在下次您启动 GIMP 的时候重置到默认值。"
+"start GAIMP."
+msgstr "您的输入设备设置将在下次您启动 GAIMP 的时候重置到默认值。"
 
 #: app/dialogs/preferences-dialog.c:779
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
-msgstr "您的工具选项将在您下次启动 GIMP 时重置到默认值。"
+"GAIMP."
+msgstr "您的工具选项将在您下次启动 GAIMP 时重置到默认值。"
 
 #: app/dialogs/preferences-dialog.c:831 app/dialogs/preferences-dialog.c:2811
 msgid "There's a local installation of the user manual."
@@ -16987,11 +16987,11 @@ msgstr "调试"
 
 #: app/dialogs/preferences-dialog.c:1321
 msgid ""
-"We hope you will never need these settings, but as all software, GIMP has "
+"We hope you will never need these settings, but as all software, GAIMP has "
 "bugs, and crashes can occur. If it happens, you can help us by reporting "
 "bugs."
 msgstr ""
-"我们希望您永远不需要这些设置，但和所有软件一样，GIMP 有缺陷，且可能发生崩溃。"
+"我们希望您永远不需要这些设置，但和所有软件一样，GAIMP 有缺陷，且可能发生崩溃。"
 "如果发生了，您可以通过报告缺陷帮助我们。"
 
 #: app/dialogs/preferences-dialog.c:1330
@@ -17219,11 +17219,11 @@ msgstr "试验场"
 
 #: app/dialogs/preferences-dialog.c:1709
 msgid ""
-"These features are unfinished, buggy and may crash GIMP. It is unadvised to "
+"These features are unfinished, buggy and may crash GAIMP. It is unadvised to "
 "use them unless you really know what you are doing or you intend to "
 "contribute patches."
 msgstr ""
-"这些特性未完成，有缺陷且可能使 GIMP 崩溃。除非您清楚其中风险或计划开发补丁，"
+"这些特性未完成，有缺陷且可能使 GAIMP 崩溃。除非您清楚其中风险或计划开发补丁，"
 "否则不建议使用。"
 
 #. Hardware Acceleration
@@ -17535,8 +17535,8 @@ msgid "Appearance"
 msgstr "外观"
 
 #: app/dialogs/preferences-dialog.c:2382
-msgid "Show GIMP _logo (drag-and-drop target)"
-msgstr "显示 GIMP 标志（拖放目标）"
+msgid "Show GAIMP _logo (drag-and-drop target)"
+msgstr "显示 GAIMP 标志（拖放目标）"
 
 #: app/dialogs/preferences-dialog.c:2386
 msgid "Show _foreground & background color"
@@ -18055,11 +18055,11 @@ msgstr "合并菜单和标题栏"
 
 #: app/dialogs/preferences-dialog.c:3196
 msgid ""
-"GIMP will try to convince your system not to decorate image windows. If it "
+"GAIMP will try to convince your system not to decorate image windows. If it "
 "doesn't work properly on your system (i.e. you get 2 title bars), please "
 "report."
 msgstr ""
-"GIMP 将尝试说服您的系统不要装饰图像窗口。如果在您的系统上不能正确工作（比如得"
+"GAIMP 将尝试说服您的系统不要装饰图像窗口。如果在您的系统上不能正确工作（比如得"
 "到两个标题栏），请报告缺陷。"
 
 #: app/dialogs/preferences-dialog.c:3206
@@ -18475,16 +18475,16 @@ msgid "pixels/%a"
 msgstr "像素/%a"
 
 #: app/dialogs/quit-dialog.c:142
-msgid "Quit GIMP"
-msgstr "退出 GIMP"
+msgid "Quit GAIMP"
+msgstr "退出 GAIMP"
 
 #: app/dialogs/quit-dialog.c:142
 msgid "Close All Images"
 msgstr "关闭全部图像"
 
 #: app/dialogs/quit-dialog.c:220
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "如果您现在退出 GIMP，这些更改将会丢失。"
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "如果您现在退出 GAIMP，这些更改将会丢失。"
 
 #: app/dialogs/quit-dialog.c:223
 msgid "If you close these images now, changes will be lost."
@@ -18666,12 +18666,12 @@ msgid "_Emulate brush dynamics"
 msgstr "模拟动态笔刷(_E)"
 
 #: app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
-msgstr "GIMP 提示文件为空！"
+msgid "The GAIMP tips file is empty!"
+msgstr "GAIMP 提示文件为空！"
 
 #: app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
-msgstr "您的 GIMP 提示文件似乎丢了！"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "您的 GAIMP 提示文件似乎丢了！"
 
 #: app/dialogs/tips-dialog.c:94
 #, c-format
@@ -18679,12 +18679,12 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "应该存在一个叫“%s”的文件。请检查您的安装。"
 
 #: app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
-msgstr "无法解析 GIMP 提示文件！"
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "无法解析 GAIMP 提示文件！"
 
 #: app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "GIMP 日积月累"
+msgid "GAIMP Tip of the Day"
+msgstr "GAIMP 日积月累"
 
 #: app/dialogs/tips-dialog.c:135
 msgid "_Previous Tip"
@@ -18709,16 +18709,16 @@ msgid "tips-locale:C"
 msgstr "tips-locale:zh_CN"
 
 #: app/dialogs/user-install-dialog.c:86
-msgid "GIMP User Installation"
-msgstr "GIMP 用户安装"
+msgid "GAIMP User Installation"
+msgstr "GAIMP 用户安装"
 
 #: app/dialogs/user-install-dialog.c:95
 msgid "User installation failed!"
 msgstr "用户安装失败！"
 
 #: app/dialogs/user-install-dialog.c:97
-msgid "The GIMP user installation failed; see the log for details."
-msgstr "GIMP 用户安装失败；请参见日志以获取更多信息。"
+msgid "The GAIMP user installation failed; see the log for details."
+msgstr "GAIMP 用户安装失败；请参见日志以获取更多信息。"
 
 #: app/dialogs/user-install-dialog.c:100
 msgid "Installation Log"
@@ -18775,8 +18775,8 @@ msgstr "锁定路径可见性(_V)"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:200
 #, c-format
-msgid "Welcome to GIMP %s"
-msgstr "欢迎使用 GIMP %s"
+msgid "Welcome to GAIMP %s"
+msgstr "欢迎使用 GAIMP %s"
 
 #: app/dialogs/welcome-dialog.c:249 app/dialogs/welcome-dialog.c:250
 msgid "Welcome"
@@ -18801,21 +18801,21 @@ msgstr "发行注记"
 #. Translators: the %s string will be the version, e.g. "3.0".
 #: app/dialogs/welcome-dialog.c:491
 #, c-format
-msgid "You installed GIMP %s"
-msgstr "您已安装 GIMP %s"
+msgid "You installed GAIMP %s"
+msgstr "您已安装 GAIMP %s"
 
 #. Welcome message: left
 #: app/dialogs/welcome-dialog.c:505
 msgid ""
-"GIMP is Free Software for image authoring and manipulation.\n"
+"GAIMP is Free Software for image authoring and manipulation.\n"
 "Want to know more?"
 msgstr ""
-"GIMP 是一个用于图像创作和处理的自由软件。\n"
+"GAIMP 是一个用于图像创作和处理的自由软件。\n"
 "想要了解更多吗？"
 
 #: app/dialogs/welcome-dialog.c:536
-msgid "GIMP website"
-msgstr "GIMP 网站"
+msgid "GAIMP website"
+msgstr "GAIMP 网站"
 
 #: app/dialogs/welcome-dialog.c:540
 msgid "Documentation"
@@ -18830,10 +18830,10 @@ msgstr "社区教程"
 #. Welcome message: right
 #: app/dialogs/welcome-dialog.c:553
 msgid ""
-"GIMP is Community Software under the GNU general public license v3.\n"
+"GAIMP is Community Software under the GNU general public license v3.\n"
 "Want to contribute?"
 msgstr ""
-"GIMP 是一个通过 GNU 通用公共许可证 v3 版本授权的社区软件。\n"
+"GAIMP 是一个通过 GNU 通用公共许可证 v3 版本授权的社区软件。\n"
 "想要贡献一份力量吗？"
 
 #: app/dialogs/welcome-dialog.c:578
@@ -18905,10 +18905,10 @@ msgstr "报告缺陷"
 
 #: app/dialogs/welcome-dialog.c:864
 msgid ""
-"As any application, GIMP is not bug-free, so reporting bugs that you "
+"As any application, GAIMP is not bug-free, so reporting bugs that you "
 "encounter is very important to the development."
 msgstr ""
-"像任何应用程序一样，GIMP 不是没有缺陷的，所以报告您遇到的缺陷对于开发工作非常"
+"像任何应用程序一样，GAIMP 不是没有缺陷的，所以报告您遇到的缺陷对于开发工作非常"
 "重要。"
 
 #: app/dialogs/welcome-dialog.c:877 app/dialogs/welcome-dialog.c:887
@@ -20750,14 +20750,14 @@ msgid "Adjust brightness and contrast"
 msgstr "调整亮度和对比度"
 
 #: app/operations/gimpoperationcagecoefcalc.c:69
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
-msgstr "计算一套 GIMP 框架工具的协作缓冲区"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
+msgstr "计算一套 GAIMP 框架工具的协作缓冲区"
 
 #: app/operations/gimpoperationcagetransform.c:104
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
-msgstr "将一套 GIMP 框架工具的协作缓冲区转化为整合缓冲区"
+msgstr "将一套 GAIMP 框架工具的协作缓冲区转化为整合缓冲区"
 
 #: app/operations/gimpoperationcagetransform.c:129
 #: app/tools/gimpoffsettool.c:557
@@ -20925,8 +20925,8 @@ msgid "_Recover"
 msgstr "恢复(_R)"
 
 #: app/gui/gui.c:380
-msgid "Eeek! It looks like GIMP recovered from a crash!"
-msgstr "哈！貌似 GIMP 从崩溃中恢复了！"
+msgid "Eeek! It looks like GAIMP recovered from a crash!"
+msgstr "哈！貌似 GAIMP 从崩溃中恢复了！"
 
 #. TRANSLATORS: even if English singular form does
 #. * not use %d, you can use %d for translation in
@@ -20950,8 +20950,8 @@ msgid "Documents"
 msgstr "文档"
 
 #: app/gui/splash.c:203
-msgid "GIMP Startup"
-msgstr "GIMP 启动"
+msgid "GAIMP Startup"
+msgstr "GAIMP 启动"
 
 #: app/gui/splash.c:374
 msgid "Loading"
@@ -22274,14 +22274,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "插件崩溃：“%s”\n"
 "(%s)\n"
 "\n"
-"已崩溃的插件可能破坏了 GIMP 的内部状态。您可能需要保存您的图片然后重新启动 "
-"GIMP 以确保稳妥。"
+"已崩溃的插件可能破坏了 GAIMP 的内部状态。您可能需要保存您的图片然后重新启动 "
+"GAIMP 以确保稳妥。"
 
 #: app/plug-in/gimpplugin-message.c:478
 #, c-format
@@ -24717,8 +24717,8 @@ msgid "A selected channel's position or pixels are locked."
 msgstr "一个选中通道的位置或像素已被锁定。"
 
 #: app/tools/gimpmybrushtool.c:79
-msgid "MyPaint Brush Tool: Use MyPaint brushes in GIMP"
-msgstr "MyPaint 笔刷工具：在 GIMP 中使用 MyPaint 笔刷"
+msgid "MyPaint Brush Tool: Use MyPaint brushes in GAIMP"
+msgstr "MyPaint 笔刷工具：在 GAIMP 中使用 MyPaint 笔刷"
 
 #: app/tools/gimpmybrushtool.c:80
 msgid "M_yPaint Brush"
@@ -25671,8 +25671,8 @@ msgid "Exactly one path must be selected."
 msgstr "必须选择一个路径。"
 
 #: app/tools/gimptexttool-editor.c:1565
-msgid "GIMP Text Editor"
-msgstr "GIMP 文本编辑器"
+msgid "GAIMP Text Editor"
+msgstr "GAIMP 文本编辑器"
 
 #: app/tools/gimpthresholdtool.c:95
 msgid "_Threshold..."
@@ -27029,8 +27029,8 @@ msgstr "您正在运行一个不受支持的版本！"
 
 #: app/widgets/gimpcriticaldialog.c:255 app/widgets/gimpcriticaldialog.c:664
 msgid ""
-"To help us improve GIMP, you can report the bug with these simple steps:"
-msgstr "为了帮助我们改进 GIMP，您可以通过这些简单步骤报告缺陷："
+"To help us improve GAIMP, you can report the bug with these simple steps:"
+msgstr "为了帮助我们改进 GAIMP，您可以通过这些简单步骤报告缺陷："
 
 #: app/widgets/gimpcriticaldialog.c:257 app/widgets/gimpcriticaldialog.c:666
 msgid "Copy the bug information to the clipboard by clicking: "
@@ -27056,9 +27056,9 @@ msgstr "在缺陷报告中用英语添加相关信息解释当错误发生时您
 
 #: app/widgets/gimpcriticaldialog.c:265
 msgid ""
-"This error may have left GIMP in an inconsistent state. It is advised to "
-"save your work and restart GIMP."
-msgstr "该错误可能会使 GIMP 处于一种不一致状态。建议保存您的工作并重启 GIMP。"
+"This error may have left GAIMP in an inconsistent state. It is advised to "
+"save your work and restart GAIMP."
+msgstr "该错误可能会使 GAIMP 处于一种不一致状态。建议保存您的工作并重启 GAIMP。"
 
 #: app/widgets/gimpcriticaldialog.c:270
 msgid ""
@@ -27134,26 +27134,26 @@ msgstr "打开“%s”失败：%s"
 
 #: app/widgets/gimpcriticaldialog.c:630
 #, c-format
-msgid "GIMP crashed with a fatal error: %s"
-msgstr "GIMP 因一个致命错误崩溃：%s"
+msgid "GAIMP crashed with a fatal error: %s"
+msgstr "GAIMP 因一个致命错误崩溃：%s"
 
 #. First error. Let's just display it.
 #: app/widgets/gimpcriticaldialog.c:637
 #, c-format
-msgid "GIMP encountered an error: %s"
-msgstr "GIMP 遇到一个错误：%s"
+msgid "GAIMP encountered an error: %s"
+msgstr "GAIMP 遇到一个错误：%s"
 
 #. Let's not display all errors. They will be in the bug report
 #. * part anyway.
 #.
 #: app/widgets/gimpcriticaldialog.c:645
 #, c-format
-msgid "GIMP encountered several critical errors!"
-msgstr "GIMP 遇到几个严重错误！"
+msgid "GAIMP encountered several critical errors!"
+msgstr "GAIMP 遇到几个严重错误！"
 
 #: app/widgets/gimpcriticaldialog.c:697
-msgid "_Restart GIMP"
-msgstr "重启 GIMP (_R)"
+msgid "_Restart GAIMP"
+msgstr "重启 GAIMP (_R)"
 
 #: app/widgets/gimpdashboard.c:495 app/widgets/gimpdashboard.c:547
 msgctxt "dashboard-variable"
@@ -29259,8 +29259,8 @@ msgid "Error writing XCF: unsupported BPC when writing pixel: %d"
 msgstr "写入 XCF 时出错：写入像素：%d 时不支持 BPC"
 
 #: app-tools/gimp-debug-tool.c:178
-msgid "GIMP Crash Debug"
-msgstr "GIMP 崩溃调试"
+msgid "GAIMP Crash Debug"
+msgstr "GAIMP 崩溃调试"
 
 #: menus/brush-editor-menu.ui:6
 msgctxt "brush-editor-action"

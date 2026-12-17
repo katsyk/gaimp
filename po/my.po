@@ -32,8 +32,8 @@ msgid "Create images and edit photographs"
 msgstr "ရုပ်ပုံများကို ဖန်တီးပြီး ဓါတ်ပုံများကို တည်းဖြတ်ပါ"
 
 #: ../app/about.h:23
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #. The year of the last commit (UTC) will be inserted into this string.
 #: ../app/about.h:30
@@ -102,8 +102,8 @@ msgid "Be more verbose"
 msgstr "ပိုမို ရှည်လျားစေပါ"
 
 #: ../app/main.c:163
-msgid "Start a new GIMP instance"
-msgstr "GIMP ယန္တရား အသစ်တခုကို စတင်ပါ"
+msgid "Start a new GAIMP instance"
+msgstr "GAIMP ယန္တရား အသစ်တခုကို စတင်ပါ"
 
 #: ../app/main.c:168
 msgid "Open images as new"
@@ -192,15 +192,15 @@ msgstr "[ဖိုင်|တည်နေရာ...]"
 
 #: ../app/main.c:405
 msgid ""
-"GIMP could not initialize the graphical user interface.\n"
+"GAIMP could not initialize the graphical user interface.\n"
 "Make sure a proper setup for your display environment exists."
 msgstr ""
-"GIMP က ရုပ်ပိုင်းဆိုင်ရာ သုံစွဲသူ ကြားခံမြင်ကွင်းကို မစတင်နိုင်ဘူး။\n"
+"GAIMP က ရုပ်ပိုင်းဆိုင်ရာ သုံစွဲသူ ကြားခံမြင်ကွင်းကို မစတင်နိုင်ဘူး။\n"
 "သင့်ရဲ့ တည်ရှိတဲ့ ပြသမှု ၀န်းကျင်အတွက် သင့်လျှော်တဲ့ တပ်ဆင်မှု တခုကို အသေအချာ ပြုလုပ်ပါ။"
 
 #: ../app/main.c:424
-msgid "Another GIMP instance is already running."
-msgstr "အခြား GIMP ယန္တရားကို လည်ပတ်ထားပြီး။"
+msgid "Another GAIMP instance is already running."
+msgstr "အခြား GAIMP ယန္တရားကို လည်ပတ်ထားပြီး။"
 
 #: ../app/main.c:494
 msgid "GIMP output. Type any character to close this window."
@@ -229,14 +229,14 @@ msgstr ""
 #: ../app/sanity.c:452
 #, fuzzy, c-format
 msgid ""
-"The name of the directory holding the GIMP user configuration cannot be "
+"The name of the directory holding the GAIMP user configuration cannot be "
 "converted to UTF-8: %s\n"
 "\n"
 "Your filesystem probably stores files in an encoding other than UTF-8 and "
 "you didn't tell GLib about this. Please set the environment variable "
 "G_FILENAME_ENCODING."
 msgstr ""
-"GIMP သုံးစွဲသူ ပြုပြင်ဖန်တီးမှုကို ထိန်းထားတဲ့ ဖိုင်တွဲအမည်ကို UTF-8 အဖြစ် အသွင်ပြောင်းလို့ မရဘူး။\n"
+"GAIMP သုံးစွဲသူ ပြုပြင်ဖန်တီးမှုကို ထိန်းထားတဲ့ ဖိုင်တွဲအမည်ကို UTF-8 အဖြစ် အသွင်ပြောင်းလို့ မရဘူး။\n"
 "s\n"
 "\n"
 
@@ -1347,8 +1347,8 @@ msgstr "​တနေ့တာ သိကောင်းစရာ"
 
 #: ../app/actions/dialogs-actions.c:259
 msgctxt "dialogs-action"
-msgid "Show some helpful tips on using GIMP"
-msgstr "GIMP သုံးစွဲခြင်း အထောက်အကူပြု သိကောင်းစရာများ အချို့ကို ဖေါ်ပြပါ"
+msgid "Show some helpful tips on using GAIMP"
+msgstr "GAIMP သုံးစွဲခြင်း အထောက်အကူပြု သိကောင်းစရာများ အချို့ကို ဖေါ်ပြပါ"
 
 #: ../app/actions/dialogs-actions.c:264
 msgctxt "dialogs-action"
@@ -1357,8 +1357,8 @@ msgstr "အကြောင်း"
 
 #: ../app/actions/dialogs-actions.c:265
 msgctxt "dialogs-action"
-msgid "About GIMP"
-msgstr "GIMP အကြောင်း"
+msgid "About GAIMP"
+msgstr "GAIMP အကြောင်း"
 
 #: ../app/actions/dialogs-actions.c:328
 #: ../app/dialogs/preferences-dialog.c:1945 ../app/widgets/gimptoolbox.c:556
@@ -6177,10 +6177,10 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:221
 msgid ""
-"GIMP will warn the user if an attempt is made to create an image that would "
+"GAIMP will warn the user if an attempt is made to create an image that would "
 "take more memory than the size specified here."
 msgstr ""
-"ဒီနေရာမှာ သတ်မှတ်ချက်ထက် မှတ်ဉာဏ် ပိုယူမဲ့ ရုပ်ပုံတခုကို ဖန်တီးမဲ့ ကြိုးစားချက် တခု ပြုလုပ်တဲ့အခါ GIMP က သုံးစွဲသူကို "
+"ဒီနေရာမှာ သတ်မှတ်ချက်ထက် မှတ်ဉာဏ် ပိုယူမဲ့ ရုပ်ပုံတခုကို ဖန်တီးမဲ့ ကြိုးစားချက် တခု ပြုလုပ်တဲ့အခါ GAIMP က သုံးစွဲသူကို "
 "သတိပေးလိမ့်မယ်။"
 
 #: ../app/config/gimprc-blurbs.h:231
@@ -6235,11 +6235,11 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:278
 msgid ""
-"Sets whether GIMP should create previews of layers and channels. Previews in "
+"Sets whether GAIMP should create previews of layers and channels. Previews in "
 "the layers and channels dialog are nice to have but they can slow things "
 "down when working with large images."
 msgstr ""
-"GIMP က အလွှာများနဲ့ ချာနယ်များ အစမ်းမြင်ကွင်းများကို ဖန်တီးသင့် မသင့် သတ်မှတ်ပါ။ အလွှာများနဲ့ "
+"GAIMP က အလွှာများနဲ့ ချာနယ်များ အစမ်းမြင်ကွင်းများကို ဖန်တီးသင့် မသင့် သတ်မှတ်ပါ။ အလွှာများနဲ့ "
 "ချာနယ်များ အညွှန်းစာမျက်နှာမှ အစမ်းမြင်ကွင်းများကို ထားရှိဖို့ ကောင်းတယ်၊ ဒါပေမဲ့ သူတို့ဟာ ရုပ်ပုံကြီးများနဲ့ "
 "လုပ်ဆောင်တဲ့အခါ အရာရာကို ကျဆင်းစေနိုင်တယ်။"
 
@@ -6272,13 +6272,13 @@ msgstr ""
 "ပြန်ညှိလိမ့်မယ်။"
 
 #: ../app/config/gimprc-blurbs.h:298
-msgid "Let GIMP try to restore your last saved session on each startup."
-msgstr "အစပြုမှုတိုင်းမှ သင့်ရဲ့ နောက်ဆုံး သိမ်းဆည်းတဲ့ အခန်းကို GIMP ကို သိမ်းဆည်းစေပါ။"
+msgid "Let GAIMP try to restore your last saved session on each startup."
+msgstr "အစပြုမှုတိုင်းမှ သင့်ရဲ့ နောက်ဆုံး သိမ်းဆည်းတဲ့ အခန်းကို GAIMP ကို သိမ်းဆည်းစေပါ။"
 
 #: ../app/config/gimprc-blurbs.h:301
 msgid ""
-"Remember the current tool, pattern, color, and brush across GIMP sessions."
-msgstr "လက်ရှိ ကိရိယာ၊ နမူနာပုံစံ၊ အရောင်နဲ့၊ GIMP ကဏ္ဍများ အနှံ့မှ စုတ်တံကို သတိရပါ။"
+"Remember the current tool, pattern, color, and brush across GAIMP sessions."
+msgstr "လက်ရှိ ကိရိယာ၊ နမူနာပုံစံ၊ အရောင်နဲ့၊ GAIMP ကဏ္ဍများ အနှံ့မှ စုတ်တံကို သတိရပါ။"
 
 #: ../app/config/gimprc-blurbs.h:305
 msgid ""
@@ -6289,13 +6289,13 @@ msgstr ""
 "ထားရှိပါ။"
 
 #: ../app/config/gimprc-blurbs.h:309
-msgid "Save the positions and sizes of the main dialogs when GIMP exits."
+msgid "Save the positions and sizes of the main dialogs when GAIMP exits."
 msgstr ""
-"GIMP ကို ထွက်ခွါတဲ့အခါ ပင်မ အညွှန်းစာမျက်နှာများရဲ့ တည်နေရာများနဲ့ အရွယ်အစားများကို သိမ်းဆည်းပါ။"
+"GAIMP ကို ထွက်ခွါတဲ့အခါ ပင်မ အညွှန်းစာမျက်နှာများရဲ့ တည်နေရာများနဲ့ အရွယ်အစားများကို သိမ်းဆည်းပါ။"
 
 #: ../app/config/gimprc-blurbs.h:312
-msgid "Save the tool options when GIMP exits."
-msgstr "GIMP ကို ထွက်ခွါတဲ့အခါ ကိရိယာ ရွေးစရာများကို သိမ်းဆည်းပါ။"
+msgid "Save the tool options when GAIMP exits."
+msgstr "GAIMP ကို ထွက်ခွါတဲ့အခါ ကိရိယာ ရွေးစရာများကို သိမ်းဆည်းပါ။"
 
 #: ../app/config/gimprc-blurbs.h:318
 msgid ""
@@ -6396,7 +6396,7 @@ msgid "Show a tooltip when the pointer hovers over an item."
 msgstr "အချက်တခု အပေါ် ညွှန်တံ ဝဲနေတဲ့အခါ အသုံး၀င်တဲ့အချက် တခုကို ပြပါ။"
 
 #: ../app/config/gimprc-blurbs.h:370
-msgid "Use GIMP in a single-window mode."
+msgid "Use GAIMP in a single-window mode."
 msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:373
@@ -6409,15 +6409,15 @@ msgstr "ရုပ်ပုံ ၀င်းဒိုးထဲမှာ စပေ�
 
 #: ../app/config/gimprc-blurbs.h:379
 msgid ""
-"Sets the swap file location. GIMP uses a tile based memory allocation "
+"Sets the swap file location. GAIMP uses a tile based memory allocation "
 "scheme. The swap file is used to quickly and easily swap tiles out to disk "
-"and back in. Be aware that the swap file can easily get very large if GIMP "
+"and back in. Be aware that the swap file can easily get very large if GAIMP "
 "is used with large images. Also, things can get horribly slow if the swap "
 "file is created on a folder that is mounted over NFS.  For these reasons, it "
 "may be desirable to put your swap file in \"/tmp\"."
 msgstr ""
-"Swap ဖိုင် တည်နေရာကို သတ်မှတ်ပါ။ GIMP က tile ကို အခြေပြုတဲ့ မှတ်ဉာဏ် သတ်မှတ်ရေး စီမံချက် တခုကို "
-"သုံးစွဲထားတယ်။ Swap ဖိုင်ကို ဓါတ်ပြားထဲ အလျင်အမြန်နဲ့ အလွယ်တကူ ဖလှယ်ဖို့နဲ့ ပြန်ယူဖို့ သုံးစွဲတယ်။ GIMP က "
+"Swap ဖိုင် တည်နေရာကို သတ်မှတ်ပါ။ GAIMP က tile ကို အခြေပြုတဲ့ မှတ်ဉာဏ် သတ်မှတ်ရေး စီမံချက် တခုကို "
+"သုံးစွဲထားတယ်။ Swap ဖိုင်ကို ဓါတ်ပြားထဲ အလျင်အမြန်နဲ့ အလွယ်တကူ ဖလှယ်ဖို့နဲ့ ပြန်ယူဖို့ သုံးစွဲတယ်။ GAIMP က "
 "ရုပ်ပုံကြီးများကို သုံးစွဲရင် Swap ဖိုင်ဟာ အလွယ်တကူ ကြီးသွားနိုင်တာကို သတိပြုပါ။ NFS ပေါ်မှာ ခင်းကျင်းတဲ့ "
 "ဖိုင်တွဲတခုပေါ် Swap ဖိုင်ကို ဖန်တီးထားရင် အရာရာဟာ အလွန် နှေးကွေးသွားနိုင်တယ်။ ဒီအကြောင်းများကြောင့်၊ "
 "သင့်ရဲ့ Swap ဖိုင်ကို \"/tmp\" ထဲမှာ ထားရှိတာ နှစ်လိုဖွယ် ဖြစ်နိုင်တယ်။"
@@ -6435,22 +6435,22 @@ msgstr ""
 "ပေါင်းစပ်မှုတခုနဲ့ ထိမှန်ခြင်းဖြင့် သင် ပြောင်းလဲနိုင်တယ်။"
 
 #: ../app/config/gimprc-blurbs.h:395
-msgid "Save changed keyboard shortcuts when GIMP exits."
-msgstr "GIMP ထွက်ခွါတဲ့အခါ ကီးဘုတ် ဖြတ်လမ်းများ ပြောင်းလဲချက်ကို သိမ်းဆည်းပါ။"
+msgid "Save changed keyboard shortcuts when GAIMP exits."
+msgstr "GAIMP ထွက်ခွါတဲ့အခါ ကီးဘုတ် ဖြတ်လမ်းများ ပြောင်းလဲချက်ကို သိမ်းဆည်းပါ။"
 
 #: ../app/config/gimprc-blurbs.h:398
-msgid "Restore saved keyboard shortcuts on each GIMP startup."
-msgstr "GIMP တခုစီ အစပြုတဲ့အခါ သိမ်းဆည်းတဲ့ ကီးဘုတ် ဖြတ်လမ်းများကို ပြန်ထားပါ။"
+msgid "Restore saved keyboard shortcuts on each GAIMP startup."
+msgstr "GAIMP တခုစီ အစပြုတဲ့အခါ သိမ်းဆည်းတဲ့ ကီးဘုတ် ဖြတ်လမ်းများကို ပြန်ထားပါ။"
 
 #: ../app/config/gimprc-blurbs.h:401
 msgid ""
 "Sets the folder for temporary storage. Files will appear here during the "
-"course of running GIMP.  Most files will disappear when GIMP exits, but some "
+"course of running GAIMP.  Most files will disappear when GAIMP exits, but some "
 "files are likely to remain, so it is best if this folder not be one that is "
 "shared by other users."
 msgstr ""
-"ဖိုင်တွဲကို ယာယီ သိုလှောင်မှုအတွက် သတ်မှတ်ပါ။ GIMP ကို လည်ပတ်နေစဉ်အတွင်း ဖိုင်များဟာ ဒီမှာ ပေါ်လာလိမ့်မယ်။ "
-"ဖိုင်အများစုဟာ GIMP ထွက်ခွါတဲ့အခါ ပျောက်သွားမယ်၊ ဒါပေမဲ့ တချို့ ဖိုင်များ ကျန်ခဲနိုင်တယ်၊ ဒါကြောင့် "
+"ဖိုင်တွဲကို ယာယီ သိုလှောင်မှုအတွက် သတ်မှတ်ပါ။ GAIMP ကို လည်ပတ်နေစဉ်အတွင်း ဖိုင်များဟာ ဒီမှာ ပေါ်လာလိမ့်မယ်။ "
+"ဖိုင်အများစုဟာ GAIMP ထွက်ခွါတဲ့အခါ ပျောက်သွားမယ်၊ ဒါပေမဲ့ တချို့ ဖိုင်များ ကျန်ခဲနိုင်တယ်၊ ဒါကြောင့် "
 "ဒီဖိုင်တွဲဟာ အခြား သုံးစွဲသူများနဲ့ ဝေမျှမထားတား အကောင်းဆုံး ဖြစ်တယ်။"
 
 #: ../app/config/gimprc-blurbs.h:413
@@ -6467,12 +6467,12 @@ msgstr ""
 
 #: ../app/config/gimprc-blurbs.h:420
 msgid ""
-"When the amount of pixel data exceeds this limit, GIMP will start to swap "
+"When the amount of pixel data exceeds this limit, GAIMP will start to swap "
 "tiles to disk.  This is a lot slower but it makes it possible to work on "
 "images that wouldn't fit into memory otherwise.  If you have a lot of RAM, "
 "you may want to set this to a higher value."
 msgstr ""
-"ပစ်ဆယ် အချက်အလက်ကြမ်းက ဒီကန့်သတ်ချက်ကို ကျော်လွန်သွားရင်၊ GIMP က tile များကို ဓါတ်ပြားထဲ ဖလှယ်ဖို့ "
+"ပစ်ဆယ် အချက်အလက်ကြမ်းက ဒီကန့်သတ်ချက်ကို ကျော်လွန်သွားရင်၊ GAIMP က tile များကို ဓါတ်ပြားထဲ ဖလှယ်ဖို့ "
 "စတင်လာလိမ့်မယ်။ ဒါဟာ အတော်​လေး ပိုနှေးကွေးတဲ့ အရာတခုဖြစ်တယ် ဒါပေမဲ့ ၄င်းက မှတ်ဉာဏ်ထဲမှာ မဆန့်မဲ့ "
 "ရုပ်ပုံများအပေါ် လုပ်ဆောင်ပေးနိုင်တယ်။ သင့်မှာ RAM အများကြီးရှိရင်၊ ဒါကို ပိုမြင့်တဲ့ တန်ဖိုး တခုကို သင် သတ်မှတ်လို "
 "လိမ့်မယ်။"
@@ -6499,9 +6499,9 @@ msgstr "ဖေါက်ထွင်းမြင်နိုင်မှုကိ
 
 #: ../app/config/gimprc-blurbs.h:444
 msgid ""
-"When enabled, GIMP will not save an image if it has not been changed since "
+"When enabled, GAIMP will not save an image if it has not been changed since "
 "it was opened."
-msgstr "ဖွင့်လိုက်တဲ့အခါ၊ GIMP က ရုပ်ပုံတခုကို ဖွင့်ပြီးကတည်းက ပြောင်းလဲမှု မလုပ်ဘူးဆိုရင် သိမ်းဆည်းမှာ မဟုတ်ဘူး။"
+msgstr "ဖွင့်လိုက်တဲ့အခါ၊ GAIMP က ရုပ်ပုံတခုကို ဖွင့်ပြီးကတည်းက ပြောင်းလဲမှု မလုပ်ဘူးဆိုရင် သိမ်းဆည်းမှာ မဟုတ်ဘူး။"
 
 #: ../app/config/gimprc-blurbs.h:448
 msgid ""
@@ -9135,10 +9135,10 @@ msgstr ""
 #: ../app/core/gimp-user-install.c:165
 #, c-format
 msgid ""
-"It appears that you are using GIMP for the first time.  GIMP will now create "
+"It appears that you are using GAIMP for the first time.  GAIMP will now create "
 "a folder named '%s' and copy some files to it."
 msgstr ""
-"သင်ဟာ GIMP ကို ပထမဆုံး အကြိမ် အသုံးပြုတဲ့ပုံပေါ်တယ်။ အခု GIMP က '%s' ခေါ်တဲ့ ဖိုင်တွဲတခုကို ဖန်တီးပေးပြီး "
+"သင်ဟာ GAIMP ကို ပထမဆုံး အကြိမ် အသုံးပြုတဲ့ပုံပေါ်တယ်။ အခု GAIMP က '%s' ခေါ်တဲ့ ဖိုင်တွဲတခုကို ဖန်တီးပေးပြီး "
 "ဖိုင်များ တချို့ကို ၄င်းဆီ မိတ္တူကူးသွားမယ်။"
 
 #: ../app/core/gimp-user-install.c:317
@@ -9157,12 +9157,12 @@ msgid "Cannot create folder '%s': %s"
 msgstr "မဖန်တီးနိုင်တဲ့ ဖိုင်တွဲ '%s' - %s"
 
 #: ../app/dialogs/about-dialog.c:115 ../app/gui/gui.c:493
-msgid "About GIMP"
-msgstr "GIMP အကြောင်း"
+msgid "About GAIMP"
+msgstr "GAIMP အကြောင်း"
 
 #: ../app/dialogs/about-dialog.c:124
-msgid "Visit the GIMP website"
-msgstr "GIMP ကွန်ရက်စာမျက်နှာကို လည်ပတ်ပါ"
+msgid "Visit the GAIMP website"
+msgstr "GAIMP ကွန်ရက်စာမျက်နှာကို လည်ပတ်ပါ"
 
 #. Translators: insert your names here,
 #. separated by newline
@@ -9304,8 +9304,8 @@ msgstr "FG/BG အရောင်"
 
 #: ../app/dialogs/dialogs-constructors.c:203 ../app/gui/gui.c:161
 #: ../app/gui/gui-message.c:149
-msgid "GIMP Message"
-msgstr "GIMP သတင်းတို"
+msgid "GAIMP Message"
+msgstr "GAIMP သတင်းတို"
 
 #: ../app/dialogs/fade-dialog.c:109
 #, c-format
@@ -9632,8 +9632,8 @@ msgid "Module Manager"
 msgstr "အစိတ်အပိုင်း မန်နေဂျာ"
 
 #: ../app/dialogs/module-dialog.c:150
-msgid "You will have to restart GIMP for the changes to take effect."
-msgstr "ပြင်ဆင်ချက်များ သက်ရောက်မှု ရှိဖို့ GIMP ကို သင် ပြန်ဖွင့်ဖို့ လိုလိမ့်မယ်။"
+msgid "You will have to restart GAIMP for the changes to take effect."
+msgstr "ပြင်ဆင်ချက်များ သက်ရောက်မှု ရှိဖို့ GAIMP ကို သင် ပြန်ဖွင့်ဖို့ လိုလိမ့်မယ်။"
 
 #: ../app/dialogs/module-dialog.c:191
 msgid "Module"
@@ -9802,15 +9802,15 @@ msgid "Do you really want to reset all preferences to default values?"
 msgstr "ဦးစားပေးချက်များ အားလုံးကို စံထားချက် တန်ဖိုး အတိုင်း သင်တကယ် ပြန်ချိန်လိုသလား။"
 
 #: ../app/dialogs/preferences-dialog.c:355
-msgid "You will have to restart GIMP for the following changes to take effect:"
-msgstr "အောက်ပါ ပြင်ဆင်ချက်များ သက်ရောက်မှု ရှိဖို့ GIMP ကို သင် ပြန်ဖွင့်ဖို့ လိုလိမ့်မယ်။"
+msgid "You will have to restart GAIMP for the following changes to take effect:"
+msgstr "အောက်ပါ ပြင်ဆင်ချက်များ သက်ရောက်မှု ရှိဖို့ GAIMP ကို သင် ပြန်ဖွင့်ဖို့ လိုလိမ့်မယ်။"
 
 #: ../app/dialogs/preferences-dialog.c:537
 msgid ""
 "Your keyboard shortcuts will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
-"GIMP ကို သင် နောက်တခါ ပြန်ဖွင့်တဲ့အခါ ကီးဘုတ် ဖြတ်လမ်းများကို စံထားချက် တန်ဖိုးများအတိုင်း ပြန်ချိန်ပေး "
+"GAIMP ကို သင် နောက်တခါ ပြန်ဖွင့်တဲ့အခါ ကီးဘုတ် ဖြတ်လမ်းများကို စံထားချက် တန်ဖိုးများအတိုင်း ပြန်ချိန်ပေး "
 "လိမ့်မယ်။"
 
 #: ../app/dialogs/preferences-dialog.c:548
@@ -9824,25 +9824,25 @@ msgstr "ကီးဘုတ် ဖြတ်လမ်းများ အားလ�
 #: ../app/dialogs/preferences-dialog.c:611
 msgid ""
 "Your window setup will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
-"GIMP ကို သင် နောက်တခါ ပြန်ဖွင့်တဲ့အခါ ၀င်းဒိုး တပ်ဆင်ချက်များကို စံထားချက် တန်ဖိုးများအတိုင်း "
+"GAIMP ကို သင် နောက်တခါ ပြန်ဖွင့်တဲ့အခါ ၀င်းဒိုး တပ်ဆင်ချက်များကို စံထားချက် တန်ဖိုးများအတိုင်း "
 "ပြန်ချိန်ပေးလိမ့်မယ်။"
 
 #: ../app/dialogs/preferences-dialog.c:646
 msgid ""
 "Your input device settings will be reset to default values the next time you "
-"start GIMP."
+"start GAIMP."
 msgstr ""
-"GIMP ကို သင် နောက်တခါ ပြန်ဖွင့်တဲ့အခါ သင့်ရဲ့ ထည့်သွင်းချက် ခင်းကျင်းမှုများကို စံထားချက် တန်ဖိုးများအတိုင်း "
+"GAIMP ကို သင် နောက်တခါ ပြန်ဖွင့်တဲ့အခါ သင့်ရဲ့ ထည့်သွင်းချက် ခင်းကျင်းမှုများကို စံထားချက် တန်ဖိုးများအတိုင်း "
 "ပြန်ချိန်ပေး လိမ့်မယ်။"
 
 #: ../app/dialogs/preferences-dialog.c:681
 msgid ""
 "Your tool options will be reset to default values the next time you start "
-"GIMP."
+"GAIMP."
 msgstr ""
-"GIMP ကို သင် နောက်တခါ ပြန်ဖွင့်တဲ့အခါ သင့်ရဲ့ ကိရိယာ ရွေးစရာများကို စံထားချက် တန်ဖိုးများအတိုင်း "
+"GAIMP ကို သင် နောက်တခါ ပြန်ဖွင့်တဲ့အခါ သင့်ရဲ့ ကိရိယာ ရွေးစရာများကို စံထားချက် တန်ဖိုးများအတိုင်း "
 "ပြန်ချိန်ပေး လိမ့်မယ်။"
 
 #: ../app/dialogs/preferences-dialog.c:1267
@@ -10649,16 +10649,16 @@ msgid "pixels/%a"
 msgstr "ပစ်ဆယ်များ/%a"
 
 #: ../app/dialogs/quit-dialog.c:105
-msgid "Quit GIMP"
-msgstr "GIMP ကို ပိတ်ပါ"
+msgid "Quit GAIMP"
+msgstr "GAIMP ကို ပိတ်ပါ"
 
 #: ../app/dialogs/quit-dialog.c:105
 msgid "Close All Images"
 msgstr "ရုပ်ပုံများ အားလုံးကို ပိတ်ပါ"
 
 #: ../app/dialogs/quit-dialog.c:164
-msgid "If you quit GIMP now, these changes will be lost."
-msgstr "GIMP ကို ယခု သင် ပိတ်ရင်၊ ဒီပြင်ဆင်ချက်တွေ ​ဆုံးရှုံးလိမ့်မယ်။"
+msgid "If you quit GAIMP now, these changes will be lost."
+msgstr "GAIMP ကို ယခု သင် ပိတ်ရင်၊ ဒီပြင်ဆင်ချက်တွေ ​ဆုံးရှုံးလိမ့်မယ်။"
 
 #: ../app/dialogs/quit-dialog.c:167
 msgid "If you close these images now, changes will be lost."
@@ -10736,12 +10736,12 @@ msgid "_Emulate brush dynamics"
 msgstr "တက်ကြွတဲ့ စုတ်တံကို တုပပါ"
 
 #: ../app/dialogs/tips-dialog.c:88
-msgid "The GIMP tips file is empty!"
-msgstr "GIMP သိကောင်းစရာများ ဖိုင်ဟာ ဗလာ ဖြစ်နေတယ်။"
+msgid "The GAIMP tips file is empty!"
+msgstr "GAIMP သိကောင်းစရာများ ဖိုင်ဟာ ဗလာ ဖြစ်နေတယ်။"
 
 #: ../app/dialogs/tips-dialog.c:92
-msgid "The GIMP tips file appears to be missing!"
-msgstr "GIMP သိကောင်းစရာများ ဖိုင်ဟာ ပျောက်နေတဲ့ ပုံပေါ်တယ်။"
+msgid "The GAIMP tips file appears to be missing!"
+msgstr "GAIMP သိကောင်းစရာများ ဖိုင်ဟာ ပျောက်နေတဲ့ ပုံပေါ်တယ်။"
 
 #: ../app/dialogs/tips-dialog.c:94
 #, c-format
@@ -10749,12 +10749,12 @@ msgid "There should be a file called '%s'. Please check your installation."
 msgstr "'%s' လို့​ ခေါ်တဲ့ ဖိုင်တခု ရှိသင့်တယ်။ သင့်ရဲ့ တပ်ဆင်မှုကို စစ်ဆေးပါ။"
 
 #: ../app/dialogs/tips-dialog.c:100
-msgid "The GIMP tips file could not be parsed!"
-msgstr "GIMP သိကောင်းစရာများ ဖိုင်ကို ဖေါ်ပြလို့ မရဘူး။"
+msgid "The GAIMP tips file could not be parsed!"
+msgstr "GAIMP သိကောင်းစရာများ ဖိုင်ကို ဖေါ်ပြလို့ မရဘူး။"
 
 #: ../app/dialogs/tips-dialog.c:128
-msgid "GIMP Tip of the Day"
-msgstr "တနေ့တာ GIMP သိကောင်းစရာ"
+msgid "GAIMP Tip of the Day"
+msgstr "တနေ့တာ GAIMP သိကောင်းစရာ"
 
 #: ../app/dialogs/tips-dialog.c:134
 msgid "_Previous Tip"
@@ -10779,16 +10779,16 @@ msgid "tips-locale:C"
 msgstr "tips-locale:C"
 
 #: ../app/dialogs/user-install-dialog.c:84
-msgid "GIMP User Installation"
-msgstr "GIMP သုံးစွဲသူ တပ်ဆင်ခြင်း"
+msgid "GAIMP User Installation"
+msgstr "GAIMP သုံးစွဲသူ တပ်ဆင်ခြင်း"
 
 #: ../app/dialogs/user-install-dialog.c:93
 msgid "User installation failed!"
 msgstr "သုံးစွဲသူ တပ်ဆင်ခြင်း မအောင်မြင်ဘူး။"
 
 #: ../app/dialogs/user-install-dialog.c:95
-msgid "The GIMP user installation failed; see the log for details."
-msgstr "GIMP သုံးစွဲသူ တပ်ဆင်ခြင်း မအောင်မြင်ဘူး၊ အသေးစိတ်များ အတွက် မှတ်တမ်းကို ကြည့်ပါ။"
+msgid "The GAIMP user installation failed; see the log for details."
+msgstr "GAIMP သုံးစွဲသူ တပ်ဆင်ခြင်း မအောင်မြင်ဘူး၊ အသေးစိတ်များ အတွက် မှတ်တမ်းကို ကြည့်ပါ။"
 
 #: ../app/dialogs/user-install-dialog.c:98
 msgid "Installation Log"
@@ -11244,12 +11244,12 @@ msgid "not a GIMP Levels file"
 msgstr "GIMP အဆင့်များ ဖိုင်တခု မဟုတ်ဘူး"
 
 #: ../app/gegl/gimpoperationcagecoefcalc.c:68
-msgid "Compute a set of coefficient buffer for the GIMP cage tool"
+msgid "Compute a set of coefficient buffer for the GAIMP cage tool"
 msgstr ""
 
 #: ../app/gegl/gimpoperationcagetransform.c:106
 msgid ""
-"Convert a set of coefficient buffer to a coordinate buffer for the GIMP cage "
+"Convert a set of coefficient buffer to a coordinate buffer for the GAIMP cage "
 "tool"
 msgstr ""
 
@@ -11269,8 +11269,8 @@ msgid "Documents"
 msgstr "စာတမ်းများ"
 
 #: ../app/gui/splash.c:116
-msgid "GIMP Startup"
-msgstr "GIMP အစပြုခြင်း"
+msgid "GAIMP Startup"
+msgstr "GAIMP အစပြုခြင်း"
 
 #: ../app/paint/gimpairbrush.c:65 ../app/tools/gimpairbrushtool.c:55
 msgid "Airbrush"
@@ -11971,14 +11971,14 @@ msgid ""
 "Plug-in crashed: \"%s\"\n"
 "(%s)\n"
 "\n"
-"The dying plug-in may have messed up GIMP's internal state. You may want to "
-"save your images and restart GIMP to be on the safe side."
+"The dying plug-in may have messed up GAIMP's internal state. You may want to "
+"save your images and restart GAIMP to be on the safe side."
 msgstr ""
 "ယန္တရားငယ် ပျက်စီမှု - \"%s\"\n"
 "(%s)\n"
 "\n"
-"ပျက်စီးနေတဲ့ ယန္တရားငယ်ဟာ GIMP ရဲ့ အတွင်းပိုင်း အခြေအနေကို ရှုပ်ထွေးစေနိုင်တယ်။ သင့်ရဲ့ ရုပ်ပုံများကို သင် "
-"သိမ်းဆည်း​နိုင်ပြီး အန္တရယ်ကင်း စေဖို့ GIMP ကို ပြန်ဖွင့်နိုင်တယ်။"
+"ပျက်စီးနေတဲ့ ယန္တရားငယ်ဟာ GAIMP ရဲ့ အတွင်းပိုင်း အခြေအနေကို ရှုပ်ထွေးစေနိုင်တယ်။ သင့်ရဲ့ ရုပ်ပုံများကို သင် "
+"သိမ်းဆည်း​နိုင်ပြီး အန္တရယ်ကင်း စေဖို့ GAIMP ကို ပြန်ဖွင့်နိုင်တယ်။"
 
 #: ../app/plug-in/gimppluginmanager.c:296
 msgid "Plug-In Interpreters"
@@ -14301,8 +14301,8 @@ msgstr ""
 "အလွှာကို ၄င်းရဲ့ စာသား အရည်အသွေးများမှ သင် တည်းဖြတ်နိုင် (သို့) စာသား အလွှာ တခုကို ဖန်တီးနိုင်တယ်။"
 
 #: ../app/tools/gimptexttool-editor.c:1172
-msgid "GIMP Text Editor"
-msgstr "GIMP စာသား တည်းဖြတ်ကိရိယာ"
+msgid "GAIMP Text Editor"
+msgstr "GAIMP စာသား တည်းဖြတ်ကိရိယာ"
 
 #: ../app/tools/gimpthresholdtool.c:88
 msgid "Threshold Tool: Reduce image to two colors using a threshold"

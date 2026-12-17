@@ -810,13 +810,13 @@ msgstr "ရူထောင့်နဲ့ လှီးဖြတ်ပါ"
 
 #: ../libgimpbase/gimpbaseenums.c:935
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "အတွင်းပိုင်း GIMP လုပ်ငန်းစဉ်"
+msgid "Internal GAIMP procedure"
+msgstr "အတွင်းပိုင်း GAIMP လုပ်ငန်းစဉ်"
 
 #: ../libgimpbase/gimpbaseenums.c:936
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMP ယန္တရားငယ်"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP ယန္တရားငယ်"
 
 #: ../libgimpbase/gimpbaseenums.c:937
 msgctxt "pdb-proc-type"
@@ -895,11 +895,11 @@ msgstr "သင့်ရဲ့ (အရင်းခံ) မော်နီတာ�
 
 #: ../libgimpconfig/gimpcolorconfig.c:45
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"ဖွင့်ထားတဲ့အ​ခါ၊ GIMP က ၀င်းဒိုး နည်းစနစ်မှ ပြသမှု အရောင် ခြုံငုံချက်ကို သုံးစွဲဖို့ "
+"ဖွင့်ထားတဲ့အ​ခါ၊ GAIMP က ၀င်းဒိုး နည်းစနစ်မှ ပြသမှု အရောင် ခြုံငုံချက်ကို သုံးစွဲဖို့ "
 "ကြိုးစားလိမ့်မယ်။ စီမံဖန်တီးထားတဲ့ မော်နီတာ ခြုံငုံချက်ကို နောက်မှ လျှော့ချမှု တခုအဖြစ်သာ "
 "သုံးစွဲလိမ့်မယ်။"
 
@@ -1906,12 +1906,12 @@ msgid "MIDI Events"
 msgstr "MIDI ဖြစ်စဉ်များ"
 
 #: ../modules/controller-midi.c:425
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: ../modules/controller-midi.c:427
-msgid "GIMP MIDI Input Controller"
-msgstr "GIMP MIDI ထည့်သွင်းချက် အထိန်း"
+msgid "GAIMP MIDI Input Controller"
+msgstr "GAIMP MIDI ထည့်သွင်းချက် အထိန်း"
 
 #: ../modules/display-filter-color-blind.c:66
 msgid "Protanopia (insensitivity to red)"

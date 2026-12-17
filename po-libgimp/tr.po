@@ -262,8 +262,8 @@ msgid "Background"
 msgstr "Arka plan"
 
 #: libgimp/gimpimagemetadata-save.c:796 modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: libgimp/gimploadprocedure.c:276 libgimp/gimpvectorloadprocedure.c:448
 #, c-format
@@ -1393,18 +1393,18 @@ msgstr "Artan"
 
 #: libgimpbase/gimpbaseenums.c:1255
 msgctxt "pdb-proc-type"
-msgid "Internal GIMP procedure"
-msgstr "İç GIMP yordamı"
+msgid "Internal GAIMP procedure"
+msgstr "İç GAIMP yordamı"
 
 #: libgimpbase/gimpbaseenums.c:1256
 msgctxt "pdb-proc-type"
-msgid "GIMP Plug-In"
-msgstr "GIMP Eklentisi"
+msgid "GAIMP Plug-In"
+msgstr "GAIMP Eklentisi"
 
 #: libgimpbase/gimpbaseenums.c:1257
 msgctxt "pdb-proc-type"
-msgid "GIMP Persistent Plug-In"
-msgstr "GIMP Kalıcı Eklentisi"
+msgid "GAIMP Persistent Plug-In"
+msgstr "GAIMP Kalıcı Eklentisi"
 
 #: libgimpbase/gimpbaseenums.c:1258
 msgctxt "pdb-proc-type"
@@ -1929,11 +1929,11 @@ msgstr "Birincil ekranınızın renk profili."
 
 #: libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Etkin olduğunda, GIMP, pencere sistemindeki ekran renk profilini kullanmayı "
+"Etkin olduğunda, GAIMP, pencere sistemindeki ekran renk profilini kullanmayı "
 "deneyecek. Sonra yapılandırılmış monitör profili yalnızca geri alınmış gibi "
 "kullanılır."
 
@@ -3142,8 +3142,8 @@ msgid "MIDI Events"
 msgstr "MIDI Olayları"
 
 #: modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "GIMP MIDI Girdi Denetleyicisi"
+msgid "GAIMP MIDI Input Controller"
+msgstr "GAIMP MIDI Girdi Denetleyicisi"
 
 #: modules/display-filter-aces-rrt.c:84
 msgid ""

@@ -523,8 +523,8 @@ msgid "Python _Console"
 msgstr "Python stjórns_kjár"
 
 #: plug-ins/python/python-console/python-console.py:322
-msgid "Interactive GIMP Python interpreter"
-msgstr "Gagnvirkur GIMP Python túlkari"
+msgid "Interactive GAIMP Python interpreter"
+msgstr "Gagnvirkur GAIMP Python túlkari"
 
 #: plug-ins/python/python-console/python-console.py:323
 msgid "Type in commands and see results"

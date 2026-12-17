@@ -305,8 +305,8 @@ msgid "Save Python-Fu Console Output"
 msgstr "儲存 Script-Fu 訊息視窗輸出"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:216
-msgid "Interactive GIMP Python interpreter"
-msgstr "互動式 GIMP Python 解譯器"
+msgid "Interactive GAIMP Python interpreter"
+msgstr "互動式 GAIMP Python 解譯器"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:221
 msgid "_Console"

@@ -420,8 +420,8 @@ msgid "Optimizing animation"
 msgstr "Optimerer animasjon"
 
 #: ../plug-ins/common/animation-play.c:211
-msgid "Preview a GIMP layer-based animation"
-msgstr "Forhåndsvis en lag-basert animasjon i GIMP"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Forhåndsvis en lag-basert animasjon i GAIMP"
 
 #: ../plug-ins/common/animation-play.c:216
 msgid "_Playback..."
@@ -4040,7 +4040,7 @@ msgid "Invalid X resolution."
 msgstr "Ugyldig X-oppløsning."
 
 #: ../plug-ins/common/file-pnm.c:557
-msgid "Image width is larger than GIMP can handle."
+msgid "Image width is larger than GAIMP can handle."
 msgstr ""
 
 #: ../plug-ins/common/file-pnm.c:564
@@ -4048,7 +4048,7 @@ msgid "Invalid Y resolution."
 msgstr "Ugyldig Y-oppløsning."
 
 #: ../plug-ins/common/file-pnm.c:566
-msgid "Image height is larger than GIMP can handle."
+msgid "Image height is larger than GAIMP can handle."
 msgstr ""
 
 #: ../plug-ins/common/file-pnm.c:576
@@ -4436,7 +4436,7 @@ msgstr "XBM: ingen bildebredde spesifisert\n"
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 
 #: ../plug-ins/common/file-sunras.c:473 ../plug-ins/common/file-xbm.c:841
@@ -4452,7 +4452,7 @@ msgstr "XBM: ingen bildehøyde spesifisert\n"
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 
 #: ../plug-ins/common/file-sunras.c:520
@@ -7795,7 +7795,7 @@ msgstr "Lagret"
 
 #: ../plug-ins/common/unit-editor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
 
@@ -7872,7 +7872,7 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "Opprett en ny enhet med valgt enhet som mal."
 
 #: ../plug-ins/common/unit-editor.c:145
-msgid "Create or alter units used in GIMP"
+msgid "Create or alter units used in GAIMP"
 msgstr ""
 
 #: ../plug-ins/common/unit-editor.c:150
@@ -9184,7 +9184,7 @@ msgid ""
 msgstr ""
 
 #: ../plug-ins/file-psd/psd-save.c:634
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr ""
 
 #: ../plug-ins/file-psd/psd-save.c:1623
@@ -12089,8 +12089,8 @@ msgid "Grid Settings..."
 msgstr "Instillinger for rutenett …"
 
 #: ../plug-ins/imagemap/imap_menu.c:193
-msgid "Use GIMP Guides..."
-msgstr "Bruk GIMP-guider …"
+msgid "Use GAIMP Guides..."
+msgstr "Bruk GAIMP-guider …"
 
 #: ../plug-ins/imagemap/imap_menu.c:195
 msgid "Create Guides..."

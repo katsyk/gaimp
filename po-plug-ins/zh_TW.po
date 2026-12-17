@@ -410,8 +410,8 @@ msgid "_Playback..."
 msgstr "播放(_P)..."
 
 #: plug-ins/common/animation-play.c:334
-msgid "Preview a GIMP layer-based animation"
-msgstr "預覽以 GIMP 圖層製作的動畫"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "預覽以 GAIMP 圖層製作的動畫"
 
 #: plug-ins/common/animation-play.c:369
 #, c-format
@@ -2916,14 +2916,14 @@ msgstr "「%s」不是 DICOM 格式檔案。"
 #| msgid ""
 #| "Aggressive RLE\n"
 #| "(not supported by SGI)"
-msgid "Transfer syntax %s is not supported by GIMP."
+msgid "Transfer syntax %s is not supported by GAIMP."
 msgstr ""
 "積極 RLE\n"
 "(SGI 不支援)"
 
 #: plug-ins/common/file-dicom.c:614
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
 msgstr ""
 
 #: plug-ins/common/file-dicom.c:1506
@@ -3386,7 +3386,7 @@ msgstr "壓縮類型"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 
 #: plug-ins/common/file-gif-load.c:1410
@@ -3753,7 +3753,7 @@ msgid "GIMP Table Magic"
 msgstr ""
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
 
 #: plug-ins/common/file-html-table.c:175
@@ -5197,16 +5197,16 @@ msgid "Invalid X resolution."
 msgstr "無效的 X 解析度。"
 
 #: plug-ins/common/file-pnm.c:757 plug-ins/common/file-pnm.c:923
-msgid "Image width is larger than GIMP can handle."
-msgstr "影像寬度大於 GIMP 可以處理的範圍。"
+msgid "Image width is larger than GAIMP can handle."
+msgstr "影像寬度大於 GAIMP 可以處理的範圍。"
 
 #: plug-ins/common/file-pnm.c:764
 msgid "Invalid Y resolution."
 msgstr "無效的 Y 解析度。"
 
 #: plug-ins/common/file-pnm.c:766
-msgid "Image height is larger than GIMP can handle."
-msgstr "影像高度大於 GIMP 可以處理的範圍。"
+msgid "Image height is larger than GAIMP can handle."
+msgstr "影像高度大於 GAIMP 可以處理的範圍。"
 
 #: plug-ins/common/file-pnm.c:780
 msgid "Bogus scale factor."
@@ -6324,10 +6324,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "「%s」：\n"
-"影像寬度超過 GIMP 所能處理範圍"
+"影像寬度超過 GAIMP 所能處理範圍"
 
 #: plug-ins/common/file-sunras.c:517 plug-ins/common/file-xbm.c:829
 #: plug-ins/common/file-xwd.c:586
@@ -6344,10 +6344,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "「%s」：\n"
-"影像高度超過 GIMP 所能處理範圍"
+"影像高度超過 GAIMP 所能處理範圍"
 
 #: plug-ins/common/file-sunras.c:561
 msgid "This image depth is not supported"
@@ -7692,7 +7692,7 @@ msgstr "非線性瑞士刀濾鏡"
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
 
@@ -8608,9 +8608,9 @@ msgstr "已儲存"
 
 #: plug-ins/common/unit-editor.c:112
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
-msgstr "勾選此欄位時，GIMP 才會在離開前儲存單位定義。"
+msgstr "勾選此欄位時，GAIMP 才會在離開前儲存單位定義。"
 
 #: plug-ins/common/unit-editor.c:114
 #, fuzzy
@@ -8663,8 +8663,8 @@ msgid "U_nits"
 msgstr "長度單位(_N)"
 
 #: plug-ins/common/unit-editor.c:175
-msgid "Create or alter units used in GIMP"
-msgstr "建立或改變 GIMP 中使用的長度單位"
+msgid "Create or alter units used in GAIMP"
+msgstr "建立或改變 GAIMP 中使用的長度單位"
 
 #: plug-ins/common/unit-editor.c:222 plug-ins/common/unit-editor.c:241
 msgid "Unit Editor"
@@ -9322,11 +9322,11 @@ msgstr "相容性選項(_M)"
 #| "file."
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
-"某些應用程式無法讀取包含色彩空間資訊的 BMP 影像。GIMP 預設會寫入色彩空間資"
-"訊。啟用這個選項，會讓 GIMP 不再寫入色彩空間資訊到該檔案中。"
+"某些應用程式無法讀取包含色彩空間資訊的 BMP 影像。GAIMP 預設會寫入色彩空間資"
+"訊。啟用這個選項，會讓 GAIMP 不再寫入色彩空間資訊到該檔案中。"
 
 #: plug-ins/file-bmp/bmp-load.c:137
 msgid "Bad colormap"
@@ -10723,8 +10723,8 @@ msgid "Use restart mar_kers"
 msgstr "使用重啟標記(_R)"
 
 #: plug-ins/file-psd/psd-export.c:502
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "錯誤：不能將 GIMP 基本影像類型轉換為 PSD 模式"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "錯誤：不能將 GAIMP 基本影像類型轉換為 PSD 模式"
 
 #: plug-ins/file-psd/psd-export.c:2159
 #, c-format
@@ -10902,7 +10902,7 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:3784
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 
 #: plug-ins/file-psd/psd-util.c:176
@@ -15124,8 +15124,8 @@ msgid "Grid Settings..."
 msgstr "格線設定..."
 
 #: plug-ins/imagemap/imap-menu.ui:202
-msgid "Use GIMP Guides..."
-msgstr "使用 GIMP 參考線..."
+msgid "Use GAIMP Guides..."
+msgstr "使用 GAIMP 參考線..."
 
 #: plug-ins/imagemap/imap-menu.ui:206 plug-ins/imagemap/imap-menu.ui:292
 msgid "Create Guides..."
