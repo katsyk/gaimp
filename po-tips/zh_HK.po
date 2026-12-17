@@ -71,17 +71,17 @@ msgstr "在尺規上按下滑鼠左鍵並拖曳至圖片內就可以加入參考
 
 #: ../data/tips/gimp-tips.xml.in.h:8
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
-msgstr "GIMP 支援 gzip 直接壓縮/解壓。只要在檔名加上 <tt>.gz</tt> (或在安裝了 bzip2 的情況下使用 <tt>.bz2</tt>)，圖片會以壓縮狀態儲存。 當然直接打開壓縮圖檔也可以。"
+msgstr "GAIMP 支援 gzip 直接壓縮/解壓。只要在檔名加上 <tt>.gz</tt> (或在安裝了 bzip2 的情況下使用 <tt>.bz2</tt>)，圖片會以壓縮狀態儲存。 當然直接打開壓縮圖檔也可以。"
 
 #: ../data/tips/gimp-tips.xml.in.h:9
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
-msgstr "GIMP 使用圖層來組織圖片。可將圖層想像成一疊投影片或濾鏡，將它們重疊後可以看到整合後的內容。"
+msgstr "GAIMP 使用圖層來組織圖片。可將圖層想像成一疊投影片或濾鏡，將它們重疊後可以看到整合後的內容。"
 
 #: ../data/tips/gimp-tips.xml.in.h:10
 msgid ""
@@ -164,10 +164,10 @@ msgstr "你可以在「圖層」對話方塊中拖曳一個圖層並將之放進
 
 #: ../data/tips/gimp-tips.xml.in.h:21
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
-msgstr "GIMP 裏面很多東西都是可以拖曳的。舉個例子，從工具箱或色盤裏拖曳一種顏色出來並放到圖片上，會將目前的圖片或選擇區域填滿該種顏色。"
+msgstr "GAIMP 裏面很多東西都是可以拖曳的。舉個例子，從工具箱或色盤裏拖曳一種顏色出來並放到圖片上，會將目前的圖片或選擇區域填滿該種顏色。"
 
 #: ../data/tips/gimp-tips.xml.in.h:22
 msgid ""
@@ -178,9 +178,9 @@ msgstr "你可以用「編輯→根據選擇區域描邊」來繪畫簡單的矩
 
 #: ../data/tips/gimp-tips.xml.in.h:23
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
-msgstr "你可以在任何時候按下 F1 來瀏覽 GIMP 功能的相關說明文件，即使在選單中也同樣適用。"
+msgstr "你可以在任何時候按下 F1 來瀏覽 GAIMP 功能的相關說明文件，即使在選單中也同樣適用。"
 
 #: ../data/tips/gimp-tips.xml.in.h:24
 msgid ""

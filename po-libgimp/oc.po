@@ -1367,11 +1367,11 @@ msgstr "Lo perfil colorimetric de vòstre monitor (primari)."
 
 #: ../libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
-"Se activat, GIMP va ensajar d'utilizar lo perfil colorimetric d'afichatge "
+"Se activat, GAIMP va ensajar d'utilizar lo perfil colorimetric d'afichatge "
 "del gestionari de fenèstras. Lo perfil monitor configurat es alara utilizat "
 "en secors."
 
@@ -2493,12 +2493,12 @@ msgid "MIDI Events"
 msgstr "Eveniments MIDI"
 
 #: ../modules/controller-midi.c:426
-msgid "GIMP"
-msgstr "GIMP"
+msgid "GAIMP"
+msgstr "GAIMP"
 
 #: ../modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
-msgstr "Contrarotlador d'entrada GIMP MIDI"
+msgid "GAIMP MIDI Input Controller"
+msgstr "Contrarotlador d'entrada GAIMP MIDI"
 
 #: ../modules/display-filter-color-blind.c:68
 msgid "Protanopia (insensitivity to red)"

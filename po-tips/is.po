@@ -21,19 +21,19 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
 "Hvenær sem er, getur þú fengið leiðbeiningar í réttu samhengi fyrir flest "
-"tól í GIMP með því að ýta á F1 lykilinn. Þetta virkar einnig í valmyndum."
+"tól í GAIMP með því að ýta á F1 lykilinn. Þetta virkar einnig í valmyndum."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"GIMP notar lög sem hjálpa þér að skipuleggja myndina þína. Hugsaðu um þær "
+"GAIMP notar lög sem hjálpa þér að skipuleggja myndina þína. Hugsaðu um þær "
 "sem stafla af skyggnum eða síum, þannig að þegar þú horfir í gegn um þær, "
 "sérðu samansett innihald þeirra."
 
@@ -104,11 +104,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"Þú getur dregið og sleppt mörgum hlutum í GIMP. Til dæmis, að draga lit frá "
+"Þú getur dregið og sleppt mörgum hlutum í GAIMP. Til dæmis, að draga lit frá "
 "verkfærakassanum eða frá litavali og sleppa honum á mynd, myndvalið með þeim "
 "lit."
 
@@ -157,11 +157,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"GIMP styður rauntíma gzip þjöppun. Bættu bara við <tt>.gz</tt> (eða <tt>."
+"GAIMP styður rauntíma gzip þjöppun. Bættu bara við <tt>.gz</tt> (eða <tt>."
 "bz2</tt>, ef þú ert með bzip2 forritið uppsett) við skráarheitið og verður "
 "myndin þín vistuð þjöppuð. Að sjálfsögðu er einnig hægt að opna þjappaðar "
 "myndir."

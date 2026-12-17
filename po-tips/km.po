@@ -92,21 +92,21 @@ msgstr ""
 
 #: ../data/tips/gimp-tips.xml.in.h:10
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"GIMP គាំទ្រ​ការ​បង្ហាប់ gzip នៅ​ពេល​បង្ហោះ ។ គ្រាន់​តែ​បន្ថែម <tt>.gz</tt> (ឬ <tt>.bz2</"
+"GAIMP គាំទ្រ​ការ​បង្ហាប់ gzip នៅ​ពេល​បង្ហោះ ។ គ្រាន់​តែ​បន្ថែម <tt>.gz</tt> (ឬ <tt>.bz2</"
 "tt> ប្រសិន​បើ​អ្នក​បាន​ដំឡើង bzip2) ទៅ​ប្រព័ន្ធ​ឯកសារ និង​រូបភាព​របស់​អ្នក​នឹង​ត្រូវ​បាន​រក្សាទុក​ដោយ​"
 "បង្ហាប់ ។ តាម​ពិត​ការ​ផ្ទុក​រូបភាព​ដែល​បាន​បង្ហាប់​ក៏​ដំណើរការ​ផងដែរ ។"
 
 #: ../data/tips/gimp-tips.xml.in.h:11
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"GIMP ប្រើ​ស្រទាប់​ដើម្បី​អនុញ្ញាត​ឲ្យ​អ្នក​រៀបចំ​រូបភាព​របស់​អ្នក ។ គិត​ថា​ពួក​វាជា​ជង់​ស្លាយ ឬ​ជា​តម្រង ដូច្នេះ​"
+"GAIMP ប្រើ​ស្រទាប់​ដើម្បី​អនុញ្ញាត​ឲ្យ​អ្នក​រៀបចំ​រូបភាព​របស់​អ្នក ។ គិត​ថា​ពួក​វាជា​ជង់​ស្លាយ ឬ​ជា​តម្រង ដូច្នេះ​"
 "ការ​មើល​កាត់​ពួកវា អ្នក​នឹង​ឃើញ​សមាសភាគ​មាតិកា​របស់​ពួកវា ។"
 
 #: ../data/tips/gimp-tips.xml.in.h:12
@@ -218,10 +218,10 @@ msgstr ""
 
 #: ../data/tips/gimp-tips.xml.in.h:24
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
-msgstr "អ្នក​អាច​អូស និង​ទម្លាក់​វត្ថុ​ជា​ច្រើន​នៅ​ក្នុង GIMP ។ ឧទាហរណ៍ ការ​អូស​ពណ៌​មួយ​ពី​ប្រអប់ឧបករណ៍ ឬ​ពី​ក្ដារលាយ​ពណ៌ ហើយ​ទម្លាក់​វា​ទៅ​ក្នុង​រូបភាព​ នឹង​បំពេញ​ជម្រើស​បច្ចុប្បន្ន​ដោយ​ពណ៌​នោះ ។"
+msgstr "អ្នក​អាច​អូស និង​ទម្លាក់​វត្ថុ​ជា​ច្រើន​នៅ​ក្នុង GAIMP ។ ឧទាហរណ៍ ការ​អូស​ពណ៌​មួយ​ពី​ប្រអប់ឧបករណ៍ ឬ​ពី​ក្ដារលាយ​ពណ៌ ហើយ​ទម្លាក់​វា​ទៅ​ក្នុង​រូបភាព​ នឹង​បំពេញ​ជម្រើស​បច្ចុប្បន្ន​ដោយ​ពណ៌​នោះ ។"
 
 #: ../data/tips/gimp-tips.xml.in.h:25
 msgid ""
@@ -232,9 +232,9 @@ msgstr "អ្នក​អាច​គូរ​ការ៉េ​ ឬ​រង�
 
 #: ../data/tips/gimp-tips.xml.in.h:26
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
-msgstr "អ្នក​អាច​ទទួល​ជំនួយ​បរិបទ​សម្រាប់​លក្ខណៈ​សម្បត្តិ​ជា​ច្រើន​របស់ GIMP ដោយ​ចុច​គ្រាប់​ចុច F1 នៅ​ពេល​ណា​មួយ ។ វា​ក៏​ដំណើរការ​ខាង​ក្នុង​ម៉ឺនុយ​ផងដែរ ។"
+msgstr "អ្នក​អាច​ទទួល​ជំនួយ​បរិបទ​សម្រាប់​លក្ខណៈ​សម្បត្តិ​ជា​ច្រើន​របស់ GAIMP ដោយ​ចុច​គ្រាប់​ចុច F1 នៅ​ពេល​ណា​មួយ ។ វា​ក៏​ដំណើរការ​ខាង​ក្នុង​ម៉ឺនុយ​ផងដែរ ។"
 
 #: ../data/tips/gimp-tips.xml.in.h:27
 msgid ""

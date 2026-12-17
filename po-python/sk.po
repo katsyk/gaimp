@@ -415,7 +415,7 @@ msgid "Save Python-Fu Console Output"
 msgstr "Uložiť výstup konzoly skriptu Python-Fu"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:216
-msgid "Interactive GIMP Python interpreter"
+msgid "Interactive GAIMP Python interpreter"
 msgstr ""
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:221

@@ -103,21 +103,21 @@ msgstr ""
 
 #: ../data/tips/gimp-tips.xml.in.h:8
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"El GIMP permet la compressió automàtica en gzip. Només cal afegir <tt>.gz</"
+"El GAIMP permet la compressió automàtica en gzip. Només cal afegir <tt>.gz</"
 "tt> (o <tt>.bz2</tt> si teniu el bzip2 instal·lat) el nom de fitxer i la "
 "imatge s'alçarà comprimida. Naturalment també carrega imatges comprimides."
 
 #: ../data/tips/gimp-tips.xml.in.h:9
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"El GIMP utilitza capes per estructurar la imatge. És com si fos una pila de "
+"El GAIMP utilitza capes per estructurar la imatge. És com si fos una pila de "
 "diapositives o filtres transparents que es sobreposen i es poden veure tots "
 "els continguts de cada capa."
 
@@ -239,11 +239,11 @@ msgstr ""
 
 #: ../data/tips/gimp-tips.xml.in.h:21
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"Podeu arrossegar moltes coses en el GIMP. Per exemple, si arrossegueu un "
+"Podeu arrossegar moltes coses en el GAIMP. Per exemple, si arrossegueu un "
 "color des de la caixa d'eines o des d'una paleta de colors i el deixeu anar "
 "dins d'una imatge, omplireu la selecció actual amb el color escollit."
 
@@ -260,10 +260,10 @@ msgstr ""
 
 #: ../data/tips/gimp-tips.xml.in.h:23
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
-"Podeu obtindre ajuda contextual per a la majoria de les funcions del GIMP "
+"Podeu obtindre ajuda contextual per a la majoria de les funcions del GAIMP "
 "prement la tecla F1 en qualsevol moment. Això també funciona dins els menús."
 
 #: ../data/tips/gimp-tips.xml.in.h:24

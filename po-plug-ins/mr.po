@@ -274,7 +274,7 @@ msgid "Optimizing animation"
 msgstr "चलाभास अनुकूलित करीत आहे"
 
 #: ../plug-ins/common/animation-play.c:210
-msgid "Preview a GIMP layer-based animation"
+msgid "Preview a GAIMP layer-based animation"
 msgstr "गिम्प स्तर-आधारित चलाभासाचे पूर्वावलोकन करा"
 
 #: ../plug-ins/common/animation-play.c:215
@@ -3478,7 +3478,7 @@ msgid "Invalid X resolution."
 msgstr "अवैध एक्स ठराव"
 
 #: ../plug-ins/common/file-pnm.c:627
-msgid "Image width is larger than GIMP can handle."
+msgid "Image width is larger than GAIMP can handle."
 msgstr "प्रतिमा रुंदी गिम्प हाताळू शकते त्यापेक्षा मोठी आहे."
 
 #: ../plug-ins/common/file-pnm.c:634
@@ -3486,7 +3486,7 @@ msgid "Invalid Y resolution."
 msgstr "अवैध वाय ठराव"
 
 #: ../plug-ins/common/file-pnm.c:636
-msgid "Image height is larger than GIMP can handle."
+msgid "Image height is larger than GAIMP can handle."
 msgstr "प्रतिमा उंची गिम्प हाताळू शकते त्यापेक्षा मोठी आहे."
 
 #: ../plug-ins/common/file-pnm.c:648
@@ -4052,7 +4052,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
 "प्रतिमा रुंदी गिम्प हाताळू शकते त्यापेक्षा मोठी आहे"
@@ -4072,7 +4072,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
 " गिम्प हाताळू शकते त्यापेक्षा प्रतिमाची उंची मोठी आहे"
@@ -6219,7 +6219,7 @@ msgstr "जतन केलेले"
 
 #: ../plug-ins/common/unit-editor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr "ही स्ट्रिंग गिम्प च्या संरचना धारिका मधील एकक ला ओळखण्यासाठी वापरली जाईल."
 
@@ -6299,7 +6299,7 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "साचा म्हणून सध्या निवडलेल्या एककाचा वापर करुन एक नवीन एकक बनवा"
 
 #: ../plug-ins/common/unit-editor.c:145
-msgid "Create or alter units used in GIMP"
+msgid "Create or alter units used in GAIMP"
 msgstr "गिम्प मध्ये वापरले एकक बनवा किंवा बदला."
 
 #: ../plug-ins/common/unit-editor.c:150
@@ -7273,7 +7273,7 @@ msgid "Failed to decompress data"
 msgstr "माहिती संकोचन करण्यात अयशस्वी"
 
 #: ../plug-ins/file-psd/psd-save.c:463
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr "त्रुटी: मूळ गिम्प काल्पनिक प्रतिमेचा पीएसडी मोड रूपांतरित करणे शक्य नाही"
 
 #: ../plug-ins/file-psd/psd-save.c:1563
@@ -11035,7 +11035,7 @@ msgid "Grid Settings..."
 msgstr "जाळी  सेटिंग"
 
 #: ../plug-ins/imagemap/imap_menu.c:208
-msgid "Use GIMP Guides..."
+msgid "Use GAIMP Guides..."
 msgstr "गिम्प प्रतिमा विभाजक  वापरा..."
 
 #: ../plug-ins/imagemap/imap_menu.c:210

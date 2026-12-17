@@ -22,19 +22,19 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
-"A GIMP legtöbb funkciójáról környezetérzékeny segítség kérhető az F1 "
+"A GAIMP legtöbb funkciójáról környezetérzékeny segítség kérhető az F1 "
 "billentyű lenyomásával. Ez a menükön belül is működik."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"A GIMP a kép rendezetten tartása érdekében támogatja a rétegek használatát. "
+"A GAIMP a kép rendezetten tartása érdekében támogatja a rétegek használatát. "
 "Ezek elképzelhetők például úgy, mint egymásra helyezett fóliák illetve "
 "szűrők, amelyek tartalma összeadódva alkot egy képet."
 
@@ -109,11 +109,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"A GIMP-ben sokféle művelet elvégezhető húzással. Ha például áthúz egy színt "
+"A GAIMP-ben sokféle művelet elvégezhető húzással. Ha például áthúz egy színt "
 "az eszköztárról vagy egy színpalettáról egy képre, akkor a kijelölés "
 "kitöltésre kerül azzal a színnel."
 
@@ -164,11 +164,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"A GIMP-pel automatikus tömörítés is végezhető. Egyszerűen csak fűzzön egy "
+"A GAIMP-pel automatikus tömörítés is végezhető. Egyszerűen csak fűzzön egy "
 "<tt>.gz</tt> végződést (vagy <tt>.bz2</tt> végződést, ha telepítve van a "
 "bzip2) a fájlnévhez – ennek hatására a kép tömörítve lesz elmentve. "
 "Természetesen a tömörített képek közvetlen betöltését is támogatja a program."

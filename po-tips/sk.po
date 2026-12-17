@@ -23,20 +23,20 @@ msgstr ""
 
 #: ../data/tips/gimp-tips.xml.in.h:1
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
 "Pomocou stlačenia klávesu F1 získate pomocníka citlivého na kontext, ktorý "
-"popisuje väčšinu vlastností programu GIMP. Tento pomocník funguje aj v "
+"popisuje väčšinu vlastností programu GAIMP. Tento pomocník funguje aj v "
 "ponukách."
 
 #: ../data/tips/gimp-tips.xml.in.h:2
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"GIMP používa vrstvy na organizáciu vašich obrázkov. Môžete si ich predstaviť "
+"GAIMP používa vrstvy na organizáciu vašich obrázkov. Môžete si ich predstaviť "
 "ako sadu fólií alebo filtrov, cez ktoré sa pozeráte, keď chcete vidieť ich "
 "kompozíciu."
 
@@ -107,11 +107,11 @@ msgstr ""
 
 #: ../data/tips/gimp-tips.xml.in.h:9
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"Veľa vecí v programe GIMP môžete jednoducho pretiahnuť a pustiť. Napríklad, "
+"Veľa vecí v programe GAIMP môžete jednoducho pretiahnuť a pustiť. Napríklad, "
 "ak pretiahnete farbu z panela nástrojov alebo z farebnej palety a pustíte ju "
 "do obrázka, tak sa aktuálny výber vyplní touto farbou."
 
@@ -157,11 +157,11 @@ msgstr ""
 
 #: ../data/tips/gimp-tips.xml.in.h:14
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"GIMP podporuje priebežnú kompresiu gzip. Stačí pridať koncovku <tt>.gz</tt> "
+"GAIMP podporuje priebežnú kompresiu gzip. Stačí pridať koncovku <tt>.gz</tt> "
 "(alebo <tt>.bz2</tt>, ak máte nainštalovaný bzip2) k názvu súboru a obrázok "
 "bude uložený komprimovaný. Rovnako to funguje, prirodzene, aj pri načítavaní "
 "obrázkov."

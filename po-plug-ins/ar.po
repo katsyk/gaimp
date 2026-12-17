@@ -164,7 +164,7 @@ msgid "Optimizing animation"
 msgstr "تحسين الصور المتحركة"
 
 #: ../plug-ins/common/animation-play.c:210
-msgid "Preview a GIMP layer-based animation"
+msgid "Preview a GAIMP layer-based animation"
 msgstr "معاينة صور متحركة طبقية الأساس لجمب"
 
 #: ../plug-ins/common/animation-play.c:215
@@ -3109,7 +3109,7 @@ msgid "Invalid X resolution."
 msgstr "استبانة X غير صالحة."
 
 #: ../plug-ins/common/file-pnm.c:623
-msgid "Image width is larger than GIMP can handle."
+msgid "Image width is larger than GAIMP can handle."
 msgstr "عرض الصورة أكبر مما يستطيع جمب معالجته."
 
 #: ../plug-ins/common/file-pnm.c:630
@@ -3117,7 +3117,7 @@ msgid "Invalid Y resolution."
 msgstr "استبانة Y غير صالحة."
 
 #: ../plug-ins/common/file-pnm.c:632
-msgid "Image height is larger than GIMP can handle."
+msgid "Image height is larger than GAIMP can handle."
 msgstr "ارتفاع الصورة أكبر مما يستطيع جمب معالجته."
 
 #: ../plug-ins/common/file-pnm.c:644
@@ -3505,7 +3505,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
 "عرض الصورة أكبر مما يستطيع جمب معالجته."
@@ -3525,7 +3525,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
 "ارتفاع الصورة أكبر مما يستطيع جمب معالجته."
@@ -5752,7 +5752,7 @@ msgstr "محفوظ"
 
 #: ../plug-ins/common/unit-editor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
 "تعريف الوحدات سيُحفظ قبل الخروج من جمب فقط إن كان هذا العمود مؤشرًا عليه."
@@ -5833,7 +5833,7 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "إنشاء وحدة جديدة باستخدام الوحدة المحددة كقالب"
 
 #: ../plug-ins/common/unit-editor.c:145
-msgid "Create or alter units used in GIMP"
+msgid "Create or alter units used in GAIMP"
 msgstr "إنشاء أو تبديل الوحدات المستخدمة في جمب"
 
 #: ../plug-ins/common/unit-editor.c:150
@@ -6743,7 +6743,7 @@ msgstr ""
 "مستخدمًا النمط العادي عوضًا عن ذلك."
 
 #: ../plug-ins/file-psd/psd-save.c:503
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr "خطأ. لم يمكن تحويل نوع صورة جمب الأساسي إلى نمط PSD"
 
 #: ../plug-ins/file-psd/psd-save.c:1490
@@ -9743,7 +9743,7 @@ msgid "Grid Settings..."
 msgstr "إعدادات الشبكة..."
 
 #: ../plug-ins/imagemap/imap_menu.c:192
-msgid "Use GIMP Guides..."
+msgid "Use GAIMP Guides..."
 msgstr "استخدم أدلة جمب..."
 
 #: ../plug-ins/imagemap/imap_menu.c:194

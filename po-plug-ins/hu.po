@@ -434,8 +434,8 @@ msgid "_Playback..."
 msgstr "_Lejátszás…"
 
 #: plug-ins/common/animation-play.c:334
-msgid "Preview a GIMP layer-based animation"
-msgstr "Réteg-alapú GIMP-animáció előnézete"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Réteg-alapú GAIMP-animáció előnézete"
 
 #: plug-ins/common/animation-play.c:369
 #, c-format
@@ -3051,14 +3051,14 @@ msgstr "A(z) „%s” nem egy DICOM-fájl."
 
 #: plug-ins/common/file-dicom.c:559
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "A(z) %s átadási szintaxist nem támogatja a GIMP."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "A(z) %s átadási szintaxist nem támogatja a GAIMP."
 
 #: plug-ins/common/file-dicom.c:614
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
 msgstr ""
-"A(z) %s nincs támogatva a GIMP-ben a képpontonkénti mintákkal együtt: %d"
+"A(z) %s nincs támogatva a GAIMP-ben a képpontonkénti mintákkal együtt: %d"
 
 #: plug-ins/common/file-dicom.c:1506
 msgid "Cannot save images with alpha channel."
@@ -3544,7 +3544,7 @@ msgstr "Ismeretlen tömörítési típus: %d"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 
 #: plug-ins/common/file-gif-load.c:1410
@@ -3903,7 +3903,7 @@ msgid "GIMP Table Magic"
 msgstr ""
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
 
 #: plug-ins/common/file-html-table.c:175
@@ -5345,16 +5345,16 @@ msgid "Invalid X resolution."
 msgstr "Érvénytelen X-felbontás."
 
 #: plug-ins/common/file-pnm.c:760 plug-ins/common/file-pnm.c:934
-msgid "Image width is larger than GIMP can handle."
-msgstr "A képszélesség nagyobb, mint amekkorát a GIMP kezelni tud."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "A képszélesség nagyobb, mint amekkorát a GAIMP kezelni tud."
 
 #: plug-ins/common/file-pnm.c:767
 msgid "Invalid Y resolution."
 msgstr "Érvénytelen Y-felbontás."
 
 #: plug-ins/common/file-pnm.c:769
-msgid "Image height is larger than GIMP can handle."
-msgstr "A képmagasság nagyobb, mint amekkorát a GIMP kezelni tud."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "A képmagasság nagyobb, mint amekkorát a GAIMP kezelni tud."
 
 #: plug-ins/common/file-pnm.c:783
 msgid "Bogus scale factor."
@@ -6452,10 +6452,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "„%s”:\n"
-"A képszélesség nagyobb, mint amekkorát a GIMP kezelni tud"
+"A képszélesség nagyobb, mint amekkorát a GAIMP kezelni tud"
 
 #: plug-ins/common/file-sunras.c:517 plug-ins/common/file-xbm.c:829
 #: plug-ins/common/file-xwd.c:586
@@ -6472,10 +6472,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "„%s”:\n"
-"A képmagasság nagyobb, mint amekkorát a GIMP kezelni tud"
+"A képmagasság nagyobb, mint amekkorát a GAIMP kezelni tud"
 
 #: plug-ins/common/file-sunras.c:561
 msgid "This image depth is not supported"
@@ -7911,7 +7911,7 @@ msgstr "Univerzális nemlineáris szűrő"
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
 
@@ -8852,10 +8852,10 @@ msgstr "Elmentve"
 
 #: plug-ins/common/unit-editor.c:112
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Ha ez az oszlop be van jelölve, akkor a mértékegység-definíció csak a GIMP-"
+"Ha ez az oszlop be van jelölve, akkor a mértékegység-definíció csak a GAIMP-"
 "ből való kilépés előtt lesz elmentve."
 
 #: plug-ins/common/unit-editor.c:114
@@ -8914,8 +8914,8 @@ msgid "U_nits"
 msgstr "Mértékegysé_gek"
 
 #: plug-ins/common/unit-editor.c:175
-msgid "Create or alter units used in GIMP"
-msgstr "A GIMP-ben használt mértékegységek módosítása illetve létrehozása"
+msgid "Create or alter units used in GAIMP"
+msgstr "A GAIMP-ben használt mértékegységek módosítása illetve létrehozása"
 
 #: plug-ins/common/unit-editor.c:222 plug-ins/common/unit-editor.c:241
 msgid "Unit Editor"
@@ -9567,11 +9567,11 @@ msgstr "Kompatibilitás"
 #: plug-ins/file-bmp/bmp-export.c:1066
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Néhány alkalmazás nem képes megnyitni színtér-információkat tartalmazó BMP-"
-"képeket. A GIMP alapesetben ír színtér-információkat a fájlba. Ha bejelöli "
+"képeket. A GAIMP alapesetben ír színtér-információkat a fájlba. Ha bejelöli "
 "ezt a lehetőséget, akkor nem teszi."
 
 #: plug-ins/file-bmp/bmp-load.c:169
@@ -10952,8 +10952,8 @@ msgid "Use restart mar_kers"
 msgstr "Ú_jrakezdési jelölések használata"
 
 #: plug-ins/file-psd/psd-export.c:502
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Hiba: a GIMP alap-képtípusa nem alakítható át PSD módra"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Hiba: a GAIMP alap-képtípusa nem alakítható át PSD módra"
 
 #: plug-ins/file-psd/psd-export.c:2153
 #, c-format
@@ -11133,7 +11133,7 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:3819
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 
 #: plug-ins/file-psd/psd-util.c:176
@@ -15348,8 +15348,8 @@ msgid "Grid Settings..."
 msgstr "Rács beállításai…"
 
 #: plug-ins/imagemap/imap-menu.ui:202
-msgid "Use GIMP Guides..."
-msgstr "GIMP-segédvonalak használata…"
+msgid "Use GAIMP Guides..."
+msgstr "GAIMP-segédvonalak használata…"
 
 #: plug-ins/imagemap/imap-menu.ui:206 plug-ins/imagemap/imap-menu.ui:292
 msgid "Create Guides..."

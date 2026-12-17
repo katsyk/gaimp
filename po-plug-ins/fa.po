@@ -1949,7 +1949,7 @@ msgid "_Use the (invisible) bottom layer as the base"
 msgstr "_استفاده از لایهٔ زیرین (نامرئی) به عنوان پایه"
 
 #: ../plug-ins/common/animationplay.c:154
-msgid "Preview a GIMP layer-based animation"
+msgid "Preview a GAIMP layer-based animation"
 msgstr ""
 
 #: ../plug-ins/common/animationplay.c:159
@@ -6732,7 +6732,7 @@ msgid ""
 msgstr ""
 
 #: ../plug-ins/common/psd-save.c:529
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr ""
 
 #: ../plug-ins/common/psd-save.c:1434
@@ -8318,7 +8318,7 @@ msgstr "ذخیره شد"
 
 #: ../plug-ins/common/uniteditor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
 
@@ -8395,7 +8395,7 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "ایجاد یک واحد جدید با استفاده از واحد انتخاب شدهٔ فعلی به عنوان قالب."
 
 #: ../plug-ins/common/uniteditor.c:145
-msgid "Create or alter units used in GIMP"
+msgid "Create or alter units used in GAIMP"
 msgstr ""
 
 #: ../plug-ins/common/uniteditor.c:150
@@ -11369,7 +11369,7 @@ msgstr "تنظیمات توری..."
 
 #: ../plug-ins/imagemap/imap_menu.c:203
 #, fuzzy
-msgid "Use GIMP Guides..."
+msgid "Use GAIMP Guides..."
 msgstr "استفاده از راهنماهای گیمپ"
 
 #: ../plug-ins/imagemap/imap_menu.c:205

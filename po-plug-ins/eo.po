@@ -422,8 +422,8 @@ msgstr "_Reproduktado..."
 
 #: plug-ins/common/animation-play.c:341
 #| msgid "Preview a GIMP layer-based animation"
-msgid "Preview a GIMP layer-based animation"
-msgstr "Antaŭrigardi GIMP tavol-bazitan animacion"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Antaŭrigardi GAIMP tavol-bazitan animacion"
 
 #: plug-ins/common/animation-play.c:376
 #, c-format
@@ -3036,30 +3036,30 @@ msgstr "'%s' havas malĝustan valoron por kampograndeco. Eble korupta bildo."
 
 #: plug-ins/common/file-dicom.c:570
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "Transiga sintakso %s ne estas subtenata de GIMP."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "Transiga sintakso %s ne estas subtenata de GAIMP."
 
 #: plug-ins/common/file-dicom.c:625
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
 msgstr ""
-"%s ne estas subtenata de GIMP en kombinaĵo kun specimenoj per pikselo: %d"
+"%s ne estas subtenata de GAIMP en kombinaĵo kun specimenoj per pikselo: %d"
 
 #: plug-ins/common/file-dicom.c:708
 #, c-format
-msgid "'%s' has a bpp of %d which GIMP cannot handle."
-msgstr "'%s' havas bpp de %d kiun GIMP ne povas manipuli."
+msgid "'%s' has a bpp of %d which GAIMP cannot handle."
+msgstr "'%s' havas bpp de %d kiun GAIMP ne povas manipuli."
 
 #: plug-ins/common/file-dicom.c:719 plug-ins/file-fits/fits.c:483
 #, c-format
 #| msgid "Image width is larger than GIMP can handle."
-msgid "'%s' has a larger image size (%d x %d) than GIMP can handle."
-msgstr "\"%s\" havas pli grandan bildgrandon (%d x %d) ol GIMP povas trakti."
+msgid "'%s' has a larger image size (%d x %d) than GAIMP can handle."
+msgstr "\"%s\" havas pli grandan bildgrandon (%d x %d) ol GAIMP povas trakti."
 
 #: plug-ins/common/file-dicom.c:730
 #, c-format
-msgid "'%s' has samples per pixel of %d which GIMP cannot handle."
-msgstr "'%s' havas specimenojn per pikselo de %d kiujn GIMP ne povas manipuli."
+msgid "'%s' has samples per pixel of %d which GAIMP cannot handle."
+msgstr "'%s' havas specimenojn per pikselo de %d kiujn GAIMP ne povas manipuli."
 
 #: plug-ins/common/file-dicom.c:741
 #, c-format
@@ -3525,10 +3525,10 @@ msgstr "Nekonata kunmeta tipo %d. %s"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 "Ne povas trakti ne-alfa RGB-kadrojn.\n"
-"Bonvolu arkivi cimraporton ĉe https://gitlab.gnome.org/GNOME/gimp/issues"
+"Bonvolu arkivi cimraporton ĉe https://github.com/katsyk/gaimp/issues"
 
 #: plug-ins/common/file-gif-load.c:1498
 msgid "Too much compressed data, ignoring extra..."
@@ -3942,9 +3942,9 @@ msgid "GIMP Table Magic"
 msgstr "GIMP Tabla Magio"
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
-"Permesas al vi desegni HTML-tabelon en GIMP. Vidu helpon por pliaj informoj."
+"Permesas al vi desegni HTML-tabelon en GAIMP. Vidu helpon por pliaj informoj."
 
 #: plug-ins/common/file-html-table.c:180
 #| msgid "As _animation"
@@ -4463,10 +4463,10 @@ msgstr "Sekvas ligilon al bildo en .lnk dosiero"
 
 #: plug-ins/common/file-lnk.c:128
 msgid ""
-"Opens a .lnk file and if it points to an image, it asks GIMP to open the "
+"Opens a .lnk file and if it points to an image, it asks GAIMP to open the "
 "linked image."
 msgstr ""
-"Malfermas .lnk-dosieron kaj se ĝi montras al bildo, ĝi petas al GIMP "
+"Malfermas .lnk-dosieron kaj se ĝi montras al bildo, ĝi petas al GAIMP "
 "malfermi la ligitan bildon."
 
 #: plug-ins/common/file-lnk.c:210 plug-ins/common/file-lnk.c:225
@@ -5539,16 +5539,16 @@ msgid "Invalid X resolution."
 msgstr "Nevalida X distingivo."
 
 #: plug-ins/common/file-pnm.c:763 plug-ins/common/file-pnm.c:937
-msgid "Image width is larger than GIMP can handle."
-msgstr "Bilda larĝeco estas pli, ol povas trakti GIMP."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Bilda larĝeco estas pli, ol povas trakti GAIMP."
 
 #: plug-ins/common/file-pnm.c:770
 msgid "Invalid Y resolution."
 msgstr "Nevalida Y distingivo."
 
 #: plug-ins/common/file-pnm.c:772
-msgid "Image height is larger than GIMP can handle."
-msgstr "Bilda alteco estas pli, ol povas trakti GIMP."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Bilda alteco estas pli, ol povas trakti GAIMP."
 
 #: plug-ins/common/file-pnm.c:786
 msgid "Bogus scale factor."
@@ -6704,10 +6704,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"Bildlarĝo estas pli granda ol GIMP povas trakti"
+"Bildlarĝo estas pli granda ol GAIMP povas trakti"
 
 #: plug-ins/common/file-sunras.c:517 plug-ins/common/file-xbm.c:829
 #: plug-ins/common/file-xwd.c:586
@@ -6724,10 +6724,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"Bilda alteco estas pli granda ol GIMP povas manipuli"
+"Bilda alteco estas pli granda ol GAIMP povas manipuli"
 
 #: plug-ins/common/file-sunras.c:561
 msgid "This image depth is not supported"
@@ -8287,10 +8287,10 @@ msgstr "Nelinia svisa tranĉilfiltrilo"
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
-"Ĉi tio estas la pnmnlfilt, en la vesto de GIMP. Vidu la manpaĝon pnmnlfilt "
+"Ĉi tio estas la pnmnlfilt, en la vesto de GAIMP. Vidu la manpaĝon pnmnlfilt "
 "por detaloj."
 
 #: plug-ins/common/nl-filter.c:173
@@ -9209,10 +9209,10 @@ msgstr "Konservite"
 
 #: plug-ins/common/unit-editor.c:112
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Unuodifino estos konservita nur antaŭ ol GIMP eliros se ĉi tiu kolumno estas "
+"Unuodifino estos konservita nur antaŭ ol GAIMP eliros se ĉi tiu kolumno estas "
 "kontrolita."
 
 #: plug-ins/common/unit-editor.c:114
@@ -9266,8 +9266,8 @@ msgid "U_nits"
 msgstr "U_nuoj"
 
 #: plug-ins/common/unit-editor.c:175
-msgid "Create or alter units used in GIMP"
-msgstr "Kreu aŭ ŝanĝu unuojn uzatajn en GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Kreu aŭ ŝanĝu unuojn uzatajn en GAIMP"
 
 #: plug-ins/common/unit-editor.c:222 plug-ins/common/unit-editor.c:241
 msgid "Unit Editor"
@@ -9852,12 +9852,12 @@ msgstr "Kongrueco"
 #: plug-ins/file-bmp/bmp-export.c:1066
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Iuj aplikaĵoj ne povas legi BMP-bildojn, kiuj inkluzivas informojn pri "
-"kolorspaco. GIMP skribas informojn pri kolorspaco defaŭlte. Malebligante ĉi "
-"tiun opcion, GIMP ne skribos informojn pri kolorspaco al la dosiero."
+"kolorspaco. GAIMP skribas informojn pri kolorspaco defaŭlte. Malebligante ĉi "
+"tiun opcion, GAIMP ne skribos informojn pri kolorspaco al la dosiero."
 
 #: plug-ins/file-bmp/bmp-load.c:169
 msgid "Bad colormap"
@@ -11170,8 +11170,8 @@ msgid "Use restart mar_kers"
 msgstr "Uzu restartmarkojn"
 
 #: plug-ins/file-psd/psd-export.c:536
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Eraro: Ne povas konverti GIMP-bazan bildotipon al PSD-reĝimo"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Eraro: Ne povas konverti GAIMP-bazan bildotipon al PSD-reĝimo"
 
 #: plug-ins/file-psd/psd-export.c:2271
 #, c-format
@@ -11388,10 +11388,10 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:4046
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 "Ĉi tiu PSD dosiero enhavas funkciojn kiuj\n"
-"estas ankoraŭ ne plene subtenataj en GIMP:"
+"estas ankoraŭ ne plene subtenataj en GAIMP:"
 
 #: plug-ins/file-psd/psd-util.c:199
 #, c-format
@@ -12468,11 +12468,11 @@ msgstr "Montru informojn pri disponeblaj operacioj de GEGL (t.e. filtriloj)."
 msgid ""
 "Shows a list of all GEGL operations, their details and what parameters they "
 "are configured with. The list contains operations provided by GEGL itself, "
-"GIMP and plug-ins loaded by GEGL."
+"GAIMP and plug-ins loaded by GEGL."
 msgstr ""
 "Montras liston de ĉiuj GEGL-operacioj, iliajn detalojn kaj kun kiuj "
 "parametroj ili estas agorditaj. La listo enhavas operaciojn disponigitajn de "
-"GEGL mem, GIMP kaj kromprogramojn ŝarĝitajn de GEGL."
+"GEGL mem, GAIMP kaj kromprogramojn ŝarĝitajn de GEGL."
 
 #: plug-ins/flame/flame.c:179
 msgid "_Flame..."
@@ -14879,8 +14879,8 @@ msgstr "Redakti objekton"
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:116
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:146
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:253
-msgid "Use GIMP Guides"
-msgstr "Uzu GIMP-Gvidilojn"
+msgid "Use GAIMP Guides"
+msgstr "Uzu GAIMP-Gvidilojn"
 
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:159
 msgid "Al_ternate"
@@ -15551,8 +15551,8 @@ msgid "Grid Settings..."
 msgstr "Kradaj agordoj..."
 
 #: plug-ins/imagemap/imap-menu.ui:202
-msgid "Use GIMP Guides..."
-msgstr "Uzu GIMP-Gvidilojn..."
+msgid "Use GAIMP Guides..."
+msgstr "Uzu GAIMP-Gvidilojn..."
 
 #: plug-ins/imagemap/imap-menu.ui:206 plug-ins/imagemap/imap-menu.ui:292
 msgid "Create Guides..."

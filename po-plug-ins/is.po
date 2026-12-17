@@ -416,8 +416,8 @@ msgid "_Playback..."
 msgstr "Afs_pilun..."
 
 #: plug-ins/common/animation-play.c:334
-msgid "Preview a GIMP layer-based animation"
-msgstr "Forskoða GIMP hreyfimynd sem byggð er á lögum"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Forskoða GAIMP hreyfimynd sem byggð er á lögum"
 
 #: plug-ins/common/animation-play.c:369
 #, c-format
@@ -2971,12 +2971,12 @@ msgstr "'%s' er ekki DICOM skrá."
 
 #: plug-ins/common/file-dicom.c:559
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "Yfirfærsluskipanin %s er ekki studd af GIMP."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "Yfirfærsluskipanin %s er ekki studd af GAIMP."
 
 #: plug-ins/common/file-dicom.c:614
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
 msgstr ""
 
 #: plug-ins/common/file-dicom.c:1506
@@ -3432,7 +3432,7 @@ msgstr "Óþekkt tegund þjöppunar %d"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 
 #: plug-ins/common/file-gif-load.c:1410
@@ -3782,7 +3782,7 @@ msgid "GIMP Table Magic"
 msgstr ""
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
 
 #: plug-ins/common/file-html-table.c:175
@@ -5153,16 +5153,16 @@ msgid "Invalid X resolution."
 msgstr "Ógild X-upplausn."
 
 #: plug-ins/common/file-pnm.c:757 plug-ins/common/file-pnm.c:923
-msgid "Image width is larger than GIMP can handle."
-msgstr "Breidd myndarinnar er meiri en GIMP getur meðhöndlað."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Breidd myndarinnar er meiri en GAIMP getur meðhöndlað."
 
 #: plug-ins/common/file-pnm.c:764
 msgid "Invalid Y resolution."
 msgstr "Ógild Y-upplausn."
 
 #: plug-ins/common/file-pnm.c:766
-msgid "Image height is larger than GIMP can handle."
-msgstr "Hæð myndarinnar er meiri en GIMP getur meðhöndlað."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Hæð myndarinnar er meiri en GAIMP getur meðhöndlað."
 
 #: plug-ins/common/file-pnm.c:780
 msgid "Bogus scale factor."
@@ -6225,7 +6225,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 
 #: plug-ins/common/file-sunras.c:517 plug-ins/common/file-xbm.c:829
@@ -6241,7 +6241,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 
 #: plug-ins/common/file-sunras.c:561
@@ -7562,7 +7562,7 @@ msgstr "Ólínuleg sía (Nonlinear - NL) með mörgum möguleikum"
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
 
@@ -8487,10 +8487,10 @@ msgstr "Vistað"
 
 #: plug-ins/common/unit-editor.c:112
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Skilgreining á einingu verður vistuð áður en GIMP hættir ef hakað er í "
+"Skilgreining á einingu verður vistuð áður en GAIMP hættir ef hakað er í "
 "þennan dálk."
 
 #: plug-ins/common/unit-editor.c:114
@@ -8548,8 +8548,8 @@ msgid "U_nits"
 msgstr "Ei_ningar"
 
 #: plug-ins/common/unit-editor.c:175
-msgid "Create or alter units used in GIMP"
-msgstr "Breyta einingum eða búa til einingar til notkunar í GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Breyta einingum eða búa til einingar til notkunar í GAIMP"
 
 #: plug-ins/common/unit-editor.c:222 plug-ins/common/unit-editor.c:241
 msgid "Unit Editor"
@@ -9183,11 +9183,11 @@ msgstr "Samhæfni"
 #: plug-ins/file-bmp/bmp-export.c:1066
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Sum forrit geta ekki lesið BMP-myndir sem innihalda upplýsingar um litrýmd. "
-"GIMP skrifar sjálfgefið slíkar upplýsingar. Ef þetta er gert óvirkt mun GIMP "
+"GAIMP skrifar sjálfgefið slíkar upplýsingar. Ef þetta er gert óvirkt mun GAIMP "
 "ekki skrifa upplýsingar um litrýmd í skrána."
 
 #: plug-ins/file-bmp/bmp-load.c:137
@@ -10526,7 +10526,7 @@ msgid "Use restart mar_kers"
 msgstr ""
 
 #: plug-ins/file-psd/psd-export.c:502
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr ""
 
 #: plug-ins/file-psd/psd-export.c:2159
@@ -10704,7 +10704,7 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:3784
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 
 #: plug-ins/file-psd/psd-util.c:176
@@ -14813,8 +14813,8 @@ msgid "Grid Settings..."
 msgstr "Stillingar hnitanets..."
 
 #: plug-ins/imagemap/imap-menu.ui:202
-msgid "Use GIMP Guides..."
-msgstr "Nota GIMP stoðlínur..."
+msgid "Use GAIMP Guides..."
+msgstr "Nota GAIMP stoðlínur..."
 
 #: plug-ins/imagemap/imap-menu.ui:206 plug-ins/imagemap/imap-menu.ui:292
 msgid "Create Guides..."

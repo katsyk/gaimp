@@ -26,20 +26,20 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
-"Pode obter ajuda de contexto para a maioria das funcionalidades do GIMP "
+"Pode obter ajuda de contexto para a maioria das funcionalidades do GAIMP "
 "premindo a tecla F1 em qualquer altura. Isto também funciona dentro dos "
 "menus."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"O GIMP utiliza camadas que lhe permitem organizar a imagem. Pense nelas como "
+"O GAIMP utiliza camadas que lhe permitem organizar a imagem. Pense nelas como "
 "uma série de acetatos empilhados, de forma a que olhando através dessa "
 "pilha, pode observar o resultado da combinação de todos eles."
 
@@ -115,11 +115,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"Pode arrastar e largar muitas coisas no GIMP. Por exemplo, arrastar uma cor "
+"Pode arrastar e largar muitas coisas no GAIMP. Por exemplo, arrastar uma cor "
 "da caixa de ferramentas ou de uma paleta de cores e largá-la numa imagem "
 "enche a seleção atual com essa cor."
 
@@ -168,11 +168,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"O GIMP suporta compressão gzip automaticamente. Basta adicionar <tt>.gz</tt> "
+"O GAIMP suporta compressão gzip automaticamente. Basta adicionar <tt>.gz</tt> "
 "(ou <tt>.bz2</tt>, se tiver o bzip2 instalado) ao nome do ficheiro e a "
 "imagem será gravada comprimida. Claro que também pode carregar as imagens "
 "comprimidas com a mesma facilidade."

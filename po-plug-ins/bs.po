@@ -424,8 +424,8 @@ msgid "Optimizing animation"
 msgstr "Optimiziranje animacije"
 
 #: ../plug-ins/common/animation-play.c:168
-msgid "Preview a GIMP layer-based animation"
-msgstr "Pregledaj slojevito baziranu GIMP animaciju"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Pregledaj slojevito baziranu GAIMP animaciju"
 
 #: ../plug-ins/common/animation-play.c:173
 msgid "_Playback..."
@@ -4032,16 +4032,16 @@ msgid "Invalid X resolution."
 msgstr "Nesipravna X rezolucija."
 
 #: ../plug-ins/common/file-pnm.c:557
-msgid "Image width is larger than GIMP can handle."
-msgstr "Slika je veća nego što GIMP može da podnese."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Slika je veća nego što GAIMP može da podnese."
 
 #: ../plug-ins/common/file-pnm.c:564
 msgid "Invalid Y resolution."
 msgstr "Nesipravna Y rezolucija."
 
 #: ../plug-ins/common/file-pnm.c:566
-msgid "Image height is larger than GIMP can handle."
-msgstr "Visina slike je veća nego što GIMP može da podnese."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Visina slike je veća nego što GAIMP može da podnese."
 
 #: ../plug-ins/common/file-pnm.c:576
 msgid "Unsupported maximum value."
@@ -4413,10 +4413,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s': \n"
-"Širina slike je veća nego što GIMP može podnijeti"
+"Širina slike je veća nego što GAIMP može podnijeti"
 
 #: ../plug-ins/common/file-sunras.c:473 ../plug-ins/common/file-xbm.c:841
 #: ../plug-ins/common/file-xwd.c:515
@@ -4433,10 +4433,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"Visina slike je veća nego što GIMP može podnijeti"
+"Visina slike je veća nego što GAIMP može podnijeti"
 
 #: ../plug-ins/common/file-sunras.c:520
 msgid "This image depth is not supported"
@@ -7663,11 +7663,11 @@ msgstr "Snimljeno"
 
 #: ../plug-ins/common/unit-editor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
 "Definicija Mjere će biti sačuvana samo ako je označeno ovo polje "
-"prijeizlaska iz GIMP-a."
+"prijeizlaska iz GAIMP-a."
 
 #: ../plug-ins/common/unit-editor.c:96
 msgid "ID"
@@ -7747,8 +7747,8 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "Kreiraj novu jedinicu koristeći trenutno odabranu kao nacrt"
 
 #: ../plug-ins/common/unit-editor.c:145
-msgid "Create or alter units used in GIMP"
-msgstr "Kreiraj ili izmjeni jedinice korištene u GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Kreiraj ili izmjeni jedinice korištene u GAIMP"
 
 #: ../plug-ins/common/unit-editor.c:150
 msgid "U_nits"
@@ -8964,8 +8964,8 @@ msgstr ""
 "spašavanje ne podžavaju to, korištenje normalnog moda."
 
 #: ../plug-ins/file-psd/psd-save.c:634
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Greška: Nemoguće konvertovati GIMP bazu vrste slike u PSD mod"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Greška: Nemoguće konvertovati GAIMP bazu vrste slike u PSD mod"
 
 #: ../plug-ins/file-psd/psd-save.c:1623
 #, c-format
@@ -11834,8 +11834,8 @@ msgid "Grid Settings..."
 msgstr "Podešavanja mreže..."
 
 #: ../plug-ins/imagemap/imap_menu.c:193
-msgid "Use GIMP Guides..."
-msgstr "Koristi GIMP vodiče..."
+msgid "Use GAIMP Guides..."
+msgstr "Koristi GAIMP vodiče..."
 
 #: ../plug-ins/imagemap/imap_menu.c:195
 msgid "Create Guides..."

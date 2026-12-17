@@ -421,7 +421,7 @@ msgid "_Playback..."
 msgstr "_Воспроизведение…"
 
 #: plug-ins/common/animation-play.c:339
-msgid "Preview a GIMP layer-based animation"
+msgid "Preview a GAIMP layer-based animation"
 msgstr "Предварительный просмотр анимированного изображения"
 
 #: plug-ins/common/animation-play.c:374
@@ -2924,29 +2924,29 @@ msgstr ""
 
 #: plug-ins/common/file-dicom.c:570
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "Синтаксис передачи %s не поддерживается GIMP."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "Синтаксис передачи %s не поддерживается GAIMP."
 
 #: plug-ins/common/file-dicom.c:625
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
-msgstr "%s не поддерживается GIMP в комбинации с числом сэмплов на пиксель: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
+msgstr "%s не поддерживается GAIMP в комбинации с числом сэмплов на пиксель: %d"
 
 #: plug-ins/common/file-dicom.c:708
 #, c-format
-msgid "'%s' has a bpp of %d which GIMP cannot handle."
+msgid "'%s' has a bpp of %d which GAIMP cannot handle."
 msgstr ""
 
 #: plug-ins/common/file-dicom.c:719
 #, fuzzy, c-format
-msgid "'%s' has a larger image size (%d x %d) than GIMP can handle."
+msgid "'%s' has a larger image size (%d x %d) than GAIMP can handle."
 msgstr ""
 "«%s»:\n"
-"GIMP не справится с изображением такой ширины"
+"GAIMP не справится с изображением такой ширины"
 
 #: plug-ins/common/file-dicom.c:730
 #, c-format
-msgid "'%s' has samples per pixel of %d which GIMP cannot handle."
+msgid "'%s' has samples per pixel of %d which GAIMP cannot handle."
 msgstr ""
 
 #: plug-ins/common/file-dicom.c:741
@@ -3390,7 +3390,7 @@ msgstr "Неизвестный тип сжатия %d"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 
 #: plug-ins/common/file-gif-load.c:1498
@@ -3797,7 +3797,7 @@ msgid "GIMP Table Magic"
 msgstr ""
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
 
 #: plug-ins/common/file-html-table.c:180
@@ -4300,7 +4300,7 @@ msgstr ""
 
 #: plug-ins/common/file-lnk.c:128
 msgid ""
-"Opens a .lnk file and if it points to an image, it asks GIMP to open the "
+"Opens a .lnk file and if it points to an image, it asks GAIMP to open the "
 "linked image."
 msgstr ""
 
@@ -5349,16 +5349,16 @@ msgid "Invalid X resolution."
 msgstr "Неправильное разрешение по X."
 
 #: plug-ins/common/file-pnm.c:760 plug-ins/common/file-pnm.c:934
-msgid "Image width is larger than GIMP can handle."
-msgstr "Ширина изображения больше, чем может обрабатывать GIMP."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Ширина изображения больше, чем может обрабатывать GAIMP."
 
 #: plug-ins/common/file-pnm.c:767
 msgid "Invalid Y resolution."
 msgstr "Неправильное разрешение по Y."
 
 #: plug-ins/common/file-pnm.c:769
-msgid "Image height is larger than GIMP can handle."
-msgstr "Высота изображения больше, чем может обрабатывать GIMP."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Высота изображения больше, чем может обрабатывать GAIMP."
 
 #: plug-ins/common/file-pnm.c:783
 msgid "Bogus scale factor."
@@ -6398,10 +6398,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "«%s»:\n"
-"GIMP не справится с изображением такой ширины"
+"GAIMP не справится с изображением такой ширины"
 
 #: plug-ins/common/file-sunras.c:517 plug-ins/common/file-xbm.c:829
 #: plug-ins/common/file-xwd.c:586
@@ -6418,10 +6418,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "«%s»:\n"
-"GIMP не справится с изображением такой высоты"
+"GAIMP не справится с изображением такой высоты"
 
 #: plug-ins/common/file-sunras.c:561
 msgid "This image depth is not supported"
@@ -7938,7 +7938,7 @@ msgstr "Многофункциональный нелинейный фильтр
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
 
@@ -8850,10 +8850,10 @@ msgstr "Сохраненное"
 
 #: plug-ins/common/unit-editor.c:112
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Определение единицы будет сохранено только перед выходом из GIMP если "
+"Определение единицы будет сохранено только перед выходом из GAIMP если "
 "столбец отмечен."
 
 #: plug-ins/common/unit-editor.c:114
@@ -8910,8 +8910,8 @@ msgid "U_nits"
 msgstr "_Единицы измерения"
 
 #: plug-ins/common/unit-editor.c:175
-msgid "Create or alter units used in GIMP"
-msgstr "Создать или изменить единицы измерения, используемые в GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Создать или изменить единицы измерения, используемые в GAIMP"
 
 #: plug-ins/common/unit-editor.c:222 plug-ins/common/unit-editor.c:241
 msgid "Unit Editor"
@@ -9509,12 +9509,12 @@ msgstr "Совместимость"
 #, fuzzy
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Некоторые приложения не могут читать файлы в формате BMP, куда записана "
-"информация о цветовом пространстве. По умолчанию GIMP пишет эту информацию. "
-"После включения этой функции GIMP не запишет данные о цветовом пространстве "
+"информация о цветовом пространстве. По умолчанию GAIMP пишет эту информацию. "
+"После включения этой функции GAIMP не запишет данные о цветовом пространстве "
 "в этот файл."
 
 #: plug-ins/file-bmp/bmp-load.c:169
@@ -10808,9 +10808,9 @@ msgid "Use restart mar_kers"
 msgstr "Использовать _маркеры перезапуска"
 
 #: plug-ins/file-psd/psd-export.c:536
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr ""
-"Ошибка: Не удалось преобразовать основный тип изображения GIMP в режим PSD"
+"Ошибка: Не удалось преобразовать основный тип изображения GAIMP в режим PSD"
 
 #: plug-ins/file-psd/psd-export.c:2271
 #, c-format
@@ -11011,7 +11011,7 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:3936
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 
 #: plug-ins/file-psd/psd-util.c:176
@@ -12060,7 +12060,7 @@ msgstr ""
 msgid ""
 "Shows a list of all GEGL operations, their details and what parameters they "
 "are configured with. The list contains operations provided by GEGL itself, "
-"GIMP and plug-ins loaded by GEGL."
+"GAIMP and plug-ins loaded by GEGL."
 msgstr ""
 
 #: plug-ins/flame/flame.c:179
@@ -15224,8 +15224,8 @@ msgid "Grid Settings..."
 msgstr "Параметры сетки…"
 
 #: plug-ins/imagemap/imap-menu.ui:202
-msgid "Use GIMP Guides..."
-msgstr "Использовать направляющие GIMP…"
+msgid "Use GAIMP Guides..."
+msgstr "Использовать направляющие GAIMP…"
 
 #: plug-ins/imagemap/imap-menu.ui:206 plug-ins/imagemap/imap-menu.ui:292
 msgid "Create Guides..."

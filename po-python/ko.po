@@ -288,7 +288,7 @@ msgid "Save Python-Fu Console Output"
 msgstr "파이썬 콘솔 출력 저장하기"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:216
-msgid "Interactive GIMP Python interpreter"
+msgid "Interactive GAIMP Python interpreter"
 msgstr "대화형 김프-파이썬 해석기"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:221

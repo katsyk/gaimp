@@ -423,7 +423,7 @@ msgid "_Playback..."
 msgstr "_Пусти…"
 
 #: plug-ins/common/animation-play.c:341
-msgid "Preview a GIMP layer-based animation"
+msgid "Preview a GAIMP layer-based animation"
 msgstr "Преглед Гимпове слојевите анимације"
 
 #: plug-ins/common/animation-play.c:376
@@ -3060,27 +3060,27 @@ msgstr ""
 
 #: plug-ins/common/file-dicom.c:574
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
+msgid "Transfer syntax %s is not supported by GAIMP."
 msgstr "Гимп не подржава синтаксу преноса %s."
 
 #: plug-ins/common/file-dicom.c:629
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
 msgstr "Гимп не подржава %s у комбинацији са бројем узорака по пикселу: %d"
 
 #: plug-ins/common/file-dicom.c:712
 #, c-format
-msgid "'%s' has a bpp of %d which GIMP cannot handle."
+msgid "'%s' has a bpp of %d which GAIMP cannot handle."
 msgstr "„%s“ има бпп од %d што Гимп не може да обради."
 
 #: plug-ins/common/file-dicom.c:723 plug-ins/file-fits/fits.c:483
 #, c-format
-msgid "'%s' has a larger image size (%d x %d) than GIMP can handle."
+msgid "'%s' has a larger image size (%d x %d) than GAIMP can handle."
 msgstr "„%s“ има већу величину слике (%d x %d) него што Гимп може да обради."
 
 #: plug-ins/common/file-dicom.c:734
 #, c-format
-msgid "'%s' has samples per pixel of %d which GIMP cannot handle."
+msgid "'%s' has samples per pixel of %d which GAIMP cannot handle."
 msgstr "„%s“ има %d узорака по пикселу што Гимп не може да обради."
 
 #: plug-ins/common/file-dicom.c:745
@@ -3600,10 +3600,10 @@ msgstr "Непозната врста композита %d. %s"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 "Не могу да радим са RGB кадровима без алфе.\n"
-"Пријавите грешку на https://gitlab.gnome.org/GNOME/gimp/issues"
+"Пријавите грешку на https://github.com/katsyk/gaimp/issues"
 
 #: plug-ins/common/file-gif-load.c:1498
 msgid "Too much compressed data, ignoring extra..."
@@ -4006,7 +4006,7 @@ msgid "GIMP Table Magic"
 msgstr "Гимпова магија табела"
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
 "Омогућава вам да исцртате HTML табелу у Гимпу. Погледајте помоћ за више "
 "података."
@@ -4535,7 +4535,7 @@ msgstr "Прати везу до слике у .lnk датотеци"
 
 #: plug-ins/common/file-lnk.c:128
 msgid ""
-"Opens a .lnk file and if it points to an image, it asks GIMP to open the "
+"Opens a .lnk file and if it points to an image, it asks GAIMP to open the "
 "linked image."
 msgstr ""
 "Отвара .lnk датотеку и ако она показује на слику, тражи од Гимпа да отвори "
@@ -5614,7 +5614,7 @@ msgid "Invalid X resolution."
 msgstr "Неисправна X резолуција."
 
 #: plug-ins/common/file-pnm.c:763 plug-ins/common/file-pnm.c:937
-msgid "Image width is larger than GIMP can handle."
+msgid "Image width is larger than GAIMP can handle."
 msgstr "Ширина слике је већа од оне коју подржава Гимп."
 
 #: plug-ins/common/file-pnm.c:770
@@ -5622,7 +5622,7 @@ msgid "Invalid Y resolution."
 msgstr "Неисправна Y резолуција."
 
 #: plug-ins/common/file-pnm.c:772
-msgid "Image height is larger than GIMP can handle."
+msgid "Image height is larger than GAIMP can handle."
 msgstr "Висина слике је већа од оне коју подржава Гимп."
 
 #: plug-ins/common/file-pnm.c:786
@@ -6756,7 +6756,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "„%s“:\n"
 "Ширина слике је већа него што Гимп подржава"
@@ -6776,7 +6776,7 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "„%s“:\n"
 "Висина слике је већа него што Гимп подржава"
@@ -8332,7 +8332,7 @@ msgstr "Филтер: нелинеарни шветски војнички но�
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
 "Ово је „pnmnlfilt“, у Гимповом руху. Погледајте „man“ страницу за "
@@ -9268,7 +9268,7 @@ msgstr "Сачувано"
 
 #: plug-ins/common/unit-editor.c:112
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
 "Дефиниција мере ће бити сачувана само ако је ово поље означено пре изласка "
@@ -9326,7 +9326,7 @@ msgid "U_nits"
 msgstr "_Јединице"
 
 #: plug-ins/common/unit-editor.c:175
-msgid "Create or alter units used in GIMP"
+msgid "Create or alter units used in GAIMP"
 msgstr "Направи или измени јединице које користи Гимп"
 
 #: plug-ins/common/unit-editor.c:222 plug-ins/common/unit-editor.c:241
@@ -9790,8 +9790,8 @@ msgstr "Сагласност"
 #: plug-ins/file-bmp/bmp-export.c:1066
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Неки програми не могу да читају BMP слике које садрже податке о простору "
 "боја. Гимп подразумевано уписује податке о простору боја. Искључите ово "
@@ -11139,7 +11139,7 @@ msgid ""
 msgstr "Сместити ресурсе слике Фотошопа (путање, вођице, ...) у JPEG APP13 ознаку (Фотошоп)"
 
 #: plug-ins/file-psd/psd-export.c:585
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr "Грешка: Не могу да преведем слику из Гимпа у PSD режим"
 
 #: plug-ins/file-psd/psd-export.c:2457 plug-ins/file-psd/psd-export.c:2627
@@ -11375,7 +11375,7 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:5198
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 "Ова PSD датотека садржи могућности које\n"
 "још увек нису потпуно подржане у Гимпу:"
@@ -11431,7 +11431,7 @@ msgstr "Извози датотеке у Фотошоп (TM) PSD формату"
 #| "layer masks, aux channels and guides."
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) native PSD format. These "
-"files may be of any image type supported by GIMP, with or without layers, "
+"files may be of any image type supported by GAIMP, with or without layers, "
 "layer masks, aux channels and guides."
 msgstr "Овај прикључак извози датотеке у изворном ПСД формату програма Адобе Фотошоп (ТМ). Ове датотеке могу бити било које врсте слике коју Гимп подржава, са или без слојева, маски слојева, помоћних канала и вођица."
 
@@ -11451,7 +11451,7 @@ msgstr "Извози датотеке у великом ПСБ формату п
 #| "layers, layer masks, aux channels and guides."
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) Large native PSB format. "
-"These files may be of any image type supported by GIMP, with or without "
+"These files may be of any image type supported by GAIMP, with or without "
 "layers, layer masks, aux channels and guides."
 msgstr "Овај прикључак извози датотеке у великом изворном ПСБ формату програма Адобе Фотошоп (ТМ). Ове датотеке могу бити било које врсте слике коју Гимп подржава, са или без слојева, маски слојева, помоћних канала и вођица."
 
@@ -12521,7 +12521,7 @@ msgstr "Приказује податке о доступним ГЕГЛ опе�
 msgid ""
 "Shows a list of all GEGL operations, their details and what parameters they "
 "are configured with. The list contains operations provided by GEGL itself, "
-"GIMP and plug-ins loaded by GEGL."
+"GAIMP and plug-ins loaded by GEGL."
 msgstr ""
 "Приказује списак свих ГЕГЛ операција, њихове појединости и параметре са "
 "којима су подешене. Списак садржи операције које пружа сам ГЕГЛ, ГИМП и "
@@ -14863,7 +14863,7 @@ msgstr "Уреди објекте"
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:116
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:146
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:253
-msgid "Use GIMP Guides"
+msgid "Use GAIMP Guides"
 msgstr "Користи Гимпове водиче"
 
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:159
@@ -15562,7 +15562,7 @@ msgstr "Подешавања мреже…"
 
 #
 #: plug-ins/imagemap/imap-menu.ui:202
-msgid "Use GIMP Guides..."
+msgid "Use GAIMP Guides..."
 msgstr "Користи Гимпове вођице…"
 
 #

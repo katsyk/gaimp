@@ -14,18 +14,18 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing the F1 key at any time. This also works "
+"You can get context-sensitive help for most of GAIMP's features by pressing the F1 key at any time. This also works "
 "inside the menus."
 msgstr ""
-"Для большасці функцый GIMP, можна атрымаць кантэкстную дапамогу, калі ў любы момант націснуць клавішу F1. Гэта працуе "
+"Для большасці функцый GAIMP, можна атрымаць кантэкстную дапамогу, калі ў любы момант націснуць клавішу F1. Гэта працуе "
 "і ў меню."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of slides or filters, such that looking "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of slides or filters, such that looking "
 "through them you see a composite of their contents."
 msgstr ""
-"GIMP складае відарыс са слаёў. Можна ўявіць гэта як накладзеныя адна на адну празрыстыя плёнкі з малюнкамі, такім "
+"GAIMP складае відарыс са слаёў. Можна ўявіць гэта як накладзеныя адна на адну празрыстыя плёнкі з малюнкамі, такім "
 "чынам, каб на прасвет было бачна змесціва ўсіх плёнак."
 
 #: data/tips/gimp-tips.xml.in:31
@@ -81,10 +81,10 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color from the toolbox or from a color palette and "
+"You can drag and drop many things in GAIMP. For example, dragging a color from the toolbox or from a color palette and "
 "dropping it into an image will fill the current selection with that color."
 msgstr ""
-"У GIMP многія рэчы можна перацягваць. Напрыклад, калі перацягнуць колер з панэлі інструментаў або з палітры на "
+"У GAIMP многія рэчы можна перацягваць. Напрыклад, калі перацягнуць колер з панэлі інструментаў або з палітры на "
 "відарыс, гэтым колерам запоўніцца бягучая вобласць вылучэння."
 
 #: data/tips/gimp-tips.xml.in:89
@@ -124,10 +124,10 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>.bz2</tt>, if you have bzip2 installed) to "
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>.bz2</tt>, if you have bzip2 installed) to "
 "the filename and your image will be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"GIMP умее на ляту сціскаць файлы праз gzip. Проста дадайце да назвы файла <tt>.gz</tt> (або <tt>.bz2</tt>, калі "
+"GAIMP умее на ляту сціскаць файлы праз gzip. Проста дадайце да назвы файла <tt>.gz</tt> (або <tt>.bz2</tt>, калі "
 "ўсталявана bzip2), і відарыс будзе захаваны са сцісканнем. Загрузка сціснутых відарысаў, вядома, таксама працуе."
 
 #: data/tips/gimp-tips.xml.in:124

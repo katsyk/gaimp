@@ -645,8 +645,8 @@ msgid "Optimizing animation"
 msgstr "Optimizuojama animacija"
 
 #: ../plug-ins/common/animation-play.c:163
-msgid "Preview a GIMP layer-based animation"
-msgstr "Peržiūrėti GIMP sluoksniais paremtą animaciją"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Peržiūrėti GAIMP sluoksniais paremtą animaciją"
 
 #: ../plug-ins/common/animation-play.c:168
 msgid "_Playback..."
@@ -5512,16 +5512,16 @@ msgid "Invalid X resolution."
 msgstr "Netinkama X raiška."
 
 #: ../plug-ins/common/pnm.c:541
-msgid "Image width is larger than GIMP can handle."
-msgstr "Paveikslėlio plotis yra didesnis, negu GIMP gali apdoroti."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Paveikslėlio plotis yra didesnis, negu GAIMP gali apdoroti."
 
 #: ../plug-ins/common/pnm.c:548
 msgid "Invalid Y resolution."
 msgstr "Netinkama Y raiška."
 
 #: ../plug-ins/common/pnm.c:550
-msgid "Image height is larger than GIMP can handle."
-msgstr "Paveikslėlio aukštis yra didesnis, nei GIMP gali apdoroti."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Paveikslėlio aukštis yra didesnis, nei GAIMP gali apdoroti."
 
 #: ../plug-ins/common/pnm.c:562
 msgid "Unsupported maximum value."
@@ -5851,9 +5851,9 @@ msgstr ""
 "išsaugojimo įskiepis to nepalaiko, vietoje to naudojama normali veiksena."
 
 #: ../plug-ins/common/psd-save.c:608
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr ""
-"Klaida: nepavyko konvertuoti GIMP bazinio paveikslėlio tipo į PSD veikseną"
+"Klaida: nepavyko konvertuoti GAIMP bazinio paveikslėlio tipo į PSD veikseną"
 
 #: ../plug-ins/common/psd-save.c:1535
 #, c-format
@@ -6835,10 +6835,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "„%s“:\n"
-"Paveikslėlio plotis yra didesnis, negu GIMP gali apdoroti"
+"Paveikslėlio plotis yra didesnis, negu GAIMP gali apdoroti"
 
 #: ../plug-ins/common/sunras.c:456 ../plug-ins/common/xbm.c:824
 #: ../plug-ins/common/xwd.c:492
@@ -6855,10 +6855,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "„%s“:\n"
-"Paveikslėlio aukštis yra didesnis, negu GIMP gali apdoroti"
+"Paveikslėlio aukštis yra didesnis, negu GAIMP gali apdoroti"
 
 #: ../plug-ins/common/sunras.c:502
 msgid "This image depth is not supported"
@@ -7309,10 +7309,10 @@ msgstr "Išsaugota"
 
 #: ../plug-ins/common/unit-editor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Vienetų apibrėžimas bus išsaugotas prieš užveriant GIMP, tik jei šis "
+"Vienetų apibrėžimas bus išsaugotas prieš užveriant GAIMP, tik jei šis "
 "stulpelis pažymėtas."
 
 #: ../plug-ins/common/unit-editor.c:96
@@ -7393,8 +7393,8 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "Sukurti naują vienetą naudojant pasirinktą vienetą kaip trafaretą"
 
 #: ../plug-ins/common/unit-editor.c:145
-msgid "Create or alter units used in GIMP"
-msgstr "Kurti ar keisti vienetus naudojamus GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Kurti ar keisti vienetus naudojamus GAIMP"
 
 #: ../plug-ins/common/unit-editor.c:150
 msgid "U_nits"
@@ -10900,8 +10900,8 @@ msgid "Grid Settings..."
 msgstr "Tinklelio parametrai..."
 
 #: ../plug-ins/imagemap/imap_menu.c:194
-msgid "Use GIMP Guides..."
-msgstr "Naudoti GIMP gaires..."
+msgid "Use GAIMP Guides..."
+msgstr "Naudoti GAIMP gaires..."
 
 #: ../plug-ins/imagemap/imap_menu.c:196
 msgid "Create Guides..."

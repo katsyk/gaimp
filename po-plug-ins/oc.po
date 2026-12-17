@@ -169,8 +169,8 @@ msgid "Optimizing animation"
 msgstr "Optimizacion de l'animacion"
 
 #: ../plug-ins/common/animation-play.c:210
-msgid "Preview a GIMP layer-based animation"
-msgstr "Apercebut d'una animacion basada suls calques GIMP"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Apercebut d'una animacion basada suls calques GAIMP"
 
 #: ../plug-ins/common/animation-play.c:215
 msgid "_Playback..."
@@ -3176,16 +3176,16 @@ msgid "Invalid X resolution."
 msgstr "Resolucion X invalida."
 
 #: ../plug-ins/common/file-pnm.c:625
-msgid "Image width is larger than GIMP can handle."
-msgstr "L'imatge es mai larg que GIMP pòt pas prene en carga."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "L'imatge es mai larg que GAIMP pòt pas prene en carga."
 
 #: ../plug-ins/common/file-pnm.c:632
 msgid "Invalid Y resolution."
 msgstr "Resolucion Y invalida."
 
 #: ../plug-ins/common/file-pnm.c:634
-msgid "Image height is larger than GIMP can handle."
-msgstr "L'imatge es mai nauta que GIMP pòt pas prene en carga."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "L'imatge es mai nauta que GAIMP pòt pas prene en carga."
 
 #: ../plug-ins/common/file-pnm.c:646
 msgid "Bogus scale factor."
@@ -3573,10 +3573,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "« %s » :\n"
-"La largor de l'imatge es superiora a celle presa en carga per GIMP"
+"La largor de l'imatge es superiora a celle presa en carga per GAIMP"
 
 #: ../plug-ins/common/file-sunras.c:518 ../plug-ins/common/file-xbm.c:848
 #: ../plug-ins/common/file-xwd.c:540
@@ -3593,10 +3593,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "« %s » :\n"
-"La nautor de l'imatge es superiora a celle presa en carga per GIMP"
+"La nautor de l'imatge es superiora a celle presa en carga per GAIMP"
 
 #: ../plug-ins/common/file-sunras.c:562
 msgid "This image depth is not supported"
@@ -5770,10 +5770,10 @@ msgstr "Enregistrat"
 
 #: ../plug-ins/common/unit-editor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Una definicion d'unitat serà enregistrada unicament quand GIMP quitarà se la "
+"Una definicion d'unitat serà enregistrada unicament quand GAIMP quitarà se la "
 "colomna es marcada."
 
 #: ../plug-ins/common/unit-editor.c:96
@@ -5854,8 +5854,8 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "Crèa una novèla unitat amb l'unitat actuala coma modèl"
 
 #: ../plug-ins/common/unit-editor.c:145
-msgid "Create or alter units used in GIMP"
-msgstr "Crèa o modifica les unitats utilizadas per GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Crèa o modifica les unitats utilizadas per GAIMP"
 
 #: ../plug-ins/common/unit-editor.c:150
 msgid "U_nits"
@@ -6899,8 +6899,8 @@ msgstr ""
 "utilizacion del mòde normal a la plaça."
 
 #: ../plug-ins/file-psd/psd-save.c:503
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Error : pòt pas convertir lo tipe d'imatge de basa GIMP en mòde PSD"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Error : pòt pas convertir lo tipe d'imatge de basa GAIMP en mòde PSD"
 
 #: ../plug-ins/file-psd/psd-save.c:1490
 #, fuzzy, c-format
@@ -10168,8 +10168,8 @@ msgid "Grid Settings..."
 msgstr "Paramètres de la grasilha..."
 
 #: ../plug-ins/imagemap/imap_menu.c:192
-msgid "Use GIMP Guides..."
-msgstr "Utilizar los Guidas GIMP..."
+msgid "Use GAIMP Guides..."
+msgstr "Utilizar los Guidas GAIMP..."
 
 #: ../plug-ins/imagemap/imap_menu.c:194
 msgid "Create Guides..."

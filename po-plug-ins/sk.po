@@ -382,8 +382,8 @@ msgstr "_Prehrať…"
 
 # procedure desc
 #: plug-ins/common/animation-play.c:341
-msgid "Preview a GIMP layer-based animation"
-msgstr "Zobrazí náhľad animácie založenej na vrstvách GIMPu"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Zobrazí náhľad animácie založenej na vrstvách GAIMPu"
 
 #: plug-ins/common/animation-play.c:376
 #, c-format
@@ -3036,28 +3036,28 @@ msgstr "„%s” má nesprávnu hodnotu pre veľkosť poľa. Obrázok môže by�
 
 #: plug-ins/common/file-dicom.c:574
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "Prenosovú syntax %s GIMP nepodporuje."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "Prenosovú syntax %s GAIMP nepodporuje."
 
 #: plug-ins/common/file-dicom.c:629
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
-msgstr "%s nie je v GIMPe podporovaná v kombinácii so vzorkami na pixel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
+msgstr "%s nie je v GAIMPe podporovaná v kombinácii so vzorkami na pixel: %d"
 
 #: plug-ins/common/file-dicom.c:712
 #, c-format
-msgid "'%s' has a bpp of %d which GIMP cannot handle."
-msgstr "„%s” má %d b/p, s čím GIMP nevie pracovať."
+msgid "'%s' has a bpp of %d which GAIMP cannot handle."
+msgstr "„%s” má %d b/p, s čím GAIMP nevie pracovať."
 
 #: plug-ins/common/file-dicom.c:723 plug-ins/file-fits/fits.c:483
 #, c-format
-msgid "'%s' has a larger image size (%d x %d) than GIMP can handle."
-msgstr "„%s” má väčšiu veľkosť obrázka (%d x %d), ako GIMP zvládne."
+msgid "'%s' has a larger image size (%d x %d) than GAIMP can handle."
+msgstr "„%s” má väčšiu veľkosť obrázka (%d x %d), ako GAIMP zvládne."
 
 #: plug-ins/common/file-dicom.c:734
 #, c-format
-msgid "'%s' has samples per pixel of %d which GIMP cannot handle."
-msgstr "„%s” má %d vzoriek na pixel, s čím GIMP nevie pracovať."
+msgid "'%s' has samples per pixel of %d which GAIMP cannot handle."
+msgstr "„%s” má %d vzoriek na pixel, s čím GAIMP nevie pracovať."
 
 #: plug-ins/common/file-dicom.c:745
 #, c-format
@@ -3488,10 +3488,10 @@ msgstr "Neznámy kompozitný typ %d. %s"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 "Nedajú sa spracovať RGB snímky bez alfa kanálu.\n"
-"Prosím, nahláste chybu na https://gitlab.gnome.org/GNOME/gimp/issues"
+"Prosím, nahláste chybu na https://github.com/katsyk/gaimp/issues"
 
 #: plug-ins/common/file-gif-load.c:1498
 msgid "Too much compressed data, ignoring extra..."
@@ -3896,8 +3896,8 @@ msgid "GIMP Table Magic"
 msgstr "Čarovné tabuľky GIMPu"
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
-msgstr "Umožňuje nakresliť HTML tabuľku HTML v GIMPe. Viac informácií nájdete v pomocníkovi."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
+msgstr "Umožňuje nakresliť HTML tabuľku HTML v GAIMPe. Viac informácií nájdete v pomocníkovi."
 
 #
 #: plug-ins/common/file-html-table.c:180
@@ -4389,8 +4389,8 @@ msgid "Follows a link to an image in a .lnk file"
 msgstr "Nasleduje odkaz na obrázok v súbore .lnk"
 
 #: plug-ins/common/file-lnk.c:128
-msgid "Opens a .lnk file and if it points to an image, it asks GIMP to open the linked image."
-msgstr "Otvorí súbor .lnk a ak odkazuje na obrázok, požiada GIMP o otvorenie odkazovaného obrázka."
+msgid "Opens a .lnk file and if it points to an image, it asks GAIMP to open the linked image."
+msgstr "Otvorí súbor .lnk a ak odkazuje na obrázok, požiada GAIMP o otvorenie odkazovaného obrázka."
 
 #: plug-ins/common/file-lnk.c:210 plug-ins/common/file-lnk.c:225 plug-ins/common/file-lnk.c:234 plug-ins/common/file-lnk.c:247 plug-ins/common/file-lnk.c:264 plug-ins/common/file-pnm.c:728 plug-ins/common/file-raw-data.c:815 plug-ins/common/file-seattle-filmworks.c:244 plug-ins/common/file-seattle-filmworks.c:287 plug-ins/common/file-seattle-filmworks.c:300 plug-ins/common/file-seattle-filmworks.c:361 plug-ins/common/file-seattle-filmworks.c:381 plug-ins/common/file-seattle-filmworks.c:393 plug-ins/common/file-seattle-filmworks.c:404 plug-ins/common/file-seattle-filmworks.c:541
 #, c-format
@@ -5397,16 +5397,16 @@ msgid "Invalid X resolution."
 msgstr "Neplatné rozlíšenie X."
 
 #: plug-ins/common/file-pnm.c:763 plug-ins/common/file-pnm.c:937
-msgid "Image width is larger than GIMP can handle."
-msgstr "Šírka obrázka je väčšia než GIMP zvládne."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Šírka obrázka je väčšia než GAIMP zvládne."
 
 #: plug-ins/common/file-pnm.c:770
 msgid "Invalid Y resolution."
 msgstr "Neplatné rozlíšenie Y."
 
 #: plug-ins/common/file-pnm.c:772
-msgid "Image height is larger than GIMP can handle."
-msgstr "Výška obrázka je väčšia než GIMP zvládne."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Výška obrázka je väčšia než GAIMP zvládne."
 
 #: plug-ins/common/file-pnm.c:786
 msgid "Bogus scale factor."
@@ -6493,10 +6493,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "„%s”:\n"
-"Šírka obrázka je väčšia, ako GIMP zvládne"
+"Šírka obrázka je väčšia, ako GAIMP zvládne"
 
 #: plug-ins/common/file-sunras.c:519 plug-ins/common/file-xbm.c:833 plug-ins/common/file-xwd.c:586
 #, c-format
@@ -6511,10 +6511,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "„%s”:\n"
-"Výška obrázka je väčšia, ako GIMP zvládne"
+"Výška obrázka je väčšia, ako GAIMP zvládne"
 
 #: plug-ins/common/file-sunras.c:563
 msgid "This image depth is not supported"
@@ -8013,8 +8013,8 @@ msgid "Nonlinear swiss army knife filter"
 msgstr "Nelineárny multifunkčný filter"
 
 #: plug-ins/common/nl-filter.c:162
-msgid "This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for details."
-msgstr "Toto je pnmnlfilt v štýle GIMPu. Podrobnosti nájdete v manuálovej stránke pnmnlfilt."
+msgid "This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for details."
+msgstr "Toto je pnmnlfilt v štýle GAIMPu. Podrobnosti nájdete v manuálovej stránke pnmnlfilt."
 
 #: plug-ins/common/nl-filter.c:173
 msgid "_Alpha"
@@ -8902,8 +8902,8 @@ msgid "Saved"
 msgstr "Uložené"
 
 #: plug-ins/common/unit-editor.c:112
-msgid "A unit definition will only be saved before GIMP exits if this column is checked."
-msgstr "Definícia jednotky sa uloží pred ukončením GIMPu iba ak je tento stĺpec začiarknutý."
+msgid "A unit definition will only be saved before GAIMP exits if this column is checked."
+msgstr "Definícia jednotky sa uloží pred ukončením GAIMPu iba ak je tento stĺpec začiarknutý."
 
 #
 #: plug-ins/common/unit-editor.c:114
@@ -8949,8 +8949,8 @@ msgid "U_nits"
 msgstr "_Jednotky"
 
 #: plug-ins/common/unit-editor.c:175
-msgid "Create or alter units used in GIMP"
-msgstr "Vytvoriť alebo zmeniť jednotky používané GIMPom"
+msgid "Create or alter units used in GAIMP"
+msgstr "Vytvoriť alebo zmeniť jednotky používané GAIMPom"
 
 #: plug-ins/common/unit-editor.c:222 plug-ins/common/unit-editor.c:241
 msgid "Unit Editor"
@@ -9568,8 +9568,8 @@ msgid "Compatibility"
 msgstr "Kompatibilita"
 
 #: plug-ins/file-bmp/bmp-export.c:1066
-msgid "Some applications can not read BMP images that include color space information. GIMP writes color space information by default. Disabling this option will cause GIMP to not write color space information to the file."
-msgstr "Niektoré aplikácie nedokážu čítať obrázky BMP, ktoré obsahujú informácie o farebnom priestore. GIMP predvolene zapisuje informácie o farebnom priestore. Zrušte túto možnosť v prípade, že nechcete aby GIMP zapisoval informácie o farebnom priestore."
+msgid "Some applications can not read BMP images that include color space information. GAIMP writes color space information by default. Disabling this option will cause GAIMP to not write color space information to the file."
+msgstr "Niektoré aplikácie nedokážu čítať obrázky BMP, ktoré obsahujú informácie o farebnom priestore. GAIMP predvolene zapisuje informácie o farebnom priestore. Zrušte túto možnosť v prípade, že nechcete aby GAIMP zapisoval informácie o farebnom priestore."
 
 #: plug-ins/file-bmp/bmp-load.c:169
 msgid "Bad colormap"
@@ -10818,8 +10818,8 @@ msgid "Use restart mar_kers"
 msgstr "Použiť _reštartovacie značky"
 
 #: plug-ins/file-psd/psd-export.c:571
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Chyba: Nedá sa previesť základný typ obrázka GIMP do režimu PSD"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Chyba: Nedá sa previesť základný typ obrázka GAIMP do režimu PSD"
 
 #: plug-ins/file-psd/psd-export.c:2371
 #, c-format
@@ -11005,10 +11005,10 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:4057
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 "Tento súbor PSD obsahuje funkcie, ktoré\n"
-"nie sú zatiaľ plne podporované v GIMPe:"
+"nie sú zatiaľ plne podporované v GAIMPe:"
 
 #: plug-ins/file-psd/psd-util.c:199
 #, c-format
@@ -12000,8 +12000,8 @@ msgid "Display information about available GEGL operations (i.e., filters)."
 msgstr "Zobraziť informácie o dostupných operáciách GEGL (t. j. filtroch)."
 
 #: plug-ins/filter-browser/filter-browser.c:852
-msgid "Shows a list of all GEGL operations, their details and what parameters they are configured with. The list contains operations provided by GEGL itself, GIMP and plug-ins loaded by GEGL."
-msgstr "Zobrazuje zoznam všetkých operácií GEGL, ich podrobnosti a parametre, s ktorými sú nakonfigurované. Zoznam obsahuje operácie poskytované samotným GEGL, GIMP a zásuvnými modulmi načítanými GEGL."
+msgid "Shows a list of all GEGL operations, their details and what parameters they are configured with. The list contains operations provided by GEGL itself, GAIMP and plug-ins loaded by GEGL."
+msgstr "Zobrazuje zoznam všetkých operácií GEGL, ich podrobnosti a parametre, s ktorými sú nakonfigurované. Zoznam obsahuje operácie poskytované samotným GEGL, GAIMP a zásuvnými modulmi načítanými GEGL."
 
 #: plug-ins/flame/flame.c:179
 msgid "_Flame..."
@@ -14357,8 +14357,8 @@ msgstr "Upraviť objekt"
 #
 #. Create the areas
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:116 plug-ins/imagemap/imap_cmd_gimp_guides.c:146 plug-ins/imagemap/imap_cmd_gimp_guides.c:253
-msgid "Use GIMP Guides"
-msgstr "Použiť vodidlá GIMPu"
+msgid "Use GAIMP Guides"
+msgstr "Použiť vodidlá GAIMPu"
 
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:159
 msgid "Al_ternate"
@@ -15026,8 +15026,8 @@ msgid "Grid Settings..."
 msgstr "Nastavenie mriežky…"
 
 #: plug-ins/imagemap/imap-menu.ui:202
-msgid "Use GIMP Guides..."
-msgstr "Použiť GIMP vodidlá…"
+msgid "Use GAIMP Guides..."
+msgstr "Použiť GAIMP vodidlá…"
 
 #
 #: plug-ins/imagemap/imap-menu.ui:206 plug-ins/imagemap/imap-menu.ui:292

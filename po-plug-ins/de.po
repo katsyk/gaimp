@@ -440,8 +440,8 @@ msgid "_Playback..."
 msgstr "Animation _abspielen …"
 
 #: plug-ins/common/animation-play.c:341
-msgid "Preview a GIMP layer-based animation"
-msgstr "Vorschau für eine GIMP-Ebenenbasierte Animation"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Vorschau für eine GAIMP-Ebenenbasierte Animation"
 
 #: plug-ins/common/animation-play.c:376
 #, c-format
@@ -3025,31 +3025,31 @@ msgstr ""
 
 #: plug-ins/common/file-dicom.c:574
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "Die Transfersyntax %s wird von GIMP nicht unterstützt."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "Die Transfersyntax %s wird von GAIMP nicht unterstützt."
 
 #: plug-ins/common/file-dicom.c:629
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
 msgstr ""
-"%s wird nicht von GIMP in Kombination mit »Stichproben je Pixel« "
+"%s wird nicht von GAIMP in Kombination mit »Stichproben je Pixel« "
 "unterstützt: %d"
 
 #: plug-ins/common/file-dicom.c:712
 #, c-format
-msgid "'%s' has a bpp of %d which GIMP cannot handle."
-msgstr "'%s' hat einen bpp von %d, was GIMP nicht verarbeiten kann."
+msgid "'%s' has a bpp of %d which GAIMP cannot handle."
+msgstr "'%s' hat einen bpp von %d, was GAIMP nicht verarbeiten kann."
 
 #: plug-ins/common/file-dicom.c:723 plug-ins/file-fits/fits.c:484
 #, c-format
-msgid "'%s' has a larger image size (%d x %d) than GIMP can handle."
+msgid "'%s' has a larger image size (%d x %d) than GAIMP can handle."
 msgstr ""
-"'%s' hat eine zu große Bildgröße (%d x %d), um mit GIMP bearbeitet zu werden."
+"'%s' hat eine zu große Bildgröße (%d x %d), um mit GAIMP bearbeitet zu werden."
 
 #: plug-ins/common/file-dicom.c:734
 #, c-format
-msgid "'%s' has samples per pixel of %d which GIMP cannot handle."
-msgstr "'%s' hat %d Punkte per Pixel, was GIMP nicht verarbeiten kann."
+msgid "'%s' has samples per pixel of %d which GAIMP cannot handle."
+msgstr "'%s' hat %d Punkte per Pixel, was GAIMP nicht verarbeiten kann."
 
 #: plug-ins/common/file-dicom.c:745
 #, c-format
@@ -3566,11 +3566,10 @@ msgstr "Unbekannter Kompositortyp %d. %s"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 "Es können keine RGB-Einzelbilder ohne Alphakanal verarbeitet werden.\n"
-"Bitte erstellen Sie einen Fehlerbericht unter https://gitlab.gnome.org/GNOME/"
-"gimp/issues"
+"Bitte erstellen Sie einen Fehlerbericht unter https://github.com/katsyk/gaimp/issues"
 
 #: plug-ins/common/file-gif-load.c:1498
 msgid "Too much compressed data, ignoring extra..."
@@ -3966,10 +3965,10 @@ msgid "GIMP Table Magic"
 msgstr "GIMP-Tabellenmagie"
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
-"Ermöglicht das Zeichnen einer HTML-Tabelle in GIMP. Weitere Informationen "
-"finden Sie in der GIMP-Hilfe."
+"Ermöglicht das Zeichnen einer HTML-Tabelle in GAIMP. Weitere Informationen "
+"finden Sie in der GAIMP-Hilfe."
 
 #: plug-ins/common/file-html-table.c:180
 msgid "Use c_aption"
@@ -4488,10 +4487,10 @@ msgstr "Führt zu einem Link zu einem Bild in einer .lnk-Datei"
 
 #: plug-ins/common/file-lnk.c:128
 msgid ""
-"Opens a .lnk file and if it points to an image, it asks GIMP to open the "
+"Opens a .lnk file and if it points to an image, it asks GAIMP to open the "
 "linked image."
 msgstr ""
-"Öffnet eine .lnk-Datei und fordert GIMP auf, das verknüpfte Bild zu öffnen, "
+"Öffnet eine .lnk-Datei und fordert GAIMP auf, das verknüpfte Bild zu öffnen, "
 "sofern es auf ein Bild verweist."
 
 #: plug-ins/common/file-lnk.c:210 plug-ins/common/file-lnk.c:225
@@ -5570,16 +5569,16 @@ msgid "Invalid X resolution."
 msgstr "Ungültige X-Auflösung."
 
 #: plug-ins/common/file-pnm.c:763 plug-ins/common/file-pnm.c:937
-msgid "Image width is larger than GIMP can handle."
-msgstr "Das Bild ist breiter, als GIMP es verarbeiten kann."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Das Bild ist breiter, als GAIMP es verarbeiten kann."
 
 #: plug-ins/common/file-pnm.c:770
 msgid "Invalid Y resolution."
 msgstr "Ungültige Y-Auflösung."
 
 #: plug-ins/common/file-pnm.c:772
-msgid "Image height is larger than GIMP can handle."
-msgstr "Das Bild ist höher, als GIMP es verarbeiten kann."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Das Bild ist höher, als GAIMP es verarbeiten kann."
 
 #: plug-ins/common/file-pnm.c:786
 msgid "Bogus scale factor."
@@ -6702,10 +6701,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "»%s«:\n"
-"Das Bild ist zu breit, um mit GIMP bearbeitet zu werden"
+"Das Bild ist zu breit, um mit GAIMP bearbeitet zu werden"
 
 #: plug-ins/common/file-sunras.c:519 plug-ins/common/file-xbm.c:833
 #: plug-ins/common/file-xwd.c:586
@@ -6722,10 +6721,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "»%s«:\n"
-"Das Bild ist zu hoch, um mit GIMP bearbeitet zu werden"
+"Das Bild ist zu hoch, um mit GAIMP bearbeitet zu werden"
 
 #: plug-ins/common/file-sunras.c:563
 msgid "This image depth is not supported"
@@ -8232,10 +8231,10 @@ msgstr "Nichtlineares Schweizer-Taschenmesser-Filter"
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
-"Dies ist der pnmnlfilt im Gewand von GIMP. Siehe die pnmnlfilt Manpage für "
+"Dies ist der pnmnlfilt im Gewand von GAIMP. Siehe die pnmnlfilt Manpage für "
 "Details."
 
 #: plug-ins/common/nl-filter.c:173
@@ -9118,10 +9117,10 @@ msgstr "Gespeichert"
 
 #: plug-ins/common/unit-editor.c:113
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Eine Einheit wird beim Beenden von GIMP nur gespeichert, wenn diese Spalte "
+"Eine Einheit wird beim Beenden von GAIMP nur gespeichert, wenn diese Spalte "
 "ausgewählt ist."
 
 #: plug-ins/common/unit-editor.c:115
@@ -9178,8 +9177,8 @@ msgid "U_nits"
 msgstr "Ein_heiten"
 
 #: plug-ins/common/unit-editor.c:179
-msgid "Create or alter units used in GIMP"
-msgstr "In GIMP verwendete Einheiten erstellen oder ändern"
+msgid "Create or alter units used in GAIMP"
+msgstr "In GAIMP verwendete Einheiten erstellen oder ändern"
 
 #: plug-ins/common/unit-editor.c:231 plug-ins/common/unit-editor.c:253
 msgid "Unit Editor"
@@ -9612,12 +9611,12 @@ msgstr "Kompatibilität"
 #: plug-ins/file-bmp/bmp-export.c:1053
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Einige Anwendungen sind nicht in der Lage, BMP-Bilder zu lesen, die "
-"Farbrauminformationen enthalten. GIMP schreibt normalerweise "
-"Farbrauminformationen. Diese Option verhindert, dass GIMP "
+"Farbrauminformationen enthalten. GAIMP schreibt normalerweise "
+"Farbrauminformationen. Diese Option verhindert, dass GAIMP "
 "Farbrauminformationen in die Datei schreibt."
 
 #: plug-ins/file-bmp/bmp-load.c:169
@@ -10972,9 +10971,9 @@ msgstr ""
 "speichern (Photoshop)"
 
 #: plug-ins/file-psd/psd-export.c:586
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr ""
-"Fehler: Der GIMP-Basisbildtyp kann nicht in den PSD-Modus umgewandelt werden"
+"Fehler: Der GAIMP-Basisbildtyp kann nicht in den PSD-Modus umgewandelt werden"
 
 #: plug-ins/file-psd/psd-export.c:2459 plug-ins/file-psd/psd-export.c:2629
 #, c-format
@@ -11227,10 +11226,10 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:6332
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 "Diese PSD-Datei enthält Funktionen, die\n"
-"in GIMP noch nicht vollständig unterstützt werden:"
+"in GAIMP noch nicht vollständig unterstützt werden:"
 
 #: plug-ins/file-psd/psd-util.c:1128
 #, c-format
@@ -11292,11 +11291,11 @@ msgstr "Exportiert Dateien im PSD-Dateiformat von Photoshop (TM)"
 #: plug-ins/file-psd/psd.c:230
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) native PSD format. These "
-"files may be of any image type supported by GIMP, with or without layers, "
+"files may be of any image type supported by GAIMP, with or without layers, "
 "layer masks, aux channels and guides."
 msgstr ""
 "Diese Erweiterung exportiert Dateien im nativen PSD-Format von Adobe "
-"Photoshop (TM). Diese Dateien können von jedem von GIMP unterstützten "
+"Photoshop (TM). Diese Dateien können von jedem von GAIMP unterstützten "
 "Bildtyp sein, mit oder ohne Ebenen, Ebenenmasken, Hilfskanälen und "
 "Hilfslinien."
 
@@ -11311,11 +11310,11 @@ msgstr "Exportiert Dateien im Large PSD-Dateiformat von Photoshop (TM)"
 #: plug-ins/file-psd/psd.c:251
 msgid ""
 "This plug-in exports files of Adobe Photoshop (TM) Large native PSB format. "
-"These files may be of any image type supported by GIMP, with or without "
+"These files may be of any image type supported by GAIMP, with or without "
 "layers, layer masks, aux channels and guides."
 msgstr ""
 "Diese Erweiterung exportiert Dateien im Large nativen PSD-Format von Adobe "
-"Photoshop (TM). Diese Dateien können von jedem von GIMP unterstützten "
+"Photoshop (TM). Diese Dateien können von jedem von GAIMP unterstützten "
 "Bildtyp sein, mit oder ohne Ebenen, Ebenenmasken, Hilfskanälen und "
 "Hilfslinien."
 
@@ -11506,7 +11505,7 @@ msgstr "Arriflex ARI-Raw"
 msgid ""
 "There is no RAW loader installed to open '%s' files.\n"
 "\n"
-"GIMP currently supports these RAW loaders:\n"
+"GAIMP currently supports these RAW loaders:\n"
 "- darktable (https://www.darktable.org/), at least 5.6\n"
 "- RawTherapee (https://rawtherapee.com/), at least 5.2\n"
 "- ART (https://artraweditor.github.io/)\n"
@@ -11515,7 +11514,7 @@ msgid ""
 msgstr ""
 "Es ist kein RAW-Lader zum Öffnen von »%s«-Dateien installiert.\n"
 "\n"
-"GIMP unterstützt gegenwärtig folgende RAW-Lader:\n"
+"GAIMP unterstützt gegenwärtig folgende RAW-Lader:\n"
 "- Darktable (http://www.darktable.org/), mindestens 5.6\n"
 "- RawTherapee (http://rawtherapee.com/), mindestens 5.2\n"
 "- ART (https://artraweditor.github.io/)\n"
@@ -12389,11 +12388,11 @@ msgstr ""
 msgid ""
 "Shows a list of all GEGL operations, their details and what parameters they "
 "are configured with. The list contains operations provided by GEGL itself, "
-"GIMP and plug-ins loaded by GEGL."
+"GAIMP and plug-ins loaded by GEGL."
 msgstr ""
 "Zeigt eine Liste aller GEGL-Operationen, deren Details und die jeweils "
 "konfigurierten Parameter an. Die Liste enthält Operationen, die von GEGL "
-"selbst, von GIMP und von GEGL geladenen Plug-ins bereitgestellt werden."
+"selbst, von GAIMP und von GEGL geladenen Plug-ins bereitgestellt werden."
 
 #: plug-ins/flame/flame.c:179
 msgid "_Flame..."
@@ -14709,8 +14708,8 @@ msgstr "Objekt bearbeiten"
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:116
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:146
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:253
-msgid "Use GIMP Guides"
-msgstr "GIMP-Anleitungen nutzen"
+msgid "Use GAIMP Guides"
+msgstr "GAIMP-Anleitungen nutzen"
 
 #: plug-ins/imagemap/imap_cmd_gimp_guides.c:159
 msgid "Al_ternate"
@@ -15382,8 +15381,8 @@ msgid "Grid Settings..."
 msgstr "Rastereinstellungen …"
 
 #: plug-ins/imagemap/imap-menu.ui.in:199
-msgid "Use GIMP Guides..."
-msgstr "GIMP-Hilfslinien verwenden …"
+msgid "Use GAIMP Guides..."
+msgstr "GAIMP-Hilfslinien verwenden …"
 
 #: plug-ins/imagemap/imap-menu.ui.in:203 plug-ins/imagemap/imap-menu.ui.in:289
 msgid "Create Guides..."
