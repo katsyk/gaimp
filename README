@@ -1,4 +1,23 @@
                    ------------------------------
+                               GAIMP
+                   ------------------------------
+
+GAIMP is a fork of GIMP, the GNU Image Manipulation Program, built to be
+AI-native: AI-assisted contributions are welcome, and the project is
+being extended so AI agents can drive the editor.
+
+GAIMP is not affiliated with or endorsed by the GIMP project. GAIMP bugs
+and questions belong on GAIMP's GitHub repository
+(https://github.com/katsyk/gaimp), not with the GIMP project.
+
+  - Contributing (including AI-assisted work): CONTRIBUTING.md
+  - Instructions for AI coding agents:         AGENTS.md
+
+GAIMP regularly merges GIMP's development branch. The upstream GIMP README
+follows below unchanged.
+
+
+                   ------------------------------
                    GNU Image Manipulation Program
                        3.3 Development Branch
                    ------------------------------
