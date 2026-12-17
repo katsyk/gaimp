@@ -762,7 +762,7 @@ load_image (GFile   *file,
       CHECK_FOR_ERROR (pnminfo->xres <= 0, pnminfo->jmpbuf,
                        _("Invalid X resolution."));
       CHECK_FOR_ERROR (pnminfo->xres > GIMP_MAX_IMAGE_SIZE, pnminfo->jmpbuf,
-                       _("Image width is larger than GIMP can handle."));
+                       _("Image width is larger than GAIMP can handle."));
 
       pnmscanner_gettoken (scan, buf, BUFLEN);
       CHECK_FOR_ERROR (pnmscanner_eof (scan), pnminfo->jmpbuf,
@@ -771,7 +771,7 @@ load_image (GFile   *file,
       CHECK_FOR_ERROR (pnminfo->yres <= 0, pnminfo->jmpbuf,
                        _("Invalid Y resolution."));
       CHECK_FOR_ERROR (pnminfo->yres > GIMP_MAX_IMAGE_SIZE, pnminfo->jmpbuf,
-                       _("Image height is larger than GIMP can handle."));
+                       _("Image height is larger than GAIMP can handle."));
 
     }
 
@@ -936,7 +936,7 @@ process_pam_header (PNMScanner *scan,
     CHECK_FOR_ERROR (pnmscanner_eof (scan), pnminfo->jmpbuf,
                      _("PAM: Premature end of file."));
     CHECK_FOR_ERROR (pnminfo->xres > GIMP_MAX_IMAGE_SIZE, pnminfo->jmpbuf,
-                     _("Image width is larger than GIMP can handle."));
+                     _("Image width is larger than GAIMP can handle."));
     CHECK_FOR_ERROR (pnminfo->xres <= 0, pnminfo->jmpbuf,
                      _("PAM: Invalid X resolution."));
     CHECK_FOR_ERROR (pnminfo->yres <= 0, pnminfo->jmpbuf,

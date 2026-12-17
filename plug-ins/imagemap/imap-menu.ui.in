@@ -196,7 +196,7 @@
       </section>
       <section>
         <item>
-          <attribute name="label" translatable="yes">Use GIMP Guides...</attribute>
+          <attribute name="label" translatable="yes">Use GAIMP Guides...</attribute>
           <attribute name="action">app.use-gimp-guides</attribute>
         </item>
         <item>

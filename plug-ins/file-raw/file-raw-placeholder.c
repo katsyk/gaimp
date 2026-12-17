@@ -175,7 +175,7 @@ placeholder_load (GimpProcedure         *procedure,
   g_set_error (&error, G_FILE_ERROR, G_FILE_ERROR_FAILED,
                _("There is no RAW loader installed to open '%s' files.\n"
                  "\n"
-                 "GIMP currently supports these RAW loaders:\n"
+                 "GAIMP currently supports these RAW loaders:\n"
                  "- darktable (https://www.darktable.org/), at least 5.6\n"
                  "- RawTherapee (https://rawtherapee.com/), at least 5.2\n"
                  "- ART (https://artraweditor.github.io/)\n"

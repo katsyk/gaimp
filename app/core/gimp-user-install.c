@@ -236,14 +236,14 @@ gimp_user_install_run (GimpUserInstall *install,
                          * replacement will be a directory.
                          */
                         _("It seems you have used GIMP %d.%d before.  "
-                          "GIMP will now migrate your user settings to '%s'."),
+                          "GAIMP will now migrate your user settings to '%s'."),
                         install->old_major, install->old_minor, dirname);
     }
   else
     {
       user_install_log (install,
-                        _("It appears that you are using GIMP for the "
-                          "first time.  GIMP will now create a folder "
+                        _("It appears that you are using GAIMP for the "
+                          "first time.  GAIMP will now create a folder "
                           "named '%s' and copy some files to it."),
                         dirname);
     }

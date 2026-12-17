@@ -482,7 +482,7 @@ load_image (GFile        *file,
         {
           g_set_error (error, GIMP_PLUG_IN_ERROR, 0,
                        _("'%s' has a larger image size (%d x %d) "
-                         "than GIMP can handle."),
+                         "than GAIMP can handle."),
                        gimp_file_get_utf8_name (file), width, height);
           fits_close_file (ifp, &status);
           return image;

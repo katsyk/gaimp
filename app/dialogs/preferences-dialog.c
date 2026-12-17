@@ -302,7 +302,7 @@ prefs_response (GtkWidget *widget,
           {
             GString *string;
 
-            string = g_string_new (_("You will have to restart GIMP for "
+            string = g_string_new (_("You will have to restart GAIMP for "
                                      "the following changes to take effect:"));
             g_string_append (string, "\n\n");
 
@@ -588,7 +588,7 @@ prefs_menus_clear_callback (GtkWidget *widget,
 
       prefs_message (prefs_dialog, GTK_MESSAGE_INFO, TRUE,
                      _("Your keyboard shortcuts will be reset to "
-                       "default values the next time you start GIMP."));
+                       "default values the next time you start GAIMP."));
     }
 }
 
@@ -662,7 +662,7 @@ prefs_session_clear_callback (GtkWidget *widget,
 
       prefs_message (prefs_dialog, GTK_MESSAGE_INFO, TRUE,
                      _("Your window setup will be reset to "
-                       "default values the next time you start GIMP."));
+                       "default values the next time you start GAIMP."));
     }
 }
 
@@ -697,7 +697,7 @@ prefs_devices_clear_callback (GtkWidget *widget,
 
       prefs_message (prefs_dialog, GTK_MESSAGE_INFO, TRUE,
                      _("Your input device settings will be reset to "
-                       "default values the next time you start GIMP."));
+                       "default values the next time you start GAIMP."));
     }
 }
 
@@ -777,7 +777,7 @@ prefs_tool_options_clear_callback (GtkWidget *widget,
 
       prefs_message (prefs_dialog, GTK_MESSAGE_INFO, TRUE,
                      _("Your tool options will be reset to "
-                       "default values the next time you start GIMP."));
+                       "default values the next time you start GAIMP."));
     }
 }
 
@@ -1319,7 +1319,7 @@ prefs_dialog_new (Gimp       *gimp,
   hbox = g_object_new (GIMP_TYPE_HINT_BOX,
                        "icon-name", GIMP_ICON_DIALOG_WARNING,
                        "hint",      _("We hope you will never need these "
-                                      "settings, but as all software, GIMP "
+                                      "settings, but as all software, GAIMP "
                                       "has bugs, and crashes can occur. If it "
                                       "happens, you can help us by reporting "
                                       "bugs."),
@@ -1707,7 +1707,7 @@ prefs_dialog_new (Gimp       *gimp,
       hbox = g_object_new (GIMP_TYPE_HINT_BOX,
                            "icon-name", GIMP_ICON_DIALOG_WARNING,
                            "hint",      _("These features are unfinished, buggy "
-                                          "and may crash GIMP. It is unadvised to "
+                                          "and may crash GAIMP. It is unadvised to "
                                           "use them unless you really know what "
                                           "you are doing or you intend to contribute "
                                           "patches."),
@@ -2379,7 +2379,7 @@ prefs_dialog_new (Gimp       *gimp,
                            GTK_CONTAINER (vbox), FALSE);
 
   prefs_check_button_add_with_icon (object, "toolbox-wilber",
-                                    _("Show GIMP _logo (drag-and-drop target)"),
+                                    _("Show GAIMP _logo (drag-and-drop target)"),
                                     GIMP_ICON_WILBER,
                                     GTK_BOX (vbox2), size_group);
   prefs_check_button_add_with_icon (object, "toolbox-color-area",
@@ -3193,7 +3193,7 @@ prefs_dialog_new (Gimp       *gimp,
                           _("Merge menu and title bar"),
                           GTK_BOX (vbox2));
   hbox = prefs_hint_box_new (GIMP_ICON_DIALOG_WARNING,
-                             _("GIMP will try to convince your system not to decorate image windows. "
+                             _("GAIMP will try to convince your system not to decorate image windows. "
                                "If it doesn't work properly on your system "
                                "(i.e. you get 2 title bars), please report."));
   gtk_box_pack_start (GTK_BOX (vbox2), hbox, FALSE, FALSE, 0);
