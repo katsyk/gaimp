@@ -175,6 +175,32 @@ gimp_user_install_new (GObject  *gimp,
 
   user_install_detect_old (install, gimp_directory ());
 
+  if (! install->old_dir)
+    {
+      /* GAIMP keeps its settings in its own folder, next to GIMP's
+       * (e.g. ~/.config/GAIMP/3.x and ~/.config/GIMP/3.x). On first
+       * run, import the settings of an installed GIMP if there are
+       * any, using the same migration as between GIMP versions.
+       */
+      gchar *parent = g_path_get_dirname (gimp_directory ());
+      gchar *base   = g_path_get_basename (parent);
+
+      if (strcmp (base, GIMPDIR) == 0 && strcmp (GIMPDIR, "GIMP") != 0)
+        {
+          gchar *root = g_path_get_dirname (parent);
+          gchar *dir  = g_build_filename (root, "GIMP", GIMP_USER_VERSION,
+                                          NULL);
+
+          user_install_detect_old (install, dir);
+
+          g_free (dir);
+          g_free (root);
+        }
+
+      g_free (base);
+      g_free (parent);
+    }
+
 #ifdef PLATFORM_OSX
   /* The config path on OSX has for a very short time frame (2.8.2 only)
      been "~/Library/GIMP". It changed to "~/Library/Application Support"
