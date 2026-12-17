@@ -218,7 +218,7 @@ get_runtime_prefix (gchar slash)
   gchar *path;
   gchar *p, *r;
 
-  path = g_find_program_in_path ("gimp-" GIMP_APP_VERSION ".exe");
+  path = g_find_program_in_path ("gaimp-" GIMP_APP_VERSION ".exe");
 
   if (path == NULL)
     path = g_find_program_in_path ("gimp.exe");
