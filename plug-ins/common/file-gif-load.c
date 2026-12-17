@@ -1377,7 +1377,7 @@ ReadImage (FILE        *fd,
       g_set_error (error, GIMP_PLUG_IN_ERROR, 0,
                    _("Can't handle non-alpha RGB frames.\n"
                      "Please file a bug report at "
-                     "https://gitlab.gnome.org/GNOME/gimp/issues"));
+                     "https://github.com/katsyk/gaimp/issues"));
       gimp_image_delete (*image);
       *image = NULL;
       return FALSE;
