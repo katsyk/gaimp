@@ -1,7 +1,9 @@
-# This file is read-only, please check https://developer.gimp.org
+# GAIMP developer notes
 
-All the developer documentation is exclusively hosted on
-[GIMP Developer website](https://developer.gimp.org/).
+GAIMP is an AI-native fork of GIMP. Most of the developer documentation
+still applies unchanged and is hosted upstream on the
+[GIMP Developer website](https://developer.gimp.org/). GAIMP-specific
+changes are tracked at https://github.com/katsyk/gaimp.
 
 The `devel-docs` dir only contains some branch-specific information that
 can not be hosted on the developer website, which is mainly the
@@ -9,20 +11,20 @@ can not be hosted on the developer website, which is mainly the
 
 ![gimp-module-dependencies.svg](gimp-module-dependencies.svg){height=1120px}.
 
-GIMP source tree can be divided into the main application, libraries, plug-ins,
+The GAIMP source tree can be divided into the main application, libraries, plug-ins,
 data files and some stuff that don't fit into these categories. Here are the
 top-level directories:
 
 | Folder          | Description |
 | ---             | ---         |
-| app/            | Source code of the main GIMP application                                              |
+| app/            | Source code of the main GAIMP application                                             |
 | app-tools/      | Source code of distributed tools                                                      |
 | build/          | Scripts for creating binary packages                                                  |
 | data/           | Data files: dynamics, gradients, palettes…                                            |
 | desktop/        | Desktop integration files                                                             |
 | devel-docs/     | Developers documentation generation files                                             |
 | docs/           | CLI and rc files documentation (manpages)                                             |
-| etc/            | Configuration files installed with GIMP                                               |
+| etc/            | Configuration files installed with GAIMP                                              |
 | extensions/     | Source code of extensions                                                             |
 | gimp-data/      | Raster or image data files                                                            |
 | **libgimp/**    | Library for plug-ins (core does not link against) (**can have auto-generated files**) |
@@ -36,7 +38,7 @@ top-level directories:
 | menus/          | XML/XSL files used to generate menus                                                  |
 | modules/        | Color selectors and display filters loadable at run-time                              |
 | pdb/            | Scripts for PDB source code generation                                                |
-| plug-ins/       | Source code for plug-ins distributed with GIMP                                        |
+| plug-ins/       | Source code for plug-ins distributed with GAIMP                                       |
 | po/             | Translations of strings used in the core application                                  |
 | po-libgimp/     | Translations of strings used in libgimp                                               |
 | po-plug-ins/    | Translations of strings used in C plug-ins                                            |
@@ -46,16 +48,16 @@ top-level directories:
 | po-tips/        | Translations of strings used in tips                                                  |
 | po-windows-installer/ | Translations of strings used in the Windows installer                           |
 | themes/         | Official themes                                                                       |
-| tools/          | Source code for non-distributed GIMP-related tools                                    |
+| tools/          | Source code for non-distributed GAIMP-related tools                                   |
 | .gitlab/        | Gitlab-related templates or scripts                                                   |
 
-The source code of the main GIMP application is found in the `app/` directory:
+The source code of the main GAIMP application is found in the `app/` directory:
 
 | Folder          | Description |
 | ---             | ---         |
 | app/actions/    | Code of actions (`GimpAction*` defined in `app/widgets/`) (depends: GTK)         |
 | app/config/     | Config files handling: GimpConfig interface and GimpRc object (depends: GObject) |
-| app/core/       | Core of GIMP **core** (depends: GObject)                                         |
+| app/core/       | Core of GAIMP **core** (depends: GObject)                                        |
 | app/dialogs/    | Dialog widgets (depends: GTK)                                                    |
 | app/display/    | Handles displays (e.g. image windows) (depends: GTK)                             |
 | app/file/       | File handling routines in **core** (depends: GIO)                                |
@@ -75,8 +77,5 @@ The source code of the main GIMP application is found in the `app/` directory:
 | app/widgets/    | Collection of widgets used in the application GUI                                |
 | app/xcf/        | XCF file handling in **core**                                                    |
 
-This README file is read-only.
-
-Remember: all the developer documentation is exclusively hosted on
-[GIMP Developer website](https://developer.gimp.org/). Do
-not search nor add documentation files on this dir.
+The general developer documentation inherited from GIMP is hosted on the
+[GIMP Developer website](https://developer.gimp.org/).
