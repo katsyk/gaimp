@@ -5,6 +5,8 @@ desktop_conf.set('GIMP_COMMAND',      gimp_command)
 desktop_conf.set('GIMP_VERSION',      gimp_version)
 desktop_conf.set('GIMP_APP_VERSION',  gimp_app_version)
 desktop_conf.set('GIMP_DESKTOP_NAME', gimp_desktop_name)
+desktop_conf.set('GIMP_APP_ID',       gimp_app_id)
+desktop_conf.set('PROJECT_URL',       project_url)
 desktop_conf.set('MIME_TYPES',        'image/x-xcf;' + MIMEtypes_dep.get_variable('MIMEtypes'))
 desktop_conf.set('BUG_REPORT_URL',    bug_report_url)
 
@@ -23,8 +25,14 @@ desktopfile = i18n.merge_file(
   install_dir: get_option('datadir') / 'applications',
 )
 
+# Application icon under the application ID, so that it neither depends on
+# nor collides with the 'gimp' icon that a GIMP installation provides.
+install_data(meson.project_source_root() / 'gimp-data/images/logo/gimp-logo.svg',
+             install_dir: get_option('datadir') / 'icons' / 'hicolor' / 'scalable' / 'apps',
+             rename: gimp_app_id + '.svg')
+
 ## The AppStream metadata goes through 3 transformations:
-appdatafilename = 'org.gimp.GIMP.appdata.xml'
+appdatafilename = gimp_app_id + '.metainfo.xml'
 # 1. Replacing variables at configure time.
 appdatafilein = configure_file(input : appdatafilename+'.in.in.in',
                                output: appdatafilename+'.in.in',

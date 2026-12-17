@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 1995-2017 Spencer Kimball, Peter Mattis, and others -->
 <component type="desktop">
-  <id>org.gimp.GIMP</id>
+  <id>@GIMP_APP_ID@</id>
 
   <!--
       The tag 'metadata_license' means the licence of this file, not the whole
@@ -12,13 +12,14 @@
   -->
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0+ AND LGPL-3.0+</project_license>
-  <developer_name>The GIMP team</developer_name>
-  <name>GNU Image Manipulation Program</name>
+  <developer_name>The GAIMP team</developer_name>
+  <name>GAIMP</name>
   <summary>High-end image creation and manipulation</summary>
   <description>
     <p>
-      GIMP is an acronym for GNU Image Manipulation Program. It is
-      Community-driven Free Software for high-end image creation and manipulation.
+      GAIMP is an AI-native image editor. It is a fork of GIMP, the
+      GNU Image Manipulation Program, and is Free Software for high-end
+      image creation and manipulation.
     </p>
     <p>
       It has many capabilities. It can be used as a paint program,
@@ -27,20 +28,20 @@
       renderer, an image format converter, etc.
     </p>
     <p>
-      GIMP is expandable and extensible. It is designed to be
+      GAIMP is expandable and extensible. It is designed to be
       augmented with plug-ins and extensions to do just about
       anything. The advanced scripting interface allows everything
       from the simplest task to the most complex image manipulation
-      procedures to be easily scripted. GIMP is available for Linux,
+      procedures to be easily scripted. GAIMP is available for Linux,
       Microsoft Windows and macOS.
     </p>
   </description>
   <url type="bugtracker">@BUG_REPORT_URL@</url>
-  <url type="donation">https://www.gimp.org/donating/</url>
-  <url type="help">https://www.gimp.org/docs/</url>
-  <url type="homepage">https://www.gimp.org/</url>
-  <url type="vcs-browser">https://gitlab.gnome.org/GNOME/gimp/</url>
-  <url type="contribute">https://www.gimp.org/develop/</url>
+  <!-- GAIMP has no manual of its own yet: the GIMP user manual applies. -->
+  <url type="help">https://docs.gimp.org/</url>
+  <url type="homepage">@PROJECT_URL@</url>
+  <url type="vcs-browser">@PROJECT_URL@</url>
+  <url type="contribute">@PROJECT_URL@</url>
   <screenshots>
     <screenshot type="default">
       <image>https://www.gimp.org/screenshots/Screenshot-gimp-3.0-painting.jpg</image>
@@ -64,6 +65,7 @@
     <color type="primary" scheme_preference="dark">#293a56</color>
   </branding>
   <keywords>
+    <keyword>GAIMP</keyword>
     <keyword>GIMP</keyword>
     <keyword>Photoshop</keyword>
   </keywords>
@@ -78,9 +80,6 @@
   <launchable type="desktop-id">@GIMP_DESKTOP_NAME@.desktop</launchable>
   <provides>
     <binary>@GIMP_COMMAND@</binary>
-    <!-- Fix the ID renaming, and things like past reviews made on the
-         older ID in software installers. -->
-    <id>@GIMP_DESKTOP_NAME@.desktop</id>
   </provides>
 
   <releases>

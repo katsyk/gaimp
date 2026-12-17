@@ -24,13 +24,16 @@
 #include "gimpdbusservice-generated.h"
 
 
-/* service name and path should really be org.gimp.GIMP and
- * /org/gimp/GIMP and only the interface be called UI.
+/* GAIMP uses its own D-Bus names (not GIMP's org.gimp.GIMP.UI), so that
+ * a running GIMP and a running GAIMP never hand files to each other.
+ *
+ * service name and path should really be io.github.katsyk.GAIMP and
+ * /io/github/katsyk/GAIMP and only the interface be called UI.
  */
-#define GIMP_DBUS_SERVICE_NAME   "org.gimp.GIMP.UI"
-#define GIMP_DBUS_SERVICE_PATH   "/org/gimp/GIMP/UI"
-#define GIMP_DBUS_INTERFACE_NAME "org.gimp.GIMP.UI"
-#define GIMP_DBUS_INTERFACE_PATH "/org/gimp/GIMP/UI"
+#define GIMP_DBUS_SERVICE_NAME   "io.github.katsyk.GAIMP.UI"
+#define GIMP_DBUS_SERVICE_PATH   "/io/github/katsyk/GAIMP/UI"
+#define GIMP_DBUS_INTERFACE_NAME "io.github.katsyk.GAIMP.UI"
+#define GIMP_DBUS_INTERFACE_PATH "/io/github/katsyk/GAIMP/UI"
 
 
 #define GIMP_TYPE_DBUS_SERVICE            (gimp_dbus_service_get_type ())
