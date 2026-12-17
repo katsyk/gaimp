@@ -51,7 +51,15 @@ project.
 
 ## Pull requests
 
-- Open pull requests against `master` on GitHub.
+- Open pull requests against `master` of `katsyk/gaimp` on GitHub. The
+  repository is a GitHub fork of `GNOME/gimp`, so tools default to the
+  parent: use `gh pr create --repo katsyk/gaimp` (or run
+  `gh repo set-default katsyk/gaimp` once per clone), and on GitHub's
+  compare page check that the base repository is `katsyk/gaimp`.
+- Do not use GitHub's "Sync fork" button. Upstream changes arrive only
+  through the automated sync pull requests, which must be merged with a
+  merge commit (never squash or rebase). Other pull requests are normally
+  squashed or rebased.
 - Keep each pull request focused on one change.
 - Prefer new files over large edits to upstream files; it keeps upstream
   syncs easy.

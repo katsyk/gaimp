@@ -13,6 +13,10 @@ and questions belong on GAIMP's GitHub repository
   - Contributing (including AI-assisted work): CONTRIBUTING.md
   - Instructions for AI coding agents:         AGENTS.md
 
+GIMP itself does not accept AI-generated contributions or reports (see the
+Contributing section of the GIMP README below). Please respect that, and
+never send GAIMP work, bug reports or patches to the GIMP project.
+
 GAIMP regularly merges GIMP's development branch. The upstream GIMP README
 follows below unchanged.
 

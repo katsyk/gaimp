@@ -19,10 +19,22 @@ unrelated changes; the identity rename is tracked as its own change.
 ## Upstream rule
 
 - We regularly merge GNOME/gimp `master` into GAIMP through sync pull requests
-  (`.github/workflows/upstream-sync.yml`). Sync PRs are the only merge commits
-  on `master`.
+  (`.github/workflows/upstream-sync.yml`, branch `upstream-sync`).
+- Sync PRs MUST be merged with "Create a merge commit", never squash or
+  rebase. Otherwise upstream's history is not an ancestor of `master` and
+  every later sync conflicts. If a sync PR was squashed or rebased by
+  mistake, revert that commit on `master` and merge the upstream commit
+  again with a real merge commit (`git merge <upstream sha>`) through a new
+  PR.
+- Other PRs: squash or rebase merges are preferred, keeping `master` linear
+  apart from sync merges.
 - We never send anything upstream: no merge requests, issues, patches or
   comments to GNOME's GitLab. Do not run `git push` to any GNOME remote.
+- The GitHub repository `katsyk/gaimp` is a fork of `GNOME/gimp`, so `gh`
+  and the web UI default to the parent. Always pass `--repo katsyk/gaimp`
+  to `gh pr create` (or run `gh repo set-default katsyk/gaimp` once per
+  clone), and check the base repository on GitHub's compare page. Do not
+  use GitHub's "Sync fork" button; it bypasses the sync PR flow.
 - To keep syncs cheap, prefer adding GAIMP code in new files over editing
   upstream files, and keep edits to upstream files small and local.
 - `.gitlab/` and `.gitlab-ci.yml` belong to upstream and do not run here.
@@ -51,6 +63,7 @@ usually matter:
 | librsvg | 2.40.6 |
 | appstream | 0.16.1 |
 | libpng / libtiff | 1.6.25 / 4.0.0 |
+| poppler-glib / poppler-data | 0.69.0 / 0.4.9 (required, PDF import) |
 | Python 3 | 3.6, with PyGObject (`gi`), pycairo and the GExiv2 typelib |
 
 Perl is required (PDB code generation). Most image-format libraries
@@ -97,7 +110,9 @@ ninja -C _build install          # then run $PREFIX/bin/gimp-3.3
   dogtail; it disables itself unless mutter, dbus-run-session and dogtail
   are available.
 - Headless batch mode: `gimp-console-3.3 -i --batch-interpreter
-  python-fu-eval -b -` (see `app/main.c` for all options).
+  python-fu-eval -b - --quit`. Without `--quit` GIMP keeps running after
+  the batch commands until Ctrl-C (`app/app.c`). See `app/main.c` for all
+  options.
 - Useful build options (`meson_options.txt`): `-Dgi-docgen=disabled`,
   `-Dvala=disabled`, `-Djavascript=disabled`, `-Dheadless-tests=enabled`,
   `-Dfile-plug-ins-test=true`, `-Dgimpdir=...` (change the config dir).
@@ -124,10 +139,23 @@ The Procedural Database (PDB) is the API that plug-ins and scripts use to
 call into the core.
 
 - Procedures are defined in Perl descriptors in `pdb/groups/*.pdb`.
-  `pdb/README_NEW_PDB_PROC` is the tutorial, `pdb/README` describes pdbgen.
-- To add a procedure: write its `sub` in the right group file and add its
-  name to that file's `@procs` list. A new group file must also be added to
-  `pdb_names` in `pdb/meson.build`.
+  `pdb/README` describes pdbgen. `pdb/README_NEW_PDB_PROC` is a useful
+  tutorial but dates from the autotools build: ignore its `make`/
+  `Makefile.am` steps; with meson the build regenerates everything.
+- To add a procedure to an existing group: write its `sub` in the group
+  file and add its name to that file's `@procs` list.
+- To add a new group `foo` (compare upstream commits 2b5ba7518a and
+  ba1de3b68e):
+  1. create `pdb/groups/foo.pdb`;
+  2. add `foo` to `pdb_names` in `pdb/meson.build` and to the tracked
+     `pdb/groups.pl` (pdbgen reads that file from the source tree; keep the
+     same order);
+  3. add `foo-cmds.c` to `app/pdb/meson.build`;
+  4. for a libgimp-facing group, add `gimpfoo_pdb.c`/`gimpfoo_pdb.h` to
+     `libgimp/meson.build` and `#include <libgimp/gimpfoo_pdb.h>` to
+     `libgimp/gimp_pdb_headers.h` (if you also add a hand-written
+     `gimpfoo.[ch]`, list it in `libgimp/meson.build` and include it from
+     `libgimp/gimp.h`).
 - Do not run `pdbgen.pl` by hand. `ninja -C _build` regenerates the
   generated sources in the source tree (`app/pdb/*-cmds.c`,
   `app/pdb/internal-procs.c`, `libgimp/gimp*_pdb.[ch]`) via
