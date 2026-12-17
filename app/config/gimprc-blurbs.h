@@ -330,7 +330,7 @@ _("How to handle \"Orientation\" metadata when opening a file.")
 "Sets the module search path."
 
 #define MONITOR_RES_FROM_GDK_BLURB \
-"When enabled, GIMP will use the monitor resolution from the windowing system."
+"When enabled, GAIMP will use the monitor resolution from the windowing system."
 
 #define MONITOR_XRESOLUTION_BLURB \
 _("Sets the monitor's horizontal resolution, in dots per inch.  If set to " \
