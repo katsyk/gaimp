@@ -750,7 +750,7 @@ gimp_cache_directory (void)
   if (! gimp_cache_dir)
     {
       gchar *tmp = g_build_filename (g_get_user_cache_dir (),
-                                     GIMP_PACKAGE,
+                                     GIMP_CACHE_NAME,
                                      GIMP_USER_VERSION,
                                      NULL);
 
@@ -797,7 +797,7 @@ gimp_temp_directory (void)
       if (gimp_temp_dir)
         return gimp_temp_dir;
 
-      gimp_temp_dir = g_dir_make_tmp (GIMP_PACKAGE "-" GIMP_USER_VERSION "-XXXXXXX", &error);
+      gimp_temp_dir = g_dir_make_tmp (GIMP_CACHE_NAME "-" GIMP_USER_VERSION "-XXXXXXX", &error);
       gimp_temp_dir_generated = TRUE;
       if (gimp_temp_dir == NULL)
         {

@@ -1722,6 +1722,9 @@ localedir      = get_option('datadir') / 'locale'
 conf.set_quoted('PREFIX',          prefix)
 conf.set_quoted('EXEC_PREFIX',     prefix)
 conf.set_quoted('GIMPDIR',         gimpdir)
+# Per-user cache folder name ($XDG_CACHE_HOME/gaimp/3.x), kept apart from
+# GIMP's $XDG_CACHE_HOME/gimp/3.x.
+conf.set_quoted('GIMP_CACHE_NAME', prettyname.to_lower())
 conf.set_quoted('GIMPSYSCONFDIR',  prefix / gimpsysconfdir)
 conf.set_quoted('GIMPDATADIR',     prefix / gimpdatadir)
 conf.set_quoted('GIMPPLUGINDIR',   prefix / gimpplugindir)
