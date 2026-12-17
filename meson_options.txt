@@ -17,7 +17,7 @@ option('shmem-type',        type: 'combo',   value: 'auto', description: 'Shared
 option('build-id',          type: 'string',  value: 'unknown', description: 'Unique string used to define your build')
 option('revision',          type: 'integer', value: 0,    description: 'Revision increment for a package')
 option('check-update',      type: 'combo', value: 'platform-default',
-                            description: 'GIMP will look up new version availability on startup',
+                            description: 'Look up new GIMP version availability on startup (off by default: it queries gimp.org, not GAIMP releases)',
                             choices: [ 'yes', 'no', 'platform-default' ])
 
 option('bug-report-url',    type: 'string',  value: '',   description: 'URL used by the debug dialog to report bugs')
