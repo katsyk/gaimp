@@ -9,6 +9,10 @@
 #   .github/ci/linux.sh build        # meson setup + ninja
 #   .github/ci/linux.sh test         # meson test
 #   .github/ci/linux.sh check-diff   # fail if the build changed tracked files
+#   .github/ci/linux.sh refs         # print the babl/GEGL refs (for cache keys)
+#
+# All steps can be re-run: existing clones are moved to the requested ref and
+# existing build directories are reconfigured.
 #
 # Environment:
 #   GIMP_PREFIX  install prefix for babl/GEGL (default: $PWD/_install)
@@ -106,15 +110,30 @@ step_deps ()
   locale-gen
 }
 
+# meson setup, or reconfigure if the build directory already exists.
+meson_setup ()
+{
+  builddir="$1"
+  shift
+  if [ -f "${builddir}/build.ninja" ]; then
+    meson setup --reconfigure "${builddir}" "$@"
+  else
+    meson setup "${builddir}" "$@"
+  fi
+}
+
 build_one ()
 {
   name="$1"
   ref="$2"
-  if [ ! -d "_deps/${name}" ]; then
-    git clone --depth=1 --branch "${ref}" \
-      "https://gitlab.gnome.org/GNOME/${name}.git" "_deps/${name}"
+  src="_deps/${name}"
+  if [ ! -d "${src}/.git" ]; then
+    git init -q "${src}"
+    git -C "${src}" remote add origin "https://gitlab.gnome.org/GNOME/${name}.git"
   fi
-  meson setup "_deps/${name}/_build" "_deps/${name}" \
+  git -C "${src}" fetch -q --depth=1 origin "${ref}"
+  git -C "${src}" checkout -q --detach FETCH_HEAD
+  meson_setup "${src}/_build" "${src}" \
     -Dprefix="${GIMP_PREFIX}" -Dbuildtype=debugoptimized
   # shellcheck disable=SC2086
   ninja -C "_deps/${name}/_build" ${JOBS_ARG}
@@ -134,7 +153,7 @@ step_build ()
   setup_env
   # Headless CI: no gi-docgen developer docs, no Vala/JavaScript/Lua
   # bindings. Python plug-ins stay on (they are required and used by tests).
-  meson setup "${BUILD_DIR}" \
+  meson_setup "${BUILD_DIR}" . \
     -Dprefix="${GIMP_PREFIX}" \
     -Dgi-docgen=disabled \
     -Dvala=disabled \
@@ -157,9 +176,10 @@ step_check_diff ()
 {
   # The build regenerates PDB wrappers (app/pdb, libgimp) in the source tree.
   # If they changed, a .pdb file was edited without committing its output.
-  if [ "$(git status --porcelain --untracked-files=no | wc -l)" -ne 0 ]; then
+  out="$(git status --porcelain --untracked-files=no)" || exit 1
+  if [ -n "${out}" ]; then
     echo "ERROR: the build modified tracked files (regenerate and commit them):"
-    git status --short --untracked-files=no
+    echo "${out}"
     git diff --stat
     exit 1
   fi
@@ -171,5 +191,6 @@ case "${1:-}" in
   build)      step_build ;;
   test)       step_test ;;
   check-diff) step_check_diff ;;
-  *) echo "usage: $0 deps|babl-gegl|build|test|check-diff" >&2; exit 2 ;;
+  refs)       echo "${BABL_REF}-${GEGL_REF}" ;;
+  *) echo "usage: $0 deps|babl-gegl|build|test|check-diff|refs" >&2; exit 2 ;;
 esac
