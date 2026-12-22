@@ -167,8 +167,10 @@ if git merge --no-ff --no-edit -m "$msg" "$upstream_sha"; then
   else
     create_pr "$SYNC_BRANCH" "$sync_title" "$sync_body"
   fi
-  close_conflict_pr
+  # Dispatch the build first: a failure while closing the conflict PR (the
+  # lookup aborts the script under set -e) must not skip the CI run.
   start_build
+  close_conflict_pr
   exit 0
 fi
 
@@ -226,9 +228,10 @@ $finish"
 if [ -n "$conflict_pr" ]; then
   gh pr comment "$conflict_pr" --repo "$REPO" --body "$body"
 else
-  # Draft: its head is raw upstream, which must never be merged as is.
+  # Draft and titled "DO NOT MERGE": its head is raw upstream, so merging it
+  # as is would be wrong. The PR is found by head branch, never by title.
   create_pr "$CONFLICT_BRANCH" \
-    "Upstream sync needs a human: conflicts with GNOME/gimp $UPSTREAM_BRANCH" \
+    "DO NOT MERGE: Upstream sync needs a human: conflicts with GNOME/gimp $UPSTREAM_BRANCH" \
     "$body" --draft
 fi
 # Fail once per new upstream commit so the conflict is noticed.
