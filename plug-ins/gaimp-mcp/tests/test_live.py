@@ -263,6 +263,38 @@ class LiveEditTests(unittest.TestCase):
         sel = g.call_ok('select_all', {'image_id': image_id})
         self.assertEqual(sel['selection'], {'x': 0, 'y': 0, 'width': 50, 'height': 50})
 
+    def test_16_colours_are_srgb(self):
+        # "#ff6600" must store the pixel (255, 102, 0).  Read as linear
+        # light (Gegl.Color.set_rgba), 0x66 = 0.4 became sRGB 0.665, i.e.
+        # about #ffaa00.  Pure red/white/blue, as used above, can't tell.
+        g = self.g
+        image_id = self.new_image(40, 10)
+        layer_id = g.call_ok('image_info', {'image_id': image_id})['layers'][0]['id']
+        fills = [(0, '#ff6600'), (10, {'r': 255, 'g': 102, 'b': 0}),
+                 (20, {'r': 1, 'g': 0.4, 'b': 0}), (30, 'rgb(255, 102, 0)')]
+        returned = []
+        for x, colour in fills:
+            g.call_ok('select_rect', {'image_id': image_id, 'x': x, 'y': 0,
+                                      'width': 10, 'height': 10})
+            res = g.call_ok('fill_selection', {'image_id': image_id, 'color': colour})
+            returned.append(res['color']['hex'])
+        g.call_ok('select_none', {'image_id': image_id})
+
+        def near(p, want=(255, 102, 0)):
+            return all(abs(a - b) <= 1 for a, b in zip(p, want))
+
+        view = H.decode_image_content(g.call('render_view', {'image_id': image_id}))
+        for x, colour in fills:
+            self.assertTrue(near(rgb(view, x + 5, 5)), (colour, rgb(view, x + 5, 5)))
+        # The colour the tool reports back is sRGB too.
+        self.assertEqual(returned, ['#ff6600ff'] * len(fills))
+        # The colour pdb_call returns is sRGB too.
+        res = g.call_ok('pdb_call', {'name': 'gimp-drawable-get-pixel',
+                                     'args': {'drawable': layer_id, 'x-coord': 5, 'y-coord': 5}})
+        (pixel,) = res['values'].values()
+        self.assertEqual(pixel['hex'][:7], '#ff6600', pixel)
+        self.assertAlmostEqual(pixel['g'], 0.4, places=2)
+
     def test_14_filter_nondestructive(self):
         g = self.g
         image_id = self.new_image(32, 32)

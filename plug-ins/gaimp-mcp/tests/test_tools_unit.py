@@ -138,5 +138,41 @@ class CallContextTests(unittest.TestCase):
         self.assertEqual(self.events[-1], 'pop')
 
 
+class ColourConventionTests(unittest.TestCase):
+    """Colours are sRGB-encoded both ways.  Gegl.Color.set_rgba() and
+    get_rgba() are linear light, which turned "#ff6600" into about
+    "#ffaa00"; the bridge must use the *_with_space() variants."""
+
+    def setUp(self):
+        self.tools, _ = load_tools_with_fake_gi()
+        # A fresh fake colour per Gegl.Color.new() call.
+        self.tools.Gegl.Color.new.side_effect = lambda *a: mock.MagicMock(name='color')
+
+    def _parsed(self, value):
+        color = self.tools.parse_color(value)
+        color.set_rgba.assert_not_called()
+        color.set_rgba_with_space.assert_called_once()
+        args = color.set_rgba_with_space.call_args[0]
+        self.assertIsNone(args[4])                  # no space = sRGB
+        return tuple(round(c, 6) for c in args[:4])
+
+    def test_hex_is_srgb(self):
+        self.assertEqual(self._parsed('#ff6600'), (1.0, 0.4, 0.0, 1.0))
+        self.assertEqual(self._parsed('ff660080'), (1.0, 0.4, 0.0, round(128 / 255, 6)))
+
+    def test_components_are_srgb(self):
+        self.assertEqual(self._parsed({'r': 255, 'g': 102, 'b': 0}), (1.0, 0.4, 0.0, 1.0))
+        self.assertEqual(self._parsed({'r': 1, 'g': 0.4, 'b': 0, 'a': 0.5}), (1.0, 0.4, 0.0, 0.5))
+
+    def test_color_out_is_srgb(self):
+        color = mock.MagicMock(name='color')
+        color.get_rgba_with_space.return_value = (1.0, 0.4, 0.0, 1.0)
+        out = self.tools.color_out(color)
+        color.get_rgba.assert_not_called()
+        color.get_rgba_with_space.assert_called_once_with(None)
+        self.assertEqual(out['hex'], '#ff6600ff')
+        self.assertEqual((out['r'], out['g'], out['b'], out['a']), (1.0, 0.4, 0.0, 1.0))
+
+
 if __name__ == '__main__':
     unittest.main()

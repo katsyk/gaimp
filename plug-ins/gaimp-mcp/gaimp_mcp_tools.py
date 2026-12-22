@@ -157,8 +157,25 @@ def _enum_out(member):
     return getattr(member, 'value_nick', None) or str(member)
 
 
+# Colour convention: every colour an agent passes or gets back is
+# sRGB-encoded (non-linear, like CSS and every colour picker), so "#ff6600"
+# and {r: 1, g: 0.4, b: 0} both mean the orange a user expects.  Never use
+# Gegl.Color.set_rgba()/get_rgba() here: they work in *linear* light, which
+# turned "#ff6600" into about "#ffaa00".  The *_with_space() variants with
+# no space use the sRGB-encoded "R'G'B'A double" format.
+
+def _set_srgb(color, r, g, b, a):
+    color.set_rgba_with_space(r, g, b, a, None)
+    return color
+
+
+def _get_srgb(color):
+    return color.get_rgba_with_space(None)
+
+
 def parse_color(value):
-    """'#rrggbb[aa]', CSS colour names/functions, or {r,g,b,a} in 0..1 or 0..255."""
+    """'#rrggbb[aa]', CSS colour names/functions, or {r,g,b,a} in 0..1 or
+    0..255, all sRGB-encoded."""
     color = Gegl.Color.new('black')
     if isinstance(value, str):
         text = value.strip()
@@ -166,8 +183,7 @@ def parse_color(value):
             h = text.lstrip('#')
             r, g, b = (int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
             a = int(h[6:8], 16) / 255.0 if len(h) == 8 else 1.0
-            color.set_rgba(r, g, b, a)
-            return color
+            return _set_srgb(color, r, g, b, a)
         # Defer to GAIMP's CSS colour parser for names, rgb(), hsl() ...
         parsed = Gimp.color_parse_css(text) if hasattr(Gimp, 'color_parse_css') else None
         if parsed is None:
@@ -180,13 +196,12 @@ def parse_color(value):
             raise ToolError('colour components must be numbers')
         if any(c > 1.0 for c in comps[:3]) or comps[3] > 1.0:
             comps = [c / 255.0 for c in comps[:3]] + [comps[3] / 255.0 if comps[3] > 1.0 else comps[3]]
-        color.set_rgba(*comps)
-        return color
+        return _set_srgb(color, *comps)
     raise ToolError('colour must be a string or an {r,g,b,a} object')
 
 
 def color_out(color):
-    r, g, b, a = color.get_rgba()
+    r, g, b, a = _get_srgb(color)
     clamp = lambda v: max(0, min(255, int(round(v * 255))))
     return {'hex': '#%02x%02x%02x%02x' % (clamp(r), clamp(g), clamp(b), clamp(a)),
             'r': round(r, 6), 'g': round(g, 6), 'b': round(b, 6), 'a': round(a, 6)}

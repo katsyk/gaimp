@@ -20,6 +20,7 @@
 #include <gegl.h>
 #include <gtk/gtk.h>
 
+#include "libgimpbase/gimpbase.h"
 #include "libgimpwidgets/gimpwidgets.h"
 
 #include "actions-types.h"
@@ -343,6 +344,8 @@ edit_actions_update (GimpActionGroup *group,
           GimpUndo      *redo       = gimp_undo_stack_peek (redo_stack);
           const gchar   *tool_undo  = NULL;
           const gchar   *tool_redo  = NULL;
+          const gchar   *undo_text  = NULL;
+          const gchar   *redo_text  = NULL;
 
           if (display)
             {
@@ -351,16 +354,38 @@ edit_actions_update (GimpActionGroup *group,
             }
 
           if (tool_undo)
-            undo_name = g_strdup_printf (_("_Undo %s"), tool_undo);
+            undo_text = tool_undo;
+          else if (undo && gimp_object_get_name (undo))
+            undo_text = gimp_object_get_name (undo);
           else if (undo)
-            undo_name = g_strdup_printf (_("_Undo %s"),
-                                         gimp_object_get_name (undo));
+            undo_text = "";
 
           if (tool_redo)
-            redo_name = g_strdup_printf (_("_Redo %s"), tool_redo);
+            redo_text = tool_redo;
+          else if (redo && gimp_object_get_name (redo))
+            redo_text = gimp_object_get_name (redo);
           else if (redo)
-            redo_name = g_strdup_printf (_("_Redo %s"),
-                                         gimp_object_get_name (redo));
+            redo_text = "";
+
+          /*  The undo names are plain text (an agent's undo step is
+           *  "Agent: fill_selection"), but action labels are parsed for
+           *  mnemonics, so escape their underscores.
+           */
+          if (undo_text)
+            {
+              gchar *escaped = gimp_escape_uline (undo_text);
+
+              undo_name = g_strdup_printf (_("_Undo %s"), escaped);
+              g_free (escaped);
+            }
+
+          if (redo_text)
+            {
+              gchar *escaped = gimp_escape_uline (redo_text);
+
+              redo_name = g_strdup_printf (_("_Redo %s"), escaped);
+              g_free (escaped);
+            }
         }
     }
 

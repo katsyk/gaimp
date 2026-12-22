@@ -527,6 +527,13 @@ record_tooltip (GimpAgentRecord *record)
                             record->ok ? _("Result:") : _("Error:"),
                             record->result);
 
+  /*  The Undo column is the last one and is easily cut off in a narrow
+   *  dock, so the tooltip always names the undo step too.
+   */
+  if (record->undo_step)
+    g_string_append_printf (str, "\n%s %s", _("Undo step:"),
+                            record->undo_step);
+
   return g_markup_escape_text (str->str, -1);
 }
 

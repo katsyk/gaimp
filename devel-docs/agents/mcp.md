@@ -340,6 +340,16 @@ absolute paths; arrays of ints, floats, colours or items as JSON arrays.
 `run-mode` defaults to non-interactive. Return values come back the same way
 (items as `{"id", "type", "name"}`).
 
+**Colours are sRGB.** Every colour an agent passes to a tool or to
+`pdb_call`, and every colour the bridge returns, is sRGB-encoded
+(non-linear), the way CSS, colour pickers and HTML hex codes are: `"#ff6600"`,
+`{"r": 255, "g": 102, "b": 0}` and `{"r": 1, "g": 0.4, "b": 0}` are all the
+same orange, and filling an 8-bit sRGB image with it stores the pixel
+(255, 102, 0). Returned colours are `{"hex": "#rrggbbaa", "r", "g", "b",
+"a"}`, with the components also sRGB-encoded, in 0–1. Components are never
+linear light. (Before this was fixed, the bridge read them as linear, so
+`#ff6600` came out as about `#ffaa00`.)
+
 ## Protocol
 
 * MCP over Streamable HTTP, POST `/mcp`, JSON responses (no SSE stream;
@@ -374,7 +384,7 @@ absolute paths; arrays of ints, floats, colours or items as JSON arrays.
 ### Agent Activity dock
 
 **Windows → Dockable Dialogs → Agent Activity** lists the calls agents make,
-newest at the bottom: time, client, tool, a short form of the arguments, the
+newest at the top: time, client, tool, a short form of the arguments, the
 result or error, and the undo step label. It tails `activity.jsonl` with a
 file monitor (plus a slow poll while it is visible, for file systems without
 change notification) and reads only what was appended, in a worker thread,
@@ -382,6 +392,9 @@ so a busy log never blocks the UI. It follows the bridge's rotation to
 `activity.jsonl.1` and copes with the file being truncated or removed. On
 first open it reads at most the last 1 MiB of the log, and it keeps at most
 the last 1000 rows.
+
+Hover over a row for its full details, including the undo step, since the
+Undo column is easily cut off in a narrow dock.
 
 * **Clear view** empties the list. The log file is not touched.
 * **Open log folder** opens `<GAIMP config dir>/gaimp-mcp/` in the file
