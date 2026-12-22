@@ -29,7 +29,10 @@
 #include <json-glib/json-glib.h>
 
 #ifndef G_OS_WIN32
+#include <signal.h>
+#include <sys/resource.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
 #include <unistd.h>
 #endif
 
@@ -904,6 +907,85 @@ test_file_apply (Home          *h,
   g_free (orig);
 }
 
+#ifndef G_OS_WIN32
+/* A write that fails half way (disk full, file size limit) leaves the
+ * config as it was.
+ */
+static void
+test_file_apply_fails (Home          *h,
+                       gconstpointer  data)
+{
+  GimpAgentConfigChange *change;
+  GError                *error = NULL;
+  GString               *big   = g_string_new ("# big config\n");
+  gchar                 *path;
+  gchar                 *text;
+  GDir                  *dir;
+  gchar                 *dirname;
+  const gchar           *name;
+  pid_t                  pid;
+  gint                   status;
+
+  path = gimp_agent_client_config_path (GIMP_AGENT_CLIENT_CODEX, h->env);
+
+  while (big->len < 64 * 1024)
+    g_string_append (big, "# padding padding padding padding padding\n");
+
+  write_file (path, big->str, 0644);
+
+  change = gimp_agent_config_change_plan (GIMP_AGENT_CLIENT_CODEX, h->env,
+                                          TRUE, &error);
+  g_assert_no_error (error);
+  g_assert_true (change->changed);
+  g_assert_cmpuint (strlen (change->new_text), >, big->len);
+
+  pid = fork ();
+  g_assert_cmpint (pid, >=, 0);
+
+  if (pid == 0)
+    {
+      /* Room for the backup (as big as the old file), not for the
+       * new contents.
+       */
+      struct rlimit limit = { big->len, big->len };
+
+      signal (SIGXFSZ, SIG_IGN);
+
+      if (setrlimit (RLIMIT_FSIZE, &limit) != 0)
+        _exit (3);
+
+      if (gimp_agent_config_change_apply (change, NULL, &error))
+        _exit (1);
+
+      _exit (error && error->domain == G_FILE_ERROR ? 0 : 2);
+    }
+
+  g_assert_cmpint (waitpid (pid, &status, 0), ==, pid);
+  g_assert_true (WIFEXITED (status));
+  g_assert_cmpint (WEXITSTATUS (status), ==, 0);
+
+  text = read_file (path);
+  g_assert_cmpstr (text, ==, big->str);
+  g_free (text);
+  g_assert_cmpint (file_mode (path), ==, 0644);
+
+  /* No temporary file is left behind. */
+  dirname = g_path_get_dirname (path);
+  dir     = g_dir_open (dirname, 0, &error);
+  g_assert_no_error (error);
+
+  while ((name = g_dir_read_name (dir)))
+    g_assert_null (strstr (name, "tmp"));
+
+  g_dir_close (dir);
+  g_free (dirname);
+
+  gimp_agent_config_change_free (change);
+  g_string_free (big, TRUE);
+  g_free (path);
+}
+#endif
+
 
 /*  Client commands  */
 
@@ -1142,6 +1224,8 @@ main (gint   argc,
   g_test_add ("/gaimp/agent-connect/apply", Home, NULL,
               home_setup, test_file_apply, home_teardown);
 #ifndef G_OS_WIN32
+  g_test_add ("/gaimp/agent-connect/apply-fails", Home, NULL,
+              home_setup, test_file_apply_fails, home_teardown);
   g_test_add ("/gaimp/agent-connect/claude-commands", Home, NULL,
               home_setup, test_claude_commands, home_teardown);
 #endif

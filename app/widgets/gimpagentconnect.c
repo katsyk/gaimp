@@ -2054,7 +2054,9 @@ sync_dir (const gchar *directory)
 }
 
 /* A new file renamed into place; anything at @path (also a symlink) is
- * replaced, never written through.
+ * replaced, never written through.  The new contents go to a fresh
+ * temporary file in the same directory, which is synced and then
+ * renamed over @path: if anything fails, @path is left untouched.
  */
 static gboolean
 write_atomic (const gchar  *path,
@@ -2062,18 +2064,103 @@ write_atomic (const gchar  *path,
               gint          mode,
               GError      **error)
 {
-  if (g_unlink (path) != 0 && errno != ENOENT)
-    {
-      gint err = errno;
+#ifdef G_OS_UNIX
+  gchar       *tmp    = NULL;
+  gsize        length = strlen (contents);
+  gsize        done   = 0;
+  gint         fd     = -1;
+  gint         err    = 0;
+  gint         i;
 
-      g_set_error (error, G_FILE_ERROR, g_file_error_from_errno (err),
-                   _("Could not write '%s': %s"), path, g_strerror (err));
-      return FALSE;
+  for (i = 0; i < 100 && fd < 0; i++)
+    {
+      g_free (tmp);
+      tmp = g_strdup_printf ("%s.gaimp-tmp-%08x", path, g_random_int ());
+
+      fd = g_open (tmp,
+                   O_WRONLY | O_CREAT | O_EXCL |
+                   CONNECT_NOFOLLOW | CONNECT_CLOEXEC,
+                   mode & 0777);
+
+      if (fd < 0 && errno != EEXIST)
+        break;
     }
 
+  if (fd < 0)
+    {
+      err = errno;
+      goto fail;
+    }
+
+  /* The umask may have narrowed the mode; set it as asked. */
+  if (fchmod (fd, mode & 0777) != 0)
+    {
+      err = errno;
+      goto fail;
+    }
+
+  while (done < length)
+    {
+      gssize n = write (fd, contents + done, length - done);
+
+      if (n < 0)
+        {
+          if (errno == EINTR)
+            continue;
+
+          err = errno;
+          goto fail;
+        }
+
+      done += n;
+    }
+
+  if (fsync (fd) != 0)
+    {
+      err = errno;
+      goto fail;
+    }
+
+  if (close (fd) != 0)
+    {
+      fd  = -1;
+      err = errno;
+      goto fail;
+    }
+
+  fd = -1;
+
+  if (rename (tmp, path) != 0)
+    {
+      err = errno;
+      goto fail;
+    }
+
+  g_free (tmp);
+
+  return TRUE;
+
+ fail:
+  if (fd >= 0)
+    close (fd);
+
+  if (tmp)
+    g_unlink (tmp);
+
+  g_free (tmp);
+
+  g_set_error (error, G_FILE_ERROR, g_file_error_from_errno (err),
+               _("Could not write '%s': %s"), path, g_strerror (err));
+
+  return FALSE;
+#else
+  /* g_file_set_contents_full() writes a temporary file and replaces
+   * @path by renaming it; @path is untouched on failure.
+   */
   return g_file_set_contents_full (path, contents, -1,
                                    G_FILE_SET_CONTENTS_CONSISTENT,
                                    mode, error);
+#endif
 }
 
 gboolean
