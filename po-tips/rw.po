@@ -104,7 +104,7 @@ msgstr "Isubiranyuma Amahinduka Kuri i Ishusho Kigenga Kuri"
 #: ../tips/gimp-tips.xml.in.h:11
 #, fuzzy
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
@@ -114,7 +114,7 @@ msgstr ""
 #: ../tips/gimp-tips.xml.in.h:12
 #, fuzzy
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""

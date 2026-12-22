@@ -427,8 +427,8 @@ msgid "Optimizing animation"
 msgstr "Đang tối ưu hóa hoạt cảnh"
 
 #: ../plug-ins/common/animation-play.c:169
-msgid "Preview a GIMP layer-based animation"
-msgstr "Xem thử hoạt cảnh dựa vào các lớp GIMP"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Xem thử hoạt cảnh dựa vào các lớp GAIMP"
 
 #: ../plug-ins/common/animation-play.c:174
 msgid "_Playback..."
@@ -4032,16 +4032,16 @@ msgid "Invalid X resolution."
 msgstr "Độ phân giải không hợp lệ."
 
 #: ../plug-ins/common/file-pnm.c:555
-msgid "Image width is larger than GIMP can handle."
-msgstr "Chiều rộng bức ảnh lớn hơn khả năng xử lý của GIMP."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Chiều rộng bức ảnh lớn hơn khả năng xử lý của GAIMP."
 
 #: ../plug-ins/common/file-pnm.c:562
 msgid "Invalid Y resolution."
 msgstr "Độ phân giải Y không hợp lệ."
 
 #: ../plug-ins/common/file-pnm.c:564
-msgid "Image height is larger than GIMP can handle."
-msgstr "Chiều cao bức ảnh lớn hơn khả năng xử lý của GIMP."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Chiều cao bức ảnh lớn hơn khả năng xử lý của GAIMP."
 
 #: ../plug-ins/common/file-pnm.c:574
 msgid "Unsupported maximum value."
@@ -4406,10 +4406,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s'\n"
-"Chiều rộng bức ảnh lớn hơn khả năng xử lý của GIMP"
+"Chiều rộng bức ảnh lớn hơn khả năng xử lý của GAIMP"
 
 #: ../plug-ins/common/file-sunras.c:473 ../plug-ins/common/file-xbm.c:841
 #: ../plug-ins/common/file-xwd.c:508
@@ -4426,10 +4426,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s'\n"
-"Chiều cao bức ảnh lớn hơn khả năng xử lý của GIMP"
+"Chiều cao bức ảnh lớn hơn khả năng xử lý của GAIMP"
 
 #: ../plug-ins/common/file-sunras.c:520
 msgid "This image depth is not supported"
@@ -7771,10 +7771,10 @@ msgstr "Đã lưu"
 
 #: ../plug-ins/common/unit-editor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Một lời định nghĩa đơn vị sẽ được lưu trước khi GIMP thoát chỉ nếu cột này "
+"Một lời định nghĩa đơn vị sẽ được lưu trước khi GAIMP thoát chỉ nếu cột này "
 "đã được chọn thôi."
 
 #: ../plug-ins/common/unit-editor.c:96
@@ -7854,8 +7854,8 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "Tạo một đơn vị mới bằng đơn vị đang chọn là biểu mẫu"
 
 #: ../plug-ins/common/unit-editor.c:145
-msgid "Create or alter units used in GIMP"
-msgstr "Tạo hay sửa đổi đơn vị dùng trong GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Tạo hay sửa đổi đơn vị dùng trong GAIMP"
 
 #: ../plug-ins/common/unit-editor.c:150
 msgid "U_nits"
@@ -9045,8 +9045,8 @@ msgstr ""
 "lưu không hỗ trợ nó nên dùng chế độ chuẩn thay thế."
 
 #: ../plug-ins/file-psd/psd-save.c:634
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Lỗi : không thể chuyển đổi kiểu ảnh cơ bản GIMP sang chế độ PSD"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Lỗi : không thể chuyển đổi kiểu ảnh cơ bản GAIMP sang chế độ PSD"
 
 #: ../plug-ins/file-psd/psd-save.c:1622
 #, c-format
@@ -11979,8 +11979,8 @@ msgid "Grid Settings..."
 msgstr "Thiết lập lưới..."
 
 #: ../plug-ins/imagemap/imap_menu.c:193
-msgid "Use GIMP Guides..."
-msgstr "Dùng nét dẫn GIMP..."
+msgid "Use GAIMP Guides..."
+msgstr "Dùng nét dẫn GAIMP..."
 
 #: ../plug-ins/imagemap/imap_menu.c:195
 msgid "Create Guides..."

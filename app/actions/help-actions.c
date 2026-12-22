@@ -52,8 +52,8 @@ static const GimpStringActionEntry help_online_actions[] =
 {
   { "help-online-main-web-site", GIMP_ICON_WEB,
     NC_("help-action", "_Main Web Site"), NULL, { NULL },
-    NC_("help-action", "Bookmark to the GIMP web site"),
-    "https://www.gimp.org/",
+    NC_("help-action", "Bookmark to the GAIMP web site"),
+    PROJECT_URL,
     GIMP_HELP_HELP },
 
   { "help-online-docs-web-site", GIMP_ICON_WEB,
@@ -64,8 +64,8 @@ static const GimpStringActionEntry help_online_actions[] =
 
   { "help-online-bug-tracker", GIMP_ICON_WEB,
     NC_("help-action", "_Bug Reports"), NULL, { NULL },
-    NC_("help-action", "Bookmark to the bug tracker of GIMP"),
-    "https://gitlab.gnome.org/GNOME/gimp/issues",
+    NC_("help-action", "Bookmark to the bug tracker of GAIMP"),
+    PACKAGE_BUGREPORT,
     GIMP_HELP_HELP },
 
   { "help-online-developer-web-site", GIMP_ICON_WEB,

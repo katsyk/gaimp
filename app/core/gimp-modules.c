@@ -196,7 +196,7 @@ gimp_modules_unload (Gimp *gimp)
 
       writer = gimp_config_writer_new_from_file (file,
                                                  TRUE,
-                                                 "GIMP modulerc",
+                                                 "GAIMP modulerc",
                                                  &error);
       g_object_unref (file);
 

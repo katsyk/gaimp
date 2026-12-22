@@ -16,13 +16,13 @@
 
   <tip level="beginner">
     <thetip>
-      You can get context-sensitive help for most of GIMP's features by
+      You can get context-sensitive help for most of GAIMP's features by
       pressing the F1 key at any time.  This also works inside the menus.
     </thetip>
   </tip>
   <tip level="beginner" help="gimp-layer-dialog">
     <thetip>
-      GIMP uses layers to let you organize your image.  Think of them
+      GAIMP uses layers to let you organize your image.  Think of them
       as a stack of slides or filters, such that looking through them you
       see a composite of their contents.
     </thetip>
@@ -80,7 +80,7 @@
 
   <tip level="intermediate">
     <thetip>
-      You can drag and drop many things in GIMP.  For example, dragging
+      You can drag and drop many things in GAIMP.  For example, dragging
       a color from the toolbox or from a color palette and dropping it into
       an image will fill the current selection with that color.
     </thetip>
@@ -106,7 +106,7 @@
   </tip>
   <tip level="intermediate">
     <thetip>
-      GIMP supports gzip compression on the fly.  Just add <tt>.gz</tt>
+      GAIMP supports gzip compression on the fly.  Just add <tt>.gz</tt>
       (or <tt>.bz2</tt>, if you have bzip2 installed) to the filename and
       your image will be saved compressed.  Of course loading compressed
       images works too.

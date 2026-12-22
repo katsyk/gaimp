@@ -2046,7 +2046,7 @@ msgid "_Use the (invisible) bottom layer as the base"
 msgstr "མཐོང་མ་ཚུགས་མི་མཆུག་གི་བང་རིམ་འདི་གཞི་རྟེན་སྦེ་ལག་ལེན་འཐབ་(_U)"
 
 #: ../plug-ins/common/animationplay.c:154
-msgid "Preview a GIMP layer-based animation"
+msgid "Preview a GAIMP layer-based animation"
 msgstr "ཇི་ཨའི་ཨེམ་པི་བང་རིམ་གཞི་རྟེན་འབད་ཡོད་པའི་བསྒུལ་བཟོ་འདི་ཞིབ་ལྟ་འབད།"
 
 #: ../plug-ins/common/animationplay.c:159
@@ -6756,7 +6756,7 @@ msgid "Unable to save layer with mode '%s'.  Either the PSD file format or the s
 msgstr "བང་རིམ་དང་གཅིག་ཁར་ཐབས་ལམ་'%s' སྲུངས་བཞག་ལུ་མི་ཚུགས་པས། སྤྱིར་བཏང་ཐབས་ལམ་ཚབ་ལག་ལེན་འཐབ་དེ་པི་ཨེསི་ཌི་ཡིག་སྣོད་རྩ་སྒྲིག་ཡང་ན་པ་ལག་ཨིན་སྲུངས་བཞག་འདི་རྒྱབ་སྐྱོར་མི་འབད།"
 
 #: ../plug-ins/common/psd_save.c:529
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr "འཛོལ་བ་:ཇི་ཨའི་ཨེམ་པི་གཞི་རྟེན་ གཟུགས་བརྙན་གྱི་དབྱེ་བ་འདི་ པི་ཨེསི་ཌི་ཐབས་ལམ་ལུ་ གཞི་བསྒྱུར་འབད་མ་ཚུགས།"
 
 #: ../plug-ins/common/psd_save.c:1434
@@ -8271,7 +8271,7 @@ msgid "Saved"
 msgstr "སྲུངས་ཡོདཔ།"
 
 #: ../plug-ins/common/uniteditor.c:94
-msgid "A unit definition will only be saved before GIMP exits if this column is checked."
+msgid "A unit definition will only be saved before GAIMP exits if this column is checked."
 msgstr "འ་ནི་ཀེར་ཐིག་ཞིབ་དཔྱད་འབད་འདི་ཡོད་པ་ཅིན་ཆ་ཕྲན་ངེས་ཚིག་འདི་ ཇི་ཨའི་ཨེམ་པི་ ཕྱིར་ཐོན་མ་འབད་བའི་ཧེ་མ་རྐྱངམ་ཅིག་སྲུངས་ཚུགསཔ།"
 
 #: ../plug-ins/common/uniteditor.c:96
@@ -8339,7 +8339,7 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "ཊེམ་པེ་ལེཊི་བཟུམ་སྦེ་ ད་ལྟོ་གསལ་འཐུ་འབད་ཡོད་མི་འདི་གི་ལག་ལེན་གྱི་ཐོག་ལས་ ཆ་ཕྲན་གསརཔ་ཅིག་ གསར་བསྐྲུན་འབད།"
 
 #: ../plug-ins/common/uniteditor.c:145
-msgid "Create or alter units used in GIMP"
+msgid "Create or alter units used in GAIMP"
 msgstr "ཇི་ཨེམ་པི་ནང་ལུ་ ལག་ལེན་འཐབ་ཡོད་པའི་ཆ་ཕྲན་ཚུ་ གསར་བསྐྲུན་ ཡང་ན་ བསྒྱུར་བཅོས་འབད།"
 
 #: ../plug-ins/common/uniteditor.c:150
@@ -11246,7 +11246,7 @@ msgid "Grid Settings..."
 msgstr "གི་རིཊི་གི་སྒྲིག་སྟངས་ཚུ།"
 
 #: ../plug-ins/imagemap/imap_menu.c:203
-msgid "Use GIMP Guides..."
+msgid "Use GAIMP Guides..."
 msgstr "ཇི་ཨའི་ཨེམ་པི་ ལམ་སྟོན་པ་ལག་ལེན་འཐབ།"
 
 #: ../plug-ins/imagemap/imap_menu.c:205

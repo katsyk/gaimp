@@ -94,7 +94,7 @@ void
 gimp_templates_save (Gimp *gimp)
 {
   const gchar *header =
-    "GIMP templaterc\n"
+    "GAIMP templaterc\n"
     "\n"
     "This file will be entirely rewritten each time you exit.";
   const gchar *footer =

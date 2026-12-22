@@ -422,8 +422,8 @@ msgid "_Playback..."
 msgstr "_Redare..."
 
 #: plug-ins/common/animation-play.c:339
-msgid "Preview a GIMP layer-based animation"
-msgstr "Previzualizează o animație GIMP bazată pe straturi"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Previzualizează o animație GAIMP bazată pe straturi"
 
 #: plug-ins/common/animation-play.c:374
 #, c-format
@@ -2848,13 +2848,13 @@ msgstr "„%s” nu este un fișier DICOM."
 
 #: plug-ins/common/file-dicom.c:559
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "Sintaxa de transfer %s nu este acceptată de GIMP."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "Sintaxa de transfer %s nu este acceptată de GAIMP."
 
 #: plug-ins/common/file-dicom.c:614
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
-msgstr "%s nu este acceptat de GIMP în combinație cu eșantioane per pixel: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
+msgstr "%s nu este acceptat de GAIMP în combinație cu eșantioane per pixel: %d"
 
 #: plug-ins/common/file-dicom.c:1506
 msgid "Cannot save images with alpha channel."
@@ -3280,7 +3280,7 @@ msgstr ""
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 
 #: plug-ins/common/file-gif-load.c:1498
@@ -3669,7 +3669,7 @@ msgid "GIMP Table Magic"
 msgstr ""
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
 
 #: plug-ins/common/file-html-table.c:180
@@ -4130,7 +4130,7 @@ msgstr ""
 
 #: plug-ins/common/file-lnk.c:128
 msgid ""
-"Opens a .lnk file and if it points to an image, it asks GIMP to open the "
+"Opens a .lnk file and if it points to an image, it asks GAIMP to open the "
 "linked image."
 msgstr ""
 
@@ -5129,16 +5129,16 @@ msgid "Invalid X resolution."
 msgstr "Rezoluția X nu este validă."
 
 #: plug-ins/common/file-pnm.c:760 plug-ins/common/file-pnm.c:934
-msgid "Image width is larger than GIMP can handle."
-msgstr "Lățimea imaginii este mai mare decât ce poate manipula GIMP."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Lățimea imaginii este mai mare decât ce poate manipula GAIMP."
 
 #: plug-ins/common/file-pnm.c:767
 msgid "Invalid Y resolution."
 msgstr "Rezoluția Y nu este validă."
 
 #: plug-ins/common/file-pnm.c:769
-msgid "Image height is larger than GIMP can handle."
-msgstr "Înălțimea imaginii este mai mare decât ce poate manipula GIMP."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Înălțimea imaginii este mai mare decât ce poate manipula GAIMP."
 
 #: plug-ins/common/file-pnm.c:783
 msgid "Bogus scale factor."
@@ -6108,10 +6108,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "„%s”:\n"
-"Lățimea imaginii este mai mare decât cea pe care o poate manipula GIMP"
+"Lățimea imaginii este mai mare decât cea pe care o poate manipula GAIMP"
 
 #: plug-ins/common/file-sunras.c:517 plug-ins/common/file-xbm.c:829
 #: plug-ins/common/file-xwd.c:586
@@ -6128,10 +6128,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "„%s”:\n"
-"Înălțimea imaginii este mai mare decât cea pe care o poate manipula GIMP"
+"Înălțimea imaginii este mai mare decât cea pe care o poate manipula GAIMP"
 
 #: plug-ins/common/file-sunras.c:561
 msgid "This image depth is not supported"
@@ -7515,7 +7515,7 @@ msgstr "Briceagul elvețian al filtrelor neliniare"
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
 
@@ -8411,10 +8411,10 @@ msgstr "Salvat"
 
 #: plug-ins/common/unit-editor.c:112
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"O definiție de unitate va fi salvată înainte de închiderea GIMP numai dacă "
+"O definiție de unitate va fi salvată înainte de închiderea GAIMP numai dacă "
 "această coloană este bifată."
 
 #: plug-ins/common/unit-editor.c:114
@@ -8470,8 +8470,8 @@ msgid "U_nits"
 msgstr "U_nități de măsură"
 
 #: plug-ins/common/unit-editor.c:175
-msgid "Create or alter units used in GIMP"
-msgstr "Creează sau modifică unitățile de măsură folosite în GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Creează sau modifică unitățile de măsură folosite în GAIMP"
 
 #: plug-ins/common/unit-editor.c:222 plug-ins/common/unit-editor.c:241
 msgid "Unit Editor"
@@ -9019,12 +9019,12 @@ msgstr "Compatibilitate"
 #: plug-ins/file-bmp/bmp-export.c:1066
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Unele aplicații nu pot citi imagini BMP care includ informații despre "
-"spațiul de culoare. GIMP scrie informațiile despre spațiul de culoare în mod "
-"implicit. Dezactivarea acestei opțiuni va face ca GIMP să nu scrie "
+"spațiul de culoare. GAIMP scrie informațiile despre spațiul de culoare în mod "
+"implicit. Dezactivarea acestei opțiuni va face ca GAIMP să nu scrie "
 "informațiile despre spațiul de culoare în fișier."
 
 #: plug-ins/file-bmp/bmp-load.c:169
@@ -10251,9 +10251,9 @@ msgid "Use restart mar_kers"
 msgstr ""
 
 #: plug-ins/file-psd/psd-export.c:536
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
 msgstr ""
-"Eroare: nu se poate converti tipul de imagine de bază GIMP la modul PSD"
+"Eroare: nu se poate converti tipul de imagine de bază GAIMP la modul PSD"
 
 #: plug-ins/file-psd/psd-export.c:2271
 #, c-format
@@ -10458,7 +10458,7 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:3936
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 
 #: plug-ins/file-psd/psd-util.c:176
@@ -14525,8 +14525,8 @@ msgid "Grid Settings..."
 msgstr "Configurări de grilă..."
 
 #: plug-ins/imagemap/imap-menu.ui:202
-msgid "Use GIMP Guides..."
-msgstr "Folosește ghidajele GIMP..."
+msgid "Use GAIMP Guides..."
+msgstr "Folosește ghidajele GAIMP..."
 
 #: plug-ins/imagemap/imap-menu.ui:206 plug-ins/imagemap/imap-menu.ui:292
 msgid "Create Guides..."

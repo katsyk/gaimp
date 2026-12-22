@@ -22,20 +22,20 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
 "Bạn có thể xem trợ giúp theo ngữ cảnh với phần lớn tính năng của trình đồ "
-"họa GIMP bằng cách bấm phím F1 tại bất cứ thời điểm nào. Nó cũng hoạt động "
+"họa GAIMP bằng cách bấm phím F1 tại bất cứ thời điểm nào. Nó cũng hoạt động "
 "khi dùng trình đơn."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"GIMP sử dụng lớp để giúp bạn tổ chức ảnh của mình. Có thể tưởng tượng như "
+"GAIMP sử dụng lớp để giúp bạn tổ chức ảnh của mình. Có thể tưởng tượng như "
 "đây là một chồng các lớp hay bộ lọc, và nhìn xuyên qua chúng bạn thấy được "
 "nội dung tổng hợp lại của chúng."
 
@@ -106,11 +106,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"Bạn có thể kéo và thả nhiều thứ trong trình đồ họa GIMP. Lấy thí dụ, kéo một "
+"Bạn có thể kéo và thả nhiều thứ trong trình đồ họa GAIMP. Lấy thí dụ, kéo một "
 "màu từ hộp công cụ hoặc từ một bảng chọn màu, rồi thả nó vào một ảnh sẽ tô "
 "vùng chọn hiện tại bằng màu đó."
 
@@ -154,11 +154,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"Trình đồ họa GIMP hỗ trợ nén kiểu gzip khi đang chạy. Đơn giản chỉ cần thêm "
+"Trình đồ họa GAIMP hỗ trợ nén kiểu gzip khi đang chạy. Đơn giản chỉ cần thêm "
 "phần đuôi mở rộng <tt>.gz</tt> (hoặc <tt>.bz2</tt> nếu bạn đã cài đặt bzip2) "
 "vào tên tập tin, rồi ảnh đó sẽ được lưu dạng nén. Tất nhiên, bạn cũng có thể "
 "tải ảnh đã nén."

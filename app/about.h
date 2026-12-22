@@ -19,10 +19,17 @@
 
 
 #define GIMP_ACRONYM \
-  _("GIMP")
+  _("GAIMP")
 
+/* GAIMP has no separate long name: it is used for the application name,
+ * window titles and "--version" output.
+ */
 #define GIMP_NAME \
-  _("GNU Image Manipulation Program")
+  _("GAIMP")
+
+/* Shown in the About dialog. GAIMP is a fork of GIMP; keep the credit. */
+#define GIMP_DESCRIPTION \
+  _("AI-native image editor based on GIMP, the GNU Image Manipulation Program")
 
 /* The year of the last commit (UTC) will be inserted into this string. */
 #define GIMP_COPYRIGHT \
@@ -35,15 +42,15 @@
  * Cf. bug 762282.
  */
 #define GIMP_LICENSE \
-  _("GIMP is free software: you can redistribute it and/or modify it "   \
+  _("GAIMP is free software: you can redistribute it and/or modify it "   \
     "under the terms of the GNU General Public License as published by " \
     "the Free Software Foundation; either version 3 of the License, or " \
     "(at your option) any later version."                                \
     "\n\n"                                                               \
-    "GIMP is distributed in the hope that it will be useful, "           \
+    "GAIMP is distributed in the hope that it will be useful, "           \
     "but WITHOUT ANY WARRANTY; without even the implied warranty of "    \
     "MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the "     \
     "GNU General Public License for more details."                       \
     "\n\n"                                                               \
     "You should have received a copy of the GNU General Public License " \
-    "along with GIMP. If not, see: https://www.gnu.org/licenses/")
+    "along with GAIMP. If not, see: https://www.gnu.org/licenses/")

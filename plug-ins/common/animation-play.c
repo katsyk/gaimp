@@ -338,7 +338,7 @@ play_create_procedure (GimpPlugIn  *plug_in,
       gimp_procedure_add_menu_path (procedure, "<Image>/Filters/Animation/");
 
       gimp_procedure_set_documentation (procedure,
-                                        _("Preview a GIMP layer-based "
+                                        _("Preview a GAIMP layer-based "
                                           "animation"),
                                         NULL, name);
       gimp_procedure_set_attribution (procedure,

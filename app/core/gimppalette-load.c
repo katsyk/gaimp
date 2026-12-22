@@ -748,7 +748,7 @@ gimp_palette_load_acb (GimpContext   *context,
   if (version != 1)
     {
       g_set_error (error, GIMP_DATA_ERROR, GIMP_DATA_ERROR_READ,
-                   _("GIMP only supports version 1 ACB palettes"));
+                   _("GAIMP only supports version 1 ACB palettes"));
       return NULL;
     }
 

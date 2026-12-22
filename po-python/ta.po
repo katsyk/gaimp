@@ -288,7 +288,7 @@ msgid "Save Python-Fu Console Output"
 msgstr "பைத்தான்-ஃபூ முனைய வெளிப்பாட்டை சேமி "
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:216
-msgid "Interactive GIMP Python interpreter"
+msgid "Interactive GAIMP Python interpreter"
 msgstr "ஊடாடும் கிம்ப் பைத்தான் உணர்ந்துணரி"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:221

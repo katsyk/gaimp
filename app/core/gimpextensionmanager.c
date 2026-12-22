@@ -783,7 +783,7 @@ gimp_extension_manager_exit (GimpExtensionManager *manager)
 
   if (! gimp_config_serialize_to_file (GIMP_CONFIG (manager),
                                        file,
-                                       "GIMP extensionrc",
+                                       "GAIMP extensionrc",
                                        "end of extensionrc",
                                        NULL,
                                        &error))

@@ -2499,7 +2499,7 @@ save_ps_header (GOutputStream  *output,
     goto fail;
 
   if (! print (output, error,
-               "%%%%Creator: GIMP PostScript file plug-in V %4.2f "
+               "%%%%Creator: GAIMP PostScript file plug-in V %4.2f "
                "by Peter Kirchgessner\n", VERSION))
     goto fail;
 

@@ -429,8 +429,8 @@ msgid "_Playback..."
 msgstr "_Atskaņot..."
 
 #: plug-ins/common/animation-play.c:334
-msgid "Preview a GIMP layer-based animation"
-msgstr "Priekšsaktīt uz slāņiem balstītu GIMP animāciju"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Priekšsaktīt uz slāņiem balstītu GAIMP animāciju"
 
 #: plug-ins/common/animation-play.c:369
 #, c-format
@@ -2980,13 +2980,13 @@ msgstr "“%s” nav DICOM datne."
 
 #: plug-ins/common/file-dicom.c:559
 #, c-format
-msgid "Transfer syntax %s is not supported by GIMP."
-msgstr "GIMP neatbalsta pārsūtīšanas sintaksi %s."
+msgid "Transfer syntax %s is not supported by GAIMP."
+msgstr "GAIMP neatbalsta pārsūtīšanas sintaksi %s."
 
 #: plug-ins/common/file-dicom.c:614
 #, c-format
-msgid "%s is not supported by GIMP in combination with samples per pixel: %d"
-msgstr "GIMP neatbalsta %s kombinācijā ar paraugiem uz pikseļiem: %d"
+msgid "%s is not supported by GAIMP in combination with samples per pixel: %d"
+msgstr "GAIMP neatbalsta %s kombinācijā ar paraugiem uz pikseļiem: %d"
 
 #: plug-ins/common/file-dicom.c:1506
 msgid "Cannot save images with alpha channel."
@@ -3448,10 +3448,10 @@ msgstr "Nederīgs kompozīta veids %d. %s"
 #, c-format
 msgid ""
 "Can't handle non-alpha RGB frames.\n"
-"Please file a bug report at https://gitlab.gnome.org/GNOME/gimp/issues"
+"Please file a bug report at https://github.com/katsyk/gaimp/issues"
 msgstr ""
 "Nevar apstrādāt ne-alfa RGB kadrus.\n"
-"Lūdzu, ziņojiet par kļūdu vietnē https://gitlab.gnome.org/GNOME/gimp/issues"
+"Lūdzu, ziņojiet par kļūdu vietnē https://github.com/katsyk/gaimp/issues"
 
 #: plug-ins/common/file-gif-load.c:1410
 msgid "Too much compressed data, ignoring extra..."
@@ -3801,9 +3801,9 @@ msgid "GIMP Table Magic"
 msgstr "GIMP tabulu maģija"
 
 #: plug-ins/common/file-html-table.c:159
-msgid "Allows you to draw an HTML table in GIMP. See help for more info."
+msgid "Allows you to draw an HTML table in GAIMP. See help for more info."
 msgstr ""
-"Ļauj zīmēt HTML tabulu programmā GIMP. Lai iegūtu papildinformāciju, skatiet"
+"Ļauj zīmēt HTML tabulu programmā GAIMP. Lai iegūtu papildinformāciju, skatiet"
 " palīdzību."
 
 #: plug-ins/common/file-html-table.c:175
@@ -5196,16 +5196,16 @@ msgid "Invalid X resolution."
 msgstr "Nederīga X izšķirtspēja."
 
 #: plug-ins/common/file-pnm.c:757 plug-ins/common/file-pnm.c:923
-msgid "Image width is larger than GIMP can handle."
-msgstr "Attēla platums ir lielāks, nekā GIMP var pavilkt."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Attēla platums ir lielāks, nekā GAIMP var pavilkt."
 
 #: plug-ins/common/file-pnm.c:764
 msgid "Invalid Y resolution."
 msgstr "Nederīga Y izšķirtspēja."
 
 #: plug-ins/common/file-pnm.c:766
-msgid "Image height is larger than GIMP can handle."
-msgstr "Attēla augstums ir lielāks, nekā GIMP var pavilkt."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Attēla augstums ir lielāks, nekā GAIMP var pavilkt."
 
 #: plug-ins/common/file-pnm.c:780
 msgid "Bogus scale factor."
@@ -6312,10 +6312,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "“%s”:\n"
-"Attēla platums ir lielāks, nekā GIMP var pavilkt"
+"Attēla platums ir lielāks, nekā GAIMP var pavilkt"
 
 #: plug-ins/common/file-sunras.c:517 plug-ins/common/file-xbm.c:829
 #: plug-ins/common/file-xwd.c:586
@@ -6332,10 +6332,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "“%s”:\n"
-"Attēla augstums ir lielāks, nekā GIMP var pavilkt"
+"Attēla augstums ir lielāks, nekā GAIMP var pavilkt"
 
 #: plug-ins/common/file-sunras.c:561
 msgid "This image depth is not supported"
@@ -7757,10 +7757,10 @@ msgstr "Nelineārs Šveices naža filtrs"
 
 #: plug-ins/common/nl-filter.c:162
 msgid ""
-"This is the pnmnlfilt, in GIMP's clothing. See the pnmnlfilt manpage for "
+"This is the pnmnlfilt, in GAIMP's clothing. See the pnmnlfilt manpage for "
 "details."
 msgstr ""
-"Šis ir pnmnlfilt tērpies GIMP ādā. Skatiet pnmnlfilt manpage, lai uzzinātu"
+"Šis ir pnmnlfilt tērpies GAIMP ādā. Skatiet pnmnlfilt manpage, lai uzzinātu"
 " vairāk."
 
 #: plug-ins/common/nl-filter.c:173
@@ -8697,10 +8697,10 @@ msgstr "Saglabāts"
 
 #: plug-ins/common/unit-editor.c:112
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Mērvienības definīcija pirms GIMP iziešanas tiks saglabāta tikai tad, ja šī "
+"Mērvienības definīcija pirms GAIMP iziešanas tiks saglabāta tikai tad, ja šī "
 "kolonna ir atzīmēta."
 
 #: plug-ins/common/unit-editor.c:114
@@ -8759,8 +8759,8 @@ msgid "U_nits"
 msgstr "Mēr_vienības"
 
 #: plug-ins/common/unit-editor.c:175
-msgid "Create or alter units used in GIMP"
-msgstr "Izveidot vai mainīt GIMP mērvienības "
+msgid "Create or alter units used in GAIMP"
+msgstr "Izveidot vai mainīt GAIMP mērvienības "
 
 #: plug-ins/common/unit-editor.c:222 plug-ins/common/unit-editor.c:241
 msgid "Unit Editor"
@@ -9410,12 +9410,12 @@ msgstr "Savietojamība"
 #: plug-ins/file-bmp/bmp-export.c:1066
 msgid ""
 "Some applications can not read BMP images that include color space "
-"information. GIMP writes color space information by default. Disabling this "
-"option will cause GIMP to not write color space information to the file."
+"information. GAIMP writes color space information by default. Disabling this "
+"option will cause GAIMP to not write color space information to the file."
 msgstr ""
 "Dažas lietotnes nevar nolasīt BMP attēlus, kas iekļauj krāstelpas "
-"informāciju. GIMP pēc noklusējuma raksta krāstelpas informāciju. Šīs opcijas "
-"izslēgšana liks GIMP nerakstīt krāstelpas informāciju datnē."
+"informāciju. GAIMP pēc noklusējuma raksta krāstelpas informāciju. Šīs opcijas "
+"izslēgšana liks GAIMP nerakstīt krāstelpas informāciju datnē."
 
 #: plug-ins/file-bmp/bmp-load.c:137
 msgid "Bad colormap"
@@ -10825,8 +10825,8 @@ msgid "Use restart mar_kers"
 msgstr "Lietot _pārstartēšanas marķierus"
 
 #: plug-ins/file-psd/psd-export.c:502
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Kļūda — nevar pārveidot GIMP pamata attēla tipu uz PSD režīmu"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Kļūda — nevar pārveidot GAIMP pamata attēla tipu uz PSD režīmu"
 
 #: plug-ins/file-psd/psd-export.c:2159
 #, c-format
@@ -11008,7 +11008,7 @@ msgstr ""
 #: plug-ins/file-psd/psd-load.c:3784
 msgid ""
 "This PSD file contains features that\n"
-"are not yet fully supported in GIMP:"
+"are not yet fully supported in GAIMP:"
 msgstr ""
 
 #: plug-ins/file-psd/psd-util.c:176
@@ -15250,8 +15250,8 @@ msgid "Grid Settings..."
 msgstr "Režģa iestatījumi..."
 
 #: plug-ins/imagemap/imap-menu.ui:202
-msgid "Use GIMP Guides..."
-msgstr "Lietot GIMP palīglīnijas..."
+msgid "Use GAIMP Guides..."
+msgstr "Lietot GAIMP palīglīnijas..."
 
 #: plug-ins/imagemap/imap-menu.ui:206 plug-ins/imagemap/imap-menu.ui:292
 msgid "Create Guides..."

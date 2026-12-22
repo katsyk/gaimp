@@ -562,7 +562,7 @@ sanity_check_filename_encoding (void)
     {
       gchar *msg =
         g_strdup_printf
-        (_("The name of the directory holding the GIMP user configuration "
+        (_("The name of the directory holding the GAIMP user configuration "
            "cannot be converted to UTF-8: "
            "%s\n\n"
            "Your filesystem probably stores files in an encoding "

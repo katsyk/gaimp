@@ -69,7 +69,7 @@ gimp_online_main_web_site_invoker (GimpProcedure         *procedure,
   gboolean success = TRUE;
   if (success)
     {
-      success = g_app_info_launch_default_for_uri ("https://www.gimp.org/", NULL, error);
+      success = g_app_info_launch_default_for_uri (PROJECT_URL, NULL, error);
     }
   return gimp_procedure_get_return_values (procedure, success,
                                            error ? *error : NULL);
@@ -103,7 +103,7 @@ gimp_online_bugs_features_invoker (GimpProcedure         *procedure,
   gboolean success = TRUE;
   if (success)
     {
-      success = g_app_info_launch_default_for_uri ("https://gitlab.gnome.org/GNOME/gimp/issues", NULL, error);
+      success = g_app_info_launch_default_for_uri (PACKAGE_BUGREPORT, NULL, error);
     }
   return gimp_procedure_get_return_values (procedure, success,
                                            error ? *error : NULL);

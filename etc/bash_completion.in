@@ -1,10 +1,10 @@
-__gimp()
+__gaimp()
 {
     COMPREPLY=()
     local current="${COMP_WORDS[COMP_CWORD]}"
     local prev="${COMP_WORDS[COMP_CWORD-1]}"
 
-    # GIMP options, sorted alphabetically
+    # GAIMP options, sorted alphabetically
     #
     # Note that we don't specify short options here, since they're quite unintuitive
     options=(
@@ -73,19 +73,19 @@ __gimp()
    return 0
 }
 
-complete -F __gimp @GIMP_MAIN_EXE@
+complete -F __gaimp @GIMP_MAIN_EXE@
 if command -v @GIMP_SYMLINK1@ 2>&1 > /dev/null
 then
-  complete -F __gimp @GIMP_SYMLINK1@
-  complete -F __gimp @GIMP_SYMLINK2@
+  complete -F __gaimp @GIMP_SYMLINK1@
+  complete -F __gaimp @GIMP_SYMLINK2@
 fi
 
 if command -v @GIMP_CONSOLE_EXE@ 2>&1 > /dev/null
 then
-  complete -F __gimp @GIMP_CONSOLE_EXE@
+  complete -F __gaimp @GIMP_CONSOLE_EXE@
   if command -v @GIMP_CONSOLE_SYMLINK1@ 2>&1 > /dev/null
   then
-    complete -F __gimp @GIMP_CONSOLE_SYMLINK1@
-    complete -F __gimp @GIMP_CONSOLE_SYMLINK2@
+    complete -F __gaimp @GIMP_CONSOLE_SYMLINK1@
+    complete -F __gaimp @GIMP_CONSOLE_SYMLINK2@
   fi
 fi

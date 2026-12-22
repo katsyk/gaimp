@@ -175,7 +175,7 @@ main (int    argc,
 
   apply_theme();
 
-  dialog = gimp_critical_dialog_new (_("GIMP Crash Debug"), last_version,
+  dialog = gimp_critical_dialog_new (_("GAIMP Crash Debug"), last_version,
                                      release_date ? g_ascii_strtoll (release_date, NULL, 10) : -1);
   gimp_critical_dialog_add (dialog, error, trace, TRUE, program,
                             g_ascii_strtoull (pid, NULL, 10));

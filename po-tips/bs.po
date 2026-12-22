@@ -20,19 +20,19 @@ msgstr ""
 
 #: ../data/tips/gimp-tips.xml.in.h:1
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
-"Možete dobiti pomoć ovisnu o kontekstu, za većinu GIMP-a osobina pritisnite "
+"Možete dobiti pomoć ovisnu o kontekstu, za većinu GAIMP-a osobina pritisnite "
 "na tipku F1. To radi i unutar menija."
 
 #: ../data/tips/gimp-tips.xml.in.h:2
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"GIMP koristi slojeve da vam dopusti da organizirate svoju sliku. Smatrajte "
+"GAIMP koristi slojeve da vam dopusti da organizirate svoju sliku. Smatrajte "
 "ih  kao gomilu slajdova ili filtera, tako da prolazeći kroz njih vidite "
 "mješavinu njihovog sadržaja."
 
@@ -102,11 +102,11 @@ msgstr ""
 
 #: ../data/tips/gimp-tips.xml.in.h:9
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"Možete povlačiti i ispustiti mnoge stvari u GIMP. Na primjer,povlačeći boju "
+"Možete povlačiti i ispustiti mnoge stvari u GAIMP. Na primjer,povlačeći boju "
 "iz alatnog okvira ili iz palete boja i premještanjem u sliku ćete popuniti "
 "trenutni izbor sa tom bojom."
 
@@ -150,11 +150,11 @@ msgstr ""
 
 #: ../data/tips/gimp-tips.xml.in.h:14
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or "
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or "
 "<tt>.bz2</tt>, if you have bzip2 installed) to the filename and your image "
 "will be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"GIMP podržava gzip kompresije. Samo dodajte <tt> .gz </tt> (ili <tt> .bz2 "
+"GAIMP podržava gzip kompresije. Samo dodajte <tt> .gz </tt> (ili <tt> .bz2 "
 "</tt>, ako ste instalirali bzip2) za datoteke i vaša slika će biti sačuvana "
 "kompresovana. Naravno loading komprimirane slike poslovima."
 

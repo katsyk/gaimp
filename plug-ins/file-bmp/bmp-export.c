@@ -1051,9 +1051,9 @@ export_dialog (GimpProcedure *procedure,
                                              GTK_TYPE_CHECK_BUTTON);
   gimp_help_set_help_data (toggle,
                            _("Some applications can not read BMP images that "
-                             "include color space information. GIMP writes "
+                             "include color space information. GAIMP writes "
                              "color space information by default. Disabling "
-                             "this option will cause GIMP to not write color "
+                             "this option will cause GAIMP to not write color "
                              "space information to the file."),
                            NULL);
   gimp_procedure_dialog_fill_frame (GIMP_PROCEDURE_DIALOG (dialog),

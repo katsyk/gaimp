@@ -17,7 +17,9 @@
 #pragma once
 
 
-#define GIMP_APPLICATION_ID "org.gimp.GIMP"
+/* GIMP_APPLICATION_ID (io.github.katsyk.GAIMP) is defined in config.h,
+ * from the gimp_app_id variable of the top-level meson.build.
+ */
 
 enum
 {

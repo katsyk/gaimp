@@ -598,7 +598,7 @@ msgid "Python _Console"
 msgstr "Пајтонова _конзола"
 
 #: plug-ins/python/python-console/python-console.py:317
-msgid "Interactive GIMP Python interpreter"
+msgid "Interactive GAIMP Python interpreter"
 msgstr "Покреће интерактивни тумач за Гимпов Пајтон"
 
 #: plug-ins/python/python-console/python-console.py:318

@@ -25,19 +25,19 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
-"Za večino funkcij GIMPa obstaja od konteksta odvisna pomoč, do katere lahko "
+"Za večino funkcij GAIMPa obstaja od konteksta odvisna pomoč, do katere lahko "
 "vedno dostopate s pritiskom na tipko F1. To deluje tudi znotraj menijev."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"GIMP uporablja plasti, s katerimi lažje organizirate slike. Predstavljate si "
+"GAIMP uporablja plasti, s katerimi lažje organizirate slike. Predstavljate si "
 "jih kot večje število prosojnic ali filtrov, zloženih drug na drugega, tako "
 "da s pogledom od zgoraj vidite sestavljeno vsebino cele slike."
 
@@ -108,7 +108,7 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
@@ -155,11 +155,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"GIMP podpira sprotno stiskanje GZIP. Samo dodajte <tt>.gz</tt> (ali <tt>."
+"GAIMP podpira sprotno stiskanje GZIP. Samo dodajte <tt>.gz</tt> (ali <tt>."
 "bz2</tt>, če imate nameščen bzip2) k imenu datoteke in vaša slika bo "
 "shranjena stisnjena. Seveda deluje tudi nalaganje stisnjenih slik."
 

@@ -289,8 +289,8 @@ msgid "Save Python-Fu Console Output"
 msgstr "Garda a saída da consola Python-Fu"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:216
-msgid "Interactive GIMP Python interpreter"
-msgstr "Intérprete interactivo de Gimp Python"
+msgid "Interactive GAIMP Python interpreter"
+msgstr "Intérprete interactivo de Gaimp Python"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:221
 msgid "_Console"

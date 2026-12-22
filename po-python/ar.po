@@ -414,7 +414,7 @@ msgid "Save Python-Fu Console Output"
 msgstr "حفظ خرج وحدة تحكم بايثون-فو"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:216
-msgid "Interactive GIMP Python interpreter"
+msgid "Interactive GAIMP Python interpreter"
 msgstr "مفسر جيمب بايثون التفاعلي"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:221

@@ -131,7 +131,7 @@ gimp_devices_save (Gimp     *gimp,
 
   if (! gimp_config_serialize_to_file (GIMP_CONFIG (manager),
                                        file,
-                                       "GIMP devicerc",
+                                       "GAIMP devicerc",
                                        "end of devicerc",
                                        NULL,
                                        &error))

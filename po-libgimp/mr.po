@@ -1562,7 +1562,7 @@ msgstr "आपल्या (प्राथमिक) पडद्याचा �
 
 #: ../libgimpconfig/gimpcolorconfig.c:58
 msgid ""
-"When enabled, GIMP will try to use the display color profile from the "
+"When enabled, GAIMP will try to use the display color profile from the "
 "windowing system.  The configured monitor profile is then only used as a "
 "fallback."
 msgstr ""
@@ -2764,11 +2764,11 @@ msgid "MIDI Events"
 msgstr "एमआयडीआय कार्यक्रम"
 
 #: ../modules/controller-midi.c:426
-msgid "GIMP"
+msgid "GAIMP"
 msgstr "गिम्प"
 
 #: ../modules/controller-midi.c:428
-msgid "GIMP MIDI Input Controller"
+msgid "GAIMP MIDI Input Controller"
 msgstr "गिम्प एमआयडीआय इनपुट नियंत्रक"
 
 #: ../modules/display-filter-clip-warning.c:120

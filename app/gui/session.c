@@ -370,13 +370,13 @@ session_save (Gimp     *gimp,
   writer =
     gimp_config_writer_new_from_file (file,
                                       TRUE,
-                                      "GIMP sessionrc\n\n"
+                                      "GAIMP sessionrc\n\n"
                                       "This file takes session-specific info "
                                       "(that is info, you want to keep between "
-                                      "two GIMP sessions).  You are not supposed "
+                                      "two GAIMP sessions).  You are not supposed "
                                       "to edit it manually, but of course you "
                                       "can do.  The sessionrc will be entirely "
-                                      "rewritten every time you quit GIMP.  "
+                                      "rewritten every time you quit GAIMP.  "
                                       "If this file isn't found, defaults are "
                                       "used.",
                                       NULL);

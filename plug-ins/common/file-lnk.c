@@ -126,7 +126,7 @@ lnk_create_procedure (GimpPlugIn  *plug_in,
                                         _("Follows a link to an image in a "
                                           ".lnk file"),
                                         _("Opens a .lnk file and if it points "
-                                          "to an image, it asks GIMP to open "
+                                          "to an image, it asks GAIMP to open "
                                           "the linked image."),
                                         name);
       gimp_procedure_set_attribution (procedure,

@@ -418,8 +418,8 @@ msgstr "Enregistrar las sortidas de la consòla python-fu"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:222
 #| msgid "Interactiva GIMP Python interpreter"
-msgid "Interactive GIMP Python interpreter"
-msgstr "Interpretador interactiu GIMP Python"
+msgid "Interactive GAIMP Python interpreter"
+msgstr "Interpretador interactiu GAIMP Python"
 
 #: ../plug-ins/pygimp/plug-ins/python-console.py:227
 msgid "_Console"

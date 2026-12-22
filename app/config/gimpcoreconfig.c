@@ -49,7 +49,7 @@
 #define GIMP_DEFAULT_TOOL_PRESET   "Current Options"
 #define GIMP_DEFAULT_FONT          "Sans-serif"
 #define GIMP_DEFAULT_MYPAINT_BRUSH "Fixme"
-#define GIMP_DEFAULT_COMMENT       "Created with GIMP"
+#define GIMP_DEFAULT_COMMENT       "Created with GAIMP"
 
 
 enum
@@ -211,7 +211,7 @@ gimp_core_config_class_init (GimpCoreConfigClass *klass)
    */
   GIMP_CONFIG_PROP_STRING (object_class, PROP_CONFIG_VERSION,
                            "config-version",
-                           "Version of GIMP config files",
+                           "Version of GAIMP config files",
                            CONFIG_VERSION_BLURB,
                            NULL,
                            GIMP_PARAM_STATIC_STRINGS);

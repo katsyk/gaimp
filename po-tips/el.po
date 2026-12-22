@@ -21,19 +21,19 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
-"Μπορείτε να πάρετε εξειδικευμένη βοήθεια για τα χαρακτηριστικά του GIMP "
+"Μπορείτε να πάρετε εξειδικευμένη βοήθεια για τα χαρακτηριστικά του GAIMP "
 "πιέζοντας το πλήκτρο F1 οποτεδήποτε. Αυτό επίσης δουλεύει μες τα μενού."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"Το GIMP χρησιμοποιεί στρώσεις για να οργανώσετε την εικόνα σας. Σκεφτείτε "
+"Το GAIMP χρησιμοποιεί στρώσεις για να οργανώσετε την εικόνα σας. Σκεφτείτε "
 "τες ως μία στοίβα διαφανειών ή φίλτρων, έτσι κοιτώντας μέσα από αυτές "
 "βλέπετε μια σύνθετη από τα περιεχόμενα τους."
 
@@ -107,11 +107,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"Μπορείτε να σύρετε και να εναποθέσετε πολλά πράγματα στο GIMP. Π.χ., σύρσιμο "
+"Μπορείτε να σύρετε και να εναποθέσετε πολλά πράγματα στο GAIMP. Π.χ., σύρσιμο "
 "ενός χρώματος από την εργαλειοθήκη ή από μια χρωματική παλέτα και εναπόθεση "
 "της στην εικόνα θα γεμίσει την τρέχουσα επιλογή με αυτό το χρώμα."
 
@@ -157,11 +157,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"Το GIMP υποστηρίζει συμπίεση gzip εν κινήσει. Απλά προσθέστε <tt>.gz</tt> (ή "
+"Το GAIMP υποστηρίζει συμπίεση gzip εν κινήσει. Απλά προσθέστε <tt>.gz</tt> (ή "
 "<tt>.bz2</tt>, εάν έχετε εγκαταστήσει bzip2) στο όνομα αρχείου και η εικόνα "
 "σας θα αποθηκευτεί συμπιεσμένη. Φυσικά η φόρτωση συμπιεσμένων εικόνων "
 "δουλεύει επίσης."

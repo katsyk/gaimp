@@ -430,7 +430,7 @@ msgid "Optimizing animation"
 msgstr "Optimització de l'animació"
 
 #: ../plug-ins/common/animation-play.c:169
-msgid "Preview a GIMP layer-based animation"
+msgid "Preview a GAIMP layer-based animation"
 msgstr "Previsualitza una animació de les capes"
 
 #: ../plug-ins/common/animation-play.c:174
@@ -4065,16 +4065,16 @@ msgid "Invalid X resolution."
 msgstr "La resolució d'X no és vàlida."
 
 #: ../plug-ins/common/file-pnm.c:555
-msgid "Image width is larger than GIMP can handle."
-msgstr "El GIMP no pot gestionar imatges d'esta amplada."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "El GAIMP no pot gestionar imatges d'esta amplada."
 
 #: ../plug-ins/common/file-pnm.c:562
 msgid "Invalid Y resolution."
 msgstr "La resolució Y no és vàlida."
 
 #: ../plug-ins/common/file-pnm.c:564
-msgid "Image height is larger than GIMP can handle."
-msgstr "El GIMP no pot gestionar imatges d'esta alçada."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "El GAIMP no pot gestionar imatges d'esta alçada."
 
 #: ../plug-ins/common/file-pnm.c:574
 msgid "Unsupported maximum value."
@@ -4424,10 +4424,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "«%s»:\n"
-"El GIMP no pot gestionar imatges d'esta amplada"
+"El GAIMP no pot gestionar imatges d'esta amplada"
 
 #: ../plug-ins/common/file-sunras.c:473 ../plug-ins/common/file-xbm.c:841
 #: ../plug-ins/common/file-xwd.c:508
@@ -4444,10 +4444,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "«%s»:\n"
-"El GIMP no pot gestionar imatges d'esta alçada"
+"El GAIMP no pot gestionar imatges d'esta alçada"
 
 #: ../plug-ins/common/file-sunras.c:520
 msgid "This image depth is not supported"
@@ -7814,10 +7814,10 @@ msgstr "Alçat"
 
 #: ../plug-ins/common/unit-editor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"Una definició d'unitat només s'alçarà abans d'eixir del GIMP si s'activa "
+"Una definició d'unitat només s'alçarà abans d'eixir del GAIMP si s'activa "
 "esta columna."
 
 #: ../plug-ins/common/unit-editor.c:96
@@ -7899,8 +7899,8 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "Crea una unitat nova utilitzant la unitat seleccionada com a model"
 
 #: ../plug-ins/common/unit-editor.c:145
-msgid "Create or alter units used in GIMP"
-msgstr "Crea o modifica les unitats que s'utilitzen al GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Crea o modifica les unitats que s'utilitzen al GAIMP"
 
 #: ../plug-ins/common/unit-editor.c:150
 msgid "U_nits"
@@ -9110,8 +9110,8 @@ msgstr ""
 "bé el connector no ho permeten, haureu d'utilitzar el mode normal."
 
 #: ../plug-ins/file-psd/psd-save.c:634
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Error: no es pot convertir de tipus d'imatge base del GIMP al mode PSD"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Error: no es pot convertir de tipus d'imatge base del GAIMP al mode PSD"
 
 #: ../plug-ins/file-psd/psd-save.c:1622
 #, c-format
@@ -12080,8 +12080,8 @@ msgid "Grid Settings..."
 msgstr "Paràmetres de la graella..."
 
 #: ../plug-ins/imagemap/imap_menu.c:193
-msgid "Use GIMP Guides..."
-msgstr "Utilitza les guies del GIMP..."
+msgid "Use GAIMP Guides..."
+msgstr "Utilitza les guies del GAIMP..."
 
 #: ../plug-ins/imagemap/imap_menu.c:195
 msgid "Create Guides..."

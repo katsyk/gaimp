@@ -23,19 +23,19 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:18
 msgid ""
-"You can get context-sensitive help for most of GIMP's features by pressing "
+"You can get context-sensitive help for most of GAIMP's features by pressing "
 "the F1 key at any time. This also works inside the menus."
 msgstr ""
-"Daugumos GIMP funkcijų kontekstinį žinyną galite pamatyti bet kuriuo metu "
+"Daugumos GAIMP funkcijų kontekstinį žinyną galite pamatyti bet kuriuo metu "
 "paspaudę klavišą F1. Tai taip pat veikia ir atidarius meniu."
 
 #: data/tips/gimp-tips.xml.in:24
 msgid ""
-"GIMP uses layers to let you organize your image. Think of them as a stack of "
+"GAIMP uses layers to let you organize your image. Think of them as a stack of "
 "slides or filters, such that looking through them you see a composite of "
 "their contents."
 msgstr ""
-"GIMP leidžia tvarkyti paveikslėlį naudojant sluoksnius. Įsivaizduokite, kad "
+"GAIMP leidžia tvarkyti paveikslėlį naudojant sluoksnius. Įsivaizduokite, kad "
 "sluoksniai – tai filtrų arba skaidrių krūva, pro kurią žiūrėdami matysite iš "
 "jų sudarytą paveikslėlį."
 
@@ -106,11 +106,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:82
 msgid ""
-"You can drag and drop many things in GIMP. For example, dragging a color "
+"You can drag and drop many things in GAIMP. For example, dragging a color "
 "from the toolbox or from a color palette and dropping it into an image will "
 "fill the current selection with that color."
 msgstr ""
-"Programoje GIMP daugelį veiksmų galite atlikti tiesiog nuvilkdami. "
+"Programoje GAIMP daugelį veiksmų galite atlikti tiesiog nuvilkdami. "
 "Pavyzdžiui, jei nuvilksite spalvą iš įrankinės arba spalvų paletės į "
 "paveikslėlį, tuo metu pasirinkta sritis bus užpildyta šia spalva."
 
@@ -155,11 +155,11 @@ msgstr ""
 
 #: data/tips/gimp-tips.xml.in:116
 msgid ""
-"GIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
+"GAIMP supports gzip compression on the fly. Just add <tt>.gz</tt> (or <tt>."
 "bz2</tt>, if you have bzip2 installed) to the filename and your image will "
 "be saved compressed. Of course loading compressed images works too."
 msgstr ""
-"GIMP palaiko glaudinimą su gzip. Tiesiog prie failo pavadinimo pridėkite "
+"GAIMP palaiko glaudinimą su gzip. Tiesiog prie failo pavadinimo pridėkite "
 "<tt>.gz</tt> (arba <tt>.bz2</tt>, jei turite įdiegę bzip2) ir išsaugosite "
 "suglaudintą paveikslėlį. Suglaudintų paveikslėlių įkėlimas, žinoma, taip pat "
 "veikia."

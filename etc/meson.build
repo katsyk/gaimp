@@ -31,15 +31,15 @@ if bash_completion.found()
 
   bash_completion_conf = configuration_data()
   bash_completion_conf.set('GIMP_MAIN_EXE', gimpmain_exe_name)
-  bash_completion_conf.set('GIMP_SYMLINK1', 'gimp-' + gimp_app_version_major.to_string())
-  bash_completion_conf.set('GIMP_SYMLINK2', 'gimp')
+  bash_completion_conf.set('GIMP_SYMLINK1', 'gaimp-' + gimp_app_version_major.to_string())
+  bash_completion_conf.set('GIMP_SYMLINK2', 'gaimp')
 
   bash_completion_conf.set('GIMP_CONSOLE_EXE',      gimpconsole_exe_name)
-  bash_completion_conf.set('GIMP_CONSOLE_SYMLINK1', 'gimp-console-' + gimp_app_version_major.to_string())
-  bash_completion_conf.set('GIMP_CONSOLE_SYMLINK2', 'gimp-console')
+  bash_completion_conf.set('GIMP_CONSOLE_SYMLINK1', 'gaimp-console-' + gimp_app_version_major.to_string())
+  bash_completion_conf.set('GIMP_CONSOLE_SYMLINK2', 'gaimp-console')
 
   configure_file(input : 'bash_completion.in',
-                 output: 'gimp-' + gimp_app_version,
+                 output: gimp_command,
                  configuration: bash_completion_conf,
                  install: true,
                  install_dir: bash_comp_inst_dir)

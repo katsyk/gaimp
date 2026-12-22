@@ -121,7 +121,10 @@ gimp_user_install_items[] =
 
 
 static gboolean  user_install_detect_old         (GimpUserInstall    *install,
-                                                  const gchar        *gimp_dir);
+                                                  const gchar        *gimp_dir,
+                                                  gboolean            sandbox_fallbacks,
+                                                  gboolean            current_minor,
+                                                  gboolean            all_minors);
 static gchar   * user_install_old_style_gimpdir  (void);
 
 #ifdef G_OS_UNIX
@@ -173,7 +176,41 @@ gimp_user_install_new (GObject  *gimp,
   install->buffered_lines = NULL;
   install->drop_buffered  = FALSE;
 
-  user_install_detect_old (install, gimp_directory ());
+  /* Earlier GAIMP versions only: the flatpak and snap fallbacks are
+   * GIMP's own paths, they must not win over a newer GIMP below.
+   * GAIMP's own folders are usually development (odd) versions such
+   * as GAIMP/3.3, so every minor version below this one is tried,
+   * odd and even, newest first.
+   */
+  user_install_detect_old (install, gimp_directory (), FALSE, FALSE, TRUE);
+
+  if (! install->old_dir)
+    {
+      /* GAIMP keeps its settings in its own folder, next to GIMP's
+       * (e.g. ~/.config/GAIMP/3.x and ~/.config/GIMP/3.x). On first
+       * run, import the settings of an installed GIMP if there are
+       * any, using the same migration as between GIMP versions.
+       * Newest first, including GIMP's settings for this same version
+       * (e.g. a GIMP 3.3 development build): 3.3, 3.2, 3.0, 2.10.
+       */
+      gchar *parent = g_path_get_dirname (gimp_directory ());
+      gchar *base   = g_path_get_basename (parent);
+
+      if (strcmp (base, GIMPDIR) == 0 && strcmp (GIMPDIR, "GIMP") != 0)
+        {
+          gchar *root = g_path_get_dirname (parent);
+          gchar *dir  = g_build_filename (root, "GIMP", GIMP_USER_VERSION,
+                                          NULL);
+
+          user_install_detect_old (install, dir, TRUE, TRUE, FALSE);
+
+          g_free (dir);
+          g_free (root);
+        }
+
+      g_free (base);
+      g_free (parent);
+    }
 
 #ifdef PLATFORM_OSX
   /* The config path on OSX has for a very short time frame (2.8.2 only)
@@ -198,7 +235,7 @@ gimp_user_install_new (GObject  *gimp,
 
       [pool drain];
 
-      user_install_detect_old (install, dir);
+      user_install_detect_old (install, dir, TRUE, FALSE, FALSE);
       g_free (dir);
     }
 
@@ -210,7 +247,7 @@ gimp_user_install_new (GObject  *gimp,
        * the "old-style" path in the home folder.
        */
       gchar *dir = user_install_old_style_gimpdir ();
-      user_install_detect_old (install, dir);
+      user_install_detect_old (install, dir, TRUE, FALSE, FALSE);
       g_free (dir);
     }
 
@@ -236,14 +273,14 @@ gimp_user_install_run (GimpUserInstall *install,
                          * replacement will be a directory.
                          */
                         _("It seems you have used GIMP %d.%d before.  "
-                          "GIMP will now migrate your user settings to '%s'."),
+                          "GAIMP will now migrate your user settings to '%s'."),
                         install->old_major, install->old_minor, dirname);
     }
   else
     {
       user_install_log (install,
-                        _("It appears that you are using GIMP for the "
-                          "first time.  GIMP will now create a folder "
+                        _("It appears that you are using GAIMP for the "
+                          "first time.  GAIMP will now create a folder "
                           "named '%s' and copy some files to it."),
                         dirname);
     }
@@ -289,7 +326,10 @@ gimp_user_install_set_log_handler (GimpUserInstall        *install,
 
 static gboolean
 user_install_detect_old (GimpUserInstall *install,
-                         const gchar     *gimp_dir)
+                         const gchar     *gimp_dir,
+                         gboolean         sandbox_fallbacks,
+                         gboolean         current_minor,
+                         gboolean         all_minors)
 {
   gchar    *dir     = g_strconcat (gimp_dir, "ZZZ", NULL);
   gchar    *version;
@@ -320,7 +360,24 @@ user_install_detect_old (GimpUserInstall *install,
               g_return_val_if_reached (FALSE);
             }
 
-          for (minor = (max_minor & ~1); minor >= 0; minor -= 2)
+          /* Only stable (even) versions are looked for, unless
+           * current_minor asks to also try this exact version first
+           * (GAIMP importing GIMP's settings for the same version), or
+           * all_minors asks for every version below this one, odd and
+           * even (GAIMP's own folders, e.g. GAIMP/3.3 from 3.4 or 3.5).
+           * minor stays in 0..99, so it fits the two characters
+           * written below.
+           */
+          if (all_minors)
+            minor = (major == GIMP_MAJOR_VERSION) ? max_minor - 1 : max_minor;
+          else if (current_minor && major == GIMP_MAJOR_VERSION)
+            minor = max_minor;
+          else
+            minor = max_minor & ~1;
+
+          for (;
+               minor >= 0;
+               minor = (all_minors || (minor & 1)) ? minor - 1 : minor - 2)
             {
               /*  we assume that GIMP_APP_VERSION is in the form '2.x'  */
               g_snprintf (version + 2, 3, "%d", minor);
@@ -336,7 +393,7 @@ user_install_detect_old (GimpUserInstall *install,
                 }
 
 #ifdef G_OS_UNIX
-              if (major == 2 && minor == 10)
+              if (sandbox_fallbacks && major == 2 && minor == 10)
                 {
                   /* This is special-casing for GIMP 2.10 as flatpak where
                    * we had this weird inconsistency: depending on whether a
@@ -385,7 +442,7 @@ user_install_detect_old (GimpUserInstall *install,
                     }
                 }
 
-              if (major == 3 && minor == 0)
+              if (sandbox_fallbacks && major == 3 && minor == 0)
                 {
                   /* This is special-casing for GIMP 3.0 as snap where
                    * the config folder would be in $HOME/snap/<etc> (see #15547).

@@ -170,7 +170,7 @@ shortcuts_rc_write (GtkApplication  *application,
 
   writer = gimp_config_writer_new_from_file (file,
                                              FALSE,
-                                             "GIMP shortcutsrc\n\n"
+                                             "GAIMP shortcutsrc\n\n"
                                              "If you delete this file, all shortcuts "
                                              "will be reset to defaults.",
                                              error);

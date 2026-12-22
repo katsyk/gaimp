@@ -1937,8 +1937,8 @@ msgid "_Use the (invisible) bottom layer as the base"
 msgstr "_Use the (invisible) bottom layer as the base"
 
 #: ../plug-ins/common/animationplay.c:163
-msgid "Preview a GIMP layer-based animation"
-msgstr "Preview a GIMP layer-based animation"
+msgid "Preview a GAIMP layer-based animation"
+msgstr "Preview a GAIMP layer-based animation"
 
 #: ../plug-ins/common/animationplay.c:168
 msgid "_Playback..."
@@ -6286,16 +6286,16 @@ msgid "Invalid X resolution."
 msgstr "Invalid X resolution."
 
 #: ../plug-ins/common/pnm.c:540
-msgid "Image width is larger than GIMP can handle."
-msgstr "Image width is larger than GIMP can handle."
+msgid "Image width is larger than GAIMP can handle."
+msgstr "Image width is larger than GAIMP can handle."
 
 #: ../plug-ins/common/pnm.c:547
 msgid "Invalid Y resolution."
 msgstr "Invalid Y resolution."
 
 #: ../plug-ins/common/pnm.c:549
-msgid "Image height is larger than GIMP can handle."
-msgstr "Image height is larger than GIMP can handle."
+msgid "Image height is larger than GAIMP can handle."
+msgstr "Image height is larger than GAIMP can handle."
 
 #: ../plug-ins/common/pnm.c:561
 msgid "Invalid maximum value."
@@ -6687,8 +6687,8 @@ msgstr ""
 "plug-in does not support that. Using normal mode instead."
 
 #: ../plug-ins/common/psd-save.c:608
-msgid "Error: Can't convert GIMP base imagetype to PSD mode"
-msgstr "Error: Can't convert GIMP base imagetype to PSD mode"
+msgid "Error: Can't convert GAIMP base imagetype to PSD mode"
+msgstr "Error: Can't convert GAIMP base imagetype to PSD mode"
 
 #: ../plug-ins/common/psd-save.c:1525
 #, c-format
@@ -7873,10 +7873,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"Image width is larger than GIMP can handle"
+"Image width is larger than GAIMP can handle"
 
 #: ../plug-ins/common/sunras.c:456 ../plug-ins/common/xbm.c:824
 #: ../plug-ins/common/xwd.c:492
@@ -7893,10 +7893,10 @@ msgstr ""
 #, c-format
 msgid ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 msgstr ""
 "'%s':\n"
-"Image height is larger than GIMP can handle"
+"Image height is larger than GAIMP can handle"
 
 #: ../plug-ins/common/sunras.c:502
 msgid "This image depth is not supported"
@@ -8236,10 +8236,10 @@ msgstr "Saved"
 
 #: ../plug-ins/common/uniteditor.c:94
 msgid ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 msgstr ""
-"A unit definition will only be saved before GIMP exits if this column is "
+"A unit definition will only be saved before GAIMP exits if this column is "
 "checked."
 
 #: ../plug-ins/common/uniteditor.c:96
@@ -8319,8 +8319,8 @@ msgid "Create a new unit using the currently selected unit as template"
 msgstr "Create a new unit using the currently selected unit as template"
 
 #: ../plug-ins/common/uniteditor.c:145
-msgid "Create or alter units used in GIMP"
-msgstr "Create or alter units used in GIMP"
+msgid "Create or alter units used in GAIMP"
+msgstr "Create or alter units used in GAIMP"
 
 #: ../plug-ins/common/uniteditor.c:150
 msgid "U_nits"
@@ -11208,8 +11208,8 @@ msgid "Grid Settings..."
 msgstr "Grid Settings..."
 
 #: ../plug-ins/imagemap/imap_menu.c:194
-msgid "Use GIMP Guides..."
-msgstr "Use GIMP Guides..."
+msgid "Use GAIMP Guides..."
+msgstr "Use GAIMP Guides..."
 
 #: ../plug-ins/imagemap/imap_menu.c:196
 msgid "Create Guides..."
