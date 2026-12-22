@@ -29,8 +29,10 @@ tool_timeout_sec = 120
 
 * Everything else in the file, comments included, is kept byte for byte.
 * If a `[mcp_servers.gaimp]` table GAIMP wrote exists, only `command` and
-  `args` are replaced and `GIMP3_DIRECTORY` is set in `env`; other keys
-  (`enabled`, your own timeouts, other `env` variables, sub-tables) stay. A
+  `args` are replaced, `enabled` is set to `true` if present, and
+  `GIMP3_DIRECTORY` is set in `env` (inline, or in an
+  `[mcp_servers.gaimp.env]` table); other keys (your own timeouts, other
+  `env` variables, sub-tables) stay. A
   `gaimp` table that runs something other than `gaimp-mcp` is replaced as a
   whole, and Disconnect leaves it alone.
 * Connecting twice changes nothing.
