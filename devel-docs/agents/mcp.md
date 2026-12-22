@@ -160,8 +160,8 @@ config dir):
 
 | File | Purpose |
 | --- | --- |
-| `settings.json` | Optional settings, written by you. Read once when the bridge starts; changes take effect after restarting GAIMP. |
-| `token` | Bearer token, created with `secrets` on first start, mode `0600`. Delete it to rotate. |
+| `settings.json` | Optional settings, written by you or by **Edit → Preferences → AI Agents** (atomically, mode `0600`). Read once when the bridge starts; changes take effect after restarting GAIMP. |
+| `token` | Bearer token, created with `secrets` on first start, mode `0600`. To rotate it, use **Regenerate Token** in Preferences → AI Agents (or create an empty `token.regenerate`, or delete `token`); the new token is made at the next start. A `token.regenerate` marker is left alone while another GAIMP's bridge is still running, so a second instance cannot pull the token from under it. |
 | `server.json` | Written at start (`0600`), removed on exit: `url`, `port`, `host`, `pid`, `token_file`, protocol version. Clients and the shim read it. |
 | `activity.jsonl` | One JSON line per tool call (see below). |
 | `headless.log` | Output of a GAIMP the shim started. |
@@ -296,8 +296,8 @@ Environment variables:
   steps alike. `render_view` takes no undo step and leaves the image clean.
 * **Activity log.** `activity.jsonl` gets one line per call: time, client
   name/version (from `initialize`), session, tool, a size-bounded summary of
-  the arguments, `ok`/error, the undo step label and duration. Phase 1b's
-  Agent Activity dock will read it.
+  the arguments, `ok`/error, the undo step label and duration. The Agent
+  Activity dock shows it (see below).
 
 ## Tools
 
@@ -369,6 +369,51 @@ absolute paths; arrays of ints, floats, colours or items as JSON arrays.
   connection becoming ready for it, so neither a stalled client nor one
   trickling a byte at a time can hold a worker forever.
 
+## In GAIMP
+
+### Agent Activity dock
+
+**Windows → Dockable Dialogs → Agent Activity** lists the calls agents make,
+newest at the bottom: time, client, tool, a short form of the arguments, the
+result or error, and the undo step label. It tails `activity.jsonl` with a
+file monitor (plus a slow poll while it is visible, for file systems without
+change notification) and reads only what was appended, in a worker thread,
+so a busy log never blocks the UI. It follows the bridge's rotation to
+`activity.jsonl.1` and copes with the file being truncated or removed. On
+first open it reads at most the last 1 MiB of the log, and it keeps at most
+the last 1000 rows.
+
+* **Clear view** empties the list. The log file is not touched.
+* **Open log folder** opens `<GAIMP config dir>/gaimp-mcp/` in the file
+  manager.
+* The status line shows whether the bridge is running (from `server.json`
+  and a check that its process still exists), its port and permission level,
+  and whether it accepts remote connections.
+
+### Preferences → AI Agents
+
+A page for `settings.json`: whether the bridge starts, its permission level,
+the port, the export and open folders, and remote access with its allowed
+host names. It uses the same keys and the same validation as the bridge.
+Invalid values in an existing file are reported and shown as their
+defaults. Keys the page does not edit (`bind`, `allowed_origins`,
+`call_timeout`, unknown keys) are written back unchanged. Folders the
+bridge would ignore (relative ones, or ones inside the GAIMP configuration
+folder) are marked. Choosing `full` or allowing remote connections shows a
+warning. The file is written only when something changed, atomically and
+with mode `0600`.
+
+The bridge reads its settings only at startup, on purpose, so the page
+always says that changes take effect after restarting GAIMP. Nothing is
+reloaded live.
+
+* **Copy Connection Info** copies the bridge URL, the path of the token file
+  and a Claude Code example to the clipboard. It never copies the token
+  itself.
+* **Regenerate Token…** asks for confirmation, then creates
+  `token.regenerate`. The running bridge keeps the old token. The new one is
+  made the next time GAIMP starts, and clients must then read it again.
+
 ## The shim
 
 * It finds the bridge through `server.json`. If none answers, it takes
@@ -389,10 +434,11 @@ absolute paths; arrays of ints, floats, colours or items as JSON arrays.
   sends with `id: null` are returned to the client under the id of the
   request that caused them.
 
-## Limitations (Phase 1a)
+## Limitations
 
-* Settings are a JSON file; the Preferences page and the Agent Activity dock
-  are Phase 1b.
+* Settings and a regenerated token take effect only after restarting GAIMP.
+* The Agent Activity dock shows the log; it cannot undo a call or stop an
+  agent (use Edit → Undo, or turn the bridge off and restart).
 * No server-to-client notifications, progress or cancellation; a timed-out
   call keeps running in GAIMP until it finishes (and the bridge is "busy"
   meanwhile).
