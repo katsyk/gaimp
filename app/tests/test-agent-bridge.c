@@ -233,19 +233,36 @@ test_record_event (void)
 static void
 test_record_garbage (void)
 {
-  const gchar *bad[] = {
-    "",
-    "   \n",
+  const gchar *blank[] = { "", "   \n", "\r\n" };
+  const gchar *bad[]   = {
     "not json",
     "[1, 2, 3]",
     "{\"unrelated\": 1}",
     "{\"ts\": \"2026-12-22T18:03:00\", \"tool\": ",
     "\"just a string\"",
+    "{\"tool\": \"x\", \"args\": {\"v\": NaN}}",
+    "{\"tool\": \"x\"}{\"tool\": \"y\"}",
+    "\377\376 binary",
   };
   guint i;
 
+  for (i = 0; i < G_N_ELEMENTS (blank); i++)
+    g_assert_null (gimp_agent_record_parse (blank[i], -1));
+
+  /* Never dropped: an unreadable line is a visible, failed row. */
   for (i = 0; i < G_N_ELEMENTS (bad); i++)
-    g_assert_null (gimp_agent_record_parse (bad[i], -1));
+    {
+      GimpAgentRecord *record = gimp_agent_record_parse (bad[i], -1);
+
+      g_test_message ("case %u: %s", i, bad[i]);
+      g_assert_nonnull (record);
+      g_assert_cmpstr (record->tool, ==, "unreadable entry");
+      g_assert_false (record->ok);
+      g_assert_false (record->is_event);
+      g_assert_nonnull (record->result);
+      g_assert_true (g_utf8_validate (record->result, -1, NULL));
+      gimp_agent_record_free (record);
+    }
 }
 
 static void
@@ -270,6 +287,139 @@ test_record_shorten (void)
 
   gimp_agent_record_free (record);
   g_string_free (line, TRUE);
+}
+
+
+/* Bidi, zero-width and C0/C1 controls must not reorder or hide what a
+ * row shows, in any field.
+ */
+static void
+test_record_display_controls (void)
+{
+  static const struct
+  {
+    const gchar *escaped; /* as JSON */
+    const gchar *shown;
+  }
+  cases[] =
+  {
+    { "a\\u202eb",       "a\357\277\275b" }, /* RLO          */
+    { "a\\u202ab",       "a\357\277\275b" }, /* LRE          */
+    { "a\\u2066b",       "a\357\277\275b" }, /* LRI          */
+    { "a\\u2069b",       "a\357\277\275b" }, /* PDI          */
+    { "a\\u200eb",       "a\357\277\275b" }, /* LRM          */
+    { "a\\u200fb",       "a\357\277\275b" }, /* RLM          */
+    { "a\\u200bb",       "a\357\277\275b" }, /* ZWSP         */
+    { "a\\u200db",       "a\357\277\275b" }, /* ZWJ          */
+    { "a\\ufeffb",       "a\357\277\275b" }, /* BOM / ZWNBSP */
+    { "a\\u061cb",       "a\357\277\275b" }, /* ALM          */
+    { "a\\u007fb",       "a\357\277\275b" }, /* DEL          */
+    { "a\\u0085b",       "a\357\277\275b" }, /* NEL (C1)     */
+    { "a\\u009fb",       "a\357\277\275b" }, /* C1           */
+    { "a\\u0007b",       "a b"            }, /* C0           */
+    { "a\\nb",           "a b"            },
+    { "a\\u2028b",       "a b"            }, /* LS           */
+    { "\\u00e9t\\u00e9", "\303\251t\303\251" },
+  };
+  guint i;
+
+  for (i = 0; i < G_N_ELEMENTS (cases); i++)
+    {
+      GimpAgentRecord *record;
+      gchar           *line;
+
+      line = g_strdup_printf ("{\"ts\": \"%s\", \"client\": \"%s\", "
+                              "\"tool\": \"%s\", \"args\": {\"k\": \"%s\"}, "
+                              "\"permission\": \"%s\", \"error\": \"%s\", "
+                              "\"undo_step\": \"%s\"}",
+                              cases[i].escaped, cases[i].escaped,
+                              cases[i].escaped, cases[i].escaped,
+                              cases[i].escaped, cases[i].escaped,
+                              cases[i].escaped);
+      record = gimp_agent_record_parse (line, -1);
+
+      g_test_message ("case %u: %s", i, cases[i].escaped);
+      g_assert_nonnull (record);
+      g_assert_cmpstr (record->ts, ==, cases[i].shown);
+      g_assert_cmpstr (record->client, ==, cases[i].shown);
+      g_assert_cmpstr (record->tool, ==, cases[i].shown);
+      g_assert_cmpstr (record->permission, ==, cases[i].shown);
+      g_assert_cmpstr (record->result, ==, cases[i].shown);
+      g_assert_cmpstr (record->undo_step, ==, cases[i].shown);
+      /* args are shown as JSON text, which keeps escapes like \n; only
+       * check that nothing unsafe survives.
+       */
+      g_assert_null (strstr (record->args, "\342\200\256"));
+      g_assert_null (strstr (record->args, "\342\200\213"));
+
+      gimp_agent_record_free (record);
+      g_free (line);
+    }
+}
+
+static void
+test_display_text (void)
+{
+  gchar *text;
+
+  /* Invalid UTF-8 is made valid, not passed on. */
+  text = gimp_agent_display_text ("a\377b", -1);
+  g_assert_true (g_utf8_validate (text, -1, NULL));
+  g_free (text);
+
+  /* The cut counts characters. */
+  text = gimp_agent_display_text ("\303\251\303\251\303\251\303\251", 3);
+  g_assert_cmpstr (text, ==, "\303\251\303\251\342\200\246");
+  g_free (text);
+
+  text = gimp_agent_display_text ("  \342\200\256  ", -1);
+  g_assert_cmpstr (text, ==, "\357\277\275");
+  g_free (text);
+
+  g_assert_null (gimp_agent_display_text (NULL, -1));
+}
+
+/* The time column slices only an ASCII stamp; anything else is shown
+ * sanitized and is never cut inside a character.
+ */
+static void
+test_record_time_label (void)
+{
+  static const struct
+  {
+    const gchar *ts;
+    const gchar *label;
+  }
+  cases[] =
+  {
+    { "2026-12-22T18:03:00+0100", "18:03:00"       },
+    { "2026-12-21T18:03:00+0100", "12-21 18:03:00" },
+    { "\303\251\303\251\303\251\303\251-12-22T18:03:00",
+      "\303\251\303\251\303\251\303\251-12-22T18:03:00" },
+    { "2026-12-22T18:03",         "2026-12-22T18:03" },
+    { "2026-12-22\342\200\25618:03:00", "2026-12-22\357\277\27518:03:00" },
+  };
+  guint i;
+
+  for (i = 0; i < G_N_ELEMENTS (cases); i++)
+    {
+      GimpAgentRecord *record;
+      gchar           *line;
+      gchar           *label;
+
+      line   = g_strdup_printf ("{\"ts\": \"%s\", \"tool\": \"t\"}",
+                                cases[i].ts);
+      record = gimp_agent_record_parse (line, -1);
+      label  = gimp_agent_record_time_label (record, "2026-12-22");
+
+      g_test_message ("case %u", i);
+      g_assert_true (g_utf8_validate (label, -1, NULL));
+      g_assert_cmpstr (label, ==, cases[i].label);
+
+      g_free (label);
+      gimp_agent_record_free (record);
+      g_free (line);
+    }
 }
 
 
@@ -300,10 +450,16 @@ test_reader_missing_then_incremental (Fixture       *f,
   g_assert_cmpuint (records->len, ==, 0);
   g_ptr_array_unref (records);
 
+  /* A blank line gives no row; a line that is not a record gives an
+   * "unreadable entry" row, so a damaged log cannot hide calls.
+   */
   append (f->log, "_done\", \"ok\": true}\n\nnot json\n");
   records = poll_ok (reader, NULL);
-  g_assert_cmpuint (records->len, ==, 1);
+  g_assert_cmpuint (records->len, ==, 2);
   g_assert_cmpstr (record_tool (records, 0), ==, "half_done");
+  g_assert_false (((GimpAgentRecord *) records->pdata[1])->ok);
+  g_assert_cmpstr (record_tool (records, 1), ==, "unreadable entry");
+  g_assert_cmpstr (((GimpAgentRecord *) records->pdata[1])->result, ==, "not json");
   g_ptr_array_unref (records);
 
   /* Nothing new. */
@@ -483,9 +639,13 @@ test_reader_overlong_line (Fixture       *f,
   g_string_append (text, "\"}\n{\"tool\": \"next\"}\n");
   append (f->log, text->str);
 
+  /* The long line is not parsed, but it leaves a row. */
   records = poll_ok (reader, NULL);
-  g_assert_cmpuint (records->len, ==, 1);
-  g_assert_cmpstr (record_tool (records, 0), ==, "next");
+  g_assert_cmpuint (records->len, ==, 2);
+  g_assert_cmpstr (record_tool (records, 0), ==, "entry too long");
+  g_assert_false (((GimpAgentRecord *)
+                   g_ptr_array_index (records, 0))->ok);
+  g_assert_cmpstr (record_tool (records, 1), ==, "next");
   g_ptr_array_unref (records);
 
   gimp_agent_log_reader_free (reader);
@@ -540,7 +700,8 @@ static void
 test_settings_parse_invalid (void)
 {
   /* Same rules as Settings._load() in gaimp_mcp_server.py: each invalid
-   * key keeps its default and gives one warning.
+   * key gives one warning, and any invalid key keeps the bridge off (one
+   * more warning says so).  The other values stay at their defaults.
    */
   static const struct
   {
@@ -549,22 +710,22 @@ test_settings_parse_invalid (void)
   }
   cases[] =
   {
-    { "{\"enabled\": 1}",                    1 },  /* int is not bool    */
-    { "{\"port\": true}",                    1 },  /* bool is not int    */
-    { "{\"port\": 65536}",                   1 },
-    { "{\"port\": -1}",                      1 },
-    { "{\"port\": 39217.0}",                 1 },  /* float is not int   */
-    { "{\"port\": \"39217\"}",               1 },
-    { "{\"permission\": \"admin\"}",         1 },
-    { "{\"permission\": \"FULL\"}",          1 },
-    { "{\"export_dirs\": \"/tmp\"}",         1 },
-    { "{\"open_dirs\": [\"/a\", 2]}",        1 },
-    { "{\"allowed_hosts\": null}",           1 },
-    { "{\"call_timeout\": 0}",               1 },
-    { "{\"call_timeout\": 3601}",            1 },
-    { "{\"bind\": 127}",                     1 },
+    { "{\"enabled\": 1}",                    2 },  /* int is not bool    */
+    { "{\"port\": true}",                    2 },  /* bool is not int    */
+    { "{\"port\": 65536}",                   2 },
+    { "{\"port\": -1}",                      2 },
+    { "{\"port\": 39217.0}",                 2 },  /* float is not int   */
+    { "{\"port\": \"39217\"}",               2 },
+    { "{\"permission\": \"admin\"}",         2 },
+    { "{\"permission\": \"FULL\"}",          2 },
+    { "{\"export_dirs\": \"/tmp\"}",         2 },
+    { "{\"open_dirs\": [\"/a\", 2]}",        2 },
+    { "{\"allowed_hosts\": null}",           2 },
+    { "{\"call_timeout\": 0}",               2 },
+    { "{\"call_timeout\": 3601}",            2 },
+    { "{\"bind\": 127}",                     2 },
     { "{\"unknown\": [1, 2]}",               0 },  /* ignored silently   */
-    { "{\"enabled\": 1, \"port\": \"x\"}",   2 },
+    { "{\"enabled\": 1, \"port\": \"x\"}",   3 },
   };
   guint i;
 
@@ -577,7 +738,8 @@ test_settings_parse_invalid (void)
 
       g_test_message ("case %u: %s", i, cases[i].json);
       g_assert_cmpuint (warnings->len, ==, cases[i].n_warnings);
-      g_assert_true (settings->enabled);
+      g_assert_true (settings->invalid == (cases[i].n_warnings > 0));
+      g_assert_true (settings->enabled == ! settings->invalid);
       g_assert_cmpint (settings->permission, ==, GIMP_AGENT_PERMISSION_EDIT);
       g_assert_cmpint (settings->port, ==, GIMP_AGENT_DEFAULT_PORT);
       g_assert_cmpuint (g_strv_length (settings->export_dirs), ==, 0);
@@ -592,24 +754,317 @@ test_settings_parse_invalid (void)
 static void
 test_settings_parse_unreadable (void)
 {
-  const gchar *bad[] = { "", "{", "[]", "\"x\"", "{\"port\": 1,}" };
-  guint        i;
+  /* A file that is there but unusable never falls back to "on". */
+  const gchar *bad[] = {
+    "", "{", "[]", "\"x\"", "{\"port\": 1,}",
+    "{\"enabled\": false}{\"b\": 2}",
+    "\357\273\277{\"enabled\": true}",
+    "{\"enabled\": true} // on",
+    "{\"enabled\": true, \"x\": NaN}",
+  };
+  guint i;
 
   for (i = 0; i < G_N_ELEMENTS (bad); i++)
     {
       GPtrArray         *warnings = g_ptr_array_new_with_free_func (g_free);
       GimpAgentSettings *settings;
-      GimpAgentSettings *defaults = gimp_agent_settings_new_default ();
 
       settings = gimp_agent_settings_parse (bad[i], -1, warnings);
 
-      g_assert_cmpuint (warnings->len, ==, 1);
-      g_assert_true (gimp_agent_settings_equal (settings, defaults));
+      g_test_message ("case %u: %s", i, bad[i]);
+      g_assert_cmpuint (warnings->len, ==, 2);
+      g_assert_true (settings->invalid);
+      g_assert_false (settings->enabled);
+      g_assert_cmpint (settings->permission, ==, GIMP_AGENT_PERMISSION_EDIT);
 
       gimp_agent_settings_free (settings);
-      gimp_agent_settings_free (defaults);
       g_ptr_array_unref (warnings);
     }
+}
+
+/* Two JSON values in one file used to hit a json-glib assertion (abort)
+ * in json_parser_get_root(); all three readers must refuse it instead.
+ */
+static void
+test_two_values (Fixture       *f,
+                 gconstpointer  data)
+{
+  const gchar         *two = "{\"a\":1}{\"b\":2}";
+  GimpAgentSettings   *settings;
+  GimpAgentRecord     *record;
+  GimpAgentServerInfo *info;
+  GimpAgentLogReader  *reader;
+  GPtrArray           *records;
+  GError              *error = NULL;
+
+  g_assert_false (gimp_agent_json_check (two, -1, &error));
+  g_assert_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_DATA);
+  g_clear_error (&error);
+
+  settings = gimp_agent_settings_parse (two, -1, NULL);
+  g_assert_true (settings->invalid);
+  g_assert_false (settings->enabled);
+  gimp_agent_settings_free (settings);
+
+  record = gimp_agent_record_parse ("{\"tool\": \"a\"}{\"tool\": \"b\"}", -1);
+  g_assert_cmpstr (record->tool, ==, "unreadable entry");
+  gimp_agent_record_free (record);
+
+  info = gimp_agent_server_info_parse (two, -1);
+  g_assert_null (info);
+  info = gimp_agent_server_info_parse ("{\"url\": \"x\"} {}", -1);
+  g_assert_null (info);
+
+  /* And through the files. */
+  write_file (f->log, "{\"tool\": \"a\"}{\"tool\": \"b\"}\n");
+  reader  = gimp_agent_log_reader_new (f->log);
+  records = poll_ok (reader, NULL);
+  g_assert_cmpuint (records->len, ==, 1);
+  g_assert_cmpstr (record_tool (records, 0), ==, "unreadable entry");
+  g_ptr_array_unref (records);
+  gimp_agent_log_reader_free (reader);
+
+  {
+    gchar *path = g_build_filename (f->dir, GIMP_AGENT_SETTINGS_FILENAME, NULL);
+
+    write_file (path, two);
+    settings = gimp_agent_settings_load (f->dir, NULL);
+    g_assert_false (settings->enabled);
+    gimp_agent_settings_free (settings);
+    g_free (path);
+
+    path = g_build_filename (f->dir, GIMP_AGENT_SERVER_FILENAME, NULL);
+    write_file (path, two);
+    g_assert_null (gimp_agent_server_info_load (f->dir));
+    g_free (path);
+  }
+}
+
+/* plug-ins/gaimp-mcp/tests/strict-json-corpus.json: the Python bridge
+ * runs the same cases, so both sides accept and refuse the same files.
+ */
+static void
+test_settings_corpus (void)
+{
+  const gchar *path = g_getenv ("GAIMP_STRICT_JSON_CORPUS");
+  JsonParser  *parser;
+  JsonArray   *cases;
+  GError      *error = NULL;
+  guint        i;
+  guint        n_valid = 0;
+
+  if (! path)
+    {
+      g_test_message ("GAIMP_STRICT_JSON_CORPUS is not set");
+      g_test_fail ();
+      return;
+    }
+
+  parser = json_parser_new ();
+  json_parser_load_from_file (parser, path, &error);
+  g_assert_no_error (error);
+
+  cases = json_object_get_array_member (
+            json_node_get_object (json_parser_get_root (parser)), "cases");
+  g_assert_cmpuint (json_array_get_length (cases), >, 40);
+
+  for (i = 0; i < json_array_get_length (cases); i++)
+    {
+      JsonObject        *c     = json_array_get_object_element (cases, i);
+      const gchar       *name  = json_object_get_string_member (c, "name");
+      gboolean           valid = json_object_get_boolean_member (c, "valid");
+      GimpAgentSettings *settings;
+      guchar            *bytes;
+      gsize              len;
+
+      if (json_object_has_member (c, "b64"))
+        {
+          bytes = g_base64_decode (json_object_get_string_member (c, "b64"),
+                                   &len);
+        }
+      else
+        {
+          bytes = (guchar *) g_strdup (json_object_get_string_member (c,
+                                                                      "text"));
+          len   = strlen ((gchar *) bytes);
+        }
+
+      g_test_message ("corpus case: %s", name);
+      settings = gimp_agent_settings_parse ((gchar *) bytes, len, NULL);
+
+      if (valid)
+        {
+          n_valid++;
+          g_assert_false (settings->invalid);
+          g_assert_true (settings->enabled);
+          g_assert_cmpint (settings->permission, ==,
+                           GIMP_AGENT_PERMISSION_READ_ONLY);
+        }
+      else
+        {
+          g_assert_true (settings->invalid);
+          g_assert_false (settings->enabled);
+        }
+
+      gimp_agent_settings_free (settings);
+      g_free (bytes);
+    }
+
+  g_assert_cmpuint (n_valid, >, 0);
+  g_object_unref (parser);
+}
+
+/* Saving must never write what the bridge would refuse. */
+static void
+test_settings_to_data_strict (void)
+{
+  GimpAgentSettings *settings;
+  GimpAgentSettings *reread;
+  GError            *error = NULL;
+  gchar             *data;
+
+  /* Invalid known keys are dropped, valid unknown ones kept. */
+  settings = gimp_agent_settings_parse (
+    "{\"call_timeout\": 0, \"bind\": 5, \"future\": [1], "
+    "\"enabled\": true}", -1, NULL);
+  g_assert_true (settings->invalid);
+  settings->enabled = TRUE;
+
+  data = gimp_agent_settings_to_data (settings, &error);
+  g_assert_no_error (error);
+  g_assert_true (gimp_agent_json_check (data, -1, NULL));
+  g_assert_null (strstr (data, "call_timeout"));
+  g_assert_null (strstr (data, "\"bind\""));
+  g_assert_nonnull (strstr (data, "future"));
+
+  reread = gimp_agent_settings_parse (data, -1, NULL);
+  g_assert_false (reread->invalid);
+  g_assert_true (reread->enabled);
+  gimp_agent_settings_free (reread);
+  g_free (data);
+
+  /* A folder name that is not UTF-8 (filesystem encoding) is refused. */
+  g_strfreev (settings->export_dirs);
+  settings->export_dirs = g_new0 (gchar *, 2);
+  settings->export_dirs[0] = g_strdup ("/home/\351l\350ve");
+
+  data = gimp_agent_settings_to_data (settings, &error);
+  g_assert_null (data);
+  g_assert_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_DATA);
+  g_clear_error (&error);
+
+  g_strfreev (settings->export_dirs);
+  settings->export_dirs = g_new0 (gchar *, 1);
+  g_strfreev (settings->allowed_hosts);
+  settings->allowed_hosts = g_new0 (gchar *, 2);
+  settings->allowed_hosts[0] = g_strdup ("h\377st");
+
+  data = gimp_agent_settings_to_data (settings, &error);
+  g_assert_null (data);
+  g_assert_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_DATA);
+  g_clear_error (&error);
+
+  gimp_agent_settings_free (settings);
+}
+
+/* A file that is there but cannot be read keeps the bridge off. */
+static void
+test_settings_load_fail_closed (Fixture       *f,
+                                gconstpointer  data)
+{
+  GPtrArray         *warnings = g_ptr_array_new_with_free_func (g_free);
+  GimpAgentSettings *settings;
+  gchar             *path;
+  GError            *error = NULL;
+
+  path = g_build_filename (f->dir, GIMP_AGENT_SETTINGS_FILENAME, NULL);
+
+  /* A directory in its place: reading fails with something else than
+   * "no such file".
+   */
+  g_assert_cmpint (g_mkdir (path, 0700), ==, 0);
+  settings = gimp_agent_settings_load (f->dir, warnings);
+  g_assert_cmpuint (warnings->len, ==, 2);
+  g_assert_true (settings->invalid);
+  g_assert_false (settings->enabled);
+  gimp_agent_settings_free (settings);
+  g_rmdir (path);
+
+  /* Saving from the fail-closed state writes a valid, disabled file. */
+  write_file (path, "{\"enabled\": true, \"permission\": \"read-only\", "
+                    "\"port\": 70000}");
+  settings = gimp_agent_settings_load (f->dir, NULL);
+  g_assert_true (settings->invalid);
+  g_assert_false (settings->enabled);
+  g_assert_cmpint (settings->permission, ==, GIMP_AGENT_PERMISSION_READ_ONLY);
+  g_assert_true (gimp_agent_settings_save (settings, f->dir, &error));
+  g_assert_no_error (error);
+  gimp_agent_settings_free (settings);
+
+  settings = gimp_agent_settings_load (f->dir, NULL);
+  g_assert_false (settings->invalid);
+  g_assert_false (settings->enabled);
+  g_assert_cmpint (settings->permission, ==, GIMP_AGENT_PERMISSION_READ_ONLY);
+  g_assert_cmpint (settings->port, ==, GIMP_AGENT_DEFAULT_PORT);
+  gimp_agent_settings_free (settings);
+
+  g_free (path);
+  g_ptr_array_unref (warnings);
+}
+
+/* The strict checker on its own: what json-glib alone would accept. */
+static void
+test_json_check (void)
+{
+  static const struct
+  {
+    const gchar *json;
+    gboolean     ok;
+  }
+  cases[] =
+  {
+    { "{}",                            TRUE  },
+    { " {\"a\": [1, 2.5e3, -0, null, true, false, \"\\u00e9\"]} ", TRUE },
+    { "{\"a\": \"\\ud83d\\ude00\"}",       TRUE  },
+    { "{\"a\": 1, \"b\": {\"a\": 2}}",       TRUE  },  /* same key, other object */
+    { "{\"a\": 1, \"a\": 2}",                FALSE },
+    { "{'a': 1}",                      FALSE },
+    { "{\"a\": 1} /* c */",            FALSE },
+    { "{\"a\": \"\t\"}",                 FALSE },
+    { "{\"a\": \"\\ud800\"}",           FALSE },
+    { "{\"a\": \"\\u0000\"}",           FALSE },
+    { "{\"a\": 1e999}",                FALSE },
+    { "{\"a\": -1e999}",               FALSE },
+    { "{\"a\": Infinity}",             FALSE },
+    { "{\"a\": 00}",                   FALSE },
+    { "{\"a\": 1e}",                   FALSE },
+    { "{\"a\": -}",                    FALSE },
+    { "{\"a\": tru}",                  FALSE },
+    { "{\"a\" 1}",                     FALSE },
+    { "{\"a\": [1 2]}",                FALSE },
+    { "{\"a\": 1",                     FALSE },
+    { "{\"a\": \"x",                    FALSE },
+    { "{\"a\": \"x\\",                  FALSE },
+    { "{\"a\": \"\\u12\"}",             FALSE },
+  };
+  guint i;
+
+  for (i = 0; i < G_N_ELEMENTS (cases); i++)
+    {
+      GError *error = NULL;
+
+      g_test_message ("case %u: %s", i, cases[i].json);
+      g_assert_true (gimp_agent_json_check (cases[i].json, -1, &error) ==
+                     cases[i].ok);
+      if (cases[i].ok)
+        g_assert_no_error (error);
+      else
+        g_assert_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_DATA);
+      g_clear_error (&error);
+    }
+
+  /* Embedded NUL with an explicit length. */
+  g_assert_false (gimp_agent_json_check ("{\"a\": 1}\0", 9, NULL));
 }
 
 static void
@@ -887,6 +1342,12 @@ main (int    argc,
   g_test_add_func ("/gaimp/agent-bridge/record/event", test_record_event);
   g_test_add_func ("/gaimp/agent-bridge/record/garbage", test_record_garbage);
   g_test_add_func ("/gaimp/agent-bridge/record/shorten", test_record_shorten);
+  g_test_add_func ("/gaimp/agent-bridge/record/display-controls",
+                   test_record_display_controls);
+  g_test_add_func ("/gaimp/agent-bridge/record/time-label",
+                   test_record_time_label);
+  g_test_add_func ("/gaimp/agent-bridge/display-text", test_display_text);
+  g_test_add_func ("/gaimp/agent-bridge/json-check", test_json_check);
 
 #define ADD(path, func) \
   g_test_add ("/gaimp/agent-bridge/" path, Fixture, NULL, \
@@ -907,7 +1368,13 @@ main (int    argc,
                    test_settings_parse_invalid);
   g_test_add_func ("/gaimp/agent-bridge/settings/parse-unreadable",
                    test_settings_parse_unreadable);
+  g_test_add_func ("/gaimp/agent-bridge/settings/corpus",
+                   test_settings_corpus);
+  g_test_add_func ("/gaimp/agent-bridge/settings/to-data-strict",
+                   test_settings_to_data_strict);
   ADD ("settings/load-missing", test_settings_load_missing);
+  ADD ("settings/load-fail-closed", test_settings_load_fail_closed);
+  ADD ("two-values", test_two_values);
   ADD ("settings/save-roundtrip", test_settings_save_roundtrip);
   g_test_add_func ("/gaimp/agent-bridge/settings/equal", test_settings_equal);
   g_test_add_func ("/gaimp/agent-bridge/settings/permission-strings",

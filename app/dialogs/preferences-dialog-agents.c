@@ -286,15 +286,21 @@ static void
 prefs_agents_list_add_value (PrefsAgentsList *list,
                              const gchar     *value)
 {
-  gchar *stripped = g_strstrip (g_strdup (value));
+  gchar *copy = g_strdup (value);
 
-  if (*stripped && ! prefs_agents_list_contains (list, stripped))
+  /* Only typed host names are trimmed; a chosen folder is taken as it is
+   * (a folder name may really start or end with a space).
+   */
+  if (list->which == LIST_ALLOWED_HOSTS)
+    g_strstrip (copy);
+
+  if (*copy && ! prefs_agents_list_contains (list, copy))
     {
-      prefs_agents_list_append (list, stripped);
+      prefs_agents_list_append (list, copy);
       prefs_agents_list_sync (list);
     }
 
-  g_free (stripped);
+  g_free (copy);
 }
 
 static void
@@ -326,7 +332,23 @@ prefs_agents_list_add_clicked (GtkWidget       *button,
           gchar *path = gtk_file_chooser_get_filename (GTK_FILE_CHOOSER (chooser));
 
           if (path)
-            prefs_agents_list_add_value (list, path);
+            {
+              /* The file name encoding may not be UTF-8; settings.json
+               * must be.
+               */
+              gchar *utf8 = g_filename_to_utf8 (path, -1, NULL, NULL, NULL);
+
+              if (utf8)
+                prefs_agents_list_add_value (list, utf8);
+              else
+                prefs_message (list->agents->dialog, GTK_MESSAGE_ERROR, FALSE,
+                               _("The name of this folder cannot be stored "
+                                 "in the AI agent settings, which must be "
+                                 "UTF-8.  Please choose or rename another "
+                                 "folder."));
+
+              g_free (utf8);
+            }
 
           g_free (path);
         }
@@ -954,7 +976,14 @@ prefs_agents_apply (GtkWidget *dialog)
 
   agents = prefs_agents_get (dialog);
 
-  if (! agents || gimp_agent_settings_equal (agents->orig, agents->edited))
+  if (! agents)
+    return FALSE;
+
+  /* An unusable file is rewritten even if nothing was changed here, so
+   * that OK leaves a file the bridge accepts (still turned off).
+   */
+  if (! agents->orig->invalid &&
+      gimp_agent_settings_equal (agents->orig, agents->edited))
     return FALSE;
 
   if (! gimp_agent_settings_save (agents->edited, agents->bridge_dir, &error))

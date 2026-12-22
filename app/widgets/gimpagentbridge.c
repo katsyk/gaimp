@@ -22,6 +22,7 @@
 
 #include <errno.h>
 #include <fcntl.h>
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -34,6 +35,7 @@
 #else
 #include <signal.h>
 #include <sys/types.h>
+#include <unistd.h>
 #endif
 
 #include "gimpagentbridge.h"
@@ -43,41 +45,75 @@
 
 #define ARGS_MAX_CHARS    120
 #define RESULT_MAX_CHARS  160
+#define FIELD_MAX_CHARS   64
+#define JSON_MAX_DEPTH    512
 
 
 /*  helpers  */
 
-/* One line of at most @max_chars characters: valid UTF-8, control
- * characters as spaces, an ellipsis when cut.
+/* Characters that must never reach a label as they are: bidirectional
+ * overrides and isolates, zero-width characters, the BOM and the C1
+ * controls can make a row read differently from what was logged.
  */
-static gchar *
-shorten (const gchar *str,
-         glong        max_chars)
+static gboolean
+display_unsafe (gunichar c)
 {
-  gchar *valid;
-  gchar *p;
+  return ((c >= 0x7f && c <= 0x9f)     || /* DEL, C1 controls          */
+          c == 0x061c                  || /* arabic letter mark        */
+          (c >= 0x200b && c <= 0x200f) || /* zero width, LRM, RLM      */
+          (c >= 0x202a && c <= 0x202e) || /* embeddings, overrides     */
+          (c >= 0x2066 && c <= 0x2069) || /* isolates                  */
+          c == 0xfeff);                   /* BOM, zero width no-break  */
+}
+
+gchar *
+gimp_agent_display_text (const gchar *str,
+                         glong        max_chars)
+{
+  GString     *string;
+  gchar       *valid;
+  const gchar *p;
+  gchar       *text;
 
   if (! str)
     return NULL;
 
-  valid = g_utf8_make_valid (str, -1);
+  valid  = g_utf8_make_valid (str, -1);
+  string = g_string_sized_new (strlen (valid));
 
-  for (p = valid; *p; p++)
-    if ((guchar) *p < 0x20)
-      *p = ' ';
-
-  g_strstrip (valid);
-
-  if (g_utf8_strlen (valid, -1) > max_chars)
+  for (p = valid; *p; p = g_utf8_next_char (p))
     {
-      gchar *cut = g_utf8_substring (valid, 0, max_chars - 1);
+      gunichar c = g_utf8_get_char (p);
 
-      g_free (valid);
-      valid = g_strconcat (cut, "\342\200\246", NULL); /* … */
+      if (c < 0x20 || c == 0x2028 || c == 0x2029)
+        g_string_append_c (string, ' ');
+      else if (display_unsafe (c))
+        g_string_append_unichar (string, 0xfffd);
+      else
+        g_string_append_len (string, p, g_utf8_next_char (p) - p);
+    }
+
+  g_free (valid);
+
+  text = g_strstrip (g_string_free (string, FALSE));
+
+  if (max_chars > 0 && g_utf8_strlen (text, -1) > max_chars)
+    {
+      gchar *cut = g_utf8_substring (text, 0, max_chars - 1);
+
+      g_free (text);
+      text = g_strconcat (cut, "\342\200\246", NULL); /* … */
       g_free (cut);
     }
 
-  return valid;
+  return text;
+}
+
+static gchar *
+shorten (const gchar *str,
+         glong        max_chars)
+{
+  return gimp_agent_display_text (str, max_chars);
 }
 
 static const gchar *
@@ -172,13 +208,432 @@ strv_equal0 (gchar **a,
                        (const gchar * const *) (b ? b : empty));
 }
 
+/*  strict JSON  */
+
+/* The bridge parses its files with a strict JSON loader (strict_json_loads()
+ * in gaimp_mcp_server.py); json-glib on its own is lenient (comments,
+ * single quotes, a BOM, ...).  This check runs first so both sides accept
+ * exactly the same files: RFC 8259 JSON in UTF-8, no BOM, no duplicate
+ * keys, no NaN/Infinity or numbers out of the double range, no lone
+ * surrogates and no U+0000 in strings, at most JSON_MAX_DEPTH levels.
+ * plug-ins/gaimp-mcp/tests/strict-json-corpus.json is run by both test
+ * suites.
+ */
+
+typedef struct
+{
+  const gchar *start;
+  const gchar *p;
+  const gchar *end;
+  gint         depth;
+  GError     **error;
+} JsonCheck;
+
+static gboolean
+json_check_fail (JsonCheck   *ck,
+                 const gchar *reason)
+{
+  g_set_error (ck->error, G_IO_ERROR, G_IO_ERROR_INVALID_DATA,
+               _("Not valid JSON at byte %" G_GSIZE_FORMAT ": %s"),
+               (gsize) (ck->p - ck->start), reason);
+  return FALSE;
+}
+
+static void
+json_check_ws (JsonCheck *ck)
+{
+  while (ck->p < ck->end &&
+         (*ck->p == ' ' || *ck->p == '\t' || *ck->p == '\n' || *ck->p == '\r'))
+    ck->p++;
+}
+
+static gint
+json_check_hex4 (JsonCheck *ck)
+{
+  gint value = 0;
+  gint i;
+
+  if (ck->end - ck->p < 4)
+    return -1;
+
+  for (i = 0; i < 4; i++)
+    {
+      gint digit = g_ascii_xdigit_value (ck->p[i]);
+
+      if (digit < 0)
+        return -1;
+      value = value * 16 + digit;
+    }
+
+  ck->p += 4;
+
+  return value;
+}
+
+static gboolean
+json_check_string (JsonCheck *ck,
+                   GString   *out)
+{
+  ck->p++; /* the opening quote */
+
+  while (ck->p < ck->end)
+    {
+      guchar c = (guchar) *ck->p;
+
+      if (c == '"')
+        {
+          ck->p++;
+          return TRUE;
+        }
+      else if (c < 0x20)
+        {
+          return json_check_fail (ck, _("control character in a string"));
+        }
+      else if (c == '\\')
+        {
+          gint cp;
+
+          ck->p++;
+          if (ck->p >= ck->end)
+            break;
+
+          switch (*ck->p)
+            {
+            case '"':  cp = '"';  break;
+            case '\\': cp = '\\'; break;
+            case '/':  cp = '/';  break;
+            case 'b':  cp = '\b'; break;
+            case 'f':  cp = '\f'; break;
+            case 'n':  cp = '\n'; break;
+            case 'r':  cp = '\r'; break;
+            case 't':  cp = '\t'; break;
+
+            case 'u':
+              ck->p++;
+              cp = json_check_hex4 (ck);
+              if (cp < 0)
+                return json_check_fail (ck, _("bad \\u escape"));
+
+              if (cp >= 0xd800 && cp <= 0xdbff)
+                {
+                  gint low;
+
+                  if (ck->end - ck->p < 2 || ck->p[0] != '\\' || ck->p[1] != 'u')
+                    return json_check_fail (ck, _("lone surrogate"));
+                  ck->p += 2;
+                  low = json_check_hex4 (ck);
+                  if (low < 0xdc00 || low > 0xdfff)
+                    return json_check_fail (ck, _("lone surrogate"));
+                  cp = 0x10000 + ((cp - 0xd800) << 10) + (low - 0xdc00);
+                }
+              else if (cp >= 0xdc00 && cp <= 0xdfff)
+                {
+                  return json_check_fail (ck, _("lone surrogate"));
+                }
+              else if (cp == 0)
+                {
+                  return json_check_fail (ck, _("U+0000 in a string"));
+                }
+
+              if (out)
+                g_string_append_unichar (out, cp);
+              continue;
+
+            default:
+              return json_check_fail (ck, _("bad escape"));
+            }
+
+          ck->p++;
+          if (out)
+            g_string_append_c (out, cp);
+        }
+      else
+        {
+          /* Already known to be valid UTF-8. */
+          if (out)
+            g_string_append_c (out, c);
+          ck->p++;
+        }
+    }
+
+  return json_check_fail (ck, _("unterminated string"));
+}
+
+static gboolean
+json_check_digits (JsonCheck *ck)
+{
+  const gchar *first = ck->p;
+
+  while (ck->p < ck->end && g_ascii_isdigit (*ck->p))
+    ck->p++;
+
+  return ck->p > first;
+}
+
+static gboolean
+json_check_number (JsonCheck *ck)
+{
+  const gchar *first = ck->p;
+  gchar       *copy;
+  gdouble      value;
+
+  if (*ck->p == '-')
+    ck->p++;
+
+  if (ck->p < ck->end && *ck->p == '0')
+    ck->p++;
+  else if (! (ck->p < ck->end && *ck->p >= '1' && *ck->p <= '9') ||
+           ! json_check_digits (ck))
+    return json_check_fail (ck, _("bad number"));
+
+  if (ck->p < ck->end && *ck->p == '.')
+    {
+      ck->p++;
+      if (! json_check_digits (ck))
+        return json_check_fail (ck, _("bad number"));
+    }
+
+  if (ck->p < ck->end && (*ck->p == 'e' || *ck->p == 'E'))
+    {
+      ck->p++;
+      if (ck->p < ck->end && (*ck->p == '+' || *ck->p == '-'))
+        ck->p++;
+      if (! json_check_digits (ck))
+        return json_check_fail (ck, _("bad number"));
+    }
+
+  copy  = g_strndup (first, ck->p - first);
+  value = g_ascii_strtod (copy, NULL);
+  g_free (copy);
+
+  if (! isfinite (value))
+    return json_check_fail (ck, _("number out of range"));
+
+  return TRUE;
+}
+
+static gboolean
+json_check_literal (JsonCheck   *ck,
+                    const gchar *word)
+{
+  gsize len = strlen (word);
+
+  if ((gsize) (ck->end - ck->p) < len || strncmp (ck->p, word, len) != 0)
+    return json_check_fail (ck, _("unexpected character"));
+
+  ck->p += len;
+
+  return TRUE;
+}
+
+static gboolean json_check_value (JsonCheck *ck);
+
+static gboolean
+json_check_object (JsonCheck *ck)
+{
+  GHashTable *keys;
+  GString    *key;
+  gboolean    success = FALSE;
+
+  ck->p++; /* { */
+  json_check_ws (ck);
+
+  if (ck->p < ck->end && *ck->p == '}')
+    {
+      ck->p++;
+      return TRUE;
+    }
+
+  keys = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
+  key  = g_string_new (NULL);
+
+  while (TRUE)
+    {
+      if (ck->p >= ck->end || *ck->p != '"')
+        {
+          json_check_fail (ck, _("expected a quoted key"));
+          break;
+        }
+
+      g_string_truncate (key, 0);
+      if (! json_check_string (ck, key))
+        break;
+
+      if (g_hash_table_contains (keys, key->str))
+        {
+          json_check_fail (ck, _("duplicate key"));
+          break;
+        }
+      g_hash_table_add (keys, g_strdup (key->str));
+
+      json_check_ws (ck);
+      if (ck->p >= ck->end || *ck->p != ':')
+        {
+          json_check_fail (ck, _("expected ':'"));
+          break;
+        }
+      ck->p++;
+      json_check_ws (ck);
+
+      if (! json_check_value (ck))
+        break;
+
+      json_check_ws (ck);
+      if (ck->p < ck->end && *ck->p == ',')
+        {
+          ck->p++;
+          json_check_ws (ck);
+          continue;
+        }
+      if (ck->p < ck->end && *ck->p == '}')
+        {
+          ck->p++;
+          success = TRUE;
+          break;
+        }
+
+      json_check_fail (ck, _("expected ',' or '}'"));
+      break;
+    }
+
+  g_string_free (key, TRUE);
+  g_hash_table_unref (keys);
+
+  return success;
+}
+
+static gboolean
+json_check_array (JsonCheck *ck)
+{
+  ck->p++; /* [ */
+  json_check_ws (ck);
+
+  if (ck->p < ck->end && *ck->p == ']')
+    {
+      ck->p++;
+      return TRUE;
+    }
+
+  while (TRUE)
+    {
+      if (! json_check_value (ck))
+        return FALSE;
+
+      json_check_ws (ck);
+      if (ck->p < ck->end && *ck->p == ',')
+        {
+          ck->p++;
+          json_check_ws (ck);
+          continue;
+        }
+      if (ck->p < ck->end && *ck->p == ']')
+        {
+          ck->p++;
+          return TRUE;
+        }
+
+      return json_check_fail (ck, _("expected ',' or ']'"));
+    }
+}
+
+static gboolean
+json_check_value (JsonCheck *ck)
+{
+  gboolean success;
+
+  if (ck->p >= ck->end)
+    return json_check_fail (ck, _("unexpected end"));
+
+  switch (*ck->p)
+    {
+    case '{':
+    case '[':
+      if (++ck->depth > JSON_MAX_DEPTH)
+        return json_check_fail (ck, _("nested too deeply"));
+      success = (*ck->p == '{') ? json_check_object (ck) : json_check_array (ck);
+      ck->depth--;
+      return success;
+
+    case '"':
+      return json_check_string (ck, NULL);
+
+    case 't':
+      return json_check_literal (ck, "true");
+
+    case 'f':
+      return json_check_literal (ck, "false");
+
+    case 'n':
+      return json_check_literal (ck, "null");
+
+    default:
+      if (*ck->p == '-' || g_ascii_isdigit (*ck->p))
+        return json_check_number (ck);
+
+      return json_check_fail (ck, _("unexpected character"));
+    }
+}
+
+gboolean
+gimp_agent_json_check (const gchar  *data,
+                       gssize        len,
+                       GError      **error)
+{
+  JsonCheck ck;
+
+  g_return_val_if_fail (data != NULL || len == 0, FALSE);
+  g_return_val_if_fail (error == NULL || *error == NULL, FALSE);
+
+  if (len < 0)
+    len = strlen (data);
+
+  ck.start = data;
+  ck.p     = data;
+  ck.end   = data + len;
+  ck.depth = 0;
+  ck.error = error;
+
+  if (! g_utf8_validate_len (data, len, NULL))
+    {
+      g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_INVALID_DATA,
+                           _("Not valid UTF-8"));
+      return FALSE;
+    }
+
+  if (len >= 3 && memcmp (data, "\357\273\277", 3) == 0)
+    return json_check_fail (&ck, _("byte order mark"));
+
+  json_check_ws (&ck);
+
+  if (ck.p >= ck.end)
+    return json_check_fail (&ck, _("empty"));
+
+  if (! json_check_value (&ck))
+    return FALSE;
+
+  json_check_ws (&ck);
+
+  if (ck.p != ck.end)
+    return json_check_fail (&ck, _("more than one JSON value"));
+
+  return TRUE;
+}
+
 static JsonObject *
 parse_object (const gchar  *data,
               gssize        len,
               GError      **error)
 {
-  JsonParser *parser = json_parser_new_immutable ();
+  JsonParser *parser;
   JsonObject *object = NULL;
+
+  /* Also keeps json-glib from ever seeing a second top-level value: with
+   * json_parser_new_immutable() that is a hard assertion (SIGABRT).
+   */
+  if (! gimp_agent_json_check (data, len, error))
+    return NULL;
+
+  parser = json_parser_new ();
 
   if (json_parser_load_from_data (parser, data, len, error))
     {
@@ -220,21 +675,32 @@ gimp_agent_record_parse (const gchar *line,
     return NULL;
 
   object = parse_object (line, len, NULL);
-  if (! object)
-    return NULL;
 
-  if (! json_object_has_member (object, "ts") &&
+  if (object &&
+      ! json_object_has_member (object, "ts") &&
       ! json_object_has_member (object, "tool") &&
       ! json_object_has_member (object, "event"))
+    g_clear_pointer (&object, json_object_unref);
+
+  if (! object)
     {
-      json_object_unref (object);
-      return NULL;
+      /* Shown, not dropped: a call whose record cannot be read must still
+       * leave a visible row.
+       */
+      gchar *snippet = g_strndup (line, MIN (len, 4 * RESULT_MAX_CHARS));
+
+      record = gimp_agent_record_new_unreadable (_("unreadable entry"),
+                                                 snippet);
+      g_free (snippet);
+
+      return record;
     }
 
   record = g_slice_new0 (GimpAgentRecord);
 
-  record->ts          = g_strdup (member_string (object, "ts"));
-  record->permission  = g_strdup (member_string (object, "permission"));
+  record->ts          = shorten (member_string (object, "ts"), FIELD_MAX_CHARS);
+  record->permission  = shorten (member_string (object, "permission"),
+                                 FIELD_MAX_CHARS);
   record->undo_step   = shorten (member_string (object, "undo_step"),
                                  RESULT_MAX_CHARS);
   record->duration_ms = -1.0;
@@ -321,6 +787,20 @@ gimp_agent_record_parse (const gchar *line,
   return record;
 }
 
+GimpAgentRecord *
+gimp_agent_record_new_unreadable (const gchar *what,
+                                  const gchar *text)
+{
+  GimpAgentRecord *record = g_slice_new0 (GimpAgentRecord);
+
+  record->tool        = shorten (what, RESULT_MAX_CHARS);
+  record->result      = shorten (text, RESULT_MAX_CHARS);
+  record->ok          = FALSE;
+  record->duration_ms = -1.0;
+
+  return record;
+}
+
 void
 gimp_agent_record_free (GimpAgentRecord *record)
 {
@@ -346,6 +826,7 @@ gimp_agent_record_time_label (GimpAgentRecord *record,
                               const gchar     *today)
 {
   const gchar *ts;
+  gint         i;
 
   g_return_val_if_fail (record != NULL, NULL);
 
@@ -354,8 +835,14 @@ gimp_agent_record_time_label (GimpAgentRecord *record,
   if (! ts)
     return g_strdup ("");
 
-  if (strlen (ts) < 19 || ts[10] != 'T')
-    return shorten (ts, 32);
+  /* Only slice a stamp that is exactly ASCII "YYYY-MM-DDTHH:MM:SS..." */
+  for (i = 0; i < 19; i++)
+    {
+      const gchar sep = "dddd-dd-ddTdd:dd:dd"[i];
+
+      if (sep == 'd' ? ! g_ascii_isdigit (ts[i]) : ts[i] != sep)
+        return shorten (ts, 32);
+    }
 
   if (today && strncmp (ts, today, 10) == 0)
     return g_strndup (ts + 11, 8);
@@ -376,6 +863,7 @@ struct _GimpAgentLogReader
   goffset   offset;
   GString  *partial;
   gboolean  skip_line;  /* drop bytes up to the next newline */
+  gboolean  too_long;   /* ... and show a row for it          */
 };
 
 GimpAgentLogReader *
@@ -434,6 +922,7 @@ reader_feed (GimpAgentLogReader *reader,
         {
           g_string_truncate (reader->partial, 0);
           reader->skip_line = TRUE;
+          reader->too_long  = TRUE;
         }
       else
         {
@@ -443,7 +932,16 @@ reader_feed (GimpAgentLogReader *reader,
       if (! nl)
         break;
 
-      if (! reader->skip_line)
+      if (reader->too_long)
+        {
+          /* Not the partial first line of a tail read: that one is
+           * skipped without a row.
+           */
+          g_ptr_array_add (records,
+                           gimp_agent_record_new_unreadable (_("entry too long"),
+                                                             NULL));
+        }
+      else if (! reader->skip_line)
         {
           GimpAgentRecord *record;
 
@@ -455,6 +953,7 @@ reader_feed (GimpAgentLogReader *reader,
 
       g_string_truncate (reader->partial, 0);
       reader->skip_line = FALSE;
+      reader->too_long  = FALSE;
       data = nl + 1;
     }
 }
@@ -584,6 +1083,7 @@ gimp_agent_log_reader_poll (GimpAgentLogReader  *reader,
 
       g_string_truncate (reader->partial, 0);
       reader->skip_line = FALSE;
+      reader->too_long  = FALSE;
       reader->offset    = 0;
       reader->have_id   = FALSE;
       reader->started   = TRUE;
@@ -600,6 +1100,7 @@ gimp_agent_log_reader_poll (GimpAgentLogReader  *reader,
       /* Truncated (or, without inode numbers, replaced). */
       g_string_truncate (reader->partial, 0);
       reader->skip_line = FALSE;
+      reader->too_long  = FALSE;
       reader->offset    = 0;
     }
 
@@ -752,6 +1253,24 @@ gimp_agent_settings_new_default (void)
   return settings;
 }
 
+static void
+settings_fail_closed (GimpAgentSettings *settings,
+                      GPtrArray         *warnings)
+{
+  /* Like the bridge: a settings file that exists but cannot be used as a
+   * whole keeps the bridge off, never on with defaults the user may have
+   * turned off.
+   */
+  settings->invalid = TRUE;
+  settings->enabled = FALSE;
+
+  if (warnings)
+    g_ptr_array_add (warnings,
+                     g_strdup (_("The bridge stays off until the settings "
+                                 "are fixed; saving this page writes a "
+                                 "valid file.")));
+}
+
 GimpAgentSettings *
 gimp_agent_settings_parse (const gchar *data,
                            gssize       len,
@@ -759,7 +1278,8 @@ gimp_agent_settings_parse (const gchar *data,
 {
   GimpAgentSettings *settings = gimp_agent_settings_new_default ();
   JsonObject        *object;
-  GError            *error = NULL;
+  GError            *error   = NULL;
+  gboolean           invalid = FALSE;
   guint              k;
 
   g_return_val_if_fail (data != NULL, settings);
@@ -768,12 +1288,13 @@ gimp_agent_settings_parse (const gchar *data,
 
   if (! object)
     {
-      /* Like the bridge: an unreadable file means all defaults. */
       if (warnings)
         g_ptr_array_add (warnings,
                          g_strdup_printf (_("Could not read the settings: %s"),
                                           error->message));
       g_clear_error (&error);
+
+      settings_fail_closed (settings, warnings);
 
       return settings;
     }
@@ -793,10 +1314,13 @@ gimp_agent_settings_parse (const gchar *data,
         {
           if (warnings)
             g_ptr_array_add (warnings,
-                             g_strdup_printf (_("Ignoring the invalid setting "
-                                                "\"%s\"; GAIMP uses its "
-                                                "default"),
+                             g_strdup_printf (_("The setting \"%s\" is "
+                                                "invalid"),
                                               name));
+
+          /* So that saving writes a file the bridge accepts. */
+          json_object_remove_member (object, name);
+          invalid = TRUE;
           continue;
         }
 
@@ -826,6 +1350,9 @@ gimp_agent_settings_parse (const gchar *data,
         }
     }
 
+  if (invalid)
+    settings_fail_closed (settings, warnings);
+
   return settings;
 }
 
@@ -849,13 +1376,18 @@ gimp_agent_settings_load (const gchar *directory,
     }
   else
     {
-      if (! g_error_matches (error, G_FILE_ERROR, G_FILE_ERROR_NOENT) &&
-          warnings)
-        g_ptr_array_add (warnings,
-                         g_strdup_printf (_("Could not read the settings: %s"),
-                                          error->message));
-
       settings = gimp_agent_settings_new_default ();
+
+      /* No file: defaults.  A file that is there but unreadable: off. */
+      if (! g_error_matches (error, G_FILE_ERROR, G_FILE_ERROR_NOENT))
+        {
+          if (warnings)
+            g_ptr_array_add (warnings,
+                             g_strdup_printf (_("Could not read the settings: %s"),
+                                              error->message));
+
+          settings_fail_closed (settings, warnings);
+        }
     }
 
   g_clear_error (&error);
@@ -865,8 +1397,57 @@ gimp_agent_settings_load (const gchar *directory,
   return settings;
 }
 
+static gboolean
+strv_utf8_valid (gchar **list)
+{
+  for (; list && *list; list++)
+    if (! g_utf8_validate (*list, -1, NULL))
+      return FALSE;
+
+  return TRUE;
+}
+
+/* Every string in a preserved node is valid UTF-8 (json-glib only ever
+ * holds what gimp_agent_json_check() passed, but keep the writer honest).
+ */
+static gboolean
+node_utf8_valid (JsonNode *node)
+{
+  if (JSON_NODE_HOLDS_OBJECT (node))
+    {
+      JsonObject *object  = json_node_get_object (node);
+      GList      *members = json_object_get_members (object);
+      GList      *list;
+      gboolean    valid   = TRUE;
+
+      for (list = members; list && valid; list = g_list_next (list))
+        valid = (g_utf8_validate (list->data, -1, NULL) &&
+                 node_utf8_valid (json_object_get_member (object, list->data)));
+
+      g_list_free (members);
+
+      return valid;
+    }
+  else if (JSON_NODE_HOLDS_ARRAY (node))
+    {
+      JsonArray *array = json_node_get_array (node);
+      guint      i;
+
+      for (i = 0; i < json_array_get_length (array); i++)
+        if (! node_utf8_valid (json_array_get_element (array, i)))
+          return FALSE;
+    }
+  else if (node_is_string (node))
+    {
+      return g_utf8_validate (json_node_get_string (node), -1, NULL);
+    }
+
+  return TRUE;
+}
+
 gchar *
-gimp_agent_settings_to_data (GimpAgentSettings *settings)
+gimp_agent_settings_to_data (GimpAgentSettings  *settings,
+                             GError            **error)
 {
   JsonObject    *object;
   JsonNode      *root;
@@ -877,15 +1458,49 @@ gimp_agent_settings_to_data (GimpAgentSettings *settings)
   GList         *list;
 
   g_return_val_if_fail (settings != NULL, NULL);
+  g_return_val_if_fail (error == NULL || *error == NULL, NULL);
+
+  /* The bridge reads the file as strict UTF-8; a folder name in another
+   * encoding would make it unreadable and keep the bridge off.
+   */
+  if (! strv_utf8_valid (settings->export_dirs) ||
+      ! strv_utf8_valid (settings->open_dirs)   ||
+      ! strv_utf8_valid (settings->allowed_hosts))
+    {
+      g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_INVALID_DATA,
+                           _("A folder or host name is not valid UTF-8, so "
+                             "the settings were not saved."));
+      return NULL;
+    }
 
   /* Copy, so the settings' own object stays as read. */
   object  = json_object_new ();
   members = json_object_get_members (settings->object);
 
   for (list = members; list; list = g_list_next (list))
-    json_object_set_member (object, list->data,
-                            json_object_dup_member (settings->object,
-                                                    list->data));
+    {
+      JsonNode *node = json_object_dup_member (settings->object, list->data);
+      gint      k;
+
+      for (k = 0; k < (gint) G_N_ELEMENTS (known_keys); k++)
+        if (! strcmp (known_keys[k].name, list->data))
+          break;
+
+      /* Never write back a value the bridge would refuse. */
+      if (k < (gint) G_N_ELEMENTS (known_keys) && ! key_valid (k, node))
+        {
+          json_node_unref (node);
+          continue;
+        }
+
+      if (! g_utf8_validate (list->data, -1, NULL) || ! node_utf8_valid (node))
+        {
+          json_node_unref (node);
+          continue;
+        }
+
+      json_object_set_member (object, list->data, node);
+    }
   g_list_free (members);
 
   json_object_set_boolean_member (object, "enabled", settings->enabled);
@@ -922,6 +1537,8 @@ static gboolean
 ensure_bridge_dir (const gchar  *directory,
                    GError      **error)
 {
+  GStatBuf st;
+
   if (g_mkdir_with_parents (directory, 0700) != 0)
     {
       gint err = errno;
@@ -932,10 +1549,28 @@ ensure_bridge_dir (const gchar  *directory,
       return FALSE;
     }
 
-  /* The bridge keeps this folder private (ensure_dir() in the bridge). */
-  g_chmod (directory, 0700);
+  /* The bridge keeps this folder private (ensure_dir() in the bridge);
+   * never chmod whatever a symlink points to.
+   */
+  if (g_lstat (directory, &st) == 0 && S_ISDIR (st.st_mode))
+    g_chmod (directory, 0700);
 
   return TRUE;
+}
+
+static void
+sync_dir (const gchar *directory)
+{
+#if defined(G_OS_UNIX) && defined(O_DIRECTORY)
+  /* Make the rename itself durable; best effort. */
+  gint fd = g_open (directory, O_RDONLY | O_DIRECTORY | O_CLOEXEC, 0);
+
+  if (fd >= 0)
+    {
+      fsync (fd);
+      g_close (fd, NULL);
+    }
+#endif
 }
 
 gboolean
@@ -951,11 +1586,17 @@ gimp_agent_settings_save (GimpAgentSettings  *settings,
   g_return_val_if_fail (directory != NULL, FALSE);
   g_return_val_if_fail (error == NULL || *error == NULL, FALSE);
 
-  if (! ensure_bridge_dir (directory, error))
+  data = gimp_agent_settings_to_data (settings, error);
+  if (! data)
     return FALSE;
 
+  if (! ensure_bridge_dir (directory, error))
+    {
+      g_free (data);
+      return FALSE;
+    }
+
   path = g_build_filename (directory, GIMP_AGENT_SETTINGS_FILENAME, NULL);
-  data = gimp_agent_settings_to_data (settings);
 
   /* A new 0600 file next to it, then rename over: a reader sees the old
    * or the new file, never a partial one (write_json_atomic() in the
@@ -964,6 +1605,8 @@ gimp_agent_settings_save (GimpAgentSettings  *settings,
   success = g_file_set_contents_full (path, data, -1,
                                       G_FILE_SET_CONTENTS_CONSISTENT,
                                       0600, error);
+  if (success)
+    sync_dir (directory);
 
   g_free (data);
   g_free (path);
@@ -1127,10 +1770,12 @@ gimp_agent_server_info_parse (const gchar *data,
 
   info = g_slice_new0 (GimpAgentServerInfo);
 
-  info->url        = g_strdup (member_string (object, "url"));
-  info->host       = g_strdup (member_string (object, "host"));
-  info->permission = g_strdup (member_string (object, "permission"));
-  info->token_file = g_strdup (member_string (object, "token_file"));
+  /* Only ever shown (and copied as text), never opened. */
+  info->url        = shorten (member_string (object, "url"), -1);
+  info->host       = shorten (member_string (object, "host"), -1);
+  info->permission = shorten (member_string (object, "permission"),
+                              FIELD_MAX_CHARS);
+  info->token_file = shorten (member_string (object, "token_file"), -1);
 
   node = json_object_get_member (object, "port");
   if (node_is_int (node))
@@ -1194,6 +1839,15 @@ gimp_agent_server_info_free (GimpAgentServerInfo *info)
 
 /*  token  */
 
+/* Never follow a symlink planted where the marker goes. */
+#if defined(O_NOFOLLOW) && defined(O_CLOEXEC)
+#define MARKER_FLAGS (O_NOFOLLOW | O_CLOEXEC)
+#elif defined(O_NOFOLLOW)
+#define MARKER_FLAGS O_NOFOLLOW
+#else
+#define MARKER_FLAGS 0
+#endif
+
 gboolean
 gimp_agent_request_token_regenerate (const gchar  *directory,
                                      GError      **error)
@@ -1212,7 +1866,7 @@ gimp_agent_request_token_regenerate (const gchar  *directory,
    * _regenerate_token_if_asked() in gaimp_mcp_server.py.
    */
   path = g_build_filename (directory, GIMP_AGENT_TOKEN_REGENERATE, NULL);
-  fd   = g_open (path, O_WRONLY | O_CREAT, 0600);
+  fd   = g_open (path, O_WRONLY | O_CREAT | MARKER_FLAGS, 0600);
 
   if (fd < 0)
     {

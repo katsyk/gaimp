@@ -55,6 +55,28 @@ typedef enum
 } GimpAgentPermission;
 
 
+/*  Strict JSON and display text  */
+
+/* TRUE if @data is one strict RFC 8259 JSON value: UTF-8 without a BOM,
+ * no comments or other extensions, no duplicate keys, no NaN/Infinity or
+ * numbers out of the double range, no lone surrogates or U+0000, at most
+ * 512 levels deep.  Every file of the bridge is checked with this before
+ * json-glib sees it; the bridge's strict_json_loads() accepts the same set.
+ */
+gboolean          gimp_agent_json_check        (const gchar     *data,
+                                                gssize           len,
+                                                GError         **error);
+
+/* @str as one line of at most @max_chars characters (no limit if <= 0):
+ * valid UTF-8, C0 controls and line separators as spaces, DEL/C1
+ * controls, bidirectional controls and zero-width characters as U+FFFD,
+ * an ellipsis when cut.  Everything taken from the bridge's files goes
+ * through this before it is shown.
+ */
+gchar           * gimp_agent_display_text      (const gchar     *str,
+                                                glong            max_chars);
+
+
 /*  One activity.jsonl record  */
 
 typedef struct _GimpAgentRecord GimpAgentRecord;
@@ -73,8 +95,14 @@ struct _GimpAgentRecord
   gdouble   duration_ms; /* < 0 if not logged                          */
 };
 
+/* Never NULL for a non-blank line: what cannot be read becomes an
+ * "unreadable entry" row (ok FALSE) instead of disappearing.
+ */
 GimpAgentRecord * gimp_agent_record_parse      (const gchar     *line,
                                                 gssize           len);
+GimpAgentRecord * gimp_agent_record_new_unreadable
+                                               (const gchar     *what,
+                                                const gchar     *text);
 void              gimp_agent_record_free       (GimpAgentRecord *record);
 gchar           * gimp_agent_record_time_label (GimpAgentRecord *record,
                                                 const gchar     *today);
@@ -115,8 +143,15 @@ struct _GimpAgentSettings
   gchar              **open_dirs;
   gchar              **allowed_hosts;
 
+  /* The file exists but could not be used as a whole (unreadable, not
+   * strict JSON, or a known key with a bad value).  The bridge then stays
+   * off, so enabled is FALSE too.
+   */
+  gboolean             invalid;
+
   /* The whole object as read, so keys this code does not edit (bind,
-   * allowed_origins, call_timeout, unknown keys) survive a save.
+   * allowed_origins, call_timeout, unknown keys) survive a save; invalid
+   * known keys are not kept.
    */
   JsonObject          *object;
 };
@@ -127,7 +162,8 @@ GimpAgentSettings * gimp_agent_settings_load         (const gchar        *direct
 GimpAgentSettings * gimp_agent_settings_parse        (const gchar        *data,
                                                       gssize              len,
                                                       GPtrArray          *warnings);
-gchar             * gimp_agent_settings_to_data      (GimpAgentSettings  *settings);
+gchar             * gimp_agent_settings_to_data      (GimpAgentSettings  *settings,
+                                                      GError            **error);
 gboolean            gimp_agent_settings_save         (GimpAgentSettings  *settings,
                                                       const gchar        *directory,
                                                       GError            **error);

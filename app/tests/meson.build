@@ -87,6 +87,10 @@ test_agent_bridge = executable('test-agent-bridge',
 
 test('agent-bridge',
   test_agent_bridge,
+  env: [
+    'GAIMP_STRICT_JSON_CORPUS=' + meson.project_source_root() / 'plug-ins'
+      / 'gaimp-mcp' / 'tests' / 'strict-json-corpus.json',
+  ],
   suite: [ 'app', 'gaimp' ],
   timeout: 60,
 )
