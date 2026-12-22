@@ -52,6 +52,7 @@
 #include "core/gimppickable-auto-shrink.h"
 #include "core/gimpprogress.h"
 
+#include "widgets/gimpagentassistant.h"
 #include "widgets/gimpdialogfactory.h"
 #include "widgets/gimpdock.h"
 #include "widgets/gimphelp-ids.h"
@@ -1040,6 +1041,25 @@ image_configure_grid_cmd_callback (GimpAction *action,
     }
 
   gtk_window_present (GTK_WINDOW (dialog));
+}
+
+void
+image_ask_assistant_cmd_callback (GimpAction *action,
+                                  GVariant   *value,
+                                  gpointer    data)
+{
+  GimpImage *image;
+  GtkWidget *widget;
+  GList     *layers;
+  return_if_no_image (image, data);
+  return_if_no_widget (widget, data);
+
+  /* About the layer if exactly one is selected, else the image. */
+  layers = gimp_image_get_selected_layers (image);
+
+  gimp_agent_assistant_ask (image->gimp, gimp_widget_get_monitor (widget),
+                            image,
+                            g_list_length (layers) == 1 ? layers->data : NULL);
 }
 
 void

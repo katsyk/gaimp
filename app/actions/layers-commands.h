@@ -30,6 +30,9 @@ void   layers_edit_vector_cmd_callback        (GimpAction *action,
 void   layers_edit_attributes_cmd_callback    (GimpAction *action,
                                                GVariant   *value,
                                                gpointer    data);
+void   layers_ask_assistant_cmd_callback      (GimpAction *action,
+                                               GVariant   *value,
+                                               gpointer    data);
 
 void   layers_new_cmd_callback                (GimpAction *action,
                                                GVariant   *value,

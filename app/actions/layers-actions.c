@@ -75,6 +75,12 @@ static const GimpActionEntry layers_actions[] =
     layers_edit_attributes_cmd_callback,
     GIMP_HELP_LAYER_EDIT },
 
+  { "layers-ask-assistant", GIMP_ICON_DIALOG_QUESTION,
+    NC_("layers-action", "As_k AI Assistant…"), NULL, { NULL },
+    NC_("layers-action", "Ask the AI Assistant about this layer"),
+    layers_ask_assistant_cmd_callback,
+    GIMP_HELP_AGENT_ASSISTANT_DIALOG },
+
   { "layers-new", GIMP_ICON_DOCUMENT_NEW,
     NC_("layers-action", "_New Layer..."), NULL, { "<primary><shift>N", NULL },
     NC_("layers-action", "Create a new layer and add it to the image"),
@@ -1021,6 +1027,7 @@ layers_actions_update (GimpActionGroup *group,
   SET_SENSITIVE ("layers-edit-text",        text_layer && !ac);
   SET_VISIBLE   ("layers-edit-vector",      vector_layer && !ac);
   SET_SENSITIVE ("layers-edit-attributes",  layer && !fs && !ac);
+  SET_SENSITIVE ("layers-ask-assistant",    layer);
 
   if (layer && gimp_layer_is_floating_sel (layer))
     {

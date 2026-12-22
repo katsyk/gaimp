@@ -32,6 +32,7 @@
 #include "menus/menus.h"
 
 #include "widgets/gimpagentactivity.h"
+#include "widgets/gimpagentassistant.h"
 #include "widgets/gimpbrusheditor.h"
 #include "widgets/gimpbrushfactoryview.h"
 #include "widgets/gimpbufferview.h"
@@ -378,6 +379,15 @@ dialogs_agent_activity_new (GimpDialogFactory *factory,
                             gint               view_size)
 {
   return gimp_agent_activity_new (context->gimp);
+}
+
+GtkWidget *
+dialogs_agent_assistant_new (GimpDialogFactory *factory,
+                             GimpContext       *context,
+                             GimpUIManager     *ui_manager,
+                             gint               view_size)
+{
+  return gimp_agent_assistant_new (context);
 }
 
 GtkWidget *

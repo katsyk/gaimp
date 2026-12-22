@@ -559,6 +559,8 @@ app/widgets/gimpactioneditor.c
 app/widgets/gimpactiongroup.c
 app/widgets/gimpactionview.c
 app/widgets/gimpagentactivity.c
+app/widgets/gimpagentassistant.c
+app/widgets/gimpagentassistantstream.c
 app/widgets/gimpagentbridge.c
 app/widgets/gimpagentconnect.c
 app/widgets/gimpbrusheditor.c

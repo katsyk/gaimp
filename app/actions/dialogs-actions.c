@@ -305,6 +305,14 @@ const GimpStringActionEntry dialogs_dockable_actions[] =
     "gimp-agent-activity",
     GIMP_HELP_AGENT_ACTIVITY_DIALOG },
 
+  { "dialogs-agent-assistant", GIMP_ICON_DIALOG_QUESTION,
+    NC_("dialogs-action", "AI A_ssistant"),
+    NC_("dialogs-action", "AI A_ssistant"),
+    { NULL },
+    NC_("dialogs-action", "Ask an installed AI agent to work on your images"),
+    "gimp-agent-assistant",
+    GIMP_HELP_AGENT_ASSISTANT_DIALOG },
+
   { "dialogs-dashboard", GIMP_ICON_DIALOG_DASHBOARD,
     NC_("dialogs-action", "_Dashboard"),
     NC_("dialogs-action", "_Dashboard"),

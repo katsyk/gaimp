@@ -95,6 +95,9 @@ void   image_configure_grid_cmd_callback           (GimpAction *action,
 void   image_properties_cmd_callback               (GimpAction *action,
                                                     GVariant   *value,
                                                     gpointer    data);
+void   image_ask_assistant_cmd_callback            (GimpAction *action,
+                                                    GVariant   *value,
+                                                    gpointer    data);
 
 void   image_softproof_profile_cmd_callback          (GimpAction *action,
                                                       GVariant   *value,

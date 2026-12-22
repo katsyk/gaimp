@@ -661,6 +661,7 @@
 
 #define GIMP_HELP_ERRORS_DIALOG                   "gimp-errors-dialog"
 #define GIMP_HELP_AGENT_ACTIVITY_DIALOG           "gimp-agent-activity-dialog"
+#define GIMP_HELP_AGENT_ASSISTANT_DIALOG          "gimp-agent-assistant-dialog"
 #define GIMP_HELP_ERRORS_HIGHLIGHT                "gimp-errors-highlight"
 #define GIMP_HELP_ERRORS_CLEAR                    "gimp-errors-clear"
 #define GIMP_HELP_ERRORS_SAVE                     "gimp-errors-save"

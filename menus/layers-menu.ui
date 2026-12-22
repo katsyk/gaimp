@@ -9,6 +9,7 @@
       <item><attribute name="action">app.layers-edit-text</attribute></item>
       <item><attribute name="action">app.layers-edit-vector</attribute></item>
       <item><attribute name="action">app.layers-edit-attributes</attribute></item>
+      <item><attribute name="action">app.layers-ask-assistant</attribute></item>
       <submenu>
         <attribute name="label" translatable="yes" context="layers-action">Blend Space</attribute>
         <item><attribute name="action">app.layers-blend-space-auto</attribute></item>
