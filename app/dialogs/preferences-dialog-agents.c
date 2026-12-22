@@ -860,8 +860,20 @@ prefs_agents_status_text (GimpAgentClientStatus *status)
                          "gaimp-mcp."));
 
     case GIMP_AGENT_CLIENT_OTHER:
-      return g_strdup_printf (_("It has a \"gaimp\" server that runs "
-                                "something else: %s.  Connect replaces it."),
+      if (status->foreign)
+        return g_strdup_printf (_("This \"gaimp\" entry wasn't added by "
+                                  "GAIMP (it runs %s).  Connect replaces it "
+                                  "with GAIMP's; to remove it, remove it in "
+                                  "%s yourself."),
+                                *status->command ? status->command :
+                                                   _("no local command"),
+                                gimp_agent_client_name (status->client));
+      if (status->disabled)
+        return g_strdup (_("Its \"gaimp\" server is switched off.  Connect "
+                           "switches it on."));
+      return g_strdup_printf (_("Its \"gaimp\" server runs another "
+                                "gaimp-mcp: %s.  Connect points it at this "
+                                "one."),
                               status->command ? status->command : "?");
 
     case GIMP_AGENT_CLIENT_UNREADABLE:
@@ -894,8 +906,10 @@ prefs_agents_update_client (PrefsAgentsClient *row)
 
   can_connect    = (status->state == GIMP_AGENT_CLIENT_AVAILABLE ||
                     status->state == GIMP_AGENT_CLIENT_OTHER);
+  /* Someone else's "gaimp" entry is never removed by GAIMP. */
   can_disconnect = (status->state == GIMP_AGENT_CLIENT_CONNECTED ||
-                    status->state == GIMP_AGENT_CLIENT_OTHER);
+                    (status->state == GIMP_AGENT_CLIENT_OTHER &&
+                     ! status->foreign));
 
   if (! agents->connect_env->shim)
     can_connect = FALSE;

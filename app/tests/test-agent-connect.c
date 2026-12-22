@@ -36,6 +36,7 @@
 #include <unistd.h>
 #endif
 
+#include "widgets/gimpagentbridge.h"
 #include "widgets/gimpagentconnect.h"
 
 
@@ -322,6 +323,153 @@ test_toml_conflicts (void)
   }
 }
 
+/* Someone else's "gaimp" entry is rebuilt with GAIMP's keys only, and
+ * Disconnect leaves it alone.
+ */
+static void
+test_toml_foreign (void)
+{
+  const gchar *orig =
+    "[x]\na = 1\n\n"
+    "[mcp_servers.gaimp]\n"
+    "command = \"node\"\n"
+    "args = [\"srv.js\"]\n"
+    "cwd = \"/w\"\n"
+    "enabled = false\n"
+    "env = { A = \"1\" }\n"
+    "\n[y]\nb = 2\n";
+  gchar       *merged;
+  gchar       *again;
+  gchar       *removed;
+  gchar       *command;
+  gboolean     changed;
+  GError      *error = NULL;
+
+  merged = gimp_agent_toml_merge (orig, SHIM, NULL, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (changed);
+  g_assert_true (g_str_has_prefix (merged, "[x]\na = 1\n\n[y]\nb = 2\n"));
+  g_assert_false (contains (merged, "node"));
+  g_assert_false (contains (merged, "srv.js"));
+  g_assert_false (contains (merged, "cwd"));
+  g_assert_false (contains (merged, "enabled = false"));
+  g_assert_false (contains (merged, "A = "));
+  g_assert_cmpint (count (merged, "[mcp_servers.gaimp]"), ==, 1);
+
+  command = gimp_agent_toml_get_command (merged, &error);
+  g_assert_no_error (error);
+  g_assert_cmpstr (command, ==, SHIM);
+  g_free (command);
+
+  again = gimp_agent_toml_merge (merged, SHIM, NULL, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_false (changed);
+  g_assert_cmpstr (again, ==, merged);
+  g_free (again);
+
+  removed = gimp_agent_toml_remove (orig, &changed, &error);
+  g_assert_null (removed);
+  g_assert_error (error, G_IO_ERROR, G_IO_ERROR_PERMISSION_DENIED);
+  g_assert_true (contains (error->message, "node"));
+  g_assert_false (changed);
+  g_clear_error (&error);
+
+  g_free (merged);
+}
+
+/* GAIMP's own entry: the user's env keys stay, a switched-off entry is
+ * switched on, and re-connecting changes nothing.
+ */
+static void
+test_toml_owned (void)
+{
+  const gchar *orig =
+    "[mcp_servers.gaimp]\n"
+    "command = \"/opt/old/bin/gaimp-mcp\"\n"
+    "env = { FOO = \"bar\", GIMP3_DIRECTORY = \"/old\" }\n"
+    "enabled = false\n";
+  gchar       *merged;
+  gchar       *again;
+  gboolean     changed;
+  GError      *error = NULL;
+
+  merged = gimp_agent_toml_merge (orig, SHIM, "/new", &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (changed);
+  g_assert_true (contains (merged,
+                           "env = { FOO = \"bar\", "
+                           "GIMP3_DIRECTORY = \"/new\" }\n"));
+  g_assert_true (contains (merged, "enabled = true\n"));
+  g_assert_false (contains (merged, "enabled = false"));
+
+  again = gimp_agent_toml_merge (merged, SHIM, "/new", &changed, &error);
+  g_assert_no_error (error);
+  g_assert_false (changed);
+  g_assert_cmpstr (again, ==, merged);
+  g_free (again);
+  g_free (merged);
+
+  /* An env without GIMP3_DIRECTORY gets it added. */
+  merged = gimp_agent_toml_merge ("[mcp_servers.gaimp]\n"
+                                  "command = \"" SHIM "\"\n"
+                                  "env = { FOO = \"bar\" }\n",
+                                  SHIM, "/d", &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (contains (merged,
+                           "FOO = \"bar\""));
+  g_assert_true (contains (merged, "GIMP3_DIRECTORY = \"/d\""));
+  g_free (merged);
+
+  /* Grok Build: no tool_timeout_sec, its default is longer. */
+  merged = gimp_agent_toml_merge_full ("", SHIM, NULL,
+                                       GIMP_AGENT_MERGE_NO_TOOL_TIMEOUT,
+                                       &changed, &error);
+  g_assert_no_error (error);
+  g_assert_false (contains (merged, "tool_timeout_sec"));
+  g_assert_true (contains (merged, "startup_timeout_sec"));
+  g_free (merged);
+}
+
+#define BOM "\xEF\xBB\xBF"
+
+static void
+test_bom (void)
+{
+  const gchar *toml = BOM "[a]\nb = 1\n";
+  const gchar *json = BOM "{\r\n  \"a\": 1\r\n}\r\n";
+  gchar       *merged;
+  gchar       *removed;
+  gchar       *command;
+  gboolean     changed;
+  GError      *error = NULL;
+
+  merged = gimp_agent_toml_merge (toml, SHIM, NULL, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (g_str_has_prefix (merged, BOM "[a]\n"));
+  g_assert_cmpint (count (merged, BOM), ==, 1);
+  command = gimp_agent_toml_get_command (merged, &error);
+  g_assert_no_error (error);
+  g_assert_cmpstr (command, ==, SHIM);
+  g_free (command);
+  removed = gimp_agent_toml_remove (merged, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_cmpstr (removed, ==, toml);
+  g_free (removed);
+  g_free (merged);
+
+  merged = gimp_agent_json_merge (json, SHIM, NULL, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (g_str_has_prefix (merged, BOM "{\r\n  \"a\": 1,"));
+  g_assert_cmpint (count (merged, BOM), ==, 1);
+  command = gimp_agent_json_get_command (merged, &error);
+  g_assert_no_error (error);
+  g_assert_cmpstr (command, ==, SHIM);
+  g_free (command);
+  g_assert_true (gimp_agent_json_check (merged + 3, -1, &error));
+  g_assert_no_error (error);
+  g_free (merged);
+}
+
 
 /*  JSON  */
 
@@ -384,8 +532,15 @@ test_json_merge_antigravity (void)
   g_assert_cmpint (json_array_get_length (
                      json_object_get_array_member (gaimp, "args")), ==, 0);
   g_assert_false (json_object_has_member (gaimp, "serverUrl"));
-  /* The user's own setting is kept. */
-  g_assert_true (json_object_has_member (gaimp, "disabled"));
+  /* The entry was not GAIMP's: it is rebuilt with GAIMP's keys only. */
+  g_assert_false (json_object_has_member (gaimp, "disabled"));
+
+  /* Disconnect does not remove an entry GAIMP did not write. */
+  removed = gimp_agent_json_remove (orig, &changed, &error);
+  g_assert_null (removed);
+  g_assert_error (error, G_IO_ERROR, G_IO_ERROR_PERMISSION_DENIED);
+  g_assert_false (changed);
+  g_clear_error (&error);
 
   command = gimp_agent_json_get_command (merged, &error);
   g_assert_no_error (error);
@@ -461,6 +616,156 @@ test_json_merge_gemini (void)
   g_free (merged);
 
   g_free (orig);
+}
+
+/* Only mcpServers.gaimp changes: everything else keeps its bytes. */
+static void
+test_json_splice (void)
+{
+  const gchar *orig =
+    "{\n"
+    "    \"n\": 0.1,\n"
+    "    \"e\": 1e3,\n"
+    "    \"s\": \"\\u2028\\u00e9 \\/\",\n"
+    "    \"mcpServers\": {\n"
+    "        \"other\": {\"command\": \"x\", \"t\": 1.50}\n"
+    "    }\n"
+    "}\n";
+  const gchar *keep =
+    "{\n"
+    "    \"n\": 0.1,\n"
+    "    \"e\": 1e3,\n"
+    "    \"s\": \"\\u2028\\u00e9 \\/\",\n"
+    "    \"mcpServers\": {\n"
+    "        \"other\": {\"command\": \"x\", \"t\": 1.50},\n"
+    "        \"gaimp\": {\n"
+    "            \"command\": ";
+  gchar       *merged;
+  gchar       *again;
+  gchar       *removed;
+  gboolean     changed;
+  GError      *error = NULL;
+
+  merged = gimp_agent_json_merge (orig, SHIM, NULL, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (changed);
+  if (! g_str_has_prefix (merged, keep))
+    g_test_message ("%s", merged);
+  g_assert_true (g_str_has_prefix (merged, keep));
+  g_assert_true (g_str_has_suffix (merged, "\n    }\n}\n"));
+  g_assert_true (gimp_agent_json_check (merged, -1, &error));
+  g_assert_no_error (error);
+
+  again = gimp_agent_json_merge (merged, SHIM, NULL, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_false (changed);
+  g_assert_cmpstr (again, ==, merged);
+  g_free (again);
+
+  removed = gimp_agent_json_remove (merged, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (changed);
+  g_assert_cmpstr (removed, ==, orig);
+  g_free (removed);
+  g_free (merged);
+
+  /* No mcpServers yet, tab indent: it is added in the file's style. */
+  orig = "{\n\t\"theme\": \"dark\",\n\t\"x\": [1.0, 2e-3]\n}\n";
+  merged = gimp_agent_json_merge (orig, SHIM, NULL, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (g_str_has_prefix (merged,
+                                   "{\n\t\"theme\": \"dark\",\n"
+                                   "\t\"x\": [1.0, 2e-3],\n"
+                                   "\t\"mcpServers\": {\n"
+                                   "\t\t\"gaimp\": {\n"));
+  g_assert_true (gimp_agent_json_check (merged, -1, &error));
+  g_assert_no_error (error);
+  g_free (merged);
+
+  /* An empty mcpServers, compact. */
+  orig = "{\"a\":1,\"mcpServers\":{}}";
+  merged = gimp_agent_json_merge (orig, SHIM, NULL, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (g_str_has_prefix (merged, "{\"a\":1,\"mcpServers\":{"));
+  g_assert_true (gimp_agent_json_check (merged, -1, &error));
+  g_assert_no_error (error);
+  removed = gimp_agent_json_remove (merged, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_cmpstr (removed, ==, orig);
+  g_free (removed);
+  g_free (merged);
+
+  /* gaimp first of two: removing it keeps the other one intact. */
+  orig = "{\"mcpServers\": {\"gaimp\": {\"command\": \"" SHIM "\"}, "
+         "\"b\": {\"command\": \"y\"}}}";
+  removed = gimp_agent_json_remove (orig, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_cmpstr (removed, ==,
+                   "{\"mcpServers\": {\"b\": {\"command\": \"y\"}}}");
+  g_free (removed);
+}
+
+static void
+test_json_ownership (void)
+{
+  const gchar *foreign =
+    "{\"mcpServers\": {\"gaimp\": {\"command\": \"node\", "
+    "\"args\": [\"s.js\"], \"cwd\": \"/w\", \"disabled\": true}}}";
+  const gchar *owned =
+    "{\"mcpServers\": {\"gaimp\": {\"command\": \"/opt/old/gaimp-mcp\", "
+    "\"args\": [], \"env\": {\"FOO\": \"bar\"}, \"disabled\": true, "
+    "\"timeout\": 9}}}";
+  gchar       *merged;
+  gchar       *again;
+  gchar       *command;
+  gboolean     changed;
+  gboolean     disabled;
+  GError      *error = NULL;
+  JsonParser  *parser;
+  JsonObject  *gaimp;
+  JsonObject  *env;
+
+  merged = gimp_agent_json_merge (foreign, SHIM, NULL, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (changed);
+  g_assert_false (contains (merged, "node"));
+  g_assert_false (contains (merged, "cwd"));
+  g_assert_false (contains (merged, "disabled"));
+  command = gimp_agent_json_get_command (merged, &error);
+  g_assert_no_error (error);
+  g_assert_cmpstr (command, ==, SHIM);
+  g_free (command);
+  g_free (merged);
+
+  g_assert_null (gimp_agent_json_remove (foreign, &changed, &error));
+  g_assert_error (error, G_IO_ERROR, G_IO_ERROR_PERMISSION_DENIED);
+  g_clear_error (&error);
+
+  merged = gimp_agent_json_merge (owned, SHIM, "/d", &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (changed);
+  gaimp = json_object_get_object_member (
+            json_object_get_object_member (parse_object (merged, &parser),
+                                           "mcpServers"), "gaimp");
+  g_assert_cmpstr (json_object_get_string_member (gaimp, "command"), ==,
+                   SHIM);
+  g_assert_false (json_object_has_member (gaimp, "disabled") &&
+                  json_object_get_boolean_member (gaimp, "disabled"));
+  g_assert_cmpint (json_object_get_int_member (gaimp, "timeout"), ==, 9);
+  env = json_object_get_object_member (gaimp, "env");
+  g_assert_cmpstr (json_object_get_string_member (env, "FOO"), ==, "bar");
+  g_assert_cmpstr (json_object_get_string_member (env, "GIMP3_DIRECTORY"),
+                   ==, "/d");
+  g_object_unref (parser);
+
+  again = gimp_agent_json_merge (merged, SHIM, "/d", &changed, &error);
+  g_assert_no_error (error);
+  g_assert_false (changed);
+  g_assert_cmpstr (again, ==, merged);
+  g_free (again);
+  g_free (merged);
+
+  (void) disabled;
 }
 
 static void
@@ -732,6 +1037,24 @@ test_status_detection (Home          *h,
   write_file (path, "[mcp_servers.gaimp]\ncommand = \"gaimp-mcp\"\n", 0600);
   g_assert_cmpint (state_of (h, GIMP_AGENT_CLIENT_CODEX), ==,
                    GIMP_AGENT_CLIENT_OTHER);
+  /* This gaimp-mcp, but switched off: not connected. */
+  write_file (path, "[mcp_servers.gaimp]\ncommand = \"" SHIM "\"\n"
+              "enabled = false\n", 0600);
+  {
+    GimpAgentClientStatus *status;
+
+    status = gimp_agent_client_status (GIMP_AGENT_CLIENT_CODEX, h->env);
+    g_assert_cmpint (status->state, ==, GIMP_AGENT_CLIENT_OTHER);
+    g_assert_true (status->disabled);
+    g_assert_false (status->foreign);
+    gimp_agent_client_status_free (status);
+
+    write_file (path, "[mcp_servers.gaimp]\ncommand = \"node\"\n", 0600);
+    status = gimp_agent_client_status (GIMP_AGENT_CLIENT_CODEX, h->env);
+    g_assert_cmpint (status->state, ==, GIMP_AGENT_CLIENT_OTHER);
+    g_assert_true (status->foreign);
+    gimp_agent_client_status_free (status);
+  }
   write_file (path, "[mcp_servers]\ngaimp = {}\n", 0600);
   g_assert_cmpint (state_of (h, GIMP_AGENT_CLIENT_CODEX), ==,
                    GIMP_AGENT_CLIENT_UNREADABLE);
@@ -1116,6 +1439,25 @@ test_claude_commands (Home          *h,
   g_free (text);
   g_unlink (log);
 
+  /* ... but Disconnect leaves an entry GAIMP did not write alone. */
+  g_assert_true (status->foreign);
+  commands = gimp_agent_connect_commands (status, h->env, FALSE);
+  g_assert_null (commands[0]);
+  gimp_agent_connect_commands_free (commands);
+  gimp_agent_client_status_free (status);
+
+  /* Another GAIMP's gaimp-mcp is ours to remove. */
+  {
+    gchar *json = g_build_filename (h->home, ".claude.json", NULL);
+
+    write_file (json,
+                "{\"mcpServers\": {\"gaimp\": "
+                "{\"command\": \"/opt/old/bin/gaimp-mcp\"}}}", 0600);
+    g_free (json);
+  }
+  status = gimp_agent_client_status (GIMP_AGENT_CLIENT_CLAUDE_CODE, h->env);
+  g_assert_cmpint (status->state, ==, GIMP_AGENT_CLIENT_OTHER);
+  g_assert_false (status->foreign);
   commands = gimp_agent_connect_commands (status, h->env, FALSE);
   g_assert_nonnull (commands[0]);
   g_assert_null (commands[1]);
@@ -1214,6 +1556,12 @@ main (gint   argc,
                    test_json_merge_antigravity);
   g_test_add_func ("/gaimp/agent-connect/json/merge-gemini",
                    test_json_merge_gemini);
+  g_test_add_func ("/gaimp/agent-connect/toml/foreign", test_toml_foreign);
+  g_test_add_func ("/gaimp/agent-connect/toml/owned", test_toml_owned);
+  g_test_add_func ("/gaimp/agent-connect/bom", test_bom);
+  g_test_add_func ("/gaimp/agent-connect/json/splice", test_json_splice);
+  g_test_add_func ("/gaimp/agent-connect/json/ownership",
+                   test_json_ownership);
   g_test_add_func ("/gaimp/agent-connect/json/fail-closed",
                    test_json_fail_closed);
   g_test_add_func ("/gaimp/agent-connect/diff",

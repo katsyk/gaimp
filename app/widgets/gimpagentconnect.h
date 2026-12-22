@@ -90,7 +90,14 @@ typedef struct
   gchar                *config;   /* the config file GAIMP reads/edits    */
   gchar                *command;  /* command of an existing gaimp entry   */
   gchar                *problem;  /* why the state is UNREADABLE          */
+  gboolean              foreign;  /* the gaimp entry was not GAIMP's      */
+  gboolean              disabled; /* the gaimp entry is switched off      */
 } GimpAgentClientStatus;
+
+typedef enum
+{
+  GIMP_AGENT_MERGE_NO_TOOL_TIMEOUT = 1 << 0  /* keep the client's default */
+} GimpAgentMergeFlags;
 
 /* A planned edit of one config file; nothing is written until
  * gimp_agent_config_change_apply().
@@ -131,6 +138,8 @@ gchar                 * gimp_agent_client_setup_text    (GimpAgentClient        
 
 /*  The pure merges, on file contents  */
 
+gboolean    gimp_agent_command_is_gaimp     (const gchar  *command);
+
 gchar     * gimp_agent_toml_get_command     (const gchar  *text,
                                              GError      **error);
 gchar     * gimp_agent_toml_merge           (const gchar  *text,
@@ -138,6 +147,12 @@ gchar     * gimp_agent_toml_merge           (const gchar  *text,
                                              const gchar  *gimp3_directory,
                                              gboolean     *changed,
                                              GError      **error);
+gchar     * gimp_agent_toml_merge_full      (const gchar         *text,
+                                             const gchar         *command,
+                                             const gchar         *gimp3_directory,
+                                             GimpAgentMergeFlags  flags,
+                                             gboolean            *changed,
+                                             GError             **error);
 gchar     * gimp_agent_toml_remove          (const gchar  *text,
                                              gboolean     *changed,
                                              GError      **error);

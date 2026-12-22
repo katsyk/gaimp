@@ -1126,43 +1126,150 @@ toml_doc_join (TomlDoc *doc)
   return g_string_free (out, FALSE);
 }
 
-gchar *
-gimp_agent_toml_get_command (const gchar  *text,
-                             GError      **error)
+/* A UTF-8 byte order mark at the start of a config file is skipped on
+ * reading and written back.
+ */
+#define UTF8_BOM "\xef\xbb\xbf"
+
+static const gchar *
+skip_bom (const gchar *text,
+          gboolean    *bom)
+{
+  *bom = g_str_has_prefix (text, UTF8_BOM);
+
+  return *bom ? text + strlen (UTF8_BOM) : text;
+}
+
+static gchar *
+add_bom (gchar    *text,
+         gboolean  bom)
+{
+  gchar *result;
+
+  if (! bom || ! text)
+    return text;
+
+  result = g_strconcat (UTF8_BOM, text, NULL);
+  g_free (text);
+
+  return result;
+}
+
+gboolean
+gimp_agent_command_is_gaimp (const gchar *command)
+{
+  gchar       *base;
+  gchar       *dot;
+  gboolean     result;
+
+  if (! command || ! *command)
+    return FALSE;
+
+  base = g_path_get_basename (command);
+  dot  = strrchr (base, '.');
+
+  if (dot && (g_ascii_strcasecmp (dot, ".exe") == 0 ||
+              g_ascii_strcasecmp (dot, ".cmd") == 0 ||
+              g_ascii_strcasecmp (dot, ".bat") == 0 ||
+              g_ascii_strcasecmp (dot, ".py")  == 0))
+    *dot = '\0';
+
+  result = g_ascii_strcasecmp (base, "gaimp-mcp") == 0;
+  g_free (base);
+
+  return result;
+}
+
+static gboolean
+entry_is_gaimp (const gchar *old_command,
+                const gchar *command)
+{
+  return (old_command && command && strcmp (old_command, command) == 0) ||
+         gimp_agent_command_is_gaimp (old_command);
+}
+
+static GError *
+foreign_entry_error (const gchar *old_command)
+{
+  return g_error_new (G_IO_ERROR, G_IO_ERROR_PERMISSION_DENIED,
+                      _("This \"gaimp\" entry wasn't added by GAIMP (it "
+                        "runs %s)."),
+                      old_command && *old_command ? old_command :
+                                                    _("no local command"));
+}
+
+/* The command and the enabled flag of [mcp_servers.gaimp]. */
+static gboolean
+toml_get_entry (TomlDoc   *doc,
+                gint       header,
+                gchar    **command,
+                gboolean  *disabled)
+{
+  gint     key;
+  gboolean dotted;
+
+  *command = NULL;
+  if (disabled)
+    *disabled = FALSE;
+
+  if (header < 0)
+    return FALSE;
+
+  key = toml_find_key (doc, header, "command", &dotted);
+
+  if (key >= 0 && doc->lines[key].value)
+    {
+      const gchar *p = doc->lines[key].value;
+
+      *command = toml_parse_string (&p);
+      if (*command && *skip_ws (p) != '\0')
+        g_clear_pointer (command, g_free);
+    }
+
+  /* An entry without a readable command is still an entry. */
+  if (! *command)
+    *command = g_strdup ("");
+
+  key = toml_find_key (doc, header, "enabled", &dotted);
+
+  if (disabled && key >= 0 && doc->lines[key].value)
+    *disabled = (strcmp (doc->lines[key].value, "false") == 0);
+
+  return TRUE;
+}
+
+static gchar *
+toml_get_command_full (const gchar  *text,
+                       gboolean     *disabled,
+                       GError      **error)
 {
   TomlDoc     *doc;
   gint         header;
-  gint         key;
-  gboolean     dotted;
   gchar       *command = NULL;
+  gboolean     bom;
 
   g_return_val_if_fail (text != NULL, NULL);
 
-  doc = toml_doc_parse (text, error);
+  if (disabled)
+    *disabled = FALSE;
+
+  doc = toml_doc_parse (skip_bom (text, &bom), error);
   if (! doc)
     return NULL;
 
-  if (toml_locate (doc, &header, error) && header >= 0)
-    {
-      key = toml_find_key (doc, header, "command", &dotted);
-
-      if (key >= 0 && doc->lines[key].value)
-        {
-          const gchar *p = doc->lines[key].value;
-
-          command = toml_parse_string (&p);
-          if (command && *skip_ws (p) != '\0')
-            g_clear_pointer (&command, g_free);
-        }
-
-      /* An entry without a readable command is still an entry. */
-      if (! command)
-        command = g_strdup ("");
-    }
+  if (toml_locate (doc, &header, error))
+    toml_get_entry (doc, header, &command, disabled);
 
   toml_doc_free (doc);
 
   return command;
+}
+
+gchar *
+gimp_agent_toml_get_command (const gchar  *text,
+                             GError      **error)
+{
+  return toml_get_command_full (text, NULL, error);
 }
 
 typedef struct
@@ -1203,6 +1310,186 @@ toml_apply_edits (TomlDoc *doc,
     }
 }
 
+static gboolean
+toml_line_blank (TomlDoc *doc,
+                 gint     i)
+{
+  return *skip_ws (g_ptr_array_index (doc->text, i)) == '\0';
+}
+
+/* Drops every [mcp_servers.gaimp...] table from @doc->text (the line
+ * index in @doc->lines is stale afterwards).
+ */
+static void
+toml_drop_gaimp (TomlDoc *doc)
+{
+  gboolean *drop = g_new0 (gboolean, MAX (doc->n_lines, 1));
+  gint      i;
+
+  for (i = 0; i < doc->n_lines; i++)
+    {
+      gint last;
+      gint j;
+
+      if (doc->lines[i].kind != TOML_HEADER ||
+          ! path_has_prefix (doc->lines[i].path, gaimp_path))
+        continue;
+
+      /* The table runs to its last key; comments and blank lines after
+       * that belong to whatever follows.
+       */
+      last = i;
+      for (j = i + 1; j < doc->n_lines; j++)
+        {
+          if (doc->lines[j].kind == TOML_HEADER)
+            break;
+          if (doc->lines[j].kind != TOML_OTHER)
+            last = j;
+        }
+
+      for (j = i; j <= last; j++)
+        drop[j] = TRUE;
+
+      /* GAIMP's own comment, and a blank line before the table when
+       * removing it would leave two in a row.
+       */
+      j = i - 1;
+      if (j >= 0)
+        {
+          gchar *prev = g_strstrip (g_strdup (g_ptr_array_index (doc->text,
+                                                                 j)));
+
+          if (strcmp (prev, MARKER_COMMENT) == 0)
+            drop[j--] = TRUE;
+
+          g_free (prev);
+        }
+      if (j >= 0 && toml_line_blank (doc, j) &&
+          (last + 1 >= doc->n_lines || toml_line_blank (doc, last + 1)))
+        drop[j] = TRUE;
+    }
+
+  for (i = doc->n_lines - 1; i >= 0; i--)
+    if (drop[i])
+      g_ptr_array_remove_index (doc->text, i);
+
+  g_free (drop);
+}
+
+/* Merges GIMP3_DIRECTORY into the inline table @value, keeping the other
+ * keys as they are written.  Returns @value itself (copied) if it already
+ * has that directory, NULL if it is not an inline table of strings.
+ */
+static gchar *
+toml_env_merge (const gchar *value,
+                const gchar *directory)
+{
+  GPtrArray   *pairs = g_ptr_array_new_with_free_func (g_free);
+  const gchar *p     = skip_ws (value);
+  gchar       *quoted;
+  gchar       *joined;
+  gchar       *result;
+  gint         found = -1;
+  gboolean     same  = FALSE;
+
+  if (*p++ != '{')
+    goto fail;
+
+  p = skip_ws (p);
+
+  if (*p != '}')
+    while (TRUE)
+      {
+        const gchar  *start = p;
+        gchar       **key   = toml_parse_key (&p);
+        gchar        *str;
+
+        if (! key || key[1] || *p != '=')
+          {
+            g_strfreev (key);
+            goto fail;
+          }
+
+        p   = skip_ws (p + 1);
+        str = toml_parse_string (&p);
+
+        if (! str)
+          {
+            g_strfreev (key);
+            goto fail;
+          }
+
+        if (strcmp (key[0], "GIMP3_DIRECTORY") == 0)
+          {
+            if (found >= 0)
+              {
+                g_strfreev (key);
+                g_free (str);
+                goto fail;
+              }
+
+            found = pairs->len;
+            same  = (strcmp (str, directory) == 0);
+          }
+
+        g_ptr_array_add (pairs, g_strndup (start, p - start));
+        g_strfreev (key);
+        g_free (str);
+
+        p = skip_ws (p);
+
+        if (*p == ',')
+          {
+            p = skip_ws (p + 1);
+            continue;
+          }
+
+        if (*p == '}')
+          break;
+
+        goto fail;
+      }
+
+  if (*skip_ws (p + 1) != '\0')
+    goto fail;
+
+  if (same)
+    {
+      g_ptr_array_unref (pairs);
+      return g_strdup (value);
+    }
+
+  quoted = toml_quote (directory);
+
+  if (found >= 0)
+    {
+      g_free (g_ptr_array_index (pairs, found));
+      g_ptr_array_index (pairs, found) =
+        g_strdup_printf ("GIMP3_DIRECTORY = %s", quoted);
+    }
+  else
+    {
+      g_ptr_array_add (pairs, g_strdup_printf ("GIMP3_DIRECTORY = %s",
+                                               quoted));
+    }
+
+  g_free (quoted);
+  g_ptr_array_add (pairs, NULL);
+
+  joined = g_strjoinv (", ", (gchar **) pairs->pdata);
+  result = g_strdup_printf ("{ %s }", joined);
+
+  g_free (joined);
+  g_ptr_array_unref (pairs);
+
+  return result;
+
+ fail:
+  g_ptr_array_unref (pairs);
+
+  return NULL;
+}
+
 gchar *
 gimp_agent_toml_merge (const gchar  *text,
                        const gchar  *command,
@@ -1210,17 +1497,34 @@ gimp_agent_toml_merge (const gchar  *text,
                        gboolean     *changed,
                        GError      **error)
 {
+  return gimp_agent_toml_merge_full (text, command, gimp3_directory, 0,
+                                     changed, error);
+}
+
+gchar *
+gimp_agent_toml_merge_full (const gchar         *text,
+                            const gchar         *command,
+                            const gchar         *gimp3_directory,
+                            GimpAgentMergeFlags  flags,
+                            gboolean            *changed,
+                            GError             **error)
+{
   TomlDoc  *doc;
   gint      header;
   gchar    *result;
   gchar    *quoted;
   gchar    *env = NULL;
+  gchar    *old_command = NULL;
+  gboolean  bom;
+  gboolean  tool_timeout = ! (flags & GIMP_AGENT_MERGE_NO_TOOL_TIMEOUT);
 
   g_return_val_if_fail (text != NULL, NULL);
   g_return_val_if_fail (command != NULL, NULL);
   g_return_val_if_fail (changed != NULL, NULL);
 
   *changed = FALSE;
+
+  text = skip_bom (text, &bom);
 
   doc = toml_doc_parse (text, error);
   if (! doc)
@@ -1230,6 +1534,36 @@ gimp_agent_toml_merge (const gchar  *text,
     {
       toml_doc_free (doc);
       return NULL;
+    }
+
+  if (header >= 0)
+    {
+      toml_get_entry (doc, header, &old_command, NULL);
+
+      if (! entry_is_gaimp (old_command, command))
+        {
+          gchar *stripped;
+
+          /* Someone else's "gaimp" entry: rebuilt from scratch, so that
+           * none of its settings (enabled = false, cwd, args...) are left.
+           */
+          toml_drop_gaimp (doc);
+          stripped = toml_doc_join (doc);
+          toml_doc_free (doc);
+          g_free (old_command);
+
+          result = gimp_agent_toml_merge_full (stripped, command,
+                                               gimp3_directory, flags,
+                                               changed, error);
+          g_free (stripped);
+
+          if (result)
+            *changed = TRUE;
+
+          return add_bom (result, bom);
+        }
+
+      g_free (old_command);
     }
 
   quoted = toml_quote (command);
@@ -1263,29 +1597,34 @@ gimp_agent_toml_merge (const gchar  *text,
       g_ptr_array_add (doc->text,
                        g_strdup_printf ("startup_timeout_sec = %d",
                                         GIMP_AGENT_CONNECT_STARTUP_SEC));
-      g_ptr_array_add (doc->text,
-                       g_strdup_printf ("tool_timeout_sec = %d",
-                                        GIMP_AGENT_CONNECT_STARTUP_SEC));
+      if (tool_timeout)
+        g_ptr_array_add (doc->text,
+                         g_strdup_printf ("tool_timeout_sec = %d",
+                                          GIMP_AGENT_CONNECT_STARTUP_SEC));
 
       doc->final_newline = TRUE;
       *changed = TRUE;
     }
   else
     {
+      enum { ALWAYS, IF_MISSING, IF_PRESENT };
       struct
       {
         const gchar *name;
         gchar       *value;
-        gboolean     only_if_missing;
+        gint         when;
       } keys[] =
       {
-        { "command",             g_strdup (quoted),                  FALSE },
-        { "args",                g_strdup ("[]"),                    FALSE },
-        { "env",                 g_strdup (env),                     FALSE },
+        { "command",             g_strdup (quoted),                  ALWAYS     },
+        { "args",                g_strdup ("[]"),                    ALWAYS     },
+        { "env",                 g_strdup (env),                     ALWAYS     },
+        { "enabled",             g_strdup ("true"),                  IF_PRESENT },
         { "startup_timeout_sec", g_strdup_printf ("%d",
-                                   GIMP_AGENT_CONNECT_STARTUP_SEC),  TRUE  },
-        { "tool_timeout_sec",    g_strdup_printf ("%d",
-                                   GIMP_AGENT_CONNECT_STARTUP_SEC),  TRUE  },
+                                   GIMP_AGENT_CONNECT_STARTUP_SEC),  IF_MISSING },
+        { "tool_timeout_sec",    tool_timeout ?
+                                 g_strdup_printf ("%d",
+                                   GIMP_AGENT_CONNECT_STARTUP_SEC) :
+                                 NULL,                               IF_MISSING },
       };
       const gchar *env_path[] = { "mcp_servers",
                                   GIMP_AGENT_CONNECT_SERVER_NAME,
@@ -1337,8 +1676,30 @@ gimp_agent_toml_merge (const gchar  *text,
             {
               TomlEdit edit;
 
-              if (keys[k].only_if_missing ||
-                  g_strcmp0 (doc->lines[line].value, keys[k].value) == 0)
+              if (keys[k].when == IF_MISSING)
+                continue;
+
+              if (strcmp (keys[k].name, "env") == 0)
+                {
+                  /* The user's own variables are kept. */
+                  gchar *merged = NULL;
+
+                  if (doc->lines[line].value)
+                    merged = toml_env_merge (doc->lines[line].value,
+                                             gimp3_directory);
+
+                  if (! merged)
+                    {
+                      g_propagate_error (error, toml_unsupported (line));
+                      failed = TRUE;
+                      continue;
+                    }
+
+                  g_free (keys[k].value);
+                  keys[k].value = merged;
+                }
+
+              if (g_strcmp0 (doc->lines[line].value, keys[k].value) == 0)
                 continue;
 
               edit.start = line;
@@ -1347,7 +1708,7 @@ gimp_agent_toml_merge (const gchar  *text,
                                             keys[k].name, keys[k].value);
               g_array_append_val (replace, edit);
             }
-          else
+          else if (keys[k].when != IF_PRESENT)
             {
               g_ptr_array_add (append,
                                g_strdup_printf ("%s = %s",
@@ -1397,14 +1758,7 @@ gimp_agent_toml_merge (const gchar  *text,
   g_free (env);
   toml_doc_free (doc);
 
-  return result;
-}
-
-static gboolean
-toml_line_blank (TomlDoc *doc,
-                 gint     i)
-{
-  return *skip_ws (g_ptr_array_index (doc->text, i)) == '\0';
+  return add_bom (result, bom);
 }
 
 gchar *
@@ -1412,18 +1766,18 @@ gimp_agent_toml_remove (const gchar  *text,
                         gboolean     *changed,
                         GError      **error)
 {
-  TomlDoc *doc;
-  gint     header;
-  gint     i;
-  gchar   *result;
-  gboolean *drop;
+  TomlDoc  *doc;
+  gint      header;
+  gchar    *result;
+  gchar    *old_command = NULL;
+  gboolean  bom;
 
   g_return_val_if_fail (text != NULL, NULL);
   g_return_val_if_fail (changed != NULL, NULL);
 
   *changed = FALSE;
 
-  doc = toml_doc_parse (text, error);
+  doc = toml_doc_parse (skip_bom (text, &bom), error);
   if (! doc)
     return NULL;
 
@@ -1435,77 +1789,40 @@ gimp_agent_toml_remove (const gchar  *text,
 
   if (header < 0)
     {
-      result = g_strdup (text);
       toml_doc_free (doc);
-      return result;
+      return g_strdup (text);
     }
 
-  drop = g_new0 (gboolean, doc->n_lines);
+  toml_get_entry (doc, header, &old_command, NULL);
 
-  for (i = 0; i < doc->n_lines; i++)
+  if (! gimp_agent_command_is_gaimp (old_command))
     {
-      gint last;
-      gint j;
-
-      if (doc->lines[i].kind != TOML_HEADER ||
-          ! path_has_prefix (doc->lines[i].path, gaimp_path))
-        continue;
-
-      /* The table runs to its last key; comments and blank lines after
-       * that belong to whatever follows.
-       */
-      last = i;
-      for (j = i + 1; j < doc->n_lines; j++)
-        {
-          if (doc->lines[j].kind == TOML_HEADER)
-            break;
-          if (doc->lines[j].kind != TOML_OTHER)
-            last = j;
-        }
-
-      for (j = i; j <= last; j++)
-        drop[j] = TRUE;
-
-      /* GAIMP's own comment, and a blank line before the table when
-       * removing it would leave two in a row.
-       */
-      j = i - 1;
-      if (j >= 0)
-        {
-          gchar *prev = g_strstrip (g_strdup (g_ptr_array_index (doc->text,
-                                                                 j)));
-
-          if (strcmp (prev, MARKER_COMMENT) == 0)
-            drop[j--] = TRUE;
-
-          g_free (prev);
-        }
-      if (j >= 0 && toml_line_blank (doc, j) &&
-          (last + 1 >= doc->n_lines || toml_line_blank (doc, last + 1)))
-        drop[j] = TRUE;
+      g_propagate_error (error, foreign_entry_error (old_command));
+      g_free (old_command);
+      toml_doc_free (doc);
+      return NULL;
     }
 
-  for (i = doc->n_lines - 1; i >= 0; i--)
-    if (drop[i])
-      g_ptr_array_remove_index (doc->text, i);
+  g_free (old_command);
 
-  g_free (drop);
+  toml_drop_gaimp (doc);
 
   *changed = TRUE;
   result   = toml_doc_join (doc);
   toml_doc_free (doc);
 
-  return result;
+  return add_bom (result, bom);
 }
 
 
 /*  JSON: mcpServers.gaimp  */
 
 /* Antigravity's mcp_config.json and Gemini CLI's settings.json are
- * JSON.  The file is parsed, the one entry changed and the whole file
- * written back with two-space indentation, keeping the order of the
- * other keys.  Files with comments or other extensions are refused
- * (they could not be written back without losing something).
+ * JSON.  The file is checked and parsed, then only the bytes of the
+ * "gaimp" entry (or the place where it goes) are replaced, so the rest
+ * of the file stays exactly as it was: numbers, escapes, indentation.
+ * Files with comments or other extensions are refused (they could not
+ * be edited without guessing).
  */
 
 static JsonNode *
@@ -1554,7 +1871,6 @@ json_parse_config (const gchar  *text,
 /* mcpServers of @root, or NULL; an error if it is not an object. */
 static JsonObject *
 json_get_servers (JsonNode  *root,
-                  gboolean   create,
                   GError   **error)
 {
   JsonObject *object = json_node_get_object (root);
@@ -1563,14 +1879,7 @@ json_get_servers (JsonNode  *root,
   servers = json_object_get_member (object, "mcpServers");
 
   if (! servers)
-    {
-      if (! create)
-        return NULL;
-
-      json_object_set_object_member (object, "mcpServers",
-                                     json_object_new ());
-      servers = json_object_get_member (object, "mcpServers");
-    }
+    return NULL;
 
   if (! JSON_NODE_HOLDS_OBJECT (servers))
     {
@@ -1582,65 +1891,579 @@ json_get_servers (JsonNode  *root,
   return json_node_get_object (servers);
 }
 
-static gchar *
-json_to_text (JsonNode *root)
+static const gchar *
+json_entry_command (JsonNode *entry)
 {
-  JsonGenerator *gen = json_generator_new ();
-  gchar         *text;
-  gchar         *result;
+  if (entry && JSON_NODE_HOLDS_OBJECT (entry))
+    {
+      JsonObject *obj = json_node_get_object (entry);
+      JsonNode   *cmd = json_object_get_member (obj, "command");
 
-  json_generator_set_pretty (gen, TRUE);
-  json_generator_set_indent (gen, 2);
-  json_generator_set_root (gen, root);
+      if (cmd && JSON_NODE_HOLDS_VALUE (cmd) &&
+          json_node_get_value_type (cmd) == G_TYPE_STRING)
+        return json_node_get_string (cmd);
+    }
 
-  text   = json_generator_to_data (gen, NULL);
-  result = g_strconcat (text, "\n", NULL);
+  return "";
+}
 
-  g_free (text);
-  g_object_unref (gen);
+static gboolean
+json_entry_disabled (JsonNode *entry)
+{
+  if (entry && JSON_NODE_HOLDS_OBJECT (entry))
+    {
+      JsonObject *obj = json_node_get_object (entry);
+      JsonNode   *dis = json_object_get_member (obj, "disabled");
 
-  return result;
+      if (dis && JSON_NODE_HOLDS_VALUE (dis) &&
+          json_node_get_value_type (dis) == G_TYPE_BOOLEAN)
+        return json_node_get_boolean (dis);
+    }
+
+  return FALSE;
+}
+
+static gchar *
+json_get_command_full (const gchar  *text,
+                       gboolean     *disabled,
+                       GError      **error)
+{
+  JsonNode   *root;
+  JsonObject *servers;
+  JsonNode   *entry;
+  GError     *my_error = NULL;
+  gchar      *command  = NULL;
+  gboolean    bom;
+
+  g_return_val_if_fail (text != NULL, NULL);
+
+  if (disabled)
+    *disabled = FALSE;
+
+  root = json_parse_config (skip_bom (text, &bom), error);
+  if (! root)
+    return NULL;
+
+  servers = json_get_servers (root, &my_error);
+  entry   = servers ? json_object_get_member (servers,
+                                              GIMP_AGENT_CONNECT_SERVER_NAME)
+                    : NULL;
+
+  if (my_error)
+    g_propagate_error (error, my_error);
+  else if (entry)
+    {
+      command = g_strdup (json_entry_command (entry));
+      if (disabled)
+        *disabled = json_entry_disabled (entry);
+    }
+
+  json_node_unref (root);
+
+  return command;
 }
 
 gchar *
 gimp_agent_json_get_command (const gchar  *text,
                              GError      **error)
 {
-  JsonNode   *root;
-  JsonObject *servers;
-  JsonNode   *entry;
-  gchar      *command = NULL;
+  return json_get_command_full (text, NULL, error);
+}
 
-  g_return_val_if_fail (text != NULL, NULL);
 
-  root = json_parse_config (text, error);
-  if (! root)
-    return NULL;
+/* A small scanner over text that json_parse_config() accepted, giving
+ * the byte offsets of object members.
+ */
 
-  servers = json_get_servers (root, FALSE, error);
-  entry   = servers ? json_object_get_member (servers,
-                                              GIMP_AGENT_CONNECT_SERVER_NAME)
-                    : NULL;
+typedef struct
+{
+  gchar *key;        /* decoded                                   */
+  gsize  key_start;  /* the opening quote of the key              */
+  gsize  val_start;
+  gsize  val_end;    /* one past the value                        */
+} JsonMember;
 
-  if (entry)
+static gsize
+js_ws (const gchar *s,
+       gsize        i)
+{
+  while (s[i] == ' ' || s[i] == '\t' || s[i] == '\n' || s[i] == '\r')
+    i++;
+
+  return i;
+}
+
+/* @i is at the opening quote; returns one past the closing one. */
+static gsize
+js_string_end (const gchar *s,
+               gsize        i)
+{
+  for (i++; s[i] && s[i] != '"'; i++)
+    if (s[i] == '\\' && s[i + 1])
+      i++;
+
+  return s[i] ? i + 1 : i;
+}
+
+static gsize
+js_value_end (const gchar *s,
+              gsize        i)
+{
+  if (s[i] == '"')
+    return js_string_end (s, i);
+
+  if (s[i] == '{' || s[i] == '[')
     {
-      if (JSON_NODE_HOLDS_OBJECT (entry))
-        {
-          JsonObject *obj = json_node_get_object (entry);
-          JsonNode   *cmd = json_object_get_member (obj, "command");
+      gint depth = 0;
 
-          if (cmd && JSON_NODE_HOLDS_VALUE (cmd) &&
-              json_node_get_value_type (cmd) == G_TYPE_STRING)
-            command = g_strdup (json_node_get_string (cmd));
+      while (s[i])
+        {
+          if (s[i] == '"')
+            {
+              i = js_string_end (s, i);
+              continue;
+            }
+
+          if (s[i] == '{' || s[i] == '[')
+            depth++;
+          else if (s[i] == '}' || s[i] == ']')
+            depth--;
+
+          i++;
+
+          if (depth == 0)
+            break;
         }
 
-      if (! command)
-        command = g_strdup ("");
+      return i;
     }
 
-  json_node_unref (root);
+  while (s[i] && ! strchr (",}] \t\r\n", s[i]))
+    i++;
 
-  return command;
+  return i;
+}
+
+static gchar *
+js_decode_key (const gchar *s,
+               gsize        start,
+               gsize        end)
+{
+  gchar    *raw = g_strndup (s + start, end - start);
+  JsonNode *node;
+  gchar    *key;
+
+  if (! strchr (raw, '\\'))
+    {
+      key = g_strndup (raw + 1, strlen (raw) - 2);
+      g_free (raw);
+      return key;
+    }
+
+  node = json_from_string (raw, NULL);
+  key  = g_strdup (node && JSON_NODE_HOLDS_VALUE (node) ?
+                   json_node_get_string (node) : "");
+  if (node)
+    json_node_unref (node);
+  g_free (raw);
+
+  return key;
+}
+
+static void
+js_member_clear (gpointer data)
+{
+  g_free (((JsonMember *) data)->key);
+}
+
+/* The members of the object whose '{' is at @open; *close is set to the
+ * offset of its '}'.
+ */
+static GArray *
+js_members (const gchar *s,
+            gsize        open,
+            gsize       *close)
+{
+  GArray *members = g_array_new (FALSE, FALSE, sizeof (JsonMember));
+  gsize   i       = js_ws (s, open + 1);
+
+  g_array_set_clear_func (members, js_member_clear);
+
+  while (s[i] == '"')
+    {
+      JsonMember m;
+      gsize      end = js_string_end (s, i);
+
+      m.key       = js_decode_key (s, i, end);
+      m.key_start = i;
+
+      i = js_ws (s, end);
+      if (s[i] == ':')
+        i++;
+      m.val_start = js_ws (s, i);
+      m.val_end   = js_value_end (s, m.val_start);
+
+      g_array_append_val (members, m);
+
+      i = js_ws (s, m.val_end);
+      if (s[i] == ',')
+        i = js_ws (s, i + 1);
+    }
+
+  *close = i;
+
+  return members;
+}
+
+static JsonMember *
+js_find (GArray      *members,
+         const gchar *key)
+{
+  guint i;
+
+  for (i = 0; i < members->len; i++)
+    {
+      JsonMember *m = &g_array_index (members, JsonMember, i);
+
+      if (strcmp (m->key, key) == 0)
+        return m;
+    }
+
+  return NULL;
+}
+
+/* The whitespace before @pos on its line, or NULL if something else is
+ * there too.
+ */
+static gchar *
+js_line_indent (const gchar *s,
+                gsize        pos)
+{
+  gsize start = pos;
+
+  while (start > 0 && s[start - 1] != '\n')
+    start--;
+
+  if (strspn (s + start, " \t") < pos - start)
+    return NULL;
+
+  return g_strndup (s + start, pos - start);
+}
+
+static gchar *
+js_quote (const gchar *str)
+{
+  GString     *out = g_string_new ("\"");
+  const gchar *p;
+
+  for (p = str; *p; p = g_utf8_next_char (p))
+    {
+      gunichar c = g_utf8_get_char (p);
+
+      switch (c)
+        {
+        case '"':  g_string_append (out, "\\\""); break;
+        case '\\': g_string_append (out, "\\\\"); break;
+        case '\b': g_string_append (out, "\\b");  break;
+        case '\f': g_string_append (out, "\\f");  break;
+        case '\n': g_string_append (out, "\\n");  break;
+        case '\r': g_string_append (out, "\\r");  break;
+        case '\t': g_string_append (out, "\\t");  break;
+        default:
+          if (c < 0x20 || c == 0x2028 || c == 0x2029 || c == 0x7f)
+            g_string_append_printf (out, "\\u%04x", c);
+          else
+            g_string_append_unichar (out, c);
+        }
+    }
+
+  g_string_append_c (out, '"');
+
+  return g_string_free (out, FALSE);
+}
+
+typedef struct
+{
+  const gchar *nl;       /* "\n", "\r\n", or NULL for one line          */
+  const gchar *unit;     /* one level of indentation                   */
+} JsonStyle;
+
+/* Writes an object of (key, raw value text) pairs at @indent. */
+static void
+js_render_object (GString     *out,
+                  GPtrArray   *pairs,
+                  const gchar *indent,
+                  JsonStyle   *style)
+{
+  guint i;
+
+  if (pairs->len == 0)
+    {
+      g_string_append (out, "{}");
+      return;
+    }
+
+  g_string_append_c (out, '{');
+
+  for (i = 0; i < pairs->len; i += 2)
+    {
+      gchar *key = js_quote (g_ptr_array_index (pairs, i));
+
+      if (i > 0)
+        g_string_append_c (out, ',');
+
+      if (style->nl)
+        g_string_append_printf (out, "%s%s%s", style->nl, indent, style->unit);
+      else if (i > 0)
+        g_string_append_c (out, ' ');
+
+      g_string_append_printf (out, "%s: %s", key,
+                              (gchar *) g_ptr_array_index (pairs, i + 1));
+      g_free (key);
+    }
+
+  if (style->nl)
+    g_string_append_printf (out, "%s%s", style->nl, indent);
+
+  g_string_append_c (out, '}');
+}
+
+static void
+js_pairs_set (GPtrArray   *pairs,
+              const gchar *key,
+              gchar       *value)
+{
+  guint i;
+
+  for (i = 0; i < pairs->len; i += 2)
+    if (strcmp (g_ptr_array_index (pairs, i), key) == 0)
+      {
+        g_free (g_ptr_array_index (pairs, i + 1));
+        g_ptr_array_index (pairs, i + 1) = value;
+        return;
+      }
+
+  g_ptr_array_add (pairs, g_strdup (key));
+  g_ptr_array_add (pairs, value);
+}
+
+/* The text of GAIMP's entry, to be written at @indent.  For GAIMP's own
+ * entry (@s and @old given) the other members are kept as written.
+ */
+static gchar *
+js_render_entry (const gchar *s,
+                 JsonMember  *old,
+                 JsonNode    *old_node,
+                 const gchar *command,
+                 const gchar *gimp3_directory,
+                 const gchar *indent,
+                 JsonStyle   *style)
+{
+  GPtrArray *pairs = g_ptr_array_new_with_free_func (g_free);
+  GString   *out   = g_string_new (NULL);
+  gchar     *inner = g_strconcat (indent, style->unit, NULL);
+  guint      i;
+
+  if (old && s[old->val_start] == '{')
+    {
+      GArray *members;
+      gsize   close;
+
+      members = js_members (s, old->val_start, &close);
+
+      for (i = 0; i < members->len; i++)
+        {
+          JsonMember  *m = &g_array_index (members, JsonMember, i);
+          const gchar *k = m->key;
+
+          /* Exactly one transport: drop remote ones; and it should run. */
+          if (! strcmp (k, "url") || ! strcmp (k, "httpUrl") ||
+              ! strcmp (k, "serverUrl") || ! strcmp (k, "headers") ||
+              ! strcmp (k, "type") ||
+              (! strcmp (k, "disabled") && json_entry_disabled (old_node)))
+            continue;
+
+          if (! strcmp (k, "env") && gimp3_directory &&
+              s[m->val_start] == '{')
+            {
+              GPtrArray *env = g_ptr_array_new_with_free_func (g_free);
+              GArray    *vars;
+              GString   *text = g_string_new (NULL);
+              gsize      env_close;
+              guint      j;
+
+              vars = js_members (s, m->val_start, &env_close);
+              for (j = 0; j < vars->len; j++)
+                {
+                  JsonMember *v = &g_array_index (vars, JsonMember, j);
+
+                  g_ptr_array_add (env, g_strdup (v->key));
+                  g_ptr_array_add (env, g_strndup (s + v->val_start,
+                                                   v->val_end - v->val_start));
+                }
+              g_array_free (vars, TRUE);
+
+              js_pairs_set (env, "GIMP3_DIRECTORY",
+                            js_quote (gimp3_directory));
+              js_render_object (text, env, inner, style);
+              g_ptr_array_unref (env);
+
+              g_ptr_array_add (pairs, g_strdup (k));
+              g_ptr_array_add (pairs, g_string_free (text, FALSE));
+              continue;
+            }
+
+          g_ptr_array_add (pairs, g_strdup (k));
+          g_ptr_array_add (pairs, g_strndup (s + m->val_start,
+                                             m->val_end - m->val_start));
+        }
+
+      g_array_free (members, TRUE);
+    }
+
+  js_pairs_set (pairs, "command", js_quote (command));
+  js_pairs_set (pairs, "args", g_strdup ("[]"));
+
+  if (gimp3_directory)
+    {
+      gboolean has_env = FALSE;
+
+      for (i = 0; i < pairs->len; i += 2)
+        if (strcmp (g_ptr_array_index (pairs, i), "env") == 0)
+          has_env = TRUE;
+
+      if (! has_env)
+        {
+          GPtrArray *env  = g_ptr_array_new_with_free_func (g_free);
+          GString   *text = g_string_new (NULL);
+
+          g_ptr_array_add (env, g_strdup ("GIMP3_DIRECTORY"));
+          g_ptr_array_add (env, js_quote (gimp3_directory));
+          js_render_object (text, env, inner, style);
+          g_ptr_array_unref (env);
+
+          js_pairs_set (pairs, "env", g_string_free (text, FALSE));
+        }
+    }
+
+  js_render_object (out, pairs, indent, style);
+
+  g_ptr_array_unref (pairs);
+  g_free (inner);
+
+  return g_string_free (out, FALSE);
+}
+
+/* Indentation style of the file: the unit is taken from the first
+ * member of the root object.
+ */
+static void
+js_style (const gchar *s,
+          GArray      *root_members,
+          JsonStyle   *style)
+{
+  style->nl   = strstr (s, "\r\n") ? "\r\n" : "\n";
+  style->unit = "  ";
+
+  if (root_members->len > 0)
+    {
+      JsonMember *first  = &g_array_index (root_members, JsonMember, 0);
+      gchar      *indent = js_line_indent (s, first->key_start);
+
+      if (! indent)
+        style->nl = NULL;
+      else if (indent[0] == '\t')
+        style->unit = "\t";
+      else if (strlen (indent) == 4)
+        style->unit = "    ";
+
+      g_free (indent);
+    }
+  else if (! strchr (s, '\n'))
+    {
+      style->nl = (*s ? NULL : "\n");
+    }
+}
+
+static gchar *
+js_splice (const gchar *s,
+           gsize        start,
+           gsize        end,
+           const gchar *insert)
+{
+  GString *out = g_string_new_len (s, start);
+
+  g_string_append (out, insert);
+  g_string_append (out, s + end);
+
+  return g_string_free (out, FALSE);
+}
+
+/* Inserts "key": value as the last member of the object whose members
+ * and closing offset are given; @indent is that object's indentation.
+ */
+static gchar *
+js_insert_member (const gchar *s,
+                  gsize        open,
+                  GArray      *members,
+                  gsize        close,
+                  const gchar *key,
+                  const gchar *value,
+                  const gchar *indent,
+                  JsonStyle   *style)
+{
+  gchar *quoted = js_quote (key);
+  gchar *text;
+  gchar *result;
+
+  if (members->len > 0)
+    {
+      JsonMember *last = &g_array_index (members, JsonMember,
+                                         members->len - 1);
+      gchar      *own  = js_line_indent (s, last->key_start);
+
+      if (style->nl && own)
+        text = g_strdup_printf (",%s%s%s: %s", style->nl, own, quoted, value);
+      else
+        text = g_strdup_printf (", %s: %s", quoted, value);
+
+      result = js_splice (s, last->val_end, last->val_end, text);
+      g_free (own);
+    }
+  else
+    {
+      if (style->nl)
+        text = g_strdup_printf ("%s%s%s%s: %s%s%s", style->nl, indent,
+                                style->unit, quoted, value,
+                                style->nl, indent);
+      else
+        text = g_strdup_printf ("%s: %s", quoted, value);
+
+      result = js_splice (s, open + 1, close, text);
+    }
+
+  g_free (text);
+  g_free (quoted);
+
+  return result;
+}
+
+/* The indentation of the line holding the member's key, or "". */
+static gchar *
+js_member_indent (const gchar *s,
+                  JsonMember  *m)
+{
+  gchar *indent = m ? js_line_indent (s, m->key_start) : NULL;
+
+  return indent ? indent : g_strdup ("");
+}
+
+static GError *
+json_edit_failed (void)
+{
+  return g_error_new (G_FILE_ERROR, G_FILE_ERROR_INVAL,
+                      _("GAIMP could not edit the file without changing "
+                        "other settings.  Add the entry by hand."));
 }
 
 gchar *
@@ -1650,12 +2473,22 @@ gimp_agent_json_merge (const gchar  *text,
                        gboolean     *changed,
                        GError      **error)
 {
-  JsonNode   *root;
-  JsonObject *servers;
-  JsonNode   *old_entry;
-  JsonObject *entry;
-  JsonNode   *new_entry;
-  gchar      *result = NULL;
+  JsonNode    *root;
+  JsonObject  *servers;
+  JsonNode    *old_entry = NULL;
+  GError      *my_error  = NULL;
+  gchar       *result    = NULL;
+  const gchar *s;
+  GArray      *root_members;
+  GArray      *server_members = NULL;
+  JsonMember  *servers_member;
+  JsonMember  *gaimp_member = NULL;
+  JsonStyle    style;
+  gsize        root_open;
+  gsize        root_close;
+  gsize        servers_close = 0;
+  gboolean     bom;
+  gboolean     owned;
 
   g_return_val_if_fail (text != NULL, NULL);
   g_return_val_if_fail (command != NULL, NULL);
@@ -1663,114 +2496,12 @@ gimp_agent_json_merge (const gchar  *text,
 
   *changed = FALSE;
 
-  root = json_parse_config (text, error);
+  s    = skip_bom (text, &bom);
+  root = json_parse_config (s, error);
   if (! root)
     return NULL;
 
-  servers = json_get_servers (root, TRUE, error);
-  if (! servers)
-    {
-      json_node_unref (root);
-      return NULL;
-    }
-
-  old_entry = json_object_get_member (servers,
-                                      GIMP_AGENT_CONNECT_SERVER_NAME);
-  entry     = json_object_new ();
-
-  /* Keep the user's other settings of the entry (disabled, trust,
-   * timeout, includeTools...); only the transport is GAIMP's.
-   */
-  if (old_entry && JSON_NODE_HOLDS_OBJECT (old_entry))
-    {
-      JsonObject *old = json_node_get_object (old_entry);
-      GList      *members;
-      GList      *list;
-
-      members = json_object_get_members (old);
-
-      for (list = members; list; list = list->next)
-        {
-          const gchar *name = list->data;
-
-          json_object_set_member (entry, name,
-                                  json_node_copy (json_object_get_member (old,
-                                                                          name)));
-        }
-
-      g_list_free (members);
-    }
-
-  /* Exactly one transport: drop remote ones. */
-  json_object_remove_member (entry, "url");
-  json_object_remove_member (entry, "httpUrl");
-  json_object_remove_member (entry, "serverUrl");
-  json_object_remove_member (entry, "headers");
-  json_object_remove_member (entry, "type");
-
-  json_object_set_string_member (entry, "command", command);
-  json_object_set_array_member (entry, "args", json_array_new ());
-
-  if (gimp3_directory)
-    {
-      JsonNode   *env_node = json_object_get_member (entry, "env");
-      JsonObject *env;
-
-      if (env_node && JSON_NODE_HOLDS_OBJECT (env_node))
-        {
-          env = json_node_get_object (env_node);
-        }
-      else
-        {
-          json_object_set_object_member (entry, "env", json_object_new ());
-          env = json_object_get_object_member (entry, "env");
-        }
-
-      json_object_set_string_member (env, "GIMP3_DIRECTORY", gimp3_directory);
-    }
-
-  new_entry = json_node_init_object (json_node_alloc (), entry);
-  json_object_unref (entry);
-
-  if (old_entry && json_node_equal (old_entry, new_entry))
-    {
-      json_node_unref (new_entry);
-      result = g_strdup (text);
-    }
-  else
-    {
-      json_object_set_member (servers, GIMP_AGENT_CONNECT_SERVER_NAME,
-                              new_entry);
-      result   = json_to_text (root);
-      *changed = TRUE;
-    }
-
-  json_node_unref (root);
-
-  return result;
-}
-
-gchar *
-gimp_agent_json_remove (const gchar  *text,
-                        gboolean     *changed,
-                        GError      **error)
-{
-  JsonNode   *root;
-  JsonObject *servers;
-  GError     *my_error = NULL;
-  gchar      *result;
-
-  g_return_val_if_fail (text != NULL, NULL);
-  g_return_val_if_fail (changed != NULL, NULL);
-
-  *changed = FALSE;
-
-  root = json_parse_config (text, error);
-  if (! root)
-    return NULL;
-
-  servers = json_get_servers (root, FALSE, &my_error);
-
+  servers = json_get_servers (root, &my_error);
   if (my_error)
     {
       g_propagate_error (error, my_error);
@@ -1778,22 +2509,260 @@ gimp_agent_json_remove (const gchar  *text,
       return NULL;
     }
 
-  if (servers &&
-      json_object_has_member (servers, GIMP_AGENT_CONNECT_SERVER_NAME))
+  if (servers)
+    old_entry = json_object_get_member (servers,
+                                        GIMP_AGENT_CONNECT_SERVER_NAME);
+
+  owned = old_entry && entry_is_gaimp (json_entry_command (old_entry),
+                                       command);
+
+  if (strspn (s, " \t\r\n") == strlen (s))
     {
-      json_object_remove_member (servers, GIMP_AGENT_CONNECT_SERVER_NAME);
-      result   = json_to_text (root);
+      /* An empty file. */
+      JsonStyle  blank = { "\n", "  " };
+      gchar     *entry;
+
+      entry  = js_render_entry (NULL, NULL, NULL, command, gimp3_directory,
+                                "    ", &blank);
+      result = g_strdup_printf ("{\n  \"mcpServers\": {\n"
+                                "    \"%s\": %s\n  }\n}\n",
+                                GIMP_AGENT_CONNECT_SERVER_NAME, entry);
+      g_free (entry);
+      json_node_unref (root);
       *changed = TRUE;
+
+      return add_bom (result, bom);
+    }
+
+  root_open    = js_ws (s, 0);
+  root_members = js_members (s, root_open, &root_close);
+  js_style (s, root_members, &style);
+
+  servers_member = js_find (root_members, "mcpServers");
+
+  if (servers_member)
+    {
+      server_members = js_members (s, servers_member->val_start,
+                                   &servers_close);
+      gaimp_member   = js_find (server_members,
+                                GIMP_AGENT_CONNECT_SERVER_NAME);
+    }
+
+  if ((servers_member != NULL) != (servers != NULL) ||
+      (gaimp_member != NULL) != (old_entry != NULL))
+    {
+      g_propagate_error (error, json_edit_failed ());
+    }
+  else if (gaimp_member)
+    {
+      gchar *indent = js_member_indent (s, gaimp_member);
+      gchar *entry;
+
+      entry = js_render_entry (owned ? s : NULL,
+                               owned ? gaimp_member : NULL, old_entry,
+                               command, gimp3_directory, indent, &style);
+      result = js_splice (s, gaimp_member->val_start, gaimp_member->val_end,
+                          entry);
+      g_free (entry);
+      g_free (indent);
+    }
+  else if (servers_member)
+    {
+      gchar *indent = js_member_indent (s, servers_member);
+      gchar *inner  = server_members->len > 0 ?
+                      js_member_indent (s, &g_array_index (server_members,
+                                                           JsonMember, 0)) :
+                      g_strconcat (indent, style.unit, NULL);
+      gchar *entry;
+
+      entry  = js_render_entry (NULL, NULL, NULL, command, gimp3_directory,
+                                inner, &style);
+      result = js_insert_member (s, servers_member->val_start,
+                                 server_members, servers_close,
+                                 GIMP_AGENT_CONNECT_SERVER_NAME, entry,
+                                 indent, &style);
+      g_free (entry);
+      g_free (inner);
+      g_free (indent);
     }
   else
     {
+      gchar   *indent = root_members->len > 0 ?
+                        js_member_indent (s, &g_array_index (root_members,
+                                                             JsonMember, 0)) :
+                        g_strdup (style.unit);
+      gchar   *inner  = g_strconcat (indent, style.unit, NULL);
+      gchar   *entry;
+      gchar   *key    = js_quote (GIMP_AGENT_CONNECT_SERVER_NAME);
+      gchar   *value;
+      gchar   *outer  = g_strndup (indent,
+                                   MAX (0, (gssize) strlen (indent) -
+                                           (gssize) strlen (style.unit)));
+
+      entry = js_render_entry (NULL, NULL, NULL, command, gimp3_directory,
+                               inner, &style);
+      if (style.nl)
+        value = g_strdup_printf ("{%s%s%s: %s%s%s}", style.nl, inner, key,
+                                 entry, style.nl, indent);
+      else
+        value = g_strdup_printf ("{%s: %s}", key, entry);
+
+      result = js_insert_member (s, root_open, root_members, root_close,
+                                 "mcpServers", value, outer, &style);
+      g_free (outer);
+      g_free (value);
+      g_free (key);
+      g_free (entry);
+      g_free (inner);
+      g_free (indent);
+    }
+
+  /* The new entry, as it will be read back. */
+  if (result)
+    {
+      JsonNode   *check = json_parse_config (result, NULL);
+      JsonObject *srv   = check ? json_get_servers (check, NULL) : NULL;
+      JsonNode   *entry = srv ? json_object_get_member (srv,
+                                                        GIMP_AGENT_CONNECT_SERVER_NAME)
+                              : NULL;
+
+      if (! entry ||
+          strcmp (json_entry_command (entry), command) != 0 ||
+          json_entry_disabled (entry))
+        {
+          g_clear_pointer (&result, g_free);
+          g_propagate_error (error, json_edit_failed ());
+        }
+      else if (old_entry && json_node_equal (old_entry, entry))
+        {
+          /* Already GAIMP's entry, as written: nothing changes. */
+          g_free (result);
+          result = g_strdup (s);
+        }
+      else
+        {
+          *changed = TRUE;
+        }
+
+      if (check)
+        json_node_unref (check);
+    }
+
+  if (server_members)
+    g_array_free (server_members, TRUE);
+  g_array_free (root_members, TRUE);
+  json_node_unref (root);
+
+  return add_bom (result, bom);
+}
+
+gchar *
+gimp_agent_json_remove (const gchar  *text,
+                        gboolean     *changed,
+                        GError      **error)
+{
+  JsonNode    *root;
+  JsonObject  *servers;
+  JsonNode    *old_entry = NULL;
+  GError      *my_error  = NULL;
+  gchar       *result    = NULL;
+  const gchar *s;
+  gboolean     bom;
+
+  g_return_val_if_fail (text != NULL, NULL);
+  g_return_val_if_fail (changed != NULL, NULL);
+
+  *changed = FALSE;
+
+  s    = skip_bom (text, &bom);
+  root = json_parse_config (s, error);
+  if (! root)
+    return NULL;
+
+  servers = json_get_servers (root, &my_error);
+
+  if (servers)
+    old_entry = json_object_get_member (servers,
+                                        GIMP_AGENT_CONNECT_SERVER_NAME);
+
+  if (my_error)
+    {
+      g_propagate_error (error, my_error);
+    }
+  else if (! old_entry)
+    {
       result = g_strdup (text);
+    }
+  else if (! gimp_agent_command_is_gaimp (json_entry_command (old_entry)))
+    {
+      g_propagate_error (error,
+                         foreign_entry_error (json_entry_command (old_entry)));
+    }
+  else
+    {
+      GArray     *root_members;
+      GArray     *members;
+      JsonMember *srv;
+      gsize       close;
+      guint       i;
+
+      root_members = js_members (s, js_ws (s, 0), &close);
+      srv          = js_find (root_members, "mcpServers");
+      members      = srv ? js_members (s, srv->val_start, &close) : NULL;
+
+      for (i = 0; members && i < members->len; i++)
+        {
+          JsonMember *m = &g_array_index (members, JsonMember, i);
+
+          if (strcmp (m->key, GIMP_AGENT_CONNECT_SERVER_NAME) != 0)
+            continue;
+
+          if (members->len == 1)
+            result = js_splice (s, srv->val_start + 1, close, "");
+          else if (i + 1 < members->len)
+            result = js_splice (s, m->key_start,
+                                g_array_index (members, JsonMember,
+                                               i + 1).key_start, "");
+          else
+            result = js_splice (s, g_array_index (members, JsonMember,
+                                                  i - 1).val_end,
+                                m->val_end, "");
+          break;
+        }
+
+      if (members)
+        g_array_free (members, TRUE);
+      g_array_free (root_members, TRUE);
+
+      if (result)
+        {
+          JsonNode   *check = json_parse_config (result, NULL);
+          JsonObject *left  = check ? json_get_servers (check, NULL) : NULL;
+
+          if (! check || ! left ||
+              json_object_has_member (left, GIMP_AGENT_CONNECT_SERVER_NAME))
+            g_clear_pointer (&result, g_free);
+
+          if (check)
+            json_node_unref (check);
+        }
+
+      if (result)
+        {
+          *changed = TRUE;
+          result   = add_bom (result, bom);
+        }
+      else
+        {
+          g_propagate_error (error, json_edit_failed ());
+        }
     }
 
   json_node_unref (root);
 
   return result;
 }
+
 
 
 /*  diff  */
@@ -1922,9 +2891,11 @@ gimp_agent_client_status (GimpAgentClient      client,
     }
 
   if (client_is_toml (client))
-    status->command = gimp_agent_toml_get_command (contents, &error);
+    status->command = toml_get_command_full (contents, &status->disabled,
+                                             &error);
   else
-    status->command = gimp_agent_json_get_command (contents, &error);
+    status->command = json_get_command_full (contents, &status->disabled,
+                                             &error);
 
   g_free (contents);
 
@@ -1937,8 +2908,12 @@ gimp_agent_client_status (GimpAgentClient      client,
     }
   else if (status->command)
     {
-      status->state = (env->shim && strcmp (status->command, env->shim) == 0) ?
-                      GIMP_AGENT_CLIENT_CONNECTED : GIMP_AGENT_CLIENT_OTHER;
+      status->foreign = ! gimp_agent_command_is_gaimp (status->command) &&
+                        ! (env->shim &&
+                           strcmp (status->command, env->shim) == 0);
+      status->state   = (env->shim && ! status->disabled &&
+                         strcmp (status->command, env->shim) == 0) ?
+                        GIMP_AGENT_CLIENT_CONNECTED : GIMP_AGENT_CLIENT_OTHER;
     }
 
   return status;
@@ -2007,10 +2982,14 @@ gimp_agent_config_change_plan (GimpAgentClient       client,
   if (client_is_toml (client))
     {
       if (connect)
-        change->new_text = gimp_agent_toml_merge (text, env->shim,
-                                                  env->gimp3_directory,
-                                                  &change->changed,
-                                                  &my_error);
+        change->new_text = gimp_agent_toml_merge_full (
+                             text, env->shim, env->gimp3_directory,
+                             /* Grok Build's own default (6000 s) is
+                              * longer than GAIMP's.
+                              */
+                             client == GIMP_AGENT_CLIENT_GROK_BUILD ?
+                             GIMP_AGENT_MERGE_NO_TOOL_TIMEOUT : 0,
+                             &change->changed, &my_error);
       else
         change->new_text = gimp_agent_toml_remove (text, &change->changed,
                                                    &my_error);
@@ -2025,6 +3004,24 @@ gimp_agent_config_change_plan (GimpAgentClient       client,
       else
         change->new_text = gimp_agent_json_remove (text, &change->changed,
                                                    &my_error);
+    }
+
+  if (! change->new_text &&
+      g_error_matches (my_error, G_IO_ERROR, G_IO_ERROR_PERMISSION_DENIED))
+    {
+      gchar *command = client_is_toml (client) ?
+                       gimp_agent_toml_get_command (text, NULL) :
+                       gimp_agent_json_get_command (text, NULL);
+
+      g_set_error (error, G_IO_ERROR, G_IO_ERROR_PERMISSION_DENIED,
+                   _("This \"gaimp\" entry wasn't added by GAIMP (it runs "
+                     "%s); remove it in %s yourself."),
+                   command && *command ? command : _("no local command"),
+                   clients[client].name);
+      g_free (command);
+      g_clear_error (&my_error);
+      gimp_agent_config_change_free (change);
+      return NULL;
     }
 
   if (! change->new_text)
@@ -2324,7 +3321,7 @@ gimp_agent_connect_commands (GimpAgentClientStatus *status,
                                          "--", env->shim, NULL));
             }
         }
-      else if (! connect && has_entry)
+      else if (! connect && has_entry && ! status->foreign)
         {
           g_ptr_array_add (commands,
                            strv_new (program, "mcp", "remove",
