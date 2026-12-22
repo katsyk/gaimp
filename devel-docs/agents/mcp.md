@@ -182,6 +182,31 @@ config dir):
 | `open_dirs` | `[]` | Extra absolute folders (and their subfolders) `open_image` may read from at `edit`. Nothing can be written there unless it is also in `export_dirs`. |
 | `call_timeout` | `60` | Seconds a tool call may take (1–3600). |
 
+With no `settings.json` the defaults above apply. **A `settings.json` that
+exists but cannot be used fails closed:** if it cannot be read, is not
+strict JSON (below), or has any known key with an invalid value, the bridge
+does not start, and GAIMP's output says why. It does not fall back to the
+defaults, because the file may have been written to turn the bridge off or
+down. Preferences → AI Agents shows the same warning; pressing OK there
+writes a valid file (still with the bridge off) that you can then change.
+
+Strict JSON means RFC 8259 and UTF-8, with nothing more. Both the bridge and
+the Preferences page refuse:
+
+* a byte order mark, bytes that are not UTF-8, NUL, and whitespace other
+  than space, tab, LF and CR;
+* comments, single-quoted strings, trailing commas, and more than one value
+  (`{"a": 1}{"b": 2}`);
+* raw control characters in strings, escapes other than the standard ones,
+  lone or reversed UTF-16 surrogates and `\u0000`;
+* `NaN`, `Infinity` and numbers too large for a double (`1e400`);
+* duplicate keys, nesting deeper than 512, and a top level that is not an
+  object.
+
+`plug-ins/gaimp-mcp/tests/strict-json-corpus.json` lists accepted and
+refused files. The Python tests and the C tests (`app/tests/test-agent-bridge.c`)
+both run it, so the two parsers cannot drift apart.
+
 Environment variables:
 
 | Variable | Read by | Meaning |
@@ -297,7 +322,10 @@ Environment variables:
 * **Activity log.** `activity.jsonl` gets one line per call: time, client
   name/version (from `initialize`), session, tool, a size-bounded summary of
   the arguments, `ok`/error, the undo step label and duration. The Agent
-  Activity dock shows it (see below).
+  Activity dock shows it (see below). Lines are ASCII-only strict JSON:
+  lone surrogates become U+FFFD and non-finite numbers become strings. If
+  the arguments or the whole record cannot be logged, the call still gets a
+  row, with `<unloggable arguments>` in place of the arguments.
 
 ## Tools
 
@@ -396,6 +424,15 @@ the last 1000 rows.
 Hover over a row for its full details, including the undo step, since the
 Undo column is easily cut off in a narrow dock.
 
+A line that is not a valid record shows as an **unreadable entry** row (with
+the start of the line), and a line over 256 KiB as **entry too long**, so a
+damaged or hostile log cannot hide calls. Every shown field (time, client,
+tool, arguments, result, undo step and the tooltip) is cleaned first:
+control characters become spaces, and bidirectional controls (U+202A–202E,
+U+2066–2069, U+200E/F, U+061C), zero-width characters (U+200B–200D, U+FEFF)
+and DEL/C1 controls (U+007F–009F) become U+FFFD, so a client name or
+argument cannot reorder or hide text in the dock.
+
 * **Clear view** empties the list. The log file is not touched.
 * **Open log folder** opens `<GAIMP config dir>/gaimp-mcp/` in the file
   manager.
@@ -407,14 +444,17 @@ Undo column is easily cut off in a narrow dock.
 
 A page for `settings.json`: whether the bridge starts, its permission level,
 the port, the export and open folders, and remote access with its allowed
-host names. It uses the same keys and the same validation as the bridge.
-Invalid values in an existing file are reported and shown as their
-defaults. Keys the page does not edit (`bind`, `allowed_origins`,
+host names. It uses the same keys and the same strict JSON parser and
+validation as the bridge. If the existing file cannot be used, the page says
+so and shows the bridge as off, which is what the bridge does (see
+Configuration). Keys the page does not edit (`bind`, `allowed_origins`,
 `call_timeout`, unknown keys) are written back unchanged. Folders the
 bridge would ignore (relative ones, or ones inside the GAIMP configuration
 folder) are marked. Choosing `full` or allowing remote connections shows a
-warning. The file is written only when something changed, atomically and
-with mode `0600`.
+warning. Folder and host names must be valid UTF-8 (a folder whose name is
+not is refused with a message). The file is written when something changed,
+or when the existing file is unusable, atomically (the folder is synced
+after the rename on POSIX) and with mode `0600`.
 
 The bridge reads its settings only at startup, on purpose, so the page
 always says that changes take effect after restarting GAIMP. Nothing is
@@ -450,6 +490,14 @@ reloaded live.
 ## Limitations
 
 * Settings and a regenerated token take effect only after restarting GAIMP.
+* The `token.regenerate` marker is checked when the bridge starts. If two
+  GAIMPs start at the same moment, both may see no running bridge and the
+  token can be replaced while the other one is starting; the slower one then
+  serves a token that is no longer in the file until it is restarted.
+* Allowing remote connections in Preferences only sets `allow_remote` and
+  `allowed_hosts`. The listen address (`bind`) must still be changed in
+  `settings.json` by hand, and the page does not check that the host names
+  match a tunnel or address that actually reaches this machine.
 * The Agent Activity dock shows the log; it cannot undo a call or stop an
   agent (use Edit → Undo, or turn the bridge off and restart).
 * No server-to-client notifications, progress or cancellation; a timed-out
