@@ -76,6 +76,7 @@
 #include "gui/themes.h"
 
 #include "preferences-dialog.h"
+#include "preferences-dialog-agents.h"
 #include "preferences-dialog-utils.h"
 #include "resolution-calibrate-dialog.h"
 
@@ -242,6 +243,8 @@ prefs_response (GtkWidget *widget,
 
             gimp_config_reset (config_copy);
             gimp_rc_load_system (GIMP_RC (config_copy));
+
+            prefs_agents_reset (dialog);
           }
 
         gtk_widget_destroy (confirm);
@@ -256,6 +259,7 @@ prefs_response (GtkWidget *widget,
         GList   *restart_diff;
         GList   *confirm_diff;
         GList   *list;
+        gboolean agents_changed;
 
         config_copy = g_object_get_data (G_OBJECT (dialog), "config-copy");
 
@@ -291,6 +295,9 @@ prefs_response (GtkWidget *widget,
 
         gimp_rc_save (GIMP_RC (gimp->edit_config));
 
+        /*  the AI Agents page has its own file, read when GAIMP starts  */
+        agents_changed = prefs_agents_apply (dialog);
+
         /*  spit out a solely informational warning about changed values
          *  which need restart
          */
@@ -298,7 +305,7 @@ prefs_response (GtkWidget *widget,
                                          G_OBJECT (gimp->config),
                                          GIMP_CONFIG_PARAM_RESTART);
 
-        if (restart_diff)
+        if (restart_diff || agents_changed)
           {
             GString *string;
 
@@ -315,6 +322,9 @@ prefs_response (GtkWidget *widget,
                  */
                 g_string_append_printf (string, "\xe2\x80\xa2 %s\n", g_param_spec_get_nick (param_spec));
               }
+
+            if (agents_changed)
+              g_string_append_printf (string, "\xe2\x80\xa2 %s\n", _("AI Agents"));
 
             prefs_message (prefs_dialog, GTK_MESSAGE_INFO, FALSE, string->str);
 
@@ -3521,6 +3531,12 @@ prefs_boolean_combo_box_add (object, "initial-zoom-to-fit",
   vbox2 = gimp_controller_list_new (gimp_get_controller_manager (gimp));
   gtk_box_pack_start (GTK_BOX (vbox), vbox2, TRUE, TRUE, 0);
   gtk_widget_set_visible (vbox2, TRUE);
+
+
+  /***************/
+  /*  AI Agents  */
+  /***************/
+  prefs_agents_page_add (gimp, dialog, GIMP_PREFS_BOX (prefs_box));
 
 
   /*************/

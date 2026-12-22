@@ -245,6 +245,7 @@ app/dialogs/metadata-rotation-import-dialog.c
 app/dialogs/module-dialog.c
 app/dialogs/palette-import-dialog.c
 app/dialogs/preferences-dialog.c
+app/dialogs/preferences-dialog-agents.c
 app/dialogs/print-size-dialog.c
 app/dialogs/quit-dialog.c
 app/dialogs/resize-dialog.c
