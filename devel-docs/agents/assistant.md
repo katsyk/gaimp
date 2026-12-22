@@ -1,13 +1,26 @@
 # AI Assistant dock
 
-**Windows → Dockable Dialogs → AI Assistant** lets you ask an agent CLI
-you already have, such as Claude Code, to work on your images. It is
-"bring your own agent": GAIMP does not talk to any AI service itself and
-stores no API keys. It runs the CLI with your prompt and shows what the
-agent does. The agent changes images through the GAIMP MCP bridge, the
-same way it would from a terminal.
+**Windows → Dockable Dialogs → AI Assistant** lets you ask an AI agent to
+work on your images. It has two kinds of backend, both in its **Agent**
+menu:
+
+* **Agent CLIs** you already have, such as Claude Code ("bring your own
+  agent"). GAIMP runs the CLI with your prompt and shows what the agent
+  does. GAIMP stores no API key for these; the CLI signs in by itself.
+* **Direct providers** (Anthropic API, OpenAI API, xAI API, Google Gemini
+  API, and any OpenAI-compatible server such as Ollama): GAIMP's
+  `gaimp-assistant` helper talks to the provider's API with a key you keep
+  in the system keyring. See [providers.md](providers.md).
+
+Either way the agent changes images through the GAIMP MCP bridge, the
+same way it would from a terminal, so the bridge's permission level,
+"Agent: <tool>" undo steps and the Agent Activity log apply. The rest of
+this page is about the CLIs, except where it says otherwise.
 
 ## Before you start
+
+For a direct provider, see [providers.md](providers.md#setting-up-a-provider)
+instead. For an agent CLI:
 
 1. Install the agent CLI and sign in to it as its own documentation says.
 2. Connect it to GAIMP: Edit → Preferences → AI Agents → Connect an Agent →
@@ -53,6 +66,8 @@ line says what is missing, and **Set Up…** opens Preferences → AI Agents.
 **Ask AI Assistant…** in the Layers dialog's menu (right-click a layer)
 and in the Image menu opens the dock with the prompt started, for
 example `About layer "Background" (ID 2) in image "photo.xcf" (ID 1): `.
+With a direct provider, the first request about that image also sends
+the model a snapshot of it (see [providers.md](providers.md)).
 
 ### Conversations
 
@@ -62,6 +77,10 @@ press **New conversation** or pick another agent. The other CLIs start a
 new conversation on every Send, so put everything the agent needs in the
 prompt.
 
+The direct providers continue the conversation too: the helper keeps it
+in a session file under `<GAIMP config dir>/agent-assistant/` (see
+[providers.md](providers.md)).
+
 ## Supported agents
 
 | Agent | Command GAIMP runs | Status |
@@ -70,6 +89,7 @@ prompt.
 | Codex | `codex exec --json --skip-git-repo-check -- <prompt>` | parser tested with example output only |
 | Grok Build | `grok --output-format streaming-json --single <prompt>` | parser tested with example output only |
 | Gemini CLI | `gemini --output-format stream-json --prompt=<prompt>` | parser tested with example output only |
+| Anthropic API, OpenAI API, xAI API, Google Gemini API, OpenAI-compatible server | `gaimp-assistant` (prompt on stdin, not in argv) | tested against local fake servers only, see [providers.md](providers.md) |
 
 The prompt is always a single argument: after `--`, as the value of
 `--prompt=`, or after `--single` (the prompt GAIMP sends always starts
@@ -167,7 +187,8 @@ change that configuration for you.
 * Codex, Grok Build and Gemini CLI were tested only with example streams
   written from their documentation, not with recordings of the real CLIs,
   and their approval settings are up to you (see "Tool approval").
-* Only Claude Code continues a conversation between Sends.
+* Of the CLIs, only Claude Code continues a conversation between Sends
+  (the direct providers do too).
 * The prompt is limited to 64 KiB.
 * The dock does not show the agent's thinking, and does not show images
   that tools return (it shows `[image]` instead).
@@ -183,3 +204,6 @@ lines, NUL bytes and invalid UTF-8, the cleaning of bidirectional and
 control characters, session IDs, the argument lists (including a prompt
 that looks like options), and Stop against a fake CLI that ignores SIGTERM
 and leaves a child process behind.
+
+The direct providers' helper has its own tests; see
+[providers.md](providers.md#tests).

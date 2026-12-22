@@ -462,9 +462,12 @@ argument cannot reorder or hide text in the dock.
 ### AI Assistant dock
 
 **Windows → Dockable Dialogs → AI Assistant** runs an agent CLI that is
-connected to GAIMP (Claude Code, Codex, Grok Build or Gemini CLI) on a
+connected to GAIMP (Claude Code, Codex, Grok Build or Gemini CLI), or
+talks to a provider API directly (Anthropic, OpenAI, xAI, Gemini or an
+OpenAI-compatible server, with the key in the system keyring), on a
 prompt and shows its output as it streams, with Stop and an "Undo last
-agent step" button. See [assistant.md](assistant.md).
+agent step" button. See [assistant.md](assistant.md) and
+[providers.md](providers.md).
 
 ### Preferences → AI Agents
 

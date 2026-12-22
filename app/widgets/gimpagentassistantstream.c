@@ -541,8 +541,22 @@ static void
 claude_system (GimpAgentStream *stream,
                JsonObject      *event)
 {
-  if (! g_strcmp0 (get_string (event, "subtype"), "init"))
-    add_started (stream, event);
+  const gchar *subtype = get_string (event, "subtype");
+
+  if (! g_strcmp0 (subtype, "init"))
+    {
+      add_started (stream, event);
+    }
+  else if (! g_strcmp0 (subtype, "notice") &&
+           gimp_agent_backend_is_direct (stream->backend) &&
+           get_string (event, "message"))
+    {
+      /* The helper's notes: an answer cut off at the output limit,
+       * a refusal, the tool call cap.
+       */
+      add_row (stream, GIMP_AGENT_ROW_INFO, get_string (event, "message"),
+               ERROR_CHARS);
+    }
 }
 
 static JsonArray *
@@ -1042,7 +1056,22 @@ typedef struct
   const gchar        *prompt_option; /* without "="                  */
   const gchar        *resume_option; /* NULL: cannot resume          */
   const EventHandler *handlers;
+  /* Direct providers only. */
+  const gchar        *provider;      /* the helper's provider ID     */
+  const gchar        *default_model;
+  gboolean            needs_key;
+  gboolean            has_base_url;
 } BackendInfo;
+
+/* The gaimp-assistant helper (plug-ins/gaimp-mcp/gaimp-assistant.in)
+ * prints Claude Code's stream-json events, so its output is parsed with
+ * claude_handlers.  It keeps the conversation itself (by session ID),
+ * so every direct provider can resume.  The default models must match
+ * the helper's (plug-ins/gaimp-mcp/tests/test_assistant.py checks).
+ */
+#define DIRECT(id, name, provider, model, key, base)                      \
+  { id, name, GIMP_AGENT_N_CLIENTS, TRUE, { NULL }, PROMPT_AFTER_DASHES,  \
+    NULL, "", claude_handlers, provider, model, key, base }
 
 /* Sources for the flags and the event formats: see
  * devel-docs/agents/assistant.md.
@@ -1077,7 +1106,23 @@ static const BackendInfo backends[GIMP_AGENT_N_BACKENDS] =
     "gemini-cli", N_("Gemini CLI"), GIMP_AGENT_CLIENT_GEMINI_CLI, TRUE,
     { "--output-format", "stream-json", NULL },
     PROMPT_LONG_OPTION, "--prompt", NULL, gemini_handlers
-  }
+  },
+
+  [GIMP_AGENT_BACKEND_ANTHROPIC] =
+    DIRECT ("anthropic", N_("Anthropic API"),
+            "anthropic", "claude-sonnet-5-6", TRUE, FALSE),
+  [GIMP_AGENT_BACKEND_OPENAI] =
+    DIRECT ("openai", N_("OpenAI API"),
+            "openai", "gpt-6.3-astra", TRUE, FALSE),
+  [GIMP_AGENT_BACKEND_XAI] =
+    DIRECT ("xai", N_("xAI API"),
+            "xai", "grok-4.7", TRUE, FALSE),
+  [GIMP_AGENT_BACKEND_GEMINI] =
+    DIRECT ("gemini", N_("Google Gemini API"),
+            "gemini", "gemini-3.8-flash", TRUE, FALSE),
+  [GIMP_AGENT_BACKEND_OPENAI_COMPATIBLE] =
+    DIRECT ("openai-compatible", N_("OpenAI-compatible server"),
+            "openai-compatible", NULL, FALSE, TRUE)
 };
 
 const gchar *
@@ -1121,6 +1166,378 @@ gimp_agent_backend_can_resume (GimpAgentBackend backend)
 }
 
 gboolean
+gimp_agent_backend_is_direct (GimpAgentBackend backend)
+{
+  g_return_val_if_fail (backend < GIMP_AGENT_N_BACKENDS, FALSE);
+
+  return backends[backend].provider != NULL;
+}
+
+const gchar *
+gimp_agent_backend_provider (GimpAgentBackend backend)
+{
+  g_return_val_if_fail (backend < GIMP_AGENT_N_BACKENDS, NULL);
+
+  return backends[backend].provider;
+}
+
+const gchar *
+gimp_agent_backend_default_model (GimpAgentBackend backend)
+{
+  g_return_val_if_fail (backend < GIMP_AGENT_N_BACKENDS, NULL);
+
+  return backends[backend].default_model;
+}
+
+gboolean
+gimp_agent_backend_needs_key (GimpAgentBackend backend)
+{
+  g_return_val_if_fail (backend < GIMP_AGENT_N_BACKENDS, FALSE);
+
+  return backends[backend].needs_key;
+}
+
+gboolean
+gimp_agent_backend_has_base_url (GimpAgentBackend backend)
+{
+  g_return_val_if_fail (backend < GIMP_AGENT_N_BACKENDS, FALSE);
+
+  return backends[backend].has_base_url;
+}
+
+GimpAgentBackend
+gimp_agent_backend_from_provider (const gchar *provider)
+{
+  gint i;
+
+  if (! provider)
+    return GIMP_AGENT_N_BACKENDS;
+
+  for (i = 0; i < GIMP_AGENT_N_BACKENDS; i++)
+    if (backends[i].provider && ! strcmp (backends[i].provider, provider))
+      return i;
+
+  return GIMP_AGENT_N_BACKENDS;
+}
+
+/* Settings shared by every mode: provider, model, base URL, vision. */
+static void
+add_provider_settings (JsonBuilder                     *builder,
+                       GimpAgentBackend                 backend,
+                       const gchar                     *config_dir,
+                       const GimpAgentProviderSettings *settings)
+{
+  json_builder_set_member_name (builder, "provider");
+  json_builder_add_string_value (builder, backends[backend].provider);
+
+  if (config_dir)
+    {
+      json_builder_set_member_name (builder, "config_dir");
+      json_builder_add_string_value (builder, config_dir);
+    }
+
+  if (settings && settings->model && *settings->model)
+    {
+      json_builder_set_member_name (builder, "model");
+      json_builder_add_string_value (builder, settings->model);
+    }
+
+  if (settings && backends[backend].has_base_url)
+    {
+      if (settings->base_url && *settings->base_url)
+        {
+          json_builder_set_member_name (builder, "base_url");
+          json_builder_add_string_value (builder, settings->base_url);
+        }
+
+      json_builder_set_member_name (builder, "vision");
+      json_builder_add_boolean_value (builder, settings->vision);
+    }
+}
+
+static gchar *
+builder_line (JsonBuilder *builder)
+{
+  JsonGenerator *generator = json_generator_new ();
+  JsonNode      *root      = json_builder_get_root (builder);
+  gchar         *text;
+  gchar         *line;
+
+  json_generator_set_root (generator, root);
+  text = json_generator_to_data (generator, NULL);
+
+  /* One line: json-glib escapes newlines inside strings. */
+  line = g_strconcat (text, "\n", NULL);
+
+  /* The text may hold a key (set-key). */
+  gimp_agent_secret_free (text);
+  json_node_unref (root);
+  g_object_unref (generator);
+
+  return line;
+}
+
+gchar *
+gimp_agent_backend_request (GimpAgentBackend                 backend,
+                            const gchar                     *config_dir,
+                            const GimpAgentProviderSettings *settings,
+                            const gchar                     *prompt,
+                            const gchar                     *session_id,
+                            gint                             image_id,
+                            gint                             layer_id,
+                            gboolean                         snapshot)
+{
+  JsonBuilder *builder;
+  gchar       *valid;
+  gchar       *line;
+
+  g_return_val_if_fail (gimp_agent_backend_is_direct (backend), NULL);
+  g_return_val_if_fail (prompt != NULL, NULL);
+
+  builder = json_builder_new ();
+  json_builder_begin_object (builder);
+
+  json_builder_set_member_name (builder, "mode");
+  json_builder_add_string_value (builder, "run");
+
+  add_provider_settings (builder, backend, config_dir, settings);
+
+  if (gimp_agent_session_id_valid (session_id))
+    {
+      json_builder_set_member_name (builder, "session_id");
+      json_builder_add_string_value (builder, session_id);
+    }
+
+  if (image_id > 0)
+    {
+      json_builder_set_member_name (builder, "image_id");
+      json_builder_add_int_value (builder, image_id);
+
+      if (layer_id > 0)
+        {
+          json_builder_set_member_name (builder, "layer_id");
+          json_builder_add_int_value (builder, layer_id);
+        }
+
+      json_builder_set_member_name (builder, "snapshot");
+      json_builder_add_boolean_value (builder, snapshot);
+    }
+
+  valid = g_utf8_make_valid (prompt, -1);
+  if (g_utf8_strlen (valid, -1) > GIMP_AGENT_ASSISTANT_MAX_PROMPT)
+    *g_utf8_offset_to_pointer (valid, GIMP_AGENT_ASSISTANT_MAX_PROMPT) = '\0';
+
+  json_builder_set_member_name (builder, "prompt");
+  json_builder_add_string_value (builder, valid);
+  g_free (valid);
+
+  json_builder_end_object (builder);
+
+  line = builder_line (builder);
+  g_object_unref (builder);
+
+  return line;
+}
+
+gchar *
+gimp_agent_provider_request (GimpAgentProviderMode            mode,
+                             GimpAgentBackend                 backend,
+                             const gchar                     *config_dir,
+                             const GimpAgentProviderSettings *settings,
+                             const gchar                     *key)
+{
+  static const gchar *modes[] = { "has-key", "set-key", "clear-key", "test" };
+  JsonBuilder        *builder;
+  gchar              *line;
+  gint                i;
+
+  g_return_val_if_fail (mode <= GIMP_AGENT_PROVIDER_TEST, NULL);
+  g_return_val_if_fail (mode == GIMP_AGENT_PROVIDER_HAS_KEY ||
+                        gimp_agent_backend_is_direct (backend), NULL);
+  g_return_val_if_fail (mode != GIMP_AGENT_PROVIDER_SET_KEY || key, NULL);
+
+  builder = json_builder_new ();
+  json_builder_begin_object (builder);
+
+  json_builder_set_member_name (builder, "mode");
+  json_builder_add_string_value (builder, modes[mode]);
+
+  if (mode == GIMP_AGENT_PROVIDER_HAS_KEY)
+    {
+      if (config_dir)
+        {
+          json_builder_set_member_name (builder, "config_dir");
+          json_builder_add_string_value (builder, config_dir);
+        }
+
+      json_builder_set_member_name (builder, "providers");
+      json_builder_begin_array (builder);
+      for (i = 0; i < GIMP_AGENT_N_BACKENDS; i++)
+        if (backends[i].provider)
+          json_builder_add_string_value (builder, backends[i].provider);
+      json_builder_end_array (builder);
+    }
+  else
+    {
+      add_provider_settings (builder, backend, config_dir, settings);
+    }
+
+  if (mode == GIMP_AGENT_PROVIDER_SET_KEY)
+    {
+      json_builder_set_member_name (builder, "key");
+      json_builder_add_string_value (builder, key);
+    }
+
+  json_builder_end_object (builder);
+
+  line = builder_line (builder);
+
+  /* The builder's copy of the key goes with it; json-glib does not
+   * wipe it (a limit of doing this in-process at all).
+   */
+  g_object_unref (builder);
+
+  return line;
+}
+
+gboolean
+gimp_agent_api_key_valid (const gchar *key)
+{
+  const gchar *c;
+  gsize        len;
+
+  if (! key)
+    return FALSE;
+
+  len = strlen (key);
+  if (len < 8 || len > GIMP_AGENT_API_KEY_MAX)
+    return FALSE;
+
+  /* Same rule as the helper: printable ASCII without spaces, quotes or
+   * backslashes.  Every provider's keys fit, and the key then has one
+   * spelling everywhere, raw or JSON-escaped.
+   */
+  for (c = key; *c; c++)
+    if (*c < 0x21 || *c > 0x7e || *c == '"' || *c == '\\')
+      return FALSE;
+
+  return TRUE;
+}
+
+void
+gimp_agent_secret_free (gchar *secret)
+{
+  if (! secret)
+    return;
+
+  /* volatile, so the compiler keeps the stores before free(). */
+  {
+    volatile gchar *p = secret;
+
+    while (*p)
+      *p++ = '\0';
+  }
+
+  g_free (secret);
+}
+
+GimpAgentProviderReply *
+gimp_agent_provider_reply_parse (const gchar *output,
+                                 gsize        len)
+{
+  GimpAgentProviderReply  *reply = g_slice_new0 (GimpAgentProviderReply);
+  gchar                  **lines;
+  gchar                   *text;
+  gint                     i;
+
+  for (i = 0; i < GIMP_AGENT_N_BACKENDS; i++)
+    reply->key_set[i] = -1;
+
+  if (! output)
+    return reply;
+
+  text  = g_strndup (output, MIN (len, 4 * GIMP_AGENT_ASSISTANT_MAX_LINE));
+  lines = g_strsplit (text, "\n", 256);
+
+  for (i = 0; lines[i]; i++)
+    {
+      JsonParser  *parser;
+      JsonNode    *root;
+      JsonObject  *event;
+      const gchar *type;
+      gsize        n = strlen (lines[i]);
+
+      if (! n || ! gimp_agent_json_check (lines[i], n, NULL))
+        continue;
+
+      parser = json_parser_new ();
+
+      if (json_parser_load_from_data (parser, lines[i], n, NULL) &&
+          (root = json_parser_get_root (parser)) &&
+          JSON_NODE_HOLDS_OBJECT (root))
+        {
+          event = json_node_get_object (root);
+          type  = get_string (event, "type");
+
+          if (! g_strcmp0 (type, "key"))
+            {
+              GimpAgentBackend b;
+
+              b = gimp_agent_backend_from_provider (get_string (event,
+                                                                "provider"));
+              if (b < GIMP_AGENT_N_BACKENDS)
+                {
+                  JsonNode *set = json_object_get_member (event, "set");
+
+                  if (set && JSON_NODE_HOLDS_VALUE (set) &&
+                      json_node_get_value_type (set) == G_TYPE_BOOLEAN)
+                    reply->key_set[b] = json_node_get_boolean (set) ? 1 : 0;
+                }
+            }
+          else if (! g_strcmp0 (type, "test") || ! g_strcmp0 (type, "error"))
+            {
+              const gchar *message = get_string (event, "message");
+              JsonNode    *ok      = json_object_get_member (event, "ok");
+
+              if (! strcmp (type, "test"))
+                {
+                  reply->have_test = TRUE;
+                  reply->test_ok   = (ok && JSON_NODE_HOLDS_VALUE (ok) &&
+                                      json_node_get_value_type (ok) ==
+                                      G_TYPE_BOOLEAN &&
+                                      json_node_get_boolean (ok));
+                }
+              else
+                {
+                  reply->error = TRUE;
+                }
+
+              g_free (reply->message);
+              reply->message = gimp_agent_display_text (message ? message :
+                                                        type, ERROR_CHARS);
+            }
+        }
+
+      g_object_unref (parser);
+    }
+
+  g_strfreev (lines);
+  g_free (text);
+
+  return reply;
+}
+
+void
+gimp_agent_provider_reply_free (GimpAgentProviderReply *reply)
+{
+  if (! reply)
+    return;
+
+  g_free (reply->message);
+  g_slice_free (GimpAgentProviderReply, reply);
+}
+
+gboolean
 gimp_agent_session_id_valid (const gchar *session_id)
 {
   const gchar *p;
@@ -1154,6 +1571,16 @@ gimp_agent_backend_argv (GimpAgentBackend  backend,
   argv = g_ptr_array_new ();
 
   g_ptr_array_add (argv, g_strdup (program));
+
+  /* The helper reads its request, prompt included, on stdin
+   * (gimp_agent_backend_request()).
+   */
+  if (info->provider)
+    {
+      g_ptr_array_add (argv, NULL);
+
+      return (gchar **) g_ptr_array_free (argv, FALSE);
+    }
 
   for (i = 0; info->args[i]; i++)
     g_ptr_array_add (argv, g_strdup (info->args[i]));
