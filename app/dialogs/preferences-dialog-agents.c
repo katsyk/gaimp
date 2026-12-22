@@ -107,6 +107,8 @@ struct _PrefsAgents
   PrefsAgentsList    lists[N_LISTS];
 
   gboolean           updating;
+  gboolean           shown;    /* the page was mapped at least once      */
+  gboolean           touched;  /* the user changed or reset something    */
 };
 
 
@@ -197,6 +199,8 @@ prefs_agents_list_set_target (PrefsAgents  *agents,
 
   g_strfreev (*target);
   *target = strv;
+
+  agents->touched = TRUE;
 }
 
 
@@ -489,6 +493,7 @@ prefs_agents_enabled_notify (GtkSwitch   *widget,
   if (agents->updating)
     return;
 
+  agents->touched = TRUE;
   agents->edited->enabled = gtk_switch_get_active (widget);
 }
 
@@ -501,6 +506,7 @@ prefs_agents_permission_changed (GtkComboBox *combo,
   if (agents->updating)
     return;
 
+  agents->touched = TRUE;
   if (gimp_agent_permission_from_string (gtk_combo_box_get_active_id (combo),
                                          &permission))
     agents->edited->permission = permission;
@@ -515,6 +521,7 @@ prefs_agents_port_changed (GtkSpinButton *spin,
   if (agents->updating)
     return;
 
+  agents->touched = TRUE;
   agents->edited->port = gtk_spin_button_get_value_as_int (spin);
 }
 
@@ -525,6 +532,7 @@ prefs_agents_remote_toggled (GtkToggleButton *toggle,
   if (agents->updating)
     return;
 
+  agents->touched = TRUE;
   agents->edited->allow_remote = gtk_toggle_button_get_active (toggle);
 
   prefs_agents_update_hints (agents);
@@ -730,6 +738,13 @@ prefs_agents_regenerate_clicked (GtkWidget   *button,
 }
 
 static void
+prefs_agents_page_mapped (GtkWidget   *vbox,
+                          PrefsAgents *agents)
+{
+  agents->shown = TRUE;
+}
+
+static void
 prefs_agents_reset_clicked (GtkWidget   *button,
                             PrefsAgents *agents)
 {
@@ -781,6 +796,12 @@ prefs_agents_page_add (Gimp         *gimp,
                                   NULL,
                                   &iter);
   gimp_prefs_box_set_page_scrollable (prefs_box, vbox, TRUE);
+
+  /* An invalid settings.json is only replaced once the user has seen
+   * this page and its warning (see prefs_agents_apply()).
+   */
+  g_signal_connect (vbox, "map",
+                    G_CALLBACK (prefs_agents_page_mapped), agents);
 
   button = gimp_prefs_box_set_page_resettable (prefs_box, vbox,
                                                _("Reset _AI Agents"));
@@ -979,12 +1000,30 @@ prefs_agents_apply (GtkWidget *dialog)
   if (! agents)
     return FALSE;
 
-  /* An unusable file is rewritten even if nothing was changed here, so
-   * that OK leaves a file the bridge accepts (still turned off).
+  /* Pressing OK without using this page leaves settings.json as it is,
+   * even an invalid one: the user may be fixing it by hand.
    */
-  if (! agents->orig->invalid &&
-      gimp_agent_settings_equal (agents->orig, agents->edited))
+  if (! gimp_agent_settings_needs_save (agents->orig, agents->edited,
+                                        agents->shown, agents->touched))
     return FALSE;
+
+  /* Replacing a file the bridge refused: keep the user's version as
+   * settings.json.bak first, and do not replace it if that fails.
+   */
+  if (agents->orig->invalid &&
+      ! gimp_agent_settings_backup (agents->bridge_dir, &error))
+    {
+      gchar *msg = g_strdup_printf (_("The AI Agents settings were not "
+                                      "saved: %s"),
+                                    error->message);
+
+      prefs_message (dialog, GTK_MESSAGE_ERROR, FALSE, msg);
+
+      g_free (msg);
+      g_clear_error (&error);
+
+      return FALSE;
+    }
 
   if (! gimp_agent_settings_save (agents->edited, agents->bridge_dir, &error))
     {
