@@ -586,10 +586,236 @@ test_argv (void)
       {
         g_assert_nonnull (gimp_agent_backend_id (b));
         g_assert_nonnull (gimp_agent_backend_name (b));
-        g_assert_nonnull (gimp_agent_client_program_name
-                            (gimp_agent_backend_client (b)));
+
+        if (gimp_agent_backend_is_direct (b))
+          {
+            /* A direct provider has no CLI; the helper runs it. */
+            g_assert_cmpint (gimp_agent_backend_client (b), ==,
+                             GIMP_AGENT_N_CLIENTS);
+            g_assert_nonnull (gimp_agent_backend_provider (b));
+            g_assert_cmpint (gimp_agent_backend_from_provider
+                               (gimp_agent_backend_provider (b)), ==, b);
+            g_assert_true (gimp_agent_backend_can_resume (b));
+          }
+        else
+          {
+            g_assert_nonnull (gimp_agent_client_program_name
+                                (gimp_agent_backend_client (b)));
+            g_assert_null (gimp_agent_backend_provider (b));
+          }
       }
   }
+}
+
+static JsonObject *
+parse_request (const gchar *line,
+               JsonParser **parser)
+{
+  JsonNode *root;
+  gsize     n = strlen (line);
+
+  /* One line, ending in its newline. */
+  g_assert_cmpint (n, >, 1);
+  g_assert_true (line[n - 1] == '\n');
+  g_assert_null (memchr (line, '\n', n - 1));
+
+  *parser = json_parser_new ();
+  g_assert_true (json_parser_load_from_data (*parser, line, n, NULL));
+  root = json_parser_get_root (*parser);
+  g_assert_true (JSON_NODE_HOLDS_OBJECT (root));
+
+  return json_node_get_object (root);
+}
+
+static void
+test_direct (void)
+{
+  GimpAgentProviderSettings  settings = { NULL, };
+  GimpAgentProviderReply    *reply;
+  JsonParser                *parser;
+  JsonObject                *req;
+  gchar                     *line;
+  gchar                    **argv;
+  const gchar               *output;
+
+  g_assert_false (gimp_agent_backend_is_direct
+                    (GIMP_AGENT_BACKEND_CLAUDE_CODE));
+  g_assert_true (gimp_agent_backend_is_direct (GIMP_AGENT_BACKEND_ANTHROPIC));
+  g_assert_cmpstr (gimp_agent_backend_provider (GIMP_AGENT_BACKEND_GEMINI),
+                   ==, "gemini");
+  g_assert_cmpint (gimp_agent_backend_from_provider ("nope"), ==,
+                   GIMP_AGENT_N_BACKENDS);
+  g_assert_cmpint (gimp_agent_backend_from_provider (NULL), ==,
+                   GIMP_AGENT_N_BACKENDS);
+  g_assert_nonnull (gimp_agent_backend_default_model
+                      (GIMP_AGENT_BACKEND_ANTHROPIC));
+  g_assert_null (gimp_agent_backend_default_model
+                   (GIMP_AGENT_BACKEND_OPENAI_COMPATIBLE));
+  g_assert_true (gimp_agent_backend_needs_key (GIMP_AGENT_BACKEND_XAI));
+  g_assert_false (gimp_agent_backend_needs_key
+                    (GIMP_AGENT_BACKEND_OPENAI_COMPATIBLE));
+  g_assert_true (gimp_agent_backend_has_base_url
+                   (GIMP_AGENT_BACKEND_OPENAI_COMPATIBLE));
+  g_assert_false (gimp_agent_backend_has_base_url
+                    (GIMP_AGENT_BACKEND_OPENAI));
+
+  /* The prompt never goes on the helper's command line. */
+  argv = gimp_agent_backend_argv (GIMP_AGENT_BACKEND_OPENAI, "/opt/helper",
+                                  "--secret prompt", "abc");
+  g_assert_cmpstr (argv[0], ==, "/opt/helper");
+  g_assert_null (argv[1]);
+  g_strfreev (argv);
+
+  /* A run: the prompt (any text) and the snapshot go on stdin. */
+  settings.model = "my-model";
+  line = gimp_agent_backend_request (GIMP_AGENT_BACKEND_ANTHROPIC, "/cfg",
+                                     &settings, "a\nb \"c\" --x",
+                                     "0123456789abcdef0123456789abcdef",
+                                     3, 7, TRUE);
+  req = parse_request (line, &parser);
+  g_assert_cmpstr (json_object_get_string_member (req, "mode"), ==, "run");
+  g_assert_cmpstr (json_object_get_string_member (req, "provider"), ==,
+                   "anthropic");
+  g_assert_cmpstr (json_object_get_string_member (req, "model"), ==,
+                   "my-model");
+  g_assert_cmpstr (json_object_get_string_member (req, "config_dir"), ==,
+                   "/cfg");
+  g_assert_cmpstr (json_object_get_string_member (req, "prompt"), ==,
+                   "a\nb \"c\" --x");
+  g_assert_cmpstr (json_object_get_string_member (req, "session_id"), ==,
+                   "0123456789abcdef0123456789abcdef");
+  g_assert_cmpint (json_object_get_int_member (req, "image_id"), ==, 3);
+  g_assert_cmpint (json_object_get_int_member (req, "layer_id"), ==, 7);
+  g_assert_true (json_object_get_boolean_member (req, "snapshot"));
+  /* Not the OpenAI-compatible one: no base URL to send. */
+  g_assert_false (json_object_has_member (req, "base_url"));
+  g_assert_false (json_object_has_member (req, "key"));
+  g_object_unref (parser);
+  g_free (line);
+
+  /* No image, an invalid session, an empty model: left out. */
+  settings.model    = "";
+  settings.base_url = "http://127.0.0.1:9/v1";
+  settings.vision   = TRUE;
+  line = gimp_agent_backend_request (GIMP_AGENT_BACKEND_OPENAI_COMPATIBLE,
+                                     NULL, &settings, "hi", "--bad id",
+                                     0, 7, TRUE);
+  req = parse_request (line, &parser);
+  g_assert_false (json_object_has_member (req, "model"));
+  g_assert_false (json_object_has_member (req, "session_id"));
+  g_assert_false (json_object_has_member (req, "image_id"));
+  g_assert_false (json_object_has_member (req, "layer_id"));
+  g_assert_false (json_object_has_member (req, "snapshot"));
+  g_assert_cmpstr (json_object_get_string_member (req, "base_url"), ==,
+                   "http://127.0.0.1:9/v1");
+  g_assert_true (json_object_get_boolean_member (req, "vision"));
+  g_object_unref (parser);
+  g_free (line);
+
+  /* The key modes. */
+  line = gimp_agent_provider_request (GIMP_AGENT_PROVIDER_HAS_KEY,
+                                      GIMP_AGENT_N_BACKENDS, "/cfg", NULL,
+                                      NULL);
+  req = parse_request (line, &parser);
+  g_assert_cmpstr (json_object_get_string_member (req, "mode"), ==,
+                   "has-key");
+  g_assert_cmpint (json_array_get_length
+                     (json_object_get_array_member (req, "providers")), ==,
+                   5);
+  g_object_unref (parser);
+  g_free (line);
+
+  line = gimp_agent_provider_request (GIMP_AGENT_PROVIDER_SET_KEY,
+                                      GIMP_AGENT_BACKEND_XAI, NULL, NULL,
+                                      "k-1\"2");
+  req = parse_request (line, &parser);
+  g_assert_cmpstr (json_object_get_string_member (req, "mode"), ==,
+                   "set-key");
+  g_assert_cmpstr (json_object_get_string_member (req, "provider"), ==,
+                   "xai");
+  g_assert_cmpstr (json_object_get_string_member (req, "key"), ==, "k-1\"2");
+  g_object_unref (parser);
+  gimp_agent_secret_free (line);
+
+  line = gimp_agent_provider_request (GIMP_AGENT_PROVIDER_CLEAR_KEY,
+                                      GIMP_AGENT_BACKEND_XAI, NULL, NULL,
+                                      "ignored");
+  req = parse_request (line, &parser);
+  g_assert_cmpstr (json_object_get_string_member (req, "mode"), ==,
+                   "clear-key");
+  g_assert_false (json_object_has_member (req, "key"));
+  g_object_unref (parser);
+  g_free (line);
+
+  line = gimp_agent_provider_request (GIMP_AGENT_PROVIDER_TEST,
+                                      GIMP_AGENT_BACKEND_GEMINI, NULL, NULL,
+                                      NULL);
+  req = parse_request (line, &parser);
+  g_assert_cmpstr (json_object_get_string_member (req, "mode"), ==, "test");
+  g_assert_false (json_object_has_member (req, "key"));
+  g_object_unref (parser);
+  g_free (line);
+
+  gimp_agent_secret_free (NULL);
+
+  /* The helper's answers. */
+  reply = gimp_agent_provider_reply_parse (NULL, 0);
+  g_assert_cmpint (reply->key_set[GIMP_AGENT_BACKEND_ANTHROPIC], ==, -1);
+  g_assert_null (reply->message);
+  gimp_agent_provider_reply_free (reply);
+
+  output =
+    "{\"type\":\"key\",\"provider\":\"anthropic\",\"set\":true}\n"
+    "{\"type\":\"key\",\"provider\":\"openai\",\"set\":false}\n"
+    "{\"type\":\"key\",\"provider\":\"xai\",\"set\":\"yes\"}\n"
+    "{\"type\":\"key\",\"provider\":\"claude-code\",\"set\":true}\n"
+    "not json\n"
+    "{\"type\":\"test\",\"ok\":true,\"message\":\"Works\\u202e.\"}\n";
+  reply = gimp_agent_provider_reply_parse (output, strlen (output));
+  g_assert_cmpint (reply->key_set[GIMP_AGENT_BACKEND_ANTHROPIC], ==, 1);
+  g_assert_cmpint (reply->key_set[GIMP_AGENT_BACKEND_OPENAI], ==, 0);
+  g_assert_cmpint (reply->key_set[GIMP_AGENT_BACKEND_XAI], ==, -1);
+  g_assert_cmpint (reply->key_set[GIMP_AGENT_BACKEND_CLAUDE_CODE], ==, -1);
+  g_assert_true (reply->have_test);
+  g_assert_true (reply->test_ok);
+  g_assert_false (reply->error);
+  /* Display-safe: the bidi override is gone. */
+  g_assert_null (strstr (reply->message, "\342\200\256"));
+  g_assert_true (g_str_has_prefix (reply->message, "Works"));
+  gimp_agent_provider_reply_free (reply);
+
+  output = "{\"type\":\"error\",\"message\":\"No keyring.\"}";
+  reply = gimp_agent_provider_reply_parse (output, strlen (output));
+  g_assert_true (reply->error);
+  g_assert_false (reply->have_test);
+  g_assert_cmpstr (reply->message, ==, "No keyring.");
+  gimp_agent_provider_reply_free (reply);
+}
+
+static void
+test_direct_stream (void)
+{
+  /* The helper speaks the Claude-shaped events. */
+  static const gchar text[] =
+    "{\"type\":\"system\",\"subtype\":\"init\","
+    "\"session_id\":\"0123456789abcdef0123456789abcdef\","
+    "\"model\":\"Anthropic API \302\267 m\"}\n"
+    "{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":"
+    "\"tool_use\",\"id\":\"t1\",\"name\":\"mcp__gaimp__echo\","
+    "\"input\":{}}]}}\n"
+    "{\"type\":\"error\",\"message\":\"Anthropic API: the API key was "
+    "rejected (401).\"}\n";
+  gchar *session_id = NULL;
+  gchar *rows;
+
+  rows = parse (GIMP_AGENT_BACKEND_ANTHROPIC, text, sizeof (text) - 1, 0, 0,
+                &session_id);
+  g_assert_cmpstr (session_id, ==, "0123456789abcdef0123456789abcdef");
+  g_assert_nonnull (strstr (rows, "call: "));
+  g_assert_true (g_str_has_suffix (rows, "error: Anthropic API: the API key "
+                                         "was rejected (401).\n"));
+  g_free (session_id);
+  g_free (rows);
 }
 
 static void
@@ -1141,6 +1367,9 @@ main (int    argc,
   g_test_add_func ("/gaimp/agent-assistant/long-text", test_long_text);
   g_test_add_func ("/gaimp/agent-assistant/session-id", test_session_id);
   g_test_add_func ("/gaimp/agent-assistant/argv", test_argv);
+  g_test_add_func ("/gaimp/agent-assistant/direct", test_direct);
+  g_test_add_func ("/gaimp/agent-assistant/direct-stream",
+                   test_direct_stream);
   g_test_add_func ("/gaimp/agent-assistant/prompt", test_prompt);
 #ifndef G_OS_WIN32
   g_test_add_func ("/gaimp/agent-assistant/stop", test_stop);
