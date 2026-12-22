@@ -392,9 +392,6 @@ class McpCore:
             raise RpcError(INVALID_PARAMS, 'tools/call needs a string "name"')
         if not isinstance(args, dict):
             raise RpcError(INVALID_PARAMS, '"arguments" must be an object')
-        if not self.backend.has_tool(name):
-            raise RpcError(INVALID_PARAMS, 'Unknown tool: %s' % name)
-
         settings = self.settings.snapshot()
         client = session.client_name if session else 'unknown'
         started = time.monotonic()
@@ -407,6 +404,8 @@ class McpCore:
             'permission': settings['permission'],
         }
         try:
+            if not self.backend.has_tool(name):
+                raise RpcError(INVALID_PARAMS, 'Unknown tool: %s' % name)
             content, structured = self.backend.call_tool(name, args, settings)
             result = {'content': content, 'isError': False}
             version = (session.protocol_version if session else header_version) or LATEST_PROTOCOL_VERSION
