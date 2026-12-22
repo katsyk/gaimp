@@ -29,6 +29,7 @@ import io
 import json
 import os
 import re
+import sys
 import threading
 import time
 import traceback
@@ -918,11 +919,21 @@ class Backend:
                                 'PDB context; nothing was run' % name)
             try:
                 try:
-                    return tool.handler(args, ctx)
-                finally:
-                    # Note the images the call created while its context
-                    # is still pushed, and even if the pop fails.
-                    self._note_images(earn_origin=False)
+                    result = tool.handler(args, ctx)
+                except BaseException:
+                    # Note the images the call created anyway, but if
+                    # that fails too, the handler's error is the one the
+                    # agent sees; the second is only logged.
+                    try:
+                        self._note_images(earn_origin=False)
+                    except Exception as note_error:  # noqa: BLE001
+                        sys.stderr.write('gaimp-mcp: %s: noting images also failed: %s\n'
+                                         % (name, ascii(note_error)))
+                    raise
+                # Note the images the call created while its context is
+                # still pushed, and before the pop can fail.
+                self._note_images(earn_origin=False)
+                return result
             finally:
                 Gimp.context_pop()
 

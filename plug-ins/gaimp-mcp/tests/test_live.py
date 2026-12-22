@@ -949,21 +949,37 @@ class LiveFullAndBindTests(unittest.TestCase):
 
 @unittest.skipUnless(H.available(), 'no GAIMP binary')
 class LiveDisabledTests(unittest.TestCase):
+    def _wait_disabled(self, g):
+        g.logf = open(g.log_path, 'wb')
+        g.proc = subprocess.Popen([g.binary, '-i'], env=g.env, cwd=g.tmp,
+                                  stdin=subprocess.DEVNULL, stdout=g.logf,
+                                  stderr=subprocess.STDOUT, start_new_session=True)
+        # Wait for the disabled extension to report itself.
+        deadline = time.monotonic() + H.START_TIMEOUT
+        while time.monotonic() < deadline:
+            if 'disabled' in g.log_tail():
+                break
+            time.sleep(0.5)
+        self.assertIn('disabled', g.log_tail())
+        self.assertFalse(os.path.exists(os.path.join(g.config, 'server.json')))
+
     def test_env_disable(self):
         g = H.GaimpInstance(env={'GAIMP_MCP_DISABLE': '1'})
         try:
-            g.logf = open(g.log_path, 'wb')
-            g.proc = subprocess.Popen([g.binary, '-i'], env=g.env, cwd=g.tmp,
-                                      stdin=subprocess.DEVNULL, stdout=g.logf,
-                                      stderr=subprocess.STDOUT, start_new_session=True)
-            # Wait for the disabled extension to report itself.
-            deadline = time.monotonic() + H.START_TIMEOUT
-            while time.monotonic() < deadline:
-                if 'disabled' in g.log_tail():
-                    break
-                time.sleep(0.5)
-            self.assertIn('disabled', g.log_tail())
-            self.assertFalse(os.path.exists(os.path.join(g.config, 'server.json')))
+            self._wait_disabled(g)
+        finally:
+            g.cleanup()
+
+    def test_unusable_settings_fail_closed(self):
+        # Review B1: a settings.json the bridge cannot use (here: not
+        # UTF-8, as a non-UTF-8 folder name made it) used to start the
+        # bridge with the defaults, enabled at "edit".
+        g = H.GaimpInstance()
+        try:
+            with open(os.path.join(g.config, 'settings.json'), 'wb') as f:
+                f.write(b'{"enabled": false, "export_dirs": ["/tmp/\xe9l\xe8ve"]}')
+            self._wait_disabled(g)
+            self.assertIn('stays OFF', g.log_tail())
         finally:
             g.cleanup()
 

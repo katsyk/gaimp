@@ -22,6 +22,7 @@ neither GAIMP nor the real Gimp module and always run.
 """
 
 import importlib.util
+import io
 import os
 import sys
 import types
@@ -128,6 +129,8 @@ class CallContextTests(unittest.TestCase):
         self.assertIn('note(pushed=True)', self.events)
 
     def test_pop_runs_even_if_noting_fails(self):
+        # Behaviour test (not a regression test for a past bug): a
+        # failure while noting images must still pop the context.
         def handler(args, ctx):
             self.events.append('handler')
             self.gimp.get_images.side_effect = RuntimeError('list failed')
@@ -135,6 +138,20 @@ class CallContextTests(unittest.TestCase):
         self.backend.tools['probe'].handler = handler
         with self.assertRaises(RuntimeError):
             self.backend.call_tool('probe', {}, self.settings)
+        self.assertEqual(self.events[-1], 'pop')
+
+    def test_handler_error_wins_over_noting_error(self):
+        def handler(args, ctx):
+            self.events.append('handler')
+            self.gimp.get_images.side_effect = RuntimeError('list failed')
+            raise srv.ToolError('handler failed')
+        self.backend.tools['probe'].handler = handler
+        err = io.StringIO()
+        with mock.patch.object(sys, 'stderr', err):
+            with self.assertRaises(srv.ToolError) as cm:
+                self.backend.call_tool('probe', {}, self.settings)
+        self.assertIn('handler failed', str(cm.exception))
+        self.assertIn('noting images also failed', err.getvalue())
         self.assertEqual(self.events[-1], 'pop')
 
 

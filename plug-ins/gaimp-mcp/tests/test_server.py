@@ -19,8 +19,10 @@
 These need neither GAIMP nor the Gimp module and always run.
 """
 
+import base64
 import http.client
 import http.server
+import io
 import threading
 import json
 import os
@@ -32,6 +34,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -175,6 +178,58 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(srv.Settings(self.dir).get('permission'), 'full')
 
 
+    def _records(self):
+        # Every line must pass the strict parser the dock uses too.
+        with open(self.log.path, 'rb') as f:
+            return [srv.strict_json_loads(line) for line in f]
+
+    def test_log_lone_surrogate_and_nan(self):
+        # Review S3: a lone surrogate raised UnicodeEncodeError (the tool
+        # ran with no log row) and NaN was written as bare NaN.
+        resp, session = self.rpc('initialize', {'protocolVersion': '2025-06-18',
+                                                'clientInfo': {'name': 'bad\ud800name'},
+                                                'capabilities': {}})
+        resp, _ = self.rpc('tools/call', {'name': 'echo',
+                                          'arguments': {'s': 'x\udc00y', 'n': float('nan'),
+                                                        'i': float('inf')}}, session)
+        self.assertFalse(resp['result']['isError'])
+        [record] = self._records()
+        self.assertEqual(record['tool'], 'echo')
+        self.assertTrue(record['ok'])
+        self.assertEqual(record['client'], 'bad\ufffdname')
+        self.assertEqual(record['args'], {'s': 'x\ufffdy', 'n': 'nan', 'i': 'inf'})
+        with open(self.log.path, 'rb') as f:
+            self.assertTrue(all(b < 0x80 for b in f.read()))
+
+    def test_log_row_even_if_args_cannot_be_logged(self):
+        _, session = self.init()
+        with mock.patch.object(srv, 'summarize_args', side_effect=RuntimeError('no')):
+            resp, _ = self.rpc('tools/call', {'name': 'echo', 'arguments': {'a': 1}}, session)
+        self.assertFalse(resp['result']['isError'])
+        [record] = self._records()
+        self.assertEqual(record['args'], '<unloggable arguments>')
+        self.assertTrue(record['ok'])
+
+    def test_log_row_even_if_record_cannot_be_encoded(self):
+        _, session = self.init()
+        err = io.StringIO()
+        with mock.patch.object(srv, '_json_safe', side_effect=RuntimeError('no')), \
+             mock.patch.object(sys, 'stderr', err):
+            self.rpc('tools/call', {'name': 'fail', 'arguments': {}}, session)
+        [record] = self._records()
+        self.assertEqual(record['tool'], 'fail')
+        self.assertIs(record['ok'], False)
+        self.assertEqual(record['error'], 'it failed')
+        self.assertEqual(record['args'], '<unloggable arguments>')
+        self.assertIn('cannot encode', err.getvalue())
+
+    def test_log_write_never_raises(self):
+        err = io.StringIO()
+        with mock.patch.object(sys, 'stderr', err), \
+             mock.patch.object(srv.os, 'open', side_effect=ValueError('odd')):
+            self.log.write({'tool': 'x'})
+        self.assertIn('cannot write activity log', err.getvalue())
+
 class SettingsTokenTests(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix='gaimp-mcp-unit-')
@@ -182,23 +237,92 @@ class SettingsTokenTests(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)
 
-    def test_settings_validation(self):
+    def _write(self, text):
         with open(os.path.join(self.dir, 'settings.json'), 'w') as f:
-            json.dump({'permission': 'root', 'port': 99999, 'allow_remote': 'yes',
-                       'call_timeout': 5, 'unknown': 1}, f)
-        s = srv.Settings(self.dir)
-        self.assertEqual(s.get('permission'), 'edit')
-        self.assertEqual(s.get('port'), srv.DEFAULT_PORT)
-        self.assertIs(s.get('allow_remote'), False)
-        self.assertEqual(s.get('call_timeout'), 5)
-        self.assertEqual(len(s.warnings), 3)
+            f.write(text)
 
-    def test_settings_bad_json(self):
-        with open(os.path.join(self.dir, 'settings.json'), 'w') as f:
-            f.write('{nope')
+    def assert_fails_closed(self, s):
+        expected = dict(srv.DEFAULT_SETTINGS, enabled=False)
+        self.assertTrue(s.invalid)
+        self.assertEqual(s.snapshot(), expected)
+        self.assertIn('stays OFF', s.warnings[-1])
+
+    def test_no_settings_file_is_defaults(self):
         s = srv.Settings(self.dir)
+        self.assertFalse(s.invalid)
         self.assertEqual(s.snapshot(), srv.DEFAULT_SETTINGS)
-        self.assertTrue(s.warnings)
+        self.assertEqual(s.warnings, [])
+
+    def test_settings_valid(self):
+        self._write(json.dumps({'enabled': False, 'permission': 'read-only', 'port': 9000,
+                                'call_timeout': 5, 'unknown': 1}))
+        s = srv.Settings(self.dir)
+        self.assertFalse(s.invalid)
+        self.assertIs(s.get('enabled'), False)
+        self.assertEqual(s.get('permission'), 'read-only')
+        self.assertEqual(s.get('port'), 9000)
+        self.assertEqual(s.get('call_timeout'), 5)
+        self.assertEqual(s.warnings, [])
+
+    def test_settings_validation_fails_closed(self):
+        # Review B1: an invalid key used to be dropped and the rest kept,
+        # so a file meant to turn the bridge down could leave it on.
+        self._write(json.dumps({'permission': 'root', 'port': 99999, 'allow_remote': 'yes',
+                                'call_timeout': 5, 'unknown': 1}))
+        s = srv.Settings(self.dir)
+        self.assert_fails_closed(s)
+        self.assertEqual(len(s.warnings), 4)
+
+    def test_settings_bad_json_fails_closed(self):
+        self._write('{nope')
+        self.assert_fails_closed(srv.Settings(self.dir))
+
+    def test_settings_not_utf8_fails_closed(self):
+        # Review B1: a non-UTF-8 folder name made json.load fail and the
+        # bridge came up enabled at 'edit' although the user chose off.
+        with open(os.path.join(self.dir, 'settings.json'), 'wb') as f:
+            f.write(b'{"enabled": false, "permission": "read-only", '
+                    b'"export_dirs": ["/home/\xe9l\xe8ve"]}')
+        self.assert_fails_closed(srv.Settings(self.dir))
+
+    def test_settings_unreadable_fails_closed(self):
+        os.mkdir(os.path.join(self.dir, 'settings.json'))
+        self.assert_fails_closed(srv.Settings(self.dir))
+
+    def test_strict_json_corpus(self):
+        # Review S1: the same corpus is run by app/tests/test-agent-bridge.c,
+        # so the bridge and the Preferences page accept the same files.
+        with open(os.path.join(HERE, 'strict-json-corpus.json'), encoding='utf-8') as f:
+            corpus = json.load(f)
+        self.assertGreater(len(corpus['cases']), 40)
+        path = os.path.join(self.dir, 'settings.json')
+        for case in corpus['cases']:
+            with self.subTest(case['name']):
+                if 'b64' in case:
+                    data = base64.b64decode(case['b64'])
+                else:
+                    data = case['text'].encode('utf-8')
+                with open(path, 'wb') as f:
+                    f.write(data)
+                s = srv.Settings(self.dir)
+                if case['valid']:
+                    self.assertFalse(s.invalid, s.warnings)
+                    self.assertIs(s.get('enabled'), True)
+                    self.assertEqual(s.get('permission'), 'read-only')
+                else:
+                    self.assertTrue(s.invalid)
+                    self.assertIs(s.get('enabled'), False)
+
+    def test_strict_json_loads(self):
+        for bad in ('{"a": NaN}', '{"a": Infinity}', '{"a": -Infinity}', '{"a": 1e400}',
+                    '{"a": "\\ud800"}', '{"a": "\\udc00x"}', '{"a": "\\u0000"}',
+                    '{"a": 1, "a": 2}', '\ufeff{}', '{"a": 1}{"b": 2}', '{"a": 1,}',
+                    "{'a': 1}", '{"a": 1} // c', '{"a": "x\ty"}'):
+            with self.subTest(bad):
+                with self.assertRaises(ValueError):
+                    srv.strict_json_loads(bad.encode('utf-8', 'surrogatepass'))
+        self.assertEqual(srv.strict_json_loads(b'{"a": [1, 2.5, "\\u00e9"]}'),
+                         {'a': [1, 2.5, '\u00e9']})
 
     def test_token_created_0600_and_reused(self):
         token, path = srv.read_or_create_token(self.dir)
