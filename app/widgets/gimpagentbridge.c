@@ -1633,6 +1633,73 @@ gimp_agent_settings_save (GimpAgentSettings  *settings,
 /* settings.json is small; anything much larger is not a settings file. */
 #define BACKUP_MAX_BYTES (4 * 1024 * 1024)
 
+/* Keeps one older copy: an existing regular <file>.bak becomes
+ * <file>.bak.1, so a second bad save does not lose the first original.
+ * Anything else at <file>.bak (a symlink, say) is removed, never
+ * written through.  Afterwards nothing is at @backup.
+ */
+gboolean
+gimp_agent_backup_rotate (const gchar  *backup,
+                          GError      **error)
+{
+  GStatBuf  st;
+  gchar    *older;
+  gint      err = 0;
+
+  g_return_val_if_fail (backup != NULL, FALSE);
+
+  if (g_lstat (backup, &st) != 0)
+    {
+      if (errno == ENOENT)
+        return TRUE;
+      err = errno;
+    }
+  else if (S_ISREG (st.st_mode))
+    {
+      older = g_strconcat (backup, ".1", NULL);
+      if (g_rename (backup, older) != 0)
+        err = errno;
+      /* A copy made by an older build may be readable by others. */
+      else if ((st.st_mode & 0077) && g_chmod (older, 0600) != 0)
+        err = errno;
+      g_free (older);
+    }
+  else if (g_unlink (backup) != 0 && errno != ENOENT)
+    {
+      err = errno;
+    }
+
+  if (err)
+    {
+      g_set_error (error, G_FILE_ERROR, g_file_error_from_errno (err),
+                   _("Could not keep a copy in '%s': %s"),
+                   backup, g_strerror (err));
+      return FALSE;
+    }
+
+  return TRUE;
+}
+
+/* Tells the user what to do about a settings file GAIMP cannot copy. */
+static void
+backup_refused (const gchar  *path,
+                gboolean      too_large,
+                GError      **error)
+{
+  if (too_large)
+    g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_INVAL,
+                 _("'%s' is larger than %d MiB, so it is not a settings "
+                   "file GAIMP can keep a copy of before replacing it.  "
+                   "Move it elsewhere or delete it, then save again."),
+                 path, BACKUP_MAX_BYTES / (1024 * 1024));
+  else
+    g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_INVAL,
+                 _("'%s' is not a regular file, so GAIMP cannot keep a "
+                   "copy of it before replacing it.  Move it elsewhere or "
+                   "delete it, then save again."),
+                 path);
+}
+
 gboolean
 gimp_agent_settings_backup (const gchar  *directory,
                             GError      **error)
@@ -1703,12 +1770,20 @@ gimp_agent_settings_backup (const gchar  *directory,
       goto out;
     }
 
-  if (fstat (fd, &fst) != 0 || ! S_ISREG (fst.st_mode) ||
-      fst.st_size > BACKUP_MAX_BYTES)
+  if (fstat (fd, &fst) != 0)
     {
-      g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_INVAL,
-                   _("Could not keep a copy of '%s': it is not a regular "
-                     "settings file."), path);
+      gint err = errno;
+
+      g_set_error (error, G_FILE_ERROR, g_file_error_from_errno (err),
+                   _("Could not keep a copy of '%s': %s"),
+                   path, g_strerror (err));
+      g_close (fd, NULL);
+      goto out;
+    }
+
+  if (! S_ISREG (fst.st_mode) || fst.st_size > BACKUP_MAX_BYTES)
+    {
+      backup_refused (path, S_ISREG (fst.st_mode), error);
       g_close (fd, NULL);
       goto out;
     }
@@ -1744,32 +1819,16 @@ gimp_agent_settings_backup (const gchar  *directory,
   g_close (fd, NULL);
 
   if (! success && data->len > BACKUP_MAX_BYTES)
-    {
-      g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_INVAL,
-                   _("Could not keep a copy of '%s': it is not a regular "
-                     "settings file."), path);
-    }
+    backup_refused (path, TRUE, error);
 
 #endif
 
-  /* A new 0600 file renamed over the old copy. Any old .bak (or a
-   * symlink planted there) is removed first: it is never written
-   * through, and its permissions are never carried over.
+  /* A new 0600 file.  An old .bak is kept as .bak.1; a symlink
+   * planted there is removed: it is never written through, and its
+   * permissions are never carried over.
    */
   if (success)
-    {
-      if (g_unlink (backup) != 0 && errno != ENOENT)
-        {
-          gint saved_errno = errno;
-
-          g_set_error (error, G_FILE_ERROR,
-                       g_file_error_from_errno (saved_errno),
-                       _("Could not keep a copy of '%s': %s"),
-                       backup,
-                       g_strerror (saved_errno));
-          success = FALSE;
-        }
-    }
+    success = gimp_agent_backup_rotate (backup, error);
 
   if (success)
     {

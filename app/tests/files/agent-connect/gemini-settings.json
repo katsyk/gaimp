@@ -1,0 +1,8 @@
+{
+  "theme": "GitHub",
+  "general": { "vimMode": true },
+  "mcpServers": {
+    "fs": { "command": "fs-mcp", "args": [], "trust": false }
+  },
+  "ui": { "hideBanner": true }
+}

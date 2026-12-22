@@ -1,0 +1,24 @@
+# Codex settings (a fixture for test-agent-connect).
+model = "gpt-5.2-codex"   # the default model
+approval_policy = "on-request"
+
+[profiles.fast]
+model = "gpt-5.2-mini"
+
+# Docs lookup, keep this.
+[mcp_servers.docs]
+command = "npx"
+args = [
+  "-y",          # always the latest
+  "docs-mcp",
+]
+env = { DOCS_TOKEN_FILE = "/run/docs-token" }
+
+[mcp_servers.docs.tools.search]
+approval_mode = "approve"
+
+[notice]
+text = """
+Multi-line string with [mcp_servers.gaimp] and # inside,
+which is not a table.
+"""

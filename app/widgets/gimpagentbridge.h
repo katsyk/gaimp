@@ -168,9 +168,15 @@ gchar             * gimp_agent_settings_to_data      (GimpAgentSettings  *settin
 gboolean            gimp_agent_settings_save         (GimpAgentSettings  *settings,
                                                       const gchar        *directory,
                                                       GError            **error);
+/* Moves a regular @backup to @backup.1 (one older generation) and removes
+ * anything else there, so that @backup can be written fresh.
+ */
+gboolean            gimp_agent_backup_rotate         (const gchar        *backup,
+                                                      GError            **error);
 /* Copies settings.json to settings.json.bak (0600, written by rename so
- * a symlinked .bak is replaced, not followed).  TRUE with nothing done if
- * there is no settings.json or it is a symlink.
+ * a symlinked .bak is replaced, not followed); an older .bak is kept as
+ * .bak.1.  TRUE with nothing done if there is no settings.json or it is
+ * a symlink.
  */
 gboolean            gimp_agent_settings_backup       (const gchar        *directory,
                                                       GError            **error);

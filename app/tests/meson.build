@@ -95,6 +95,26 @@ test('agent-bridge',
   timeout: 60,
 )
 
+# GAIMP: "Connect an Agent" config merging and client commands, against
+# fixture files under a temporary HOME.
+test_agent_connect = executable('test-agent-connect',
+  'test-agent-connect.c',
+  files('../widgets/gimpagentconnect.c', '../widgets/gimpagentbridge.c'),
+  dependencies: [ glib, gio, json_glib ],
+  include_directories: [ rootInclude, rootAppInclude ],
+  c_args: '-DG_LOG_DOMAIN="Gimp-Tests"',
+)
+
+test('agent-connect',
+  test_agent_connect,
+  env: [
+    'GAIMP_CONNECT_FIXTURES=' + meson.current_source_dir() / 'files'
+      / 'agent-connect',
+  ],
+  suite: [ 'app', 'gaimp' ],
+  timeout: 60,
+)
+
 ## Newer Tests using GIMP directly ##
 
 if not meson.can_run_host_binaries()

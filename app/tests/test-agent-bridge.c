@@ -28,6 +28,7 @@
 #include <json-glib/json-glib.h>
 
 #ifndef G_OS_WIN32
+#include <sys/stat.h>
 #include <unistd.h>
 #endif
 
@@ -1274,8 +1275,70 @@ test_settings_backup (Fixture       *f,
     g_assert_cmpint (g_mkdir (path, 0700), ==, 0);
     g_assert_false (gimp_agent_settings_backup (f->dir, &error));
     g_assert_nonnull (error);
+    /* The message names the file and says what to do. */
+    g_assert_nonnull (strstr (error->message, path));
+    g_assert_nonnull (strstr (error->message, "Move it"));
     g_clear_error (&error);
     g_rmdir (path);
+
+    /* A FIFO is refused the same way, without blocking on it. */
+    g_assert_cmpint (mkfifo (path, 0600), ==, 0);
+    g_assert_false (gimp_agent_settings_backup (f->dir, &error));
+    g_assert_nonnull (error);
+    g_assert_nonnull (strstr (error->message, "not a regular file"));
+    g_clear_error (&error);
+    g_unlink (path);
+
+    /* So is a file too large to be settings. */
+    {
+      gsize  big_len = 4 * 1024 * 1024 + 1;
+      gchar *big     = g_malloc0 (big_len);
+
+      g_assert_true (g_file_set_contents (path, big, big_len, &error));
+      g_free (big);
+    }
+    g_assert_false (gimp_agent_settings_backup (f->dir, &error));
+    g_assert_nonnull (error);
+    g_assert_nonnull (strstr (error->message, path));
+    g_assert_nonnull (strstr (error->message, "larger than 4 MiB"));
+    g_clear_error (&error);
+    g_unlink (path);
+
+    /* A second backup keeps the first one as .bak.1. */
+    {
+      gchar *older = g_strconcat (backup, ".1", NULL);
+
+      g_unlink (backup);
+      g_assert_true (g_file_set_contents (path, "first", -1, &error));
+      g_assert_true (gimp_agent_settings_backup (f->dir, &error));
+      g_assert_true (g_file_set_contents (path, "second", -1, &error));
+      g_assert_true (gimp_agent_settings_backup (f->dir, &error));
+      g_assert_no_error (error);
+
+      g_assert_true (g_file_get_contents (backup, &text, NULL, &error));
+      g_assert_cmpstr (text, ==, "second");
+      g_clear_pointer (&text, g_free);
+      g_assert_true (g_file_get_contents (older, &text, NULL, &error));
+      g_assert_cmpstr (text, ==, "first");
+      g_clear_pointer (&text, g_free);
+
+      /* A world-readable .bak left by an older build is made 0600. */
+      {
+        GStatBuf st;
+
+        g_assert_cmpint (g_chmod (backup, 0644), ==, 0);
+        g_assert_true (g_file_set_contents (path, "third", -1, &error));
+        g_assert_true (gimp_agent_settings_backup (f->dir, &error));
+        g_assert_no_error (error);
+        g_assert_cmpint (g_stat (older, &st), ==, 0);
+        g_assert_cmpint (st.st_mode & 0777, ==, 0600);
+      }
+
+      g_unlink (older);
+      g_unlink (backup);
+      g_unlink (path);
+      g_free (older);
+    }
 
     g_free (victim);
   }

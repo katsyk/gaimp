@@ -1,0 +1,3 @@
+[mcp_servers.gaimp]
+command = "/opt/old/bin/gaimp-mcp"
+env.GIMP3_DIRECTORY = "/x"
