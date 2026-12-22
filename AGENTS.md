@@ -210,7 +210,7 @@ call into the core.
 | `po*/` | Translations: `po/` core, `po-libgimp/`, `po-plug-ins/`, `po-python/`, `po-script-fu/`, `po-tags/`, `po-tips/`, `po-windows-installer/`. |
 | `build/gaimp/` | GAIMP's rebrand tooling for inherited translations (`rebrand-strings.py`, `rebrand-strings.json`); re-run after each upstream sync. |
 | `build/` | Packaging scripts: `linux/` (AppImage, Flatpak, Snap), `windows/` (MSYS2 `.ps1` scripts, installer, store), `macos/` (MacPorts, DMG). |
-| `devel-docs/` | Module overview, OS support policy, API reference generation; `agents/mcp.md` is "Driving GAIMP from an agent", with one page per client (`claude-code.md`, `codex.md`, `grok-build.md`, `antigravity.md`, `gemini-cli.md`, `grok-bot.md`, `xai-api.md`); `assistant.md` is the AI Assistant dock. |
+| `devel-docs/` | Module overview, OS support policy, API reference generation; `agents/mcp.md` is "Driving GAIMP from an agent", with one page per client (`claude-code.md`, `codex.md`, `grok-build.md`, `antigravity.md`, `gemini-cli.md`, `grok-bot.md`, `xai-api.md`); `assistant.md` is the AI Assistant dock and `providers.md` its direct provider backends. |
 | `data/`, `gimp-data/`, `themes/`, `menus/`, `desktop/`, `etc/` | Data files, themes, menu XML, desktop integration, default config. |
 | `tools/` | Developer tools (in-build GAIMP wrapper, test env, perf log tools). |
 | `.github/` | GAIMP CI (`workflows/`, `ci/linux.sh`). |
