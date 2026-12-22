@@ -1,0 +1,415 @@
+# Driving GAIMP from an agent
+
+GAIMP ships `gaimp-mcp`, a [Model Context Protocol](https://modelcontextprotocol.io)
+(MCP) server that lets outside agents (Claude Code, Codex, Grok Build,
+Antigravity, Gemini CLI and anything else that speaks MCP) open images, edit
+them, look at the result and export it, inside a running GAIMP. Every change
+an agent makes is one ordinary undo step, so the human at the canvas can see
+it and undo it.
+
+It has two parts:
+
+| Part | Where | What it does |
+| --- | --- | --- |
+| The bridge | `plug-ins/gaimp-mcp/` (installed in the plug-in folder) | A persistent Python 3 plug-in that GAIMP starts automatically (`extension-gaimp-mcp`). It serves MCP over Streamable HTTP on `http://127.0.0.1:39217/mcp` and runs every request on the plug-in's main thread. |
+| The shim | `gaimp-mcp` (installed next to `gaimp-3.3` in `bin/`) | A stdio MCP server for clients that launch a command. It finds the running bridge through `server.json` and forwards to it. If GAIMP is not running it starts `gaimp-console-3.3 -i` headless, keeps it alive while the client is connected and stops it on exit. |
+
+Most clients should use the shim: it needs no token handling and works
+whether or not GAIMP is already open.
+
+## Quick start
+
+1. Install GAIMP (or build it, see `AGENTS.md`). Check that `gaimp-mcp` is
+   on `PATH`: `gaimp-mcp --help`.
+2. Start GAIMP, or don't: the shim starts a headless one when needed.
+3. Point your client at the `gaimp-mcp` command (per-client snippets below).
+   This repository already has project configs for Claude Code, Codex,
+   Grok Build and Antigravity at its root.
+4. Ask the agent to, say, "make a 512×512 image, draw a red square in the
+   middle and show me". It should call `new_image`, `select_rect`,
+   `fill_selection` and `render_view`.
+
+### Using a development build
+
+Run the shim from an install prefix (`meson install`, optionally with
+`DESTDIR`) so it can find `gaimp-console-3.3` next to itself, or tell it
+which binary to launch:
+
+```sh
+export GAIMP_MCP_GAIMP=/path/to/prefix/bin/gaimp-console-3.3
+export GAIMP_MCP_COMMAND=/path/to/prefix/bin/gaimp-mcp   # used by .mcp.json
+```
+
+`.mcp.json` runs `${GAIMP_MCP_COMMAND:-gaimp-mcp}`, so Claude Code picks up a
+development shim from that variable. The TOML and Antigravity configs cannot
+expand variables; edit `command` there, or put the shim on `PATH`.
+
+## Client setup
+
+All snippets launch the shim over stdio. The repository's copies are at the
+repo root.
+
+### Claude Code
+
+Project scope, `.mcp.json` (also read by Grok Build):
+
+```json
+{
+  "mcpServers": {
+    "gaimp": {
+      "type": "stdio",
+      "command": "${GAIMP_MCP_COMMAND:-gaimp-mcp}",
+      "args": [],
+      "env": {}
+    }
+  }
+}
+```
+
+Claude Code asks before using a project server the first time. To add it for
+yourself instead: `claude mcp add --transport stdio gaimp -- gaimp-mcp`.
+Talking to a bridge directly over HTTP also works:
+`claude mcp add --transport http gaimp http://127.0.0.1:39217/mcp --header "Authorization: Bearer <token>"`
+(the token is in the config folder, see below).
+
+### Codex
+
+Project scope, `.codex/config.toml` (Codex reads it in trusted projects), or
+`~/.codex/config.toml`:
+
+```toml
+[mcp_servers.gaimp]
+command = "gaimp-mcp"
+args = []
+startup_timeout_sec = 120
+tool_timeout_sec = 120
+```
+
+The longer startup timeout covers a cold headless GAIMP start. Or:
+`codex mcp add gaimp -- gaimp-mcp`.
+
+### Grok Build
+
+Grok Build reads `.mcp.json` (above) and its own `.grok/config.toml`:
+
+```toml
+[mcp_servers.gaimp]
+command = "gaimp-mcp"
+args = []
+startup_timeout_sec = 120
+tool_timeout_sec = 120
+```
+
+### Antigravity
+
+Project scope, `.agents/mcp_config.json`; global scope,
+`~/.gemini/config/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "gaimp": {
+      "command": "gaimp-mcp",
+      "args": [],
+      "env": {}
+    }
+  }
+}
+```
+
+### Gemini CLI
+
+Add to `.gemini/settings.json` (project) or `~/.gemini/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "gaimp": {
+      "command": "gaimp-mcp",
+      "timeout": 120000
+    }
+  }
+}
+```
+
+### Grok (app) custom connectors
+
+Grok's connectors call a public HTTPS MCP URL from Grok's servers; they
+cannot launch a local command. To use one you must deliberately expose the
+bridge:
+
+1. In `settings.json` (below) set `"allow_remote": true` and, if the tunnel
+   does not connect over loopback, a `"bind"` address. The bridge refuses a
+   non-loopback bind without `allow_remote`.
+2. Put a tunnel that you control in front of `http://127.0.0.1:39217/mcp`,
+   following Grok's tunneling guide.
+3. Give the connector the tunnel URL and the bearer token as an
+   `Authorization: Bearer <token>` header, if the connector form supports
+   custom headers.
+
+This puts your desktop's image editor on the internet behind a single
+token. Use `"permission": "read-only"` or `"edit"`, never `"full"`, and turn
+it off when you are done. Whether Grok connectors can send a static bearer
+header has not been verified; if they cannot, do not use this route.
+
+## Configuration
+
+Everything lives in `<GAIMP config dir>/gaimp-mcp/`, normally
+`~/.config/GAIMP/3.3/gaimp-mcp/` on Linux (`GIMP3_DIRECTORY` overrides the
+config dir):
+
+| File | Purpose |
+| --- | --- |
+| `settings.json` | Optional settings, written by you. Read once when the bridge starts; changes take effect after restarting GAIMP. |
+| `token` | Bearer token, created with `secrets` on first start, mode `0600`. Delete it to rotate. |
+| `server.json` | Written at start (`0600`), removed on exit: `url`, `port`, `host`, `pid`, `token_file`, protocol version. Clients and the shim read it. |
+| `activity.jsonl` | One JSON line per tool call (see below). |
+| `headless.log` | Output of a GAIMP the shim started. |
+| `launch.lock`, `shim-users.lock`, `shim-launched.json` | Shim coordination (see "The shim"). |
+
+`settings.json` keys (all optional):
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `enabled` | `true` | `false` stops the bridge from starting. |
+| `port` | `39217` | TCP port. If it is taken a free port is used; `server.json` has the real one. |
+| `bind` | `"127.0.0.1"` | Listen address. Non-loopback addresses are refused unless `allow_remote` is true. |
+| `allow_remote` | `false` | Opt-in for a non-loopback `bind`. |
+| `allowed_hosts` | `[]` | With `allow_remote`: extra `Host` header values to accept (`name`, `name:port`, IPv6 literals), for example a tunnel's host name. The loopback names and the bound address are always accepted. |
+| `allowed_origins` | `[]` | Extra `Origin` values (for example a local web client) to accept besides `localhost`/`127.0.0.1`/`[::1]`. |
+| `permission` | `"edit"` | `"read-only"`, `"edit"` or `"full"`, see below. |
+| `export_dirs` | `[]` | Absolute folders (and their subfolders) where `edit` may write files and open images, besides the folder the user opened an image from. |
+| `open_dirs` | `[]` | Extra absolute folders (and their subfolders) `open_image` may read from at `edit`. Nothing can be written there unless it is also in `export_dirs`. |
+| `call_timeout` | `60` | Seconds a tool call may take (1–3600). |
+
+Environment variables:
+
+| Variable | Read by | Meaning |
+| --- | --- | --- |
+| `GAIMP_MCP_DISABLE=1` | bridge | Don't start the bridge. |
+| `GAIMP_MCP_PORT` | bridge | Override `port` (`0` = any free port). |
+| `GAIMP_MCP_GAIMP` | shim | GAIMP binary to launch when none is running. |
+| `GAIMP_MCP_NO_LAUNCH=1` | shim | Never launch GAIMP; fail if none is running. |
+| `GAIMP_MCP_START_TIMEOUT` | shim | Seconds to wait for a launched GAIMP (default 90). |
+| `GAIMP_MCP_COMMAND` | `.mcp.json` | Shim path for Claude Code / Grok Build. |
+
+## Security model
+
+* **Loopback only by default.** The bridge binds `127.0.0.1`. Any other
+  address needs `allow_remote: true`.
+* **Bearer token.** Every request needs `Authorization: Bearer <token>`;
+  missing or wrong tokens get HTTP 401. The token is created atomically
+  (`O_EXCL`, so two GAIMPs starting at once agree on one token). The token
+  file and `server.json` are `0600`, and an existing token file with wider
+  permissions is reset to `0600` (with `fchmod` on the opened file, never by
+  name), so other local users cannot read them. A token file that is not a
+  regular file is removed and a new token is made; a garbage file left by a
+  writer that died half-way is replaced once it is more than 2 seconds old.
+* **DNS-rebinding protection.** As the MCP transport spec requires, a request
+  with an `Origin` header that is not a local origin (or listed in
+  `allowed_origins`) gets 403. The `Host` header is always checked: it must
+  be a loopback name with the bridge's port, the bound address (with
+  `allow_remote`), or an entry of `allowed_hosts`.
+* **Settings are not hot-reloaded.** `settings.json` is read once when the
+  bridge starts. Writing it while GAIMP runs changes nothing until GAIMP is
+  restarted, so an agent cannot raise its own permission level or turn on
+  remote access. Agents can't write it anyway (next point).
+* **The configuration folders are off limits.** At every level, including
+  `full`, the bridge refuses any write whose resolved target is inside the
+  GAIMP config folder (`gimprc`, plug-in settings, scripts) or the bridge's
+  own `gaimp-mcp/` folder (token, settings). That covers `export_image`,
+  file and folder arguments of `pdb_call`, and string arguments of
+  `pdb_call` that name a path there. Input files there can't be opened
+  either (the token lives there). `run_python` at `full` is not confined:
+  it is arbitrary code.
+* **Permission levels.** Set in `settings.json`; `tools/list` only shows the
+  tools the level allows, `pdb_describe` reports each procedure's
+  `min_level`, and refused calls say which level they need.
+  * `read-only`: inspection only (`list_images`, `image_info`,
+    `render_view`, `pdb_search`, `pdb_describe`, `list_filters`) and
+    `pdb_call` of pure query procedures: built-in (core) procedures whose
+    name has a query word (`get`, `is`, `has`, `list`, `query`, ...), no
+    mutating word (`set`, `delete`, `save`, `export`, ...) and no file
+    argument. Writing files is refused.
+  * `edit` (default): all image tools. `pdb_call` is an allowlist by
+    category: besides the read-only queries, only built-in procedures in
+    the image, layer, drawable, item, channel, selection, path, text,
+    group-layer, floating-selection and context families (`gimp-image-*`,
+    `gimp-layer-*`, ..., `gimp-context-*`) that take no file argument.
+    Within those families `gimp-image-set-file`, `gimp-image-clean-all`,
+    the undo enable/disable/freeze/thaw/group procedures, and the
+    path-import/export and colour-profile-from-file procedures need `full`.
+    Every plug-in procedure (filters, file formats, Script-Fu,
+    Python-Fu), every file load/save procedure, preferences (`gimprc`),
+    the PDB itself, global resources (brushes, palettes, fonts, ...),
+    clipboard buffers, displays, help and quit need `full`; anything not
+    covered by the allowlist is denied. Every tool call runs on a PDB
+    context the bridge pushes before and pops after the call. A pushed
+    context gets its own copy of the paint options (the bridge's base
+    context shares the user's), so `gimp-context-*` setters (brush size,
+    colours, ...) never change the user's tool options and last for that
+    one call only. `gimp-context-push`/`gimp-context-pop` themselves need
+    `full`.
+    `gimp-drawable-filter-new` at `edit` only accepts operations that
+    `Gimp.DrawableFilter.operation_get_available()` lists (so not
+    `gegl:save` and other file-writing GEGL operations).
+  * `full`: also `run_python` (arbitrary Python inside GAIMP, equivalent to
+    running code as you) and every PDB procedure except the bridge's own.
+* **File writes.**
+  * Paths must be absolute local paths. Parent folders are resolved once,
+    and the resolved path is what gets written. A symbolic link as the
+    final component (or as a sidecar such as `file-raw-export`'s `.pal`) is
+    refused. An existing file, or sidecar, is never replaced unless the call
+    passes `overwrite: true`.
+  * At `edit`, writes (new files too) must land in a folder listed in
+    `export_dirs` (or a subfolder of one), or in the exact folder (not a
+    subfolder) the user opened the image from.
+  * Only images that were already open when an agent call started (opened
+    by the user) earn such a folder. It is taken from the image's file when
+    the bridge first sees the image, and later changes to the image's file
+    name (`gimp-image-set-file`, which needs `full` anyway, or an export)
+    never widen it. Images the agent creates or opens (`new_image`,
+    `open_image`, any image that appears during an agent call) have no such
+    folder and can only be exported to `export_dirs` at `edit`.
+  * At `edit`, `open_image` only reads from `export_dirs` and `open_dirs`
+    (and their subfolders); otherwise `open_image` plus `render_view`
+    would let an agent read any image the user can read. At `full` it opens
+    any file outside the configuration folders. Images the user opened
+    are always readable through `render_view`.
+  * At `full`, writes may go anywhere outside the configuration folders.
+    PDB arguments that name a folder to write into (Script-Fu
+    `SF-DIRNAME`) need `full`.
+  * Residual risk: the check and the write are separate steps, so a local
+    process that swaps a parent folder for a symlink between them could
+    still redirect a write. The bridge does not defend against other
+    processes of the same user.
+* **Undo.** Each editing call runs inside a temporary procedure labelled
+  `Agent: <tool>` (for example `Agent: fill_selection`), and GAIMP names the
+  resulting undo group after the running procedure's label. So the Undo
+  History shows one `Agent: <tool>` step per call, and the user can review
+  and revert any agent step. GAIMP has no API to read undo labels back. The
+  tests check that the procedure carries the label and that one `undo`
+  reverts exactly one call; the activity log records the label as
+  `undo_step`. `pdb_call` is grouped the same way when one of its arguments
+  is an image or item; `run_python` is not grouped (its code may touch any
+  image). `undo`/`redo` are tools too and step through agent and human
+  steps alike. `render_view` takes no undo step and leaves the image clean.
+* **Activity log.** `activity.jsonl` gets one line per call: time, client
+  name/version (from `initialize`), session, tool, a size-bounded summary of
+  the arguments, `ok`/error, the undo step label and duration. Phase 1b's
+  Agent Activity dock will read it.
+
+## Tools
+
+| Tool | Level | What it does |
+| --- | --- | --- |
+| `list_images` | read-only | Open images with ids, names, files, sizes. |
+| `image_info(image_id)` | read-only | Size, mode, precision, resolution, layer tree (ids, names, visibility, opacity, offsets, filters), selection bounds, dirty flag. |
+| `render_view(image_id, layer_id?, max_size=1024)` | read-only | PNG of the composite (or one layer) as MCP `image` content, from the core's projection (`gimp_image_get_thumbnail_data`, at most 1024 px). The image, its undo history and dirty flag are untouched. |
+| `list_filters(query?)` | read-only | GEGL operation names for `apply_filter`; with one match, its parameters. |
+| `pdb_search(query, limit?)` | read-only | Search procedure names and blurbs. |
+| `pdb_describe(name)` | read-only | Arguments and return values with types, defaults, ranges and choices. |
+| `pdb_call(name, args, overwrite?)` | read-only for queries, else edit/full | Call any PDB procedure (see conversions below). |
+| `new_image(width, height, mode?, fill?, name?)` | edit | New image with one background layer; opened in a view when GAIMP has a user interface. |
+| `open_image(path)` | edit | Load a file. |
+| `add_layer(image_id, ...)` | edit | New raster layer (size, offsets, fill, opacity, mode, parent group, position). |
+| `delete_layer(layer_id)` | edit | Remove a layer. |
+| `set_layer_props(layer_id, ...)` | edit | Name, visibility, opacity, offsets, mode. |
+| `select_rect` / `select_ellipse(image_id, x, y, width, height, operation?)` | edit | Selections (`replace`, `add`, `subtract`, `intersect`). |
+| `select_none` / `select_all(image_id)` | edit | Clear / select everything. |
+| `fill_selection(image_id, color, drawable_id?)` | edit | Fill the selection (or the whole drawable) with a colour. |
+| `apply_filter(operation, params, drawable_id?, merge?)` | edit | Non-destructive `Gimp.DrawableFilter`; `merge: true` bakes it in. |
+| `add_text_layer(image_id, text, x?, y?, font?, size?, color?)` | edit | Text layer. |
+| `scale_image(image_id, width?, height?, interpolation?)` | edit | Scale, keeping aspect ratio if one side is missing. |
+| `crop(image_id, x, y, width, height)` | edit | Crop the canvas. |
+| `undo` / `redo(image_id)` | edit | Step the undo history. |
+| `export_image(image_id, path, overwrite?)` | edit | Export a flattened copy; format from the extension. |
+| `run_python(code)` | full | Run Python in the bridge with `Gimp`, `Gegl`, `GLib`, `Gio` imported; returns printed output and `result`. |
+
+Where a tool takes `image_id` it may be left out when exactly one image is
+open; drawable tools default to the image's selected drawable.
+
+Resource: `gaimp://image/{id}/composite.png`, the same PNG as `render_view`,
+listed for each open image by `resources/list`.
+
+`pdb_call` converts JSON arguments by the procedure's parameter types: numbers
+and booleans as is; enums by nick, name or integer; images, layers,
+drawables, channels, paths and other items by integer id; colours as
+`"#rrggbb[aa]"`, `{"r", "g", "b", "a"}` in 0–1, or a CSS colour name; files as
+absolute paths; arrays of ints, floats, colours or items as JSON arrays.
+`run-mode` defaults to non-interactive. Return values come back the same way
+(items as `{"id", "type", "name"}`).
+
+## Protocol
+
+* MCP over Streamable HTTP, POST `/mcp`, JSON responses (no SSE stream;
+  GET returns 405). Protocol versions 2025-11-25, 2025-06-18 and 2025-03-26
+  are negotiated; `structuredContent` is only sent from 2025-06-18 on.
+  `initialize` returns an `Mcp-Session-Id`; every later request must send it
+  (400 without one, 404 for an unknown or ended session, after which the
+  client re-initializes). DELETE ends the session. JSON-RPC batches are
+  rejected. Requests whose `Accept` header allows neither
+  `application/json` nor a wildcard get 406 (the bridge never answers with
+  SSE, so `text/event-stream` alone is not enough).
+* Methods: `initialize`, `notifications/initialized`, `ping`, `tools/list`,
+  `tools/call`, `resources/list`, `resources/read`. Tool failures are
+  returned as `isError` results so the agent can read them; protocol errors
+  are JSON-RPC errors.
+* The `initialize` result carries `instructions`, a short usage guide for
+  the agent.
+* Threading: HTTP threads only parse and queue. All `Gimp`/PDB work runs on
+  the plug-in's main loop (an idle source), one call at a time, with the
+  result handed back to the waiting HTTP thread. A call that exceeds
+  `call_timeout` returns a "timed out" error; GAIMP cannot interrupt it, so
+  until it finishes every new call gets a "busy" error instead of queueing
+  behind it.
+* At most 32 connections are served at once (more get 503). Each
+  connection has a 30-second socket timeout, and each request must arrive
+  whole (request line, headers and body) within 30 seconds of the
+  connection becoming ready for it, so neither a stalled client nor one
+  trickling a byte at a time can hold a worker forever.
+
+## The shim
+
+* It finds the bridge through `server.json`. If none answers, it takes
+  `launch.lock`, checks again (another shim may have just started one),
+  and only then starts `gaimp-console-3.3 -i` under a small supervisor
+  process. The supervisor's output and GAIMP's go to `headless.log`.
+* Every shim holds a shared lock on `shim-users.lock` while it runs. The
+  supervisor stops the GAIMP it launched once no shim holds that lock any
+  more, including when shims were killed with SIGKILL (the kernel drops
+  their locks). On Linux GAIMP also gets `PR_SET_PDEATHSIG`, so it cannot
+  outlive the supervisor. Shims never stop a GAIMP they did not launch (a
+  shim whose launch never came up stops only the process recorded in
+  `shim-launched.json`). On Windows there is no supervisor: the shim that
+  started GAIMP stops it when it exits.
+* If the bridge goes away or forgets the session (GAIMP restarted), the shim
+  re-reads `server.json`, re-initializes with the client's original
+  `initialize` parameters and retries the request once. Errors the bridge
+  sends with `id: null` are returned to the client under the id of the
+  request that caused them.
+
+## Limitations (Phase 1a)
+
+* Settings are a JSON file; the Preferences page and the Agent Activity dock
+  are Phase 1b.
+* No server-to-client notifications, progress or cancellation; a timed-out
+  call keeps running in GAIMP until it finishes (and the bridge is "busy"
+  meanwhile).
+* There is no API to read undo-step labels or the undo depth back, so the
+  `Agent: <tool>` label is set but only verified indirectly (see Security
+  model).
+* `undo`/`redo` cannot tell whether there was anything to undo or redo:
+  GAIMP reports success either way.
+* `pdb_call` cannot pass argument types without a JSON mapping (for example
+  `GBytes`, parasites, some boxed types); use `run_python` at `full`.
+* Interactive procedures run non-interactively; a dialog-only procedure may
+  fail.
+
+## Tests
+
+`plug-ins/gaimp-mcp/tests/` runs under `meson test --suite gaimp-mcp` (and
+so in CI): protocol unit tests without GAIMP, and a live suite that starts
+headless `gaimp-console-3.3 -i` from the build tree and drives it over HTTP
+and through the shim. Set `GAIMP_MCP_TEST_GAIMP` to run the live suite
+against an installed binary.

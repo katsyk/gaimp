@@ -91,6 +91,7 @@ endforeach
 
 
 subdir('python')
+subdir('gaimp-mcp')
 
 foreach plugin : python_plugins
   if plugin.get('name').startswith('file-')

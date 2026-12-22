@@ -203,16 +203,18 @@ call into the core.
 | `libgimp/` | Library used by plug-ins (has generated PDB wrappers). |
 | `libgimpbase/`, `libgimpcolor/`, `libgimpconfig/`, `libgimpmath/`, `libgimpmodule/`, `libgimpthumb/`, `libgimpwidgets/` | Libraries shared by core and plug-ins. |
 | `plug-ins/` | Bundled plug-ins: C (`common/`, `file-*/`, ...), Python 3 (`python/`), Script-Fu (`script-fu/`). |
+| `plug-ins/gaimp-mcp/` | MCP bridge (persistent Python plug-in, autostarted) and the `gaimp-mcp` stdio shim that let outside agents drive GAIMP; tests in `tests/`. See `devel-docs/agents/mcp.md`. |
 | `pdb/` | PDB descriptors (`groups/*.pdb`) and the pdbgen generator. |
 | `extensions/` | Example extension (`goat-exercises/`) and interpreter files. |
 | `modules/` | Loadable color selectors, display filters and controllers. |
 | `po*/` | Translations: `po/` core, `po-libgimp/`, `po-plug-ins/`, `po-python/`, `po-script-fu/`, `po-tags/`, `po-tips/`, `po-windows-installer/`. |
 | `build/gaimp/` | GAIMP's rebrand tooling for inherited translations (`rebrand-strings.py`, `rebrand-strings.json`); re-run after each upstream sync. |
 | `build/` | Packaging scripts: `linux/` (AppImage, Flatpak, Snap), `windows/` (MSYS2 `.ps1` scripts, installer, store), `macos/` (MacPorts, DMG). |
-| `devel-docs/` | Module overview, OS support policy, API reference generation. |
+| `devel-docs/` | Module overview, OS support policy, API reference generation; `agents/mcp.md` is "Driving GAIMP from an agent". |
 | `data/`, `gimp-data/`, `themes/`, `menus/`, `desktop/`, `etc/` | Data files, themes, menu XML, desktop integration, default config. |
 | `tools/` | Developer tools (in-build GAIMP wrapper, test env, perf log tools). |
 | `.github/` | GAIMP CI (`workflows/`, `ci/linux.sh`). |
+| `.mcp.json`, `.codex/`, `.grok/`, `.agents/` | Project MCP configs (Claude Code, Codex, Grok Build, Antigravity) that launch the `gaimp-mcp` shim. |
 
 ## Commits and disclosure
 

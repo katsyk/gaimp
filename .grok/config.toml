@@ -1,0 +1,9 @@
+# Grok Build project config: lets Grok Build drive GAIMP through the
+# gaimp-mcp bridge (Grok Build also reads .mcp.json).
+# See devel-docs/agents/mcp.md.
+
+[mcp_servers.gaimp]
+command = "gaimp-mcp"
+args = []
+startup_timeout_sec = 120
+tool_timeout_sec = 120

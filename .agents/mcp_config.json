@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gaimp": {
+      "command": "gaimp-mcp",
+      "args": [],
+      "env": {}
+    }
+  }
+}
