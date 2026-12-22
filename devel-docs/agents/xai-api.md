@@ -7,11 +7,15 @@ HTTPS address, which exposes the image editor on your desktop behind one
 bearer token. GAIMP never turns this on by itself; the AI Agents page only
 shows the snippet (**Show Setup…** on the xAI API row).
 
-Status: **not tested.** xAI documents `authorization` only as "a token
-that will be set in the Authorization header"; it does not say whether it
-adds the `Bearer ` prefix. GAIMP's bridge accepts only
-`Authorization: Bearer <token>`, so the example passes `"Bearer " + token`.
-If the Agent Activity dock shows `auth_failed` rows, try the bare token.
+Status: **not tested.** xAI documents the tool's `authorization` field
+only as "a token that will be set in the Authorization header", without
+saying whether it adds the `Bearer ` prefix, so passing `"Bearer " + token`
+there could end up as `Bearer Bearer …`. The tool also takes extra headers
+(`headers` in the REST API, `extra_headers` in `xai_sdk`), so the example
+leaves `authorization` out and sets the whole
+`Authorization: Bearer <token>` header itself, which is what GAIMP's bridge
+expects. See xAI's remote MCP tools documentation
+(<https://docs.grok.com/developers/tools/remote-mcp.md>).
 
 ## Setup
 
@@ -34,7 +38,7 @@ chat = client.chat.create(
     model="grok-4.7",
     tools=[mcp(server_url="https://<your-tunnel-host>/mcp",
                server_label="gaimp",
-               authorization="Bearer " + token)],
+               extra_headers={"Authorization": "Bearer " + token})],
 )
 chat.append(user("Create a 200x200 image, fill it red and show it to me."))
 print(chat.sample().content)

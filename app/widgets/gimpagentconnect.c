@@ -3717,11 +3717,15 @@ gimp_agent_client_setup_text (GimpAgentClient      client,
                               "command = %s\n"
                               "args = []\n"
                               "%s"
-                              "startup_timeout_sec = %d\n"
-                              "tool_timeout_sec = %d\n",
+                              "startup_timeout_sec = %d\n",
                               qshim, env_toml ? env_toml : "",
-                              GIMP_AGENT_CONNECT_STARTUP_SEC,
                               GIMP_AGENT_CONNECT_STARTUP_SEC);
+      /* Codex stops a tool call after 60 s by default, too short for a
+       * large export; Grok Build's default is much longer, so leave it.
+       */
+      if (client == GIMP_AGENT_CLIENT_CODEX)
+        g_string_append_printf (out, "tool_timeout_sec = %d\n",
+                                GIMP_AGENT_CONNECT_STARTUP_SEC);
       g_string_append (out, "\n");
       g_string_append (out, _("Check it with:"));
       g_string_append_printf (out, "\n\n  %s mcp list\n\n",
@@ -3752,7 +3756,14 @@ gimp_agent_client_setup_text (GimpAgentClient      client,
       if (client == GIMP_AGENT_CLIENT_GEMINI_CLI)
         g_string_append (out, "\n\n  gemini mcp list\n\n");
       else
-        g_string_append (out, "\n\n  agy mcp list\n\n");
+        {
+          g_string_append (out, "\n\n  agy mcp list\n\n");
+          g_string_append (out,
+                           _("or, in Antigravity, open the agent panel's "
+                             "\"…\" menu > MCP Servers > Manage MCP "
+                             "Servers."));
+          g_string_append (out, "\n\n");
+        }
       g_string_append (out, _("To disconnect, delete that entry again."));
       g_string_append_c (out, '\n');
       break;
@@ -3809,12 +3820,12 @@ gimp_agent_client_setup_text (GimpAgentClient      client,
                               "  token = pathlib.Path(os.environ[\"GAIMP_TOKEN_FILE\"]).read_text().strip()\n"
                               "  tools = [mcp(server_url=\"https://<your-tunnel-host>/mcp\",\n"
                               "               server_label=\"gaimp\",\n"
-                              "               authorization=\"Bearer \" + token)]\n\n");
+                              "               extra_headers={\"Authorization\": \"Bearer \" + token})]\n\n");
       g_string_append_printf (out,
-                              _("with GAIMP_TOKEN_FILE=%s.  GAIMP expects "
-                                "\"Bearer <token>\"; if the Agent Activity dock "
-                                "shows auth_failed, try the bare token.  Keep the token "
-                                "out of your code and turn remote "
+                              _("with GAIMP_TOKEN_FILE=%s.  The header is "
+                                "set in full so that it is sent as "
+                                "\"Bearer <token>\" exactly once.  Keep the "
+                                "token out of your code and turn remote "
                                 "connections off again when you are done."),
                               token_file);
       g_string_append_c (out, '\n');

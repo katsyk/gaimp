@@ -1531,6 +1531,24 @@ test_setup_text (Home          *h,
           g_assert_true (contains (text, "mcp list"));
         }
 
+      /* Codex needs a longer tool timeout than its 60 s default; Grok
+       * Build's default is longer than GAIMP's would be.
+       */
+      if (c == GIMP_AGENT_CLIENT_CODEX)
+        g_assert_true (contains (text, "tool_timeout_sec = 120\n"));
+      if (c == GIMP_AGENT_CLIENT_GROK_BUILD)
+        g_assert_false (contains (text, "tool_timeout_sec"));
+
+      /* The xAI tool gets the whole header, "Bearer " exactly once. */
+      if (c == GIMP_AGENT_CLIENT_XAI_API)
+        {
+          g_assert_false (contains (text, "authorization="));
+          g_assert_true (contains (text,
+                                   "extra_headers={\"Authorization\": "
+                                   "\"Bearer \" + token}"));
+          g_assert_cmpint (count (text, "\"Bearer \""), ==, 1);
+        }
+
       g_free (text);
     }
 }

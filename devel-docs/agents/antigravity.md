@@ -54,8 +54,12 @@ the same file.
 
 ## Verify
 
-Open the MCP servers panel in Antigravity and refresh; `gaimp` should list
-its tools. `agy mcp list` where available.
+```sh
+agy mcp list
+```
+
+In the app: the "…" menu at the top of the agent panel → MCP Servers →
+Manage MCP Servers; refresh, and `gaimp` should list its tools.
 
 ## Troubleshooting
 

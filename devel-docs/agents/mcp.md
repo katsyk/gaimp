@@ -111,7 +111,6 @@ Grok Build reads `.mcp.json` (above) and its own `.grok/config.toml`:
 command = "gaimp-mcp"
 args = []
 startup_timeout_sec = 120
-tool_timeout_sec = 120
 ```
 
 ### Antigravity
