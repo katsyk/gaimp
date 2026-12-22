@@ -23,12 +23,14 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <string.h>
+#include <stdlib.h>
 
 #include <glib/gstdio.h>
 #include <gio/gio.h>
 #include <json-glib/json-glib.h>
 
 #ifndef G_OS_WIN32
+#include <signal.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -107,6 +109,42 @@ env_dup_nonempty (const gchar *name)
   return (value && *value) ? g_strdup (value) : NULL;
 }
 
+/* Where npm, pipx, bun, volta and Homebrew put programs.  GAIMP started
+ * from a desktop menu often has none of these on PATH.
+ */
+static gchar *
+default_fallback_path (const gchar *home)
+{
+  GPtrArray *dirs = g_ptr_array_new_with_free_func (g_free);
+  gchar     *path;
+
+#ifdef G_OS_WIN32
+  {
+    const gchar *appdata = g_getenv ("APPDATA");
+
+    if (appdata && g_path_is_absolute (appdata))
+      g_ptr_array_add (dirs, g_build_filename (appdata, "npm", NULL));
+  }
+#else
+  if (home && g_path_is_absolute (home))
+    {
+      g_ptr_array_add (dirs, g_build_filename (home, ".local", "bin", NULL));
+      g_ptr_array_add (dirs, g_build_filename (home, ".npm-global", "bin",
+                                               NULL));
+      g_ptr_array_add (dirs, g_build_filename (home, ".bun", "bin", NULL));
+      g_ptr_array_add (dirs, g_build_filename (home, ".volta", "bin", NULL));
+    }
+  g_ptr_array_add (dirs, g_strdup ("/opt/homebrew/bin"));
+  g_ptr_array_add (dirs, g_strdup ("/usr/local/bin"));
+#endif
+
+  g_ptr_array_add (dirs, NULL);
+  path = g_strjoinv (G_SEARCHPATH_SEPARATOR_S, (gchar **) dirs->pdata);
+  g_ptr_array_free (dirs, TRUE);
+
+  return path;
+}
+
 GimpAgentConnectEnv *
 gimp_agent_connect_env_new (const gchar *shim)
 {
@@ -118,6 +156,7 @@ gimp_agent_connect_env_new (const gchar *shim)
   env->path              = env_dup_nonempty ("PATH");
   env->shim              = g_strdup (shim);
   env->gimp3_directory   = env_dup_nonempty ("GIMP3_DIRECTORY");
+  env->fallback_path     = default_fallback_path (env->home);
 
   return env;
 }
@@ -134,41 +173,103 @@ gimp_agent_connect_env_free (GimpAgentConnectEnv *env)
   g_free (env->path);
   g_free (env->shim);
   g_free (env->gimp3_directory);
+  g_free (env->fallback_path);
 
   g_slice_free (GimpAgentConnectEnv, env);
 }
 
-/* g_find_program_in_path() with an explicit search path. */
+#ifdef G_OS_WIN32
+static const gchar *program_suffixes[] = { "", ".exe", ".cmd", ".bat", NULL };
+#else
+static const gchar *program_suffixes[] = { "", NULL };
+#endif
+
+/* A program found outside PATH is only used if nobody but its owner
+ * (the user, or root) could have put it there.
+ */
+static gboolean
+trusted_fallback (const gchar *dir,
+                  const gchar *file)
+{
+#ifndef G_OS_WIN32
+  const gchar *paths[] = { file, dir };
+  gint         i;
+
+  for (i = 0; i < G_N_ELEMENTS (paths); i++)
+    {
+      GStatBuf st;
+
+      if (g_stat (paths[i], &st) != 0)
+        return FALSE;
+      if (i == 0 && ! S_ISREG (st.st_mode))
+        return FALSE;
+      if (st.st_uid != getuid () && st.st_uid != 0)
+        return FALSE;
+      if (st.st_mode & (S_IWGRP | S_IWOTH))
+        return FALSE;
+    }
+#endif
+
+  return TRUE;
+}
+
 static gchar *
-find_program (const gchar *path,
-              const gchar *program)
+find_in (const gchar *path,
+         const gchar *program,
+         gboolean     fallback)
 {
   gchar **dirs;
   gchar  *found = NULL;
   gint    i;
 
-  if (! program || ! path)
+  if (! path)
     return NULL;
 
   dirs = g_strsplit (path, G_SEARCHPATH_SEPARATOR_S, -1);
 
   for (i = 0; dirs[i] && ! found; i++)
     {
-      gchar *candidate;
+      gint s;
 
       if (! *dirs[i] || ! g_path_is_absolute (dirs[i]))
         continue;
 
-      candidate = g_build_filename (dirs[i], program, NULL);
+      for (s = 0; program_suffixes[s] && ! found; s++)
+        {
+          gchar *name      = g_strconcat (program, program_suffixes[s], NULL);
+          gchar *candidate = g_build_filename (dirs[i], name, NULL);
 
-      if (g_file_test (candidate, G_FILE_TEST_IS_EXECUTABLE) &&
-          ! g_file_test (candidate, G_FILE_TEST_IS_DIR))
-        found = candidate;
-      else
-        g_free (candidate);
+          g_free (name);
+
+          if (g_file_test (candidate, G_FILE_TEST_IS_EXECUTABLE) &&
+              ! g_file_test (candidate, G_FILE_TEST_IS_DIR) &&
+              (! fallback || trusted_fallback (dirs[i], candidate)))
+            found = candidate;
+          else
+            g_free (candidate);
+        }
     }
 
   g_strfreev (dirs);
+
+  return found;
+}
+
+/* g_find_program_in_path() with an explicit search path, then the
+ * usual per-user install folders.
+ */
+static gchar *
+find_program (GimpAgentConnectEnv *env,
+              const gchar         *program)
+{
+  gchar *found;
+
+  if (! program)
+    return NULL;
+
+  found = find_in (env->path, program, FALSE);
+  if (! found)
+    found = find_in (env->fallback_path, program, TRUE);
 
   return found;
 }
@@ -2859,11 +2960,11 @@ gimp_agent_client_status (GimpAgentClient      client,
       return status;
     }
 
-  status->program = find_program (env->path, clients[client].program);
+  status->program = find_program (env, clients[client].program);
 
   /* Antigravity is also started as "antigravity". */
   if (! status->program && client == GIMP_AGENT_CLIENT_ANTIGRAVITY)
-    status->program = find_program (env->path, "antigravity");
+    status->program = find_program (env, "antigravity");
 
   status->config = gimp_agent_client_config_path (client, env);
 
@@ -3393,9 +3494,78 @@ typedef struct
   guint                  timeout_id;
   gboolean               timed_out;
   GString               *output;
+  GCancellable          *wait;       /* stops waiting on the pipes */
+  gulong                 cancel_id;
+  gint                   pgid;       /* POSIX: the command's group */
 } RunData;
 
 static void run_next (GTask *task);
+
+#ifndef G_OS_WIN32
+/* Runs in the child: a group of its own, so that everything the client
+ * starts can be stopped together.
+ */
+static void
+run_child_setup (gpointer user_data)
+{
+  setpgid (0, 0);
+}
+
+static gboolean
+run_kill_group_hard (gpointer user_data)
+{
+  kill (- GPOINTER_TO_INT (user_data), SIGKILL);
+
+  return G_SOURCE_REMOVE;
+}
+#endif
+
+/* Stops the command and whatever it started.  A grandchild that keeps
+ * the pipes open would otherwise keep GAIMP waiting forever.
+ */
+static void
+run_stop (RunData *data)
+{
+#ifndef G_OS_WIN32
+  if (data->pgid > 1)
+    {
+      kill (- data->pgid, SIGTERM);
+      g_timeout_add_seconds (1, run_kill_group_hard,
+                             GINT_TO_POINTER (data->pgid));
+      data->pgid = 0;
+    }
+#endif
+
+  if (data->process)
+    g_subprocess_force_exit (data->process);
+}
+
+static void
+run_task_cancelled (GCancellable *cancellable,
+                    GCancellable *wait)
+{
+  g_cancellable_cancel (wait);
+}
+
+static void
+run_data_end_wait (RunData *data)
+{
+  if (data->wait)
+    {
+      GCancellable *cancellable = NULL;
+
+      if (data->cancel_id)
+        {
+          /* The task's cancellable, if any, outlives the task data. */
+          cancellable = g_object_get_data (G_OBJECT (data->wait),
+                                           "gimp-agent-task-cancellable");
+          g_cancellable_disconnect (cancellable, data->cancel_id);
+        }
+
+      data->cancel_id = 0;
+      g_clear_object (&data->wait);
+    }
+}
 
 static void
 run_data_free (RunData *data)
@@ -3403,6 +3573,7 @@ run_data_free (RunData *data)
   if (data->timeout_id)
     g_source_remove (data->timeout_id);
 
+  run_data_end_wait (data);
   g_clear_object (&data->process);
   gimp_agent_connect_commands_free (data->commands);
   gimp_agent_connect_env_free (data->env);
@@ -3422,6 +3593,7 @@ env_copy (GimpAgentConnectEnv *env)
   copy->path              = g_strdup (env->path);
   copy->shim              = g_strdup (env->shim);
   copy->gimp3_directory   = g_strdup (env->gimp3_directory);
+  copy->fallback_path     = g_strdup (env->fallback_path);
 
   return copy;
 }
@@ -3435,8 +3607,11 @@ run_timeout (gpointer user_data)
   data->timeout_id = 0;
   data->timed_out  = TRUE;
 
-  if (data->process)
-    g_subprocess_force_exit (data->process);
+  run_stop (data);
+
+  /* Do not wait for pipes a stray grandchild may still hold. */
+  if (data->wait)
+    g_cancellable_cancel (data->wait);
 
   return G_SOURCE_REMOVE;
 }
@@ -3488,18 +3663,21 @@ run_communicated (GObject      *source,
                                                  NULL });
   g_strchomp (shown);
 
-  if (error)
+  run_data_end_wait (data);
+
+  if (data->timed_out)
     {
-      /* Cancelled: do not leave the client running. */
-      g_subprocess_force_exit (G_SUBPROCESS (source));
-      g_task_return_error (task, error);
-    }
-  else if (data->timed_out)
-    {
+      g_clear_error (&error);
       g_task_return_new_error (task, G_IO_ERROR, G_IO_ERROR_TIMED_OUT,
                                _("\"%s\" did not finish within %u seconds "
                                  "and was stopped."),
                                shown, data->timeout);
+    }
+  else if (error)
+    {
+      /* Cancelled: do not leave the client running. */
+      run_stop (data);
+      g_task_return_error (task, error);
     }
   else if (! g_subprocess_get_if_exited (G_SUBPROCESS (source)) ||
            g_subprocess_get_exit_status (G_SUBPROCESS (source)) != 0)
@@ -3521,6 +3699,7 @@ run_communicated (GObject      *source,
       g_free (out);
 
       data->index++;
+      data->pgid = 0;
       g_clear_object (&data->process);
       run_next (task);
     }
@@ -3529,6 +3708,87 @@ run_communicated (GObject      *source,
   g_free (out_text);
   g_free (err_text);
   g_object_unref (task);
+}
+
+/* Set by GAIMP's launcher or relocation code for GAIMP itself; a
+ * client CLI written in Python or linked against other libraries could
+ * break with them.  These are always dropped.
+ */
+static const gchar *always_unset[] =
+{
+  "PYTHONPATH", "PYTHONHOME", "GI_TYPELIB_PATH", NULL
+};
+
+/* These are dropped only if they point into GAIMP's own install folder
+ * (a relocatable bundle), so a user's own setting survives.
+ */
+static const gchar *bundle_vars[] =
+{
+  "LD_LIBRARY_PATH", "DYLD_LIBRARY_PATH", "DYLD_FALLBACK_LIBRARY_PATH",
+  "DYLD_FRAMEWORK_PATH", "DYLD_INSERT_LIBRARIES", "GIO_MODULE_DIR",
+  "GDK_PIXBUF_MODULE_FILE", "GTK_PATH", "GTK_IM_MODULE_FILE",
+  "GTK_DATA_PREFIX", "GTK_EXE_PREFIX", "FONTCONFIG_PATH",
+  "FONTCONFIG_FILE", "GS_LIB", "LIBTHAI_DICTDIR", "WMF_FONTDIR",
+  "GIMP2_DIRECTORY", "GIMP3_PLUGINDIR", "GIMP3_DATADIR",
+  "GIMP3_SYSCONFDIR", "GIMP3_LOCALEDIR", NULL
+};
+
+static gboolean
+value_in_prefix (const gchar *value,
+                 const gchar *prefix)
+{
+  gchar    **parts = g_strsplit (value, G_SEARCHPATH_SEPARATOR_S, -1);
+  gsize      len   = strlen (prefix);
+  gboolean   found = FALSE;
+  gint       i;
+
+  for (i = 0; parts[i] && ! found; i++)
+    found = (strncmp (parts[i], prefix, len) == 0 &&
+             (parts[i][len] == '\0' || G_IS_DIR_SEPARATOR (parts[i][len])));
+
+  g_strfreev (parts);
+
+  return found;
+}
+
+static void
+run_clean_env (GSubprocessLauncher *launcher,
+               GimpAgentConnectEnv *env)
+{
+  gchar *prefix = NULL;
+  gint   i;
+
+  for (i = 0; always_unset[i]; i++)
+    g_subprocess_launcher_unsetenv (launcher, always_unset[i]);
+
+  /* The shim is <prefix>/bin/gaimp-mcp or <prefix>/lib/gimp/.../... ;
+   * two levels up is a good enough idea of GAIMP's own prefix.
+   */
+  if (env->shim && g_path_is_absolute (env->shim))
+    {
+      gchar *bin = g_path_get_dirname (env->shim);
+
+      prefix = g_path_get_dirname (bin);
+      g_free (bin);
+
+      /* A system-wide install shares its prefix with everything else. */
+      if (! strcmp (prefix, "/") || ! strcmp (prefix, "/usr") ||
+          ! strcmp (prefix, "/usr/local") || ! strcmp (prefix, "."))
+        g_clear_pointer (&prefix, g_free);
+    }
+
+  if (prefix)
+    {
+      for (i = 0; bundle_vars[i]; i++)
+        {
+          const gchar *value = g_getenv (bundle_vars[i]);
+
+          if (value && value_in_prefix (value, prefix))
+            g_subprocess_launcher_unsetenv (launcher, bundle_vars[i]);
+        }
+    }
+
+  g_free (prefix);
 }
 
 static void
@@ -3551,16 +3811,35 @@ run_next (GTask *task)
   launcher = g_subprocess_launcher_new (G_SUBPROCESS_FLAGS_STDOUT_PIPE |
                                         G_SUBPROCESS_FLAGS_STDERR_PIPE);
 
+  run_clean_env (launcher, data->env);
+
   if (data->env->home)
     g_subprocess_launcher_setenv (launcher, "HOME", data->env->home, TRUE);
-  if (data->env->path)
-    g_subprocess_launcher_setenv (launcher, "PATH", data->env->path, TRUE);
+  if (data->env->path || data->env->fallback_path)
+    {
+      /* The program may have been found in a fallback folder, and may
+       * need its neighbours (node next to an npm script, say).
+       */
+      gchar *path = g_strjoin (G_SEARCHPATH_SEPARATOR_S,
+                               data->env->path ? data->env->path : "",
+                               data->env->fallback_path ?
+                               data->env->fallback_path : "",
+                               NULL);
+
+      g_subprocess_launcher_setenv (launcher, "PATH", path, TRUE);
+      g_free (path);
+    }
   if (data->env->claude_config_dir)
     g_subprocess_launcher_setenv (launcher, "CLAUDE_CONFIG_DIR",
                                   data->env->claude_config_dir, TRUE);
   if (data->env->codex_home)
     g_subprocess_launcher_setenv (launcher, "CODEX_HOME",
                                   data->env->codex_home, TRUE);
+
+#ifndef G_OS_WIN32
+  g_subprocess_launcher_set_child_setup (launcher, run_child_setup,
+                                         NULL, NULL);
+#endif
 
   data->timed_out = FALSE;
   data->process   = g_subprocess_launcher_spawnv (launcher,
@@ -3575,10 +3854,31 @@ run_next (GTask *task)
       return;
     }
 
+#ifndef G_OS_WIN32
+  {
+    const gchar *id = g_subprocess_get_identifier (data->process);
+
+    /* run_child_setup() made the child a group leader. */
+    data->pgid = id ? atoi (id) : 0;
+  }
+#endif
+
+  data->wait = g_cancellable_new ();
+  if (g_task_get_cancellable (task))
+    {
+      GCancellable *cancellable = g_task_get_cancellable (task);
+
+      g_object_set_data_full (G_OBJECT (data->wait),
+                              "gimp-agent-task-cancellable",
+                              g_object_ref (cancellable), g_object_unref);
+      data->cancel_id = g_cancellable_connect (cancellable,
+                                               G_CALLBACK (run_task_cancelled),
+                                               data->wait, NULL);
+    }
+
   data->timeout_id = g_timeout_add_seconds (data->timeout, run_timeout, task);
 
-  g_subprocess_communicate_utf8_async (data->process, NULL,
-                                       g_task_get_cancellable (task),
+  g_subprocess_communicate_utf8_async (data->process, NULL, data->wait,
                                        run_communicated,
                                        g_object_ref (task));
 }

@@ -22,6 +22,7 @@
 
 #include "config.h"
 
+#include <stdlib.h>
 #include <string.h>
 
 #include <glib/gstdio.h>
@@ -867,6 +868,8 @@ home_setup (Home          *h,
   h->env->home = g_strdup (h->home);
   /* /bin for the fake clients' sh. */
   h->env->path = g_strconcat (h->bin, G_SEARCHPATH_SEPARATOR_S "/bin", NULL);
+  /* No real ~/.local/bin or /usr/local/bin in the tests. */
+  g_clear_pointer (&h->env->fallback_path, g_free);
 }
 
 static void
@@ -1358,6 +1361,86 @@ run_commands (Home       *h,
 }
 
 #ifndef G_OS_WIN32
+/* A zombie nobody reaps (no init in a container) counts as gone. */
+static gboolean
+process_alive (gint pid)
+{
+  gchar    *stat_path = g_strdup_printf ("/proc/%d/stat", pid);
+  gchar    *stat      = NULL;
+  gboolean  alive     = kill (pid, 0) == 0;
+
+  if (alive && g_file_get_contents (stat_path, &stat, NULL, NULL))
+    {
+      const gchar *end = strrchr (stat, ')');
+
+      if (end && end[1] == ' ' && end[2] == 'Z')
+        alive = FALSE;
+    }
+
+  g_free (stat);
+  g_free (stat_path);
+
+  return alive;
+}
+
+/* A CLI outside PATH (desktop launch without ~/.local/bin) is found in
+ * the fallback folders, but only if nobody else could have put it there.
+ */
+static void
+test_fallback_path (Home          *h,
+                    gconstpointer  data)
+{
+  gchar                 *dir  = g_build_filename (h->dir, "local-bin", NULL);
+  gchar                 *prog = g_build_filename (dir, "codex", NULL);
+  gchar                 *log  = g_build_filename (h->dir, "path.log", NULL);
+  gchar                 *script;
+  GimpAgentClientStatus *status;
+  gchar               ***commands;
+  GError                *error = NULL;
+  gchar                 *text;
+
+  g_assert_cmpint (g_mkdir (dir, 0755), ==, 0);
+  script = g_strdup_printf ("#!/bin/sh\necho \"$PATH\" > '%s'\n", log);
+  write_file (prog, script, 0755);
+
+  status = gimp_agent_client_status (GIMP_AGENT_CLIENT_CODEX, h->env);
+  g_assert_null (status->program);
+  gimp_agent_client_status_free (status);
+
+  h->env->fallback_path = g_strconcat ("relative/bin" G_SEARCHPATH_SEPARATOR_S,
+                                       dir, NULL);
+  status = gimp_agent_client_status (GIMP_AGENT_CLIENT_CODEX, h->env);
+  g_assert_cmpstr (status->program, ==, prog);
+  gimp_agent_client_status_free (status);
+
+  /* The child can see the fallback folders, too. */
+  commands = (gchar **[]) { (gchar *[]) { prog, NULL }, NULL };
+  g_assert_true (run_commands (h, commands, 10, NULL, &error));
+  g_assert_no_error (error);
+  text = read_file (log);
+  g_assert_true (strstr (text, dir) != NULL);
+  g_free (text);
+
+  /* Group- or world-writable: not trusted. */
+  g_assert_cmpint (g_chmod (prog, 0775), ==, 0);
+  status = gimp_agent_client_status (GIMP_AGENT_CLIENT_CODEX, h->env);
+  g_assert_null (status->program);
+  gimp_agent_client_status_free (status);
+
+  g_assert_cmpint (g_chmod (prog, 0755), ==, 0);
+  g_assert_cmpint (g_chmod (dir, 0777), ==, 0);
+  status = gimp_agent_client_status (GIMP_AGENT_CLIENT_CODEX, h->env);
+  g_assert_null (status->program);
+  gimp_agent_client_status_free (status);
+
+  /* So that the teardown can remove it. */
+  g_assert_cmpint (g_chmod (dir, 0755), ==, 0);
+  g_free (prog);
+  g_free (script);
+  g_free (log);
+  g_free (dir);
+}
+
 static void
 test_claude_commands (Home          *h,
                       gconstpointer  data)
@@ -1499,6 +1582,86 @@ test_claude_commands (Home          *h,
   gimp_agent_connect_commands_free (commands);
   gimp_agent_client_status_free (status);
 
+  /* A grandchild that keeps stdout open, with the client ignoring
+   * SIGTERM: the whole group is stopped, and GAIMP stops waiting.
+   */
+  {
+    gchar  *pidfile = g_build_filename (h->dir, "grandchild.pid", NULL);
+    gchar  *script  = g_strdup_printf ("#!/bin/sh\n"
+                                       "trap '' TERM\n"
+                                       "sleep 60 &\n"
+                                       "echo $! > '%s'\n"
+                                       "sleep 60\n", pidfile);
+    gint64  start;
+    gchar  *pid_text;
+    gint    pid;
+    gint    tries;
+
+    add_program (h, "claude", script);
+    status   = gimp_agent_client_status (GIMP_AGENT_CLIENT_CLAUDE_CODE,
+                                         h->env);
+    commands = gimp_agent_connect_commands (status, h->env, FALSE);
+    start    = g_get_monotonic_time ();
+
+    g_assert_false (run_commands (h, commands, 1, NULL, &error));
+    g_assert_error (error, G_IO_ERROR, G_IO_ERROR_TIMED_OUT);
+    g_assert_cmpint (g_get_monotonic_time () - start, <,
+                     4 * G_USEC_PER_SEC);
+    g_clear_error (&error);
+
+    /* And the grandchild is gone (SIGTERM reaches the whole group). */
+    pid_text = read_file (pidfile);
+    g_assert_nonnull (pid_text);
+    pid = atoi (pid_text);
+    g_assert_cmpint (pid, >, 1);
+    for (tries = 0; tries < 50 && process_alive (pid); tries++)
+      {
+        /* The SIGKILL follow-up runs from the main loop. */
+        while (g_main_context_iteration (NULL, FALSE));
+        g_usleep (G_USEC_PER_SEC / 10);
+      }
+    g_assert_false (process_alive (pid));
+
+    g_free (pid_text);
+    g_free (script);
+    g_free (pidfile);
+    gimp_agent_connect_commands_free (commands);
+    gimp_agent_client_status_free (status);
+  }
+
+  /* GAIMP's own Python and typelib paths are not passed on. */
+  {
+    gchar *envlog = g_build_filename (h->dir, "env.log", NULL);
+    gchar *script = g_strdup_printf ("#!/bin/sh\n"
+                                     "echo \"py=${PYTHONPATH-unset} "
+                                     "gi=${GI_TYPELIB_PATH-unset} "
+                                     "home=$HOME\" > '%s'\n", envlog);
+    gchar *expect;
+
+    g_setenv ("PYTHONPATH", "/opt/gaimp/lib/python", TRUE);
+    g_setenv ("GI_TYPELIB_PATH", "/opt/gaimp/lib/girepository-1.0", TRUE);
+
+    add_program (h, "claude", script);
+    status   = gimp_agent_client_status (GIMP_AGENT_CLIENT_CLAUDE_CODE,
+                                         h->env);
+    commands = gimp_agent_connect_commands (status, h->env, TRUE);
+    g_assert_true (run_commands (h, commands, 10, NULL, &error));
+    g_assert_no_error (error);
+
+    text   = read_file (envlog);
+    expect = g_strdup_printf ("py=unset gi=unset home=%s\n", h->home);
+    g_assert_cmpstr (text, ==, expect);
+
+    g_unsetenv ("PYTHONPATH");
+    g_unsetenv ("GI_TYPELIB_PATH");
+    g_free (expect);
+    g_free (text);
+    g_free (script);
+    g_free (envlog);
+    gimp_agent_connect_commands_free (commands);
+    gimp_agent_client_status_free (status);
+  }
+
   g_free (log);
   g_free (claude);
 }
@@ -1594,6 +1757,8 @@ main (gint   argc,
               home_setup, test_file_apply_fails, home_teardown);
   g_test_add ("/gaimp/agent-connect/claude-commands", Home, NULL,
               home_setup, test_claude_commands, home_teardown);
+  g_test_add ("/gaimp/agent-connect/fallback-path", Home, NULL,
+              home_setup, test_fallback_path, home_teardown);
 #endif
   g_test_add ("/gaimp/agent-connect/setup-text", Home, NULL,
               home_setup, test_setup_text, home_teardown);

@@ -1115,7 +1115,10 @@ prefs_agents_run_done (GObject      *source,
                                     gimp_agent_client_name (row->client),
                                     error->message);
 
-      prefs_agents_set_connect_label (row->agents, NULL);
+      prefs_agents_set_connect_label (row->agents,
+                                      g_error_matches (error, G_IO_ERROR,
+                                                       G_IO_ERROR_TIMED_OUT) ?
+                                      _("Timed out.") : NULL);
       prefs_message (row->agents->dialog, GTK_MESSAGE_ERROR, FALSE, msg);
       g_free (msg);
     }

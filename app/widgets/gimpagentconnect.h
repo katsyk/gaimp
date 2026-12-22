@@ -80,6 +80,8 @@ typedef struct
   gchar *path;             /* PATH searched for the client programs       */
   gchar *shim;             /* absolute path of gaimp-mcp, or NULL         */
   gchar *gimp3_directory;  /* GIMP3_DIRECTORY passed on to gaimp-mcp      */
+  gchar *fallback_path;    /* searched after PATH (a desktop launch often */
+                           /* lacks ~/.local/bin and friends), or NULL    */
 } GimpAgentConnectEnv;
 
 typedef struct
