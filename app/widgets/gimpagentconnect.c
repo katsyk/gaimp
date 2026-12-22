@@ -3514,10 +3514,53 @@ run_child_setup (gpointer user_data)
   setpgid (0, 0);
 }
 
+/* Set once GLib has reaped the command (its wait finished). */
+#define RUN_REAPED_KEY "gimp-agent-run-reaped"
+
+static void
+run_reaped (GObject      *source,
+            GAsyncResult *result,
+            gpointer      user_data)
+{
+  g_subprocess_wait_finish (G_SUBPROCESS (source), result, NULL);
+  g_object_set_data (source, RUN_REAPED_KEY, GINT_TO_POINTER (TRUE));
+}
+
+static gboolean
+run_reaped_already (GSubprocess *process)
+{
+  return g_object_get_data (G_OBJECT (process), RUN_REAPED_KEY) != NULL;
+}
+
+/* The group ID is the command's own PID.  The kernel does not hand that
+ * number out again while the command is alive or an unreaped zombie, or
+ * while any process is still in the group; so the group is signalled
+ * only while the command has not been reaped yet.  Trade-off: if the
+ * command exits on SIGTERM and is reaped while some of its children
+ * ignore SIGTERM, those children are not sent SIGKILL; and if the
+ * command has already exited and been reaped when the timeout comes,
+ * its children are not signalled at all.  They could be reached only
+ * through a group ID GAIMP can no longer be sure is theirs.  GAIMP
+ * still stops waiting for them.
+ * What remains is the moment between GLib reaping the command in its
+ * worker thread and run_reaped() running here; for that to matter, the
+ * whole group would also have to be gone and the PID reused by a new
+ * group leader within it.
+ */
 static gboolean
 run_kill_group_hard (gpointer user_data)
 {
-  kill (- GPOINTER_TO_INT (user_data), SIGKILL);
+  GSubprocess *process = user_data;
+  gint         pgid;
+
+  pgid = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (process),
+                                             "gimp-agent-run-pgid"));
+
+  if (pgid > 1 && ! run_reaped_already (process))
+    kill (- pgid, SIGKILL);
+
+  /* Whatever happened to the group, do not leave the command itself. */
+  g_subprocess_force_exit (process);
 
   return G_SOURCE_REMOVE;
 }
@@ -3525,22 +3568,37 @@ run_kill_group_hard (gpointer user_data)
 
 /* Stops the command and whatever it started.  A grandchild that keeps
  * the pipes open would otherwise keep GAIMP waiting forever.
+ * On POSIX: SIGTERM to the group now, SIGKILL to the group one second
+ * later.  The command itself is not killed before that, so that it
+ * stays unreaped and its group ID stays its own (see above).
  */
 static void
 run_stop (RunData *data)
 {
+  if (! data->process)
+    return;
+
 #ifndef G_OS_WIN32
   if (data->pgid > 1)
     {
-      kill (- data->pgid, SIGTERM);
-      g_timeout_add_seconds (1, run_kill_group_hard,
+      if (! run_reaped_already (data->process))
+        {
+          kill (- data->pgid, SIGTERM);
+
+          g_object_set_data (G_OBJECT (data->process), "gimp-agent-run-pgid",
                              GINT_TO_POINTER (data->pgid));
+          g_timeout_add_seconds_full (G_PRIORITY_DEFAULT, 1,
+                                      run_kill_group_hard,
+                                      g_object_ref (data->process),
+                                      g_object_unref);
+        }
+
       data->pgid = 0;
+      return;
     }
 #endif
 
-  if (data->process)
-    g_subprocess_force_exit (data->process);
+  g_subprocess_force_exit (data->process);
 }
 
 static void
@@ -3863,6 +3921,8 @@ run_next (GTask *task)
 
     /* run_child_setup() made the child a group leader. */
     data->pgid = id ? atoi (id) : 0;
+
+    g_subprocess_wait_async (data->process, NULL, run_reaped, NULL);
   }
 #endif
 
