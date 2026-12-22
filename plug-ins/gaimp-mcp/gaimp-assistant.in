@@ -1,0 +1,1262 @@
+#!/usr/bin/env python3
+
+#   GAIMP - AI-native image editor
+#   Copyright (C) 2026 The GAIMP authors
+#
+#   This program is free software: you can redistribute it and/or modify
+#   it under the terms of the GNU General Public License as published by
+#   the Free Software Foundation; either version 3 of the License, or
+#   (at your option) any later version.
+#
+#   This program is distributed in the hope that it will be useful,
+#   but WITHOUT ANY WARRANTY; without even the implied warranty of
+#   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#   GNU General Public License for more details.
+#
+#   You should have received a copy of the GNU General Public License
+#   along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+"""gaimp-assistant: direct-provider helper for the GAIMP AI Assistant dock.
+
+The AI Assistant dock runs this program when the user picks a direct
+provider (Anthropic, OpenAI, xAI, Google Gemini or any OpenAI-compatible
+endpoint) instead of an agent CLI.  It reads ONE JSON request line on
+stdin and writes line-delimited JSON events on stdout, shaped like Claude
+Code's stream-json output so the dock renders them with the same code:
+
+  {"type": "system", "subtype": "init", "session_id", "model"}
+  {"type": "assistant", "message": {"content": [text | tool_use]}}
+  {"type": "user", "message": {"content": [tool_result]}}
+  {"type": "result", "subtype", "is_error", "num_turns", "duration_ms",
+   "usage", "result", "session_id"}
+  {"type": "error", "message"}            a run or request that failed
+  {"type": "key", "provider", "set"}       has-key / set-key / clear-key
+  {"type": "test", "ok", "message"}        test
+
+Request: {"mode": "run" | "test" | "has-key" | "set-key" | "clear-key",
+"provider", "providers" (has-key), "model", "base_url", "vision",
+"config_dir", "session_id", "image_id", "layer_id", "snapshot", "prompt",
+"max_turns", "key" (set-key only)}.
+
+Tools are not implemented here: the helper is an MCP client of the GAIMP
+MCP bridge running in the same GAIMP, so every tool call goes through the
+bridge's permission level, undo groups and activity log.
+
+API keys live in the system keyring only (Linux: secret-tool / libsecret,
+macOS: the security tool / Keychain, Windows: Credential Manager).  Keys
+and the bridge token are never written to stdout, stderr or session files:
+every line this program writes passes a redaction filter.
+"""
+
+import base64
+import ctypes
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+
+GIMPDIR = '@GIMPDIR@'
+APP_VERSION = '@GIMP_APP_VERSION@'
+VERSION = '@GIMP_VERSION@'
+
+SERVICE = 'gaimp-assistant'
+MAX_REQUEST = 1024 * 1024
+MAX_PROMPT = 64 * 1024
+MAX_KEY = 4096
+DEFAULT_MAX_TURNS = 20
+MAX_MAX_TURNS = 50
+MAX_TOOL_TEXT = 100 * 1024
+MAX_HISTORY_BYTES = 4 * 1024 * 1024
+SNAPSHOT_SIZE = 768
+PROVIDER_TIMEOUT = float(os.environ.get('GAIMP_ASSISTANT_TIMEOUT', '300'))
+TOOL_TIMEOUT = 900
+RETRIES = 2
+RETRY_CAP = 10.0
+SESSION_RE = re.compile(r'^[0-9a-f]{32}$')
+PROTOCOL_VERSION = '2025-06-18'
+
+
+# output ----------------------------------------------------------------------
+
+_SECRETS = []
+
+
+def add_secret(value):
+    """Never let `value` reach stdout or stderr."""
+    if value and len(value) >= 4 and value not in _SECRETS:
+        _SECRETS.append(value)
+        _SECRETS.sort(key=len, reverse=True)
+
+
+def redact(text):
+    for s in _SECRETS:
+        if s in text:
+            text = text.replace(s, '[redacted]')
+    return text
+
+
+def emit(event):
+    line = redact(json.dumps(event, ensure_ascii=False))
+    sys.stdout.write(line + '\n')
+    sys.stdout.flush()
+
+
+def log(msg):
+    sys.stderr.write(redact('gaimp-assistant: %s\n' % msg))
+    sys.stderr.flush()
+
+
+class Failure(Exception):
+    """An error with a message meant for the user."""
+
+
+def config_dir():
+    d = os.environ.get('GIMP3_DIRECTORY')
+    if d:
+        return os.path.abspath(os.path.expanduser(d))
+    if sys.platform == 'win32':
+        base = os.environ.get('APPDATA') or os.path.expanduser('~')
+    elif sys.platform == 'darwin':
+        base = os.path.expanduser('~/Library/Application Support')
+    else:
+        base = os.environ.get('XDG_CONFIG_HOME') or os.path.expanduser('~/.config')
+    return os.path.join(base, GIMPDIR, APP_VERSION)
+
+
+# keyring ---------------------------------------------------------------------
+
+class KeyringUnavailable(Failure):
+    pass
+
+
+NO_KEYRING = ('No system keyring is available, so GAIMP cannot store or read '
+              'API keys. GAIMP never stores keys in plain text. %s')
+
+
+def valid_key(key):
+    if not isinstance(key, str) or not key.strip():
+        raise Failure('The API key is empty.')
+    key = key.strip()
+    if len(key) > MAX_KEY:
+        raise Failure('The API key is too long.')
+    if any(ord(c) < 0x21 or ord(c) > 0x7e for c in key):
+        raise Failure('The API key contains spaces or characters that API keys do not use.')
+    return key
+
+
+class SecretToolKeyring:
+    """Linux and other freedesktop systems: libsecret through secret-tool."""
+
+    name = 'secret-tool'
+
+    def __init__(self):
+        self.prog = shutil.which('secret-tool')
+        if not self.prog:
+            raise KeyringUnavailable(NO_KEYRING % 'Install libsecret-tools (the '
+                                     'secret-tool program) and a Secret Service '
+                                     'keyring such as GNOME Keyring or KWallet.')
+
+    def _run(self, args, data=None):
+        try:
+            p = subprocess.run([self.prog] + args, input=data, capture_output=True,
+                               timeout=60)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            raise KeyringUnavailable(NO_KEYRING % ('secret-tool failed: %s' % e))
+        return p
+
+    def _attrs(self, provider):
+        return ['service', SERVICE, 'provider', provider]
+
+    def _fail(self, p):
+        err = p.stderr.decode('utf-8', 'replace').strip()
+        raise KeyringUnavailable(NO_KEYRING % ('The keyring answered: %s'
+                                               % (err[:300] or 'status %d' % p.returncode)))
+
+    def get(self, provider):
+        p = self._run(['lookup'] + self._attrs(provider))
+        if p.returncode == 0:
+            key = p.stdout.decode('utf-8', 'replace').strip()
+            return key or None
+        if p.stderr.strip():
+            self._fail(p)
+        return None                      # not found: status 1, no message
+
+    def set(self, provider, key):
+        p = self._run(['store', '--label=GAIMP AI Assistant: %s' % provider]
+                      + self._attrs(provider), key.encode('utf-8'))
+        if p.returncode != 0:
+            self._fail(p)
+
+    def delete(self, provider):
+        p = self._run(['clear'] + self._attrs(provider))
+        if p.returncode != 0 and p.stderr.strip():
+            self._fail(p)
+
+
+class MacKeyring:
+    """macOS: the login Keychain through /usr/bin/security.  Commands that
+    carry the key go through `security -i` on stdin, never argv."""
+
+    name = 'security'
+    NOT_FOUND = 44
+
+    def __init__(self):
+        self.prog = shutil.which('security') or (
+            '/usr/bin/security' if os.path.exists('/usr/bin/security') else None)
+        if not self.prog:
+            raise KeyringUnavailable(NO_KEYRING % 'The macOS security tool was not found.')
+
+    def _run(self, args, data=None):
+        try:
+            return subprocess.run([self.prog] + args, input=data, capture_output=True,
+                                  timeout=60)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            raise KeyringUnavailable(NO_KEYRING % ('security failed: %s' % e))
+
+    def _fail(self, p):
+        err = (p.stderr or p.stdout).decode('utf-8', 'replace').strip()
+        raise KeyringUnavailable(NO_KEYRING % ('The Keychain answered: %s'
+                                               % (err[:300] or 'status %d' % p.returncode)))
+
+    def get(self, provider):
+        p = self._run(['find-generic-password', '-s', SERVICE, '-a', provider, '-w'])
+        if p.returncode == 0:
+            return p.stdout.decode('utf-8', 'replace').strip() or None
+        if p.returncode == self.NOT_FOUND:
+            return None
+        self._fail(p)
+
+    def set(self, provider, key):
+        # valid_key() allows printable ASCII without spaces; quote for the
+        # security -i command parser.
+        quoted = '"%s"' % key.replace('\\', '\\\\').replace('"', '\\"')
+        cmd = 'add-generic-password -U -s %s -a %s -l "GAIMP AI Assistant" -w %s\n' % (
+            SERVICE, provider, quoted)
+        p = self._run(['-i'], cmd.encode('utf-8'))
+        out = (p.stdout + p.stderr).decode('utf-8', 'replace')
+        if p.returncode != 0 or 'error' in out.lower():
+            self._fail(p)
+
+    def delete(self, provider):
+        p = self._run(['delete-generic-password', '-s', SERVICE, '-a', provider])
+        if p.returncode not in (0, self.NOT_FOUND):
+            self._fail(p)
+
+
+class _FILETIME(ctypes.Structure):
+    _fields_ = [('dwLowDateTime', ctypes.c_uint32), ('dwHighDateTime', ctypes.c_uint32)]
+
+
+class _CREDENTIALW(ctypes.Structure):
+    _fields_ = [('Flags', ctypes.c_uint32),
+                ('Type', ctypes.c_uint32),
+                ('TargetName', ctypes.c_wchar_p),
+                ('Comment', ctypes.c_wchar_p),
+                ('LastWritten', _FILETIME),
+                ('CredentialBlobSize', ctypes.c_uint32),
+                ('CredentialBlob', ctypes.POINTER(ctypes.c_ubyte)),
+                ('Persist', ctypes.c_uint32),
+                ('AttributeCount', ctypes.c_uint32),
+                ('Attributes', ctypes.c_void_p),
+                ('TargetAlias', ctypes.c_wchar_p),
+                ('UserName', ctypes.c_wchar_p)]
+
+
+class WindowsKeyring:
+    """Windows: Credential Manager (generic credentials) through advapi32."""
+
+    name = 'wincred'
+    CRED_TYPE_GENERIC = 1
+    CRED_PERSIST_LOCAL_MACHINE = 2
+    ERROR_NOT_FOUND = 1168
+
+    def __init__(self, advapi=None, last_error=None):
+        if advapi is None:
+            try:
+                advapi = ctypes.WinDLL('advapi32', use_last_error=True)
+            except (AttributeError, OSError) as e:
+                raise KeyringUnavailable(NO_KEYRING % ('Credential Manager: %s' % e))
+            last_error = ctypes.get_last_error
+        self.api = advapi
+        self.last_error = last_error or (lambda: 0)
+
+    @staticmethod
+    def target(provider):
+        return '%s/%s' % (SERVICE, provider)
+
+    def get(self, provider):
+        pcred = ctypes.POINTER(_CREDENTIALW)()
+        if not self.api.CredReadW(self.target(provider), self.CRED_TYPE_GENERIC, 0,
+                                  ctypes.byref(pcred)):
+            err = self.last_error()
+            if err == self.ERROR_NOT_FOUND:
+                return None
+            raise KeyringUnavailable(NO_KEYRING % ('CredReadW failed (error %d)' % err))
+        try:
+            cred = pcred.contents
+            blob = ctypes.string_at(cred.CredentialBlob, cred.CredentialBlobSize)
+            return blob.decode('utf-8', 'replace').strip() or None
+        finally:
+            self.api.CredFree(pcred)
+
+    def set(self, provider, key):
+        data = key.encode('utf-8')
+        buf = (ctypes.c_ubyte * len(data)).from_buffer_copy(data)
+        cred = _CREDENTIALW()
+        cred.Type = self.CRED_TYPE_GENERIC
+        cred.TargetName = self.target(provider)
+        cred.Comment = 'GAIMP AI Assistant'
+        cred.CredentialBlobSize = len(data)
+        cred.CredentialBlob = ctypes.cast(buf, ctypes.POINTER(ctypes.c_ubyte))
+        cred.Persist = self.CRED_PERSIST_LOCAL_MACHINE
+        cred.UserName = SERVICE
+        try:
+            if not self.api.CredWriteW(ctypes.byref(cred), 0):
+                raise KeyringUnavailable(NO_KEYRING % ('CredWriteW failed (error %d)'
+                                                       % self.last_error()))
+        finally:
+            ctypes.memset(buf, 0, len(data))
+
+    def delete(self, provider):
+        if not self.api.CredDeleteW(self.target(provider), self.CRED_TYPE_GENERIC, 0):
+            err = self.last_error()
+            if err != self.ERROR_NOT_FOUND:
+                raise KeyringUnavailable(NO_KEYRING % ('CredDeleteW failed (error %d)' % err))
+
+
+def open_keyring():
+    # GAIMP_ASSISTANT_KEYRING picks a backend by name (the tests use it to
+    # run the macOS backend against a fake `security` program); "none"
+    # behaves like a system without a keyring.
+    which = os.environ.get('GAIMP_ASSISTANT_KEYRING', '')
+    if not which:
+        which = {'win32': 'wincred', 'darwin': 'security'}.get(sys.platform, 'secret-tool')
+    if which == 'secret-tool':
+        return SecretToolKeyring()
+    if which == 'security':
+        return MacKeyring()
+    if which == 'wincred':
+        return WindowsKeyring()
+    raise KeyringUnavailable(NO_KEYRING % '')
+
+
+# HTTP ------------------------------------------------------------------------
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    # A redirect would resend the key (or the bridge token) to another URL.
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def is_loopback(host):
+    host = (host or '').strip('[]').lower()
+    if host == 'localhost':
+        return True
+    try:
+        import ipaddress
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+def opener_for(url):
+    host = urllib.parse.urlsplit(url).hostname
+    proxies = {} if is_loopback(host) else None
+    handlers = [_NoRedirect()]
+    handlers.append(urllib.request.ProxyHandler(proxies) if proxies is not None
+                    else urllib.request.ProxyHandler())
+    return urllib.request.build_opener(*handlers)
+
+
+class ProviderError(Failure):
+    def __init__(self, message, status=None, retry_after=None):
+        Failure.__init__(self, message)
+        self.status = status
+        self.retry_after = retry_after
+
+
+def _error_detail(data):
+    try:
+        obj = json.loads(data)
+    except (ValueError, UnicodeDecodeError):
+        return ''
+    if isinstance(obj, list) and obj:
+        obj = obj[0]
+    if not isinstance(obj, dict):
+        return ''
+    err = obj.get('error', obj)
+    if isinstance(err, dict):
+        msg = err.get('message') or err.get('type') or ''
+    else:
+        msg = err if isinstance(err, str) else ''
+    return msg[:300] if isinstance(msg, str) else ''
+
+
+def http_json(label, method, url, headers, body=None, timeout=None):
+    """One provider request with bounded retries; returns parsed JSON."""
+    # Tool results can echo anything back, so the request body goes
+    # through the same redaction as the transcript: the bridge token and
+    # API keys never leave in a provider request body.
+    data = None if body is None else redact(json.dumps(body)).encode('utf-8')
+    hdrs = dict(headers)
+    hdrs.setdefault('Accept', 'application/json')
+    hdrs['User-Agent'] = 'GAIMP-Assistant/%s' % VERSION
+    if data is not None:
+        hdrs['Content-Type'] = 'application/json'
+    opener = opener_for(url)
+    attempt = 0
+    while True:
+        req = urllib.request.Request(url, data=data, headers=hdrs, method=method)
+        try:
+            with opener.open(req, timeout=timeout or PROVIDER_TIMEOUT) as resp:
+                raw = resp.read()
+            break
+        except urllib.error.HTTPError as e:
+            raw = e.read() if e.fp else b''
+            err = http_error(label, e.code, raw, e.headers)
+        except (urllib.error.URLError, ConnectionError, socket.timeout, OSError) as e:
+            reason = getattr(e, 'reason', e)
+            if isinstance(reason, socket.timeout) or isinstance(e, socket.timeout):
+                raise ProviderError('%s did not answer in time.' % label)
+            raise ProviderError('Cannot reach %s at %s: %s'
+                                % (label, urllib.parse.urlsplit(url).netloc, reason))
+        if err.status in (429, 500, 502, 503, 504, 529) and attempt < RETRIES:
+            attempt += 1
+            delay = err.retry_after if err.retry_after is not None else float(attempt)
+            time.sleep(max(0.0, min(delay, RETRY_CAP)))
+            continue
+        raise err
+    try:
+        return json.loads(raw.decode('utf-8'))
+    except (ValueError, UnicodeDecodeError):
+        raise ProviderError('%s sent an answer that is not valid JSON.' % label)
+
+
+def http_error(label, code, raw, headers):
+    detail = _error_detail(raw)
+    suffix = (' (%s)' % detail) if detail else ''
+    retry_after = None
+    try:
+        retry_after = float(headers.get('Retry-After')) if headers else None
+    except (TypeError, ValueError):
+        retry_after = None
+    if code in (401, 403):
+        msg = ('%s rejected the API key (HTTP %d)%s. Set a new key in Provider… '
+               'and use Test connection.' % (label, code, suffix))
+    elif code == 429:
+        msg = ('%s is rate limiting requests or the account is out of quota (HTTP 429)%s. '
+               'Wait a little and try again.' % (label, suffix))
+    elif code == 404:
+        msg = ('%s answered "not found" (HTTP 404)%s. Check the model name and the '
+               'base URL.' % (label, suffix))
+    elif code >= 500:
+        msg = '%s had a server error (HTTP %d)%s. Try again later.' % (label, code, suffix)
+    else:
+        msg = '%s refused the request (HTTP %d)%s.' % (label, code, suffix)
+    return ProviderError(msg, code, retry_after)
+
+
+# GAIMP MCP bridge ------------------------------------------------------------
+
+class Bridge:
+    """MCP client of the bridge in the running GAIMP (loopback only)."""
+
+    def __init__(self, gimpdir):
+        self.dir = os.path.join(gimpdir, 'gaimp-mcp')
+        self.url = None
+        self.token = None
+        self.session = None
+        self.protocol = None
+        self.instructions = ''
+        self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}),
+                                                  _NoRedirect())
+        self.next_id = 1
+
+    def connect(self):
+        try:
+            with open(os.path.join(self.dir, 'server.json'), 'r', encoding='utf-8') as f:
+                info = json.load(f)
+            with open(info['token_file'], 'r', encoding='utf-8') as f:
+                token = f.read().strip()
+            port = int(info['port'])
+        except (OSError, ValueError, KeyError, TypeError):
+            raise Failure('The GAIMP MCP bridge is not running. Turn it on in '
+                          'Preferences → AI Agents and try again.')
+        if not token:
+            raise Failure('The GAIMP MCP bridge has no access token.')
+        self.token = token
+        add_secret(token)
+        host = info.get('host') or '127.0.0.1'
+        # The helper only ever talks to the bridge on this machine.
+        self.url = ('http://[::1]:%d/mcp' % port if host == '::1'
+                    else 'http://127.0.0.1:%d/mcp' % port)
+        result = self.rpc('initialize', {
+            'protocolVersion': PROTOCOL_VERSION,
+            'capabilities': {},
+            'clientInfo': {'name': SERVICE, 'version': VERSION}})
+        self.protocol = result.get('protocolVersion') or PROTOCOL_VERSION
+        self.instructions = result.get('instructions') or ''
+        self.notify('notifications/initialized')
+
+    def _post(self, msg, timeout):
+        headers = {'Authorization': 'Bearer ' + self.token,
+                   'Accept': 'application/json, text/event-stream',
+                   'Content-Type': 'application/json'}
+        if self.session:
+            headers['Mcp-Session-Id'] = self.session
+        if self.protocol:
+            headers['MCP-Protocol-Version'] = self.protocol
+        req = urllib.request.Request(self.url, data=json.dumps(msg).encode('utf-8'),
+                                     headers=headers, method='POST')
+        try:
+            with self.opener.open(req, timeout=timeout) as resp:
+                sid = resp.headers.get('Mcp-Session-Id')
+                if sid:
+                    self.session = sid
+                data = resp.read()
+        except urllib.error.HTTPError as e:
+            data = e.read() if e.fp else b''
+            if not data:
+                raise Failure('The GAIMP MCP bridge answered HTTP %d.' % e.code)
+        except (urllib.error.URLError, ConnectionError, socket.timeout, OSError) as e:
+            raise Failure('Lost the connection to the GAIMP MCP bridge: %s'
+                          % getattr(e, 'reason', e))
+        if not data:
+            return None
+        try:
+            return json.loads(data)
+        except ValueError:
+            raise Failure('The GAIMP MCP bridge sent an unreadable answer.')
+
+    def notify(self, method):
+        self._post({'jsonrpc': '2.0', 'method': method}, 30)
+
+    def rpc(self, method, params=None, timeout=60):
+        msg = {'jsonrpc': '2.0', 'id': self.next_id, 'method': method}
+        self.next_id += 1
+        if params is not None:
+            msg['params'] = params
+        resp = self._post(msg, timeout)
+        if not isinstance(resp, dict):
+            raise Failure('The GAIMP MCP bridge sent no answer to %s.' % method)
+        if 'error' in resp:
+            err = resp['error'] if isinstance(resp['error'], dict) else {}
+            raise Failure('The GAIMP MCP bridge refused %s: %s'
+                          % (method, err.get('message', 'error')))
+        return resp.get('result') or {}
+
+    def tools(self):
+        tools, cursor = [], None
+        for _ in range(20):
+            result = self.rpc('tools/list', {'cursor': cursor} if cursor else {})
+            tools.extend(t for t in result.get('tools', []) if isinstance(t, dict)
+                         and isinstance(t.get('name'), str))
+            cursor = result.get('nextCursor')
+            if not cursor:
+                break
+        return tools
+
+    def call(self, name, args):
+        """Return (content blocks, is_error); a JSON-RPC error is a tool error
+        the model should see."""
+        try:
+            result = self.rpc('tools/call', {'name': name, 'arguments': args},
+                              timeout=TOOL_TIMEOUT)
+        except Failure as e:
+            if 'refused tools/call' in str(e):
+                return [{'type': 'text', 'text': str(e)}], True
+            raise
+        content = [c for c in result.get('content', []) if isinstance(c, dict)]
+        return content, bool(result.get('isError'))
+
+    def close(self):
+        if self.session and self.url:
+            headers = {'Authorization': 'Bearer ' + self.token,
+                       'Mcp-Session-Id': self.session}
+            try:
+                self.opener.open(urllib.request.Request(self.url, headers=headers,
+                                                        method='DELETE'), timeout=5).close()
+            except Exception:
+                pass
+
+
+def split_content(content):
+    """MCP content blocks -> (text, [(mime, base64 data)])."""
+    texts, images = [], []
+    for c in content:
+        if c.get('type') == 'text' and isinstance(c.get('text'), str):
+            texts.append(c['text'])
+        elif c.get('type') == 'image' and isinstance(c.get('data'), str):
+            images.append((c.get('mimeType') or 'image/png', c['data']))
+        elif c.get('type') == 'resource' and isinstance(c.get('resource'), dict):
+            r = c['resource']
+            texts.append(r.get('text') or '[resource %s]' % r.get('uri', ''))
+    text = '\n'.join(texts)
+    if len(text) > MAX_TOOL_TEXT:
+        text = text[:MAX_TOOL_TEXT] + '\n[truncated]'
+    return text, images
+
+
+# providers -------------------------------------------------------------------
+
+def tool_schema(tool):
+    schema = tool.get('inputSchema')
+    if not isinstance(schema, dict) or schema.get('type') != 'object':
+        schema = {'type': 'object', 'properties': {}}
+    return schema
+
+
+class Provider:
+    label = ''
+    default_model = ''
+    default_base = ''
+    vision = True
+    needs_key = True
+
+    def __init__(self, req, key):
+        self.key = key
+        self.model = str(req.get('model') or '').strip() or self.default_model
+        base = str(req.get('base_url') or '').strip() or self.default_base
+        self.base = check_base_url(base, self.label, bool(key))
+
+    # history entries are provider-native messages
+
+    def strip_images(self, messages):
+        return messages
+
+
+def check_base_url(base, label, with_key):
+    if not base:
+        raise Failure('No base URL is set for %s. Set one in Provider….' % label)
+    parts = urllib.parse.urlsplit(base)
+    if parts.scheme not in ('http', 'https') or not parts.hostname:
+        raise Failure('The base URL for %s must start with http:// or https://.' % label)
+    if parts.username or parts.password:
+        raise Failure('Do not put credentials in the base URL for %s; set the API key '
+                      'in Provider… instead.' % label)
+    if parts.scheme == 'http' and with_key and not is_loopback(parts.hostname):
+        raise Failure('GAIMP will not send an API key over plain http:// to %s. Use '
+                      'https:// or clear the key.' % parts.hostname)
+    return base.rstrip('/')
+
+
+class Anthropic(Provider):
+    label = 'Anthropic'
+    default_model = 'claude-sonnet-5-5'
+    default_base = 'https://api.anthropic.com'
+
+    def headers(self):
+        return {'x-api-key': self.key, 'anthropic-version': '2023-06-01'}
+
+    def test(self):
+        obj = http_json(self.label, 'GET', self.base + '/v1/models?limit=1000',
+                        self.headers(), timeout=30)
+        return [m.get('id') for m in obj.get('data', []) if isinstance(m, dict)]
+
+    def tools(self, tools):
+        return [{'name': t['name'], 'description': (t.get('description') or '')[:4000],
+                 'input_schema': tool_schema(t)} for t in tools]
+
+    def user(self, text, images=()):
+        content = [self._image(m, d) for m, d in images]
+        content.append({'type': 'text', 'text': text})
+        return {'role': 'user', 'content': content}
+
+    @staticmethod
+    def _image(mime, data):
+        return {'type': 'image', 'source': {'type': 'base64', 'media_type': mime,
+                                            'data': data}}
+
+    def step(self, system, messages, tools):
+        body = {'model': self.model, 'max_tokens': 8192, 'system': system,
+                'messages': messages}
+        if tools:
+            body['tools'] = tools
+        obj = http_json(self.label, 'POST', self.base + '/v1/messages', self.headers(), body)
+        if not isinstance(obj, dict) or not isinstance(obj.get('content'), list):
+            raise ProviderError('%s sent an answer without content.' % self.label)
+        texts, calls = [], []
+        for b in obj['content']:
+            if not isinstance(b, dict):
+                continue
+            if b.get('type') == 'text' and isinstance(b.get('text'), str):
+                texts.append(b['text'])
+            elif b.get('type') == 'tool_use':
+                calls.append((str(b.get('id') or ''), str(b.get('name') or ''),
+                              b.get('input') if isinstance(b.get('input'), dict) else {}))
+        usage = obj.get('usage') if isinstance(obj.get('usage'), dict) else {}
+        tokens_in = sum(usage.get(k) or 0 for k in ('input_tokens', 'cache_read_input_tokens',
+                                                    'cache_creation_input_tokens')
+                        if isinstance(usage.get(k), int))
+        return {'texts': texts, 'calls': calls,
+                'message': {'role': 'assistant', 'content': obj['content']},
+                'tokens_in': tokens_in, 'tokens_out': usage.get('output_tokens') or 0}
+
+    def results(self, results):
+        blocks = []
+        for call_id, _name, text, images, is_error in results:
+            content = [{'type': 'text', 'text': text or '(no output)'}]
+            content += [self._image(m, d) for m, d in images]
+            blocks.append({'type': 'tool_result', 'tool_use_id': call_id,
+                           'content': content, 'is_error': is_error})
+        return [{'role': 'user', 'content': blocks}]
+
+    def strip_images(self, messages):
+        def strip(content):
+            if not isinstance(content, list):
+                return content
+            out = []
+            for b in content:
+                if isinstance(b, dict) and b.get('type') == 'image':
+                    out.append({'type': 'text', 'text': '[image omitted]'})
+                elif isinstance(b, dict) and isinstance(b.get('content'), list):
+                    out.append(dict(b, content=strip(b['content'])))
+                else:
+                    out.append(b)
+            return out
+        return [dict(m, content=strip(m.get('content'))) for m in messages]
+
+    def is_user_start(self, msg):
+        return msg.get('role') == 'user' and not any(
+            isinstance(b, dict) and b.get('type') == 'tool_result'
+            for b in msg.get('content', []))
+
+
+class OpenAIChat(Provider):
+    """OpenAI Chat Completions, also used for xAI and compatible servers."""
+
+    label = 'OpenAI'
+    default_model = 'gpt-5'
+    default_base = 'https://api.openai.com/v1'
+
+    def headers(self):
+        return {'Authorization': 'Bearer ' + self.key} if self.key else {}
+
+    def test(self):
+        obj = http_json(self.label, 'GET', self.base + '/models', self.headers(), timeout=30)
+        return [m.get('id') for m in obj.get('data', []) if isinstance(m, dict)]
+
+    def tools(self, tools):
+        return [{'type': 'function',
+                 'function': {'name': t['name'],
+                              'description': (t.get('description') or '')[:1024],
+                              'parameters': tool_schema(t)}} for t in tools]
+
+    def user(self, text, images=()):
+        if not images:
+            return {'role': 'user', 'content': text}
+        content = [{'type': 'text', 'text': text}]
+        content += [self._image(m, d) for m, d in images]
+        return {'role': 'user', 'content': content}
+
+    @staticmethod
+    def _image(mime, data):
+        return {'type': 'image_url', 'image_url': {'url': 'data:%s;base64,%s' % (mime, data)}}
+
+    def step(self, system, messages, tools):
+        body = {'model': self.model,
+                'messages': [{'role': 'system', 'content': system}] + messages}
+        if tools:
+            body['tools'] = tools
+        obj = http_json(self.label, 'POST', self.base + '/chat/completions',
+                        self.headers(), body)
+        try:
+            msg = obj['choices'][0]['message']
+            if not isinstance(msg, dict):
+                raise TypeError
+        except (KeyError, IndexError, TypeError):
+            raise ProviderError('%s sent an answer without a message.' % self.label)
+        texts = [msg['content']] if isinstance(msg.get('content'), str) and msg['content'] else []
+        calls = []
+        for i, tc in enumerate(msg.get('tool_calls') or []):
+            if not isinstance(tc, dict) or not isinstance(tc.get('function'), dict):
+                continue
+            fn = tc['function']
+            raw = fn.get('arguments') or '{}'
+            try:
+                args = json.loads(raw) if isinstance(raw, str) else raw
+            except ValueError:
+                args = None
+            if not isinstance(args, dict):
+                args = {'_unparsed_arguments': raw if isinstance(raw, str) else ''}
+            calls.append((str(tc.get('id') or 'call_%d' % i), str(fn.get('name') or ''), args))
+        keep = {'role': 'assistant', 'content': msg.get('content') or ''}
+        if msg.get('tool_calls'):
+            keep['tool_calls'] = msg['tool_calls']
+        usage = obj.get('usage') if isinstance(obj.get('usage'), dict) else {}
+        return {'texts': texts, 'calls': calls, 'message': keep,
+                'tokens_in': usage.get('prompt_tokens') or 0,
+                'tokens_out': usage.get('completion_tokens') or 0}
+
+    def results(self, results):
+        out, pictures = [], []
+        for call_id, name, text, images, is_error in results:
+            out.append({'role': 'tool', 'tool_call_id': call_id,
+                        'content': ('ERROR: ' if is_error else '') + (text or '(no output)')})
+            pictures += [(name, m, d) for m, d in images]
+        if pictures and self.vision:
+            # Chat Completions tool messages carry text only: show the images
+            # in a user message right after them.
+            content = [{'type': 'text', 'text': 'Images returned by %s:'
+                        % ', '.join(sorted({n for n, _, _ in pictures}))}]
+            content += [self._image(m, d) for _, m, d in pictures]
+            out.append({'role': 'user', 'content': content})
+        return out
+
+    def strip_images(self, messages):
+        res = []
+        for m in messages:
+            c = m.get('content')
+            if isinstance(c, list):
+                c = [{'type': 'text', 'text': '[image omitted]'}
+                     if isinstance(b, dict) and b.get('type') == 'image_url' else b for b in c]
+                m = dict(m, content=c)
+            res.append(m)
+        return res
+
+    def is_user_start(self, msg):
+        c = msg.get('content')
+        return msg.get('role') == 'user' and not (
+            isinstance(c, list) and c and isinstance(c[0], dict)
+            and str(c[0].get('text', '')).startswith('Images returned by '))
+
+
+class XAI(OpenAIChat):
+    label = 'xAI'
+    default_model = 'grok-4'
+    default_base = 'https://api.x.ai/v1'
+
+
+class OpenAICompatible(OpenAIChat):
+    label = 'OpenAI-compatible server'
+    default_model = ''
+    default_base = ''
+    needs_key = False
+
+    def __init__(self, req, key):
+        OpenAIChat.__init__(self, req, key)
+        self.vision = bool(req.get('vision'))
+        if not self.model:
+            raise Failure('No model name is set for the OpenAI-compatible provider. '
+                          'Set one in Provider….')
+
+
+_GEMINI_KEYS = ('type', 'description', 'properties', 'required', 'items', 'enum',
+                'nullable', 'minimum', 'maximum', 'minItems', 'maxItems', 'format')
+
+
+def gemini_schema(schema):
+    """Gemini accepts an OpenAPI subset of JSON Schema."""
+    if not isinstance(schema, dict):
+        return {'type': 'string'}
+    out = {}
+    t = schema.get('type')
+    if isinstance(t, list):
+        nonnull = [x for x in t if x != 'null']
+        if 'null' in t:
+            out['nullable'] = True
+        t = nonnull[0] if nonnull else 'string'
+    if t is None:
+        t = 'object' if 'properties' in schema else ('string' if 'enum' in schema else None)
+    if t is None and isinstance(schema.get('anyOf') or schema.get('oneOf'), list):
+        alts = [a for a in (schema.get('anyOf') or schema.get('oneOf'))
+                if isinstance(a, dict) and a.get('type') != 'null']
+        return gemini_schema(alts[0]) if alts else {'type': 'string'}
+    out['type'] = (t or 'string').upper()
+    for k in _GEMINI_KEYS:
+        if k not in schema or k == 'type':
+            continue
+        v = schema[k]
+        if k == 'properties' and isinstance(v, dict):
+            out[k] = {name: gemini_schema(s) for name, s in v.items()}
+        elif k == 'items':
+            out[k] = gemini_schema(v)
+        elif k == 'enum' and isinstance(v, list):
+            out[k] = [str(x) for x in v]
+            out['type'] = 'STRING'
+        elif k == 'format' and v not in ('enum', 'date-time', 'int32', 'int64',
+                                          'float', 'double'):
+            continue
+        else:
+            out[k] = v
+    if out['type'] == 'OBJECT' and not out.get('properties'):
+        out.pop('properties', None)
+        out.pop('required', None)
+    if 'required' in out and isinstance(out.get('properties'), dict):
+        out['required'] = [r for r in out['required'] if r in out['properties']]
+    return out
+
+
+class Gemini(Provider):
+    label = 'Google Gemini'
+    default_model = 'gemini-2.5-flash'
+    default_base = 'https://generativelanguage.googleapis.com'
+
+    def headers(self):
+        return {'x-goog-api-key': self.key}
+
+    def test(self):
+        obj = http_json(self.label, 'GET', self.base + '/v1beta/models?pageSize=1000',
+                        self.headers(), timeout=30)
+        return [str(m.get('name', '')).split('/', 1)[-1]
+                for m in obj.get('models', []) if isinstance(m, dict)]
+
+    def tools(self, tools):
+        decls = []
+        for t in tools:
+            d = {'name': t['name'], 'description': (t.get('description') or '')[:4000]}
+            params = gemini_schema(tool_schema(t))
+            if params.get('properties'):
+                d['parameters'] = params
+            decls.append(d)
+        return [{'functionDeclarations': decls}] if decls else []
+
+    def user(self, text, images=()):
+        parts = [{'inlineData': {'mimeType': m, 'data': d}} for m, d in images]
+        parts.append({'text': text})
+        return {'role': 'user', 'parts': parts}
+
+    def step(self, system, messages, tools):
+        body = {'systemInstruction': {'parts': [{'text': system}]}, 'contents': messages}
+        if tools:
+            body['tools'] = tools
+        url = '%s/v1beta/models/%s:generateContent' % (
+            self.base, urllib.parse.quote(self.model, safe='-._'))
+        obj = http_json(self.label, 'POST', url, self.headers(), body)
+        cands = obj.get('candidates') if isinstance(obj, dict) else None
+        if not cands:
+            fb = (obj.get('promptFeedback') or {}) if isinstance(obj, dict) else {}
+            raise ProviderError('%s returned no answer%s.' % (
+                self.label, ' (blocked: %s)' % fb['blockReason'] if fb.get('blockReason') else ''))
+        content = cands[0].get('content') if isinstance(cands[0], dict) else None
+        parts = content.get('parts', []) if isinstance(content, dict) else []
+        texts, calls = [], []
+        for i, p in enumerate(parts):
+            if not isinstance(p, dict):
+                continue
+            if isinstance(p.get('text'), str) and not p.get('thought'):
+                texts.append(p['text'])
+            elif isinstance(p.get('functionCall'), dict):
+                fc = p['functionCall']
+                args = fc.get('args') if isinstance(fc.get('args'), dict) else {}
+                calls.append((str(fc.get('id') or 'call_%d' % i), str(fc.get('name') or ''),
+                              args))
+        usage = obj.get('usageMetadata') if isinstance(obj.get('usageMetadata'), dict) else {}
+        # Keep the parts as sent (they may carry thought signatures).
+        return {'texts': texts, 'calls': calls,
+                'message': {'role': 'model', 'parts': parts or [{'text': ''}]},
+                'tokens_in': usage.get('promptTokenCount') or 0,
+                'tokens_out': usage.get('candidatesTokenCount') or 0}
+
+    def results(self, results):
+        parts = []
+        for call_id, name, text, images, is_error in results:
+            resp = {'error': text} if is_error else {'content': text or '(no output)'}
+            fr = {'name': name, 'response': resp}
+            if not call_id.startswith('call_'):
+                fr['id'] = call_id
+            parts.append({'functionResponse': fr})
+            parts += [{'inlineData': {'mimeType': m, 'data': d}} for m, d in images]
+        return [{'role': 'user', 'parts': parts}]
+
+    def strip_images(self, messages):
+        return [dict(m, parts=[{'text': '[image omitted]'} if isinstance(p, dict)
+                               and 'inlineData' in p else p for p in m.get('parts', [])])
+                for m in messages]
+
+    def is_user_start(self, msg):
+        return msg.get('role') == 'user' and not any(
+            isinstance(p, dict) and 'functionResponse' in p for p in msg.get('parts', []))
+
+
+PROVIDERS = {'anthropic': Anthropic, 'openai': OpenAIChat, 'xai': XAI,
+             'gemini': Gemini, 'openai-compatible': OpenAICompatible}
+
+
+# sessions --------------------------------------------------------------------
+
+class History:
+    def __init__(self, gimpdir, session_id, provider):
+        self.dir = os.path.join(gimpdir, 'agent-assistant', 'sessions')
+        self.provider = provider
+        self.id = session_id if SESSION_RE.match(session_id or '') else uuid.uuid4().hex
+        self.path = os.path.join(self.dir, self.id + '.json')
+        self.messages = []
+        self.resumed = False
+
+    def load(self, provider_name):
+        try:
+            with open(self.path, 'r', encoding='utf-8') as f:
+                obj = json.load(f)
+        except (OSError, ValueError):
+            return
+        if isinstance(obj, dict) and obj.get('provider') == provider_name and \
+                isinstance(obj.get('messages'), list):
+            self.messages = obj['messages']
+            self.resumed = True
+
+    def save(self, provider_name, model):
+        messages = self.provider.strip_images(self.messages)
+        data = json.dumps({'provider': provider_name, 'model': model, 'messages': messages})
+        while len(data) > MAX_HISTORY_BYTES and len(messages) > 2:
+            # Drop the oldest exchange, cutting at a plain user message so
+            # every tool result still follows its tool call.
+            cut = next((i for i in range(1, len(messages))
+                        if self.provider.is_user_start(messages[i])), None)
+            if cut is None:
+                break
+            messages = messages[cut:]
+            data = json.dumps({'provider': provider_name, 'model': model,
+                               'messages': messages})
+        if redact(data) != data:
+            # Never persist a secret, whatever a tool or model echoed.
+            data = redact(data)
+        os.makedirs(self.dir, mode=0o700, exist_ok=True)
+        tmp = self.path + '.tmp'
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            f.write(data)
+        os.replace(tmp, self.path)
+
+
+# modes -----------------------------------------------------------------------
+
+SYSTEM_FRAME = (
+    'You are the AI Assistant inside GAIMP, an image editor. You act on the '
+    'user\'s open images only through the tools you are given; each edit you '
+    'make becomes one "Agent: <tool>" step in the image\'s undo history. Work in '
+    'small steps, look at the result with render_view when it matters, and '
+    'answer in plain text. Do not ask for or reveal API keys or tokens.')
+
+
+def provider_for(req, keyring_needed=True):
+    name = req.get('provider')
+    cls = PROVIDERS.get(name)
+    if cls is None:
+        raise Failure('Unknown provider "%s".' % str(name)[:40])
+    key = None
+    if keyring_needed:
+        key = open_keyring().get(name)
+        if key:
+            add_secret(key)
+        elif cls.needs_key:
+            raise Failure('No API key is set for %s. Set one in Provider….' % cls.label)
+    return name, cls(req, key)
+
+
+def mode_keys(req):
+    ring = open_keyring()
+    mode = req['mode']
+    providers = req.get('providers') if mode == 'has-key' else [req.get('provider')]
+    if not isinstance(providers, list) or not providers:
+        raise Failure('No provider given.')
+    for name in providers:
+        if name not in PROVIDERS:
+            raise Failure('Unknown provider "%s".' % str(name)[:40])
+    if mode == 'set-key':
+        key = valid_key(req.get('key'))
+        add_secret(key)
+        ring.set(providers[0], key)
+        emit({'type': 'key', 'provider': providers[0], 'set': True})
+    elif mode == 'clear-key':
+        ring.delete(providers[0])
+        emit({'type': 'key', 'provider': providers[0], 'set': False})
+    else:
+        for name in providers:
+            emit({'type': 'key', 'provider': name, 'set': bool(ring.get(name))})
+
+
+def mode_test(req):
+    name, prov = provider_for(req)
+    models = [m for m in prov.test() if m]
+    if prov.model in models:
+        msg = 'Connected to %s. Model %s is available.' % (prov.label, prov.model)
+    elif models:
+        msg = ('Connected to %s (%d models), but %s is not in its model list; check '
+               'the model name.' % (prov.label, len(models), prov.model))
+    else:
+        msg = 'Connected to %s.' % prov.label
+    emit({'type': 'test', 'ok': True, 'message': msg})
+
+
+def emit_assistant(texts, calls):
+    content = [{'type': 'text', 'text': t} for t in texts if t]
+    content += [{'type': 'tool_use', 'id': cid, 'name': n, 'input': a} for cid, n, a in calls]
+    if content:
+        emit({'type': 'assistant', 'message': {'role': 'assistant', 'content': content}})
+
+
+def emit_results(results):
+    content = []
+    for call_id, _name, text, images, is_error in results:
+        blocks = [{'type': 'text', 'text': text}] if text else []
+        blocks += [{'type': 'image'} for _ in images]
+        content.append({'type': 'tool_result', 'tool_use_id': call_id,
+                        'content': blocks, 'is_error': is_error})
+    emit({'type': 'user', 'message': {'role': 'user', 'content': content}})
+
+
+def run_tool(bridge, name, args, allowed, vision):
+    if name not in allowed:
+        return 'There is no tool named "%s".' % name[:80], [], True
+    if '_unparsed_arguments' in args:
+        return 'The tool arguments were not valid JSON.', [], True
+    # A secret the helper holds never goes into a tool call either, so it
+    # cannot land in the bridge's Agent Activity log.
+    args = json.loads(redact(json.dumps(args)))
+    content, is_error = bridge.call(name, args)
+    text, images = split_content(content)
+    if not vision:
+        if images:
+            text = (text + '\n' if text else '') + \
+                '[%d image(s) not shown: this model is set up without vision]' % len(images)
+        images = []
+    return text, images, is_error
+
+
+def mode_run(req, gimpdir):
+    started = time.monotonic()
+    if req.get('provider') not in PROVIDERS:
+        raise Failure('Unknown provider "%s".' % str(req.get('provider'))[:40])
+    prompt = req.get('prompt')
+    if not isinstance(prompt, str) or not prompt.strip():
+        raise Failure('The prompt is empty.')
+    if len(prompt) > MAX_PROMPT:
+        raise Failure('The prompt is too long.')
+    try:
+        max_turns = int(req.get('max_turns') or DEFAULT_MAX_TURNS)
+    except (TypeError, ValueError):
+        max_turns = DEFAULT_MAX_TURNS
+    max_turns = max(1, min(max_turns, MAX_MAX_TURNS))
+
+    name, prov = provider_for(req)
+    history = History(gimpdir, req.get('session_id'), prov)
+    history.load(name)
+    emit({'type': 'system', 'subtype': 'init', 'session_id': history.id,
+          'model': '%s · %s' % (prov.label, prov.model)})
+
+    bridge = Bridge(gimpdir)
+    try:
+        bridge.connect()
+        tools = bridge.tools()
+        allowed = {t['name'] for t in tools}
+        ptools = prov.tools(tools)
+        system = SYSTEM_FRAME
+        if bridge.instructions:
+            system += '\n\n' + bridge.instructions
+
+        images = []
+        image_id = req.get('image_id')
+        if req.get('snapshot') and isinstance(image_id, int) and image_id > 0 \
+                and prov.vision and 'render_view' in allowed:
+            args = {'image_id': image_id, 'max_size': SNAPSHOT_SIZE}
+            if isinstance(req.get('layer_id'), int) and req['layer_id'] > 0:
+                args['layer_id'] = req['layer_id']
+            emit_assistant([], [('snapshot', 'render_view', args)])
+            text, images, is_error = run_tool(bridge, 'render_view', args, allowed, True)
+            emit_results([('snapshot', 'render_view', text, images, is_error)])
+            if is_error:
+                images = []
+            elif images:
+                prompt = ('[A snapshot of the current view of image %d is attached.]\n\n'
+                          % image_id) + prompt
+        history.messages.append(prov.user(prompt, images))
+
+        turns = tokens_in = tokens_out = 0
+        final = ''
+        while True:
+            if turns >= max_turns:
+                history.save(name, prov.model)
+                emit({'type': 'result', 'subtype': 'error_max_turns', 'is_error': True,
+                      'num_turns': turns, 'session_id': history.id,
+                      'duration_ms': int((time.monotonic() - started) * 1000),
+                      'usage': {'input_tokens': tokens_in, 'output_tokens': tokens_out},
+                      'result': 'Stopped after %d turns (the limit). Send another '
+                                'message to continue.' % turns})
+                return
+            turns += 1
+            step = prov.step(system, history.messages, ptools)
+            tokens_in += step['tokens_in'] if isinstance(step['tokens_in'], int) else 0
+            tokens_out += step['tokens_out'] if isinstance(step['tokens_out'], int) else 0
+            history.messages.append(step['message'])
+            emit_assistant(step['texts'], step['calls'])
+            if not step['calls']:
+                final = '\n'.join(step['texts'])
+                break
+            results = []
+            for call_id, tname, args in step['calls']:
+                text, imgs, is_error = run_tool(bridge, tname, args, allowed, prov.vision)
+                results.append((call_id, tname, text, imgs, is_error))
+            emit_results(results)
+            history.messages.extend(prov.results(results))
+            history.save(name, prov.model)
+        history.save(name, prov.model)
+        emit({'type': 'result', 'subtype': 'success', 'is_error': False,
+              'num_turns': turns, 'session_id': history.id,
+              'duration_ms': int((time.monotonic() - started) * 1000),
+              'usage': {'input_tokens': tokens_in, 'output_tokens': tokens_out},
+              'result': final})
+    finally:
+        bridge.close()
+
+
+def read_request():
+    data = sys.stdin.buffer.read(MAX_REQUEST + 1)
+    if len(data) > MAX_REQUEST:
+        raise Failure('The request is too large.')
+    line = data.split(b'\n', 1)[0]
+    try:
+        req = json.loads(line.decode('utf-8'))
+    except (ValueError, UnicodeDecodeError):
+        raise Failure('The request is not valid JSON.')
+    if not isinstance(req, dict):
+        raise Failure('The request is not a JSON object.')
+    return req
+
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ('-h', '--help'):
+        print(__doc__.strip())
+        return 0
+    if len(sys.argv) > 1 and sys.argv[1] == '--version':
+        print('gaimp-assistant %s' % VERSION)
+        return 0
+    try:
+        req = read_request()
+        if isinstance(req.get('key'), str):
+            add_secret(req['key'].strip())
+        gimpdir = req.get('config_dir') if isinstance(req.get('config_dir'), str) \
+            and req.get('config_dir') else config_dir()
+        mode = req.get('mode')
+        if mode == 'run':
+            mode_run(req, gimpdir)
+        elif mode == 'test':
+            mode_test(req)
+        elif mode in ('has-key', 'set-key', 'clear-key'):
+            mode_keys(req)
+        else:
+            raise Failure('Unknown mode "%s".' % str(mode)[:40])
+    except Failure as e:
+        emit({'type': 'error', 'message': str(e)})
+        return 0
+    except KeyboardInterrupt:
+        return 130
+    except BrokenPipeError:
+        return 0
+    except Exception as e:  # a bug: report it without a traceback full of data
+        emit({'type': 'error', 'message': 'gaimp-assistant failed: %s: %s'
+                                          % (type(e).__name__, str(e)[:300])})
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

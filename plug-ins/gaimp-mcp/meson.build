@@ -1,6 +1,7 @@
 # gaimp-mcp: MCP bridge so outside agents can drive GAIMP.
 # A persistent Python plug-in (autostarted as extension-gaimp-mcp) plus the
-# `gaimp-mcp` stdio shim that MCP clients launch.
+# `gaimp-mcp` stdio shim that MCP clients launch and the `gaimp-assistant`
+# helper the AI Assistant dock runs for direct API providers.
 
 gaimp_mcp_plugindir = gimpplugindir / 'plug-ins' / 'gaimp-mcp'
 
@@ -24,3 +25,12 @@ gaimp_mcp_shim = configure_file(input: 'gaimp-mcp.in',
                                 install: true,
                                 install_dir: get_option('bindir'),
                                 install_mode: 'rwxr-xr-x')
+
+# `gaimp-assistant`: the direct-provider helper the AI Assistant dock runs
+# (model loop over provider HTTP APIs, tools through the bridge above).
+gaimp_assistant_helper = configure_file(input: 'gaimp-assistant.in',
+                                        output: 'gaimp-assistant',
+                                        configuration: gaimp_mcp_shim_conf,
+                                        install: true,
+                                        install_dir: get_option('bindir'),
+                                        install_mode: 'rwxr-xr-x')
