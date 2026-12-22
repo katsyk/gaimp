@@ -28,10 +28,14 @@ tool_timeout_sec = 120
 ```
 
 * Everything else in the file, comments included, is kept byte for byte.
-* If a `[mcp_servers.gaimp]` table exists, only `command`, `args` and `env`
-  are replaced; other keys (`enabled`, your own timeouts, sub-tables) stay.
+* If a `[mcp_servers.gaimp]` table GAIMP wrote exists, only `command` and
+  `args` are replaced and `GIMP3_DIRECTORY` is set in `env`; other keys
+  (`enabled`, your own timeouts, other `env` variables, sub-tables) stay. A
+  `gaimp` table that runs something other than `gaimp-mcp` is replaced as a
+  whole, and Disconnect leaves it alone.
 * Connecting twice changes nothing.
-* The previous file is saved as `config.toml.bak` (mode `0600`) and the new
+* The previous file is saved as `config.toml.bak` (mode `0600`; an older
+  `.bak` is kept as `config.toml.bak.1`) and the new
   one written atomically. If the file changed while the dialog was open,
   nothing is written.
 * GAIMP refuses to edit, and asks you to do it by hand, when the gaimp

@@ -506,19 +506,41 @@ the rest of the page, these buttons act right away, not on OK.
   * Claude Code: GAIMP shows the `claude mcp add --scope user …` command,
     then runs it directly with an argument list (no shell) and a 30-second
     timeout; on failure it shows the command's error output. A `gaimp`
-    entry that runs something else is removed first (`claude mcp remove`).
+    entry that runs something else is removed first (`claude mcp remove`),
+    shown in the command list before anything runs.
   * Codex, Grok Build, Antigravity, Gemini CLI: GAIMP edits the config file
     as text, changing only the `gaimp` entry and keeping every other entry
     and comment. It shows a diff first; on confirmation it copies the
-    original to `<file>.bak` (mode `0600`) and writes the new file
-    atomically. In an existing `gaimp` entry only `command`, `args` and
-    `env` are changed. Connecting again when nothing would change does
-    nothing. A file GAIMP cannot edit with certainty (a symbolic link, JSON
+    original to `<file>.bak` (mode `0600`; an older `.bak` is kept as
+    `.bak.1`) and writes the new file atomically: a temporary file in the
+    same folder, synced, then renamed over the original, so a failed write
+    leaves the original untouched. In JSON files only the bytes of the
+    `gaimp` member (or of a new `mcpServers` object) change; numbers,
+    escapes and indentation elsewhere are kept as they were. A UTF-8 BOM is
+    accepted and kept. In a `gaimp` entry GAIMP wrote before (it runs a
+    `gaimp-mcp` shim) only `command` and `args` are replaced and
+    `GIMP3_DIRECTORY` is set in `env`; your other keys and `env` variables
+    stay. A `gaimp` entry that runs something else is replaced as a whole,
+    so none of its keys (`enabled = false`, `disabled`, `cwd`, ...) linger.
+    Connecting again when nothing would change does nothing. A file GAIMP cannot edit with certainty (a symbolic link, JSON
     with comments, `gaimp` defined as an inline or dotted TOML table or
     twice, ...) is left alone; the row says why and **Show Setup…** has the
     snippet to add by hand.
 * **Disconnect** removes only the `gaimp` entry, the same way (`claude mcp
-  remove --scope user gaimp` for Claude Code).
+  remove --scope user gaimp` for Claude Code), and only when it runs a
+  `gaimp-mcp` shim. A `gaimp` entry that runs something else was not added
+  by GAIMP; GAIMP leaves it and says to remove it in that client.
+* Client commands run with GAIMP's own `PYTHONPATH`, `PYTHONHOME` and
+  `GI_TYPELIB_PATH` removed, and with variables that point into a bundled
+  GAIMP install (`LD_LIBRARY_PATH`, `DYLD_*`, GTK and GIO module paths, ...)
+  removed. They run in their own process group; on timeout the whole
+  group is stopped (`SIGTERM`, then `SIGKILL`) and the row says "Timed
+  out.". Besides `PATH`, GAIMP looks for client commands in
+  `~/.local/bin`, `~/.npm-global/bin`, `~/.bun/bin`, `~/.volta/bin`,
+  `/opt/homebrew/bin` and `/usr/local/bin` (`%APPDATA%\npm` on Windows),
+  which a desktop launcher's `PATH` often lacks; on POSIX a command found
+  there must be a regular file owned by you or root and not writable by
+  group or others.
 * **Show Setup…** shows the command or snippet to do it by hand. For the
   Grok app and the xAI API this is the only button: they run in the cloud
   and need **Accept remote connections** plus a public HTTPS tunnel, which

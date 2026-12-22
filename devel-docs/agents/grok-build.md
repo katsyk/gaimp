@@ -30,8 +30,9 @@ startup_timeout_sec = 120
 GAIMP does not set `tool_timeout_sec`: Grok Build's own default (6000 s)
 is already longer than any GAIMP call needs.
 
-An existing gaimp table keeps its `enabled`, `tool_timeouts` and other keys.
-**Disconnect** removes the table again.
+A gaimp table GAIMP wrote keeps its `enabled`, `tool_timeouts` and other
+keys; one that runs something other than `gaimp-mcp` is replaced as a
+whole. **Disconnect** removes the table again, but only GAIMP's.
 
 ### By hand
 

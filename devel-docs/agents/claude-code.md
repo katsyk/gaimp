@@ -80,6 +80,10 @@ tools.
 * **The row in GAIMP says "It has a "gaimp" server that runs something
   else"**: the entry points at a different shim (an older install, or just
   `gaimp-mcp` on `PATH`). Connect replaces it with this install's shim.
+  If it runs something that is not `gaimp-mcp` at all, GAIMP did not add
+  it: Connect still replaces it (the `claude mcp remove` is listed before
+  anything runs), but Disconnect leaves it alone and tells you to remove it
+  with `claude mcp remove --scope user gaimp` yourself.
 
 ## Remove by hand
 
