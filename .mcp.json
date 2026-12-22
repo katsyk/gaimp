@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "gaimp": {
+      "type": "stdio",
+      "command": "${GAIMP_MCP_COMMAND:-gaimp-mcp}",
+      "args": [],
+      "env": {}
+    }
+  }
+}

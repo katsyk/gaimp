@@ -727,8 +727,8 @@ run-mode defaults to non-interactive.
 GEGL filter (e.g. "gegl:gaussian-blur" with {"std-dev-x": 4}); \
 list_filters(query) finds operation names.
 * Exports never overwrite an existing file unless you pass \
-overwrite: true. Writing outside the image's own folder needs the "full" \
-permission level (or a folder listed in export_dirs).
+overwrite: true. Overwriting a file outside the image's own folder (or \
+a folder listed in export_dirs) needs the "full" permission level.
 * The user picks the permission level (read-only, edit, full); a refused \
 call says which level it needs. Do not try to work around refusals.
 * Calls are logged in GAIMP's agent activity log.

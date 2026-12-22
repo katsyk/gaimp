@@ -1,0 +1,10 @@
+# Codex project config: lets Codex drive GAIMP through the gaimp-mcp bridge.
+# Codex reads this file only for trusted projects.
+# See devel-docs/agents/mcp.md.
+
+[mcp_servers.gaimp]
+command = "gaimp-mcp"
+args = []
+# Starting a headless GAIMP the first time can take a while.
+startup_timeout_sec = 120
+tool_timeout_sec = 120
