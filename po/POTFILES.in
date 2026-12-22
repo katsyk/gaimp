@@ -557,6 +557,8 @@ app/tools/tools-enums.c
 app/widgets/gimpactioneditor.c
 app/widgets/gimpactiongroup.c
 app/widgets/gimpactionview.c
+app/widgets/gimpagentactivity.c
+app/widgets/gimpagentbridge.c
 app/widgets/gimpbrusheditor.c
 app/widgets/gimpbrushfactoryview.c
 app/widgets/gimpbrushselect.c

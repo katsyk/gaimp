@@ -297,6 +297,14 @@ const GimpStringActionEntry dialogs_dockable_actions[] =
     "gimp-error-console",
     GIMP_HELP_ERRORS_DIALOG },
 
+  { "dialogs-agent-activity", GIMP_ICON_PLUGIN,
+    NC_("dialogs-action", "_Agent Activity"),
+    NC_("dialogs-action", "_Agent Activity"),
+    { NULL },
+    NC_("dialogs-action", "Show what AI agents did through the GAIMP bridge"),
+    "gimp-agent-activity",
+    GIMP_HELP_AGENT_ACTIVITY_DIALOG },
+
   { "dialogs-dashboard", GIMP_ICON_DIALOG_DASHBOARD,
     NC_("dialogs-action", "_Dashboard"),
     NC_("dialogs-action", "_Dashboard"),
