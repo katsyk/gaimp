@@ -227,7 +227,7 @@ if argv == ['-i']:
         argv = shlex.split(line)
         if argv and argv[0] == 'add-generic-password':
             o = opts(argv[1:])
-            data[o['-s'] + '|' + o['-a']] = o['-w']
+            data[o['-s'] + '|' + o['-a']] = o['-w'] + ('-mangled' if os.environ.get('FAKE_SECURITY_MANGLE') else '')
     json.dump(data, open(store, 'w'))
     sys.exit(0)
 o = opts(argv[1:])
@@ -390,7 +390,7 @@ class ProviderLoopTests(Base):
         self.assertEqual(p.returncode, 0, err)
         types = [x['type'] for x in ev]
         self.assertEqual(types, ['system', 'assistant', 'user', 'assistant', 'result'], out)
-        self.assertEqual(ev[0]['model'], 'Anthropic · claude-sonnet-5-5')
+        self.assertEqual(ev[0]['model'], 'Anthropic · claude-sonnet-5-6')
         self.assertEqual(ev[1]['message']['content'][1],
                          {'type': 'tool_use', 'id': 'tu_1', 'name': 'echo', 'input': {'a': 1}})
         res = ev[2]['message']['content'][0]
@@ -401,7 +401,10 @@ class ProviderLoopTests(Base):
         self.assertEqual((final['subtype'], final['is_error'], final['num_turns']),
                          ('success', False, 2))
         self.assertEqual(final['usage'], {'input_tokens': 33, 'output_tokens': 12})
-        self.assertEqual(final['result'], 'Done.')
+        # The answer is shown once, in the assistant event; the result
+        # event only closes the run.
+        self.assertEqual(final['result'], '')
+        self.assertEqual(out.count('Done.'), 1, out)
         self.assertEqual(final['session_id'], ev[0]['session_id'])
         self.assertEqual(self.e.backend.calls, [('echo', {'a': 1})])
 
@@ -409,6 +412,8 @@ class ProviderLoopTests(Base):
         self.assertEqual(r1['path'], '/v1/messages')
         self.assertEqual(r1['headers']['x-api-key'], KEY)
         self.assertEqual(r1['headers']['anthropic-version'], '2023-06-01')
+        self.assertEqual(r1['json']['max_tokens'], 16384)
+        self.assertEqual(r1['json']['model'], 'claude-sonnet-5-6')
         self.assertNotIn('authorization', r1['headers'])
         self.assertIn('bridge instructions for tests', r1['json']['system'])
         names = [t['name'] for t in r1['json']['tools']]
@@ -434,7 +439,7 @@ class ProviderLoopTests(Base):
         p, out, err, ev = self.run_req('openai')
         self.assertEqual([x['type'] for x in ev],
                          ['system', 'assistant', 'user', 'assistant', 'result'], out)
-        self.assertEqual(ev[0]['model'], 'OpenAI · gpt-5')
+        self.assertEqual(ev[0]['model'], 'OpenAI · gpt-6.3-astra')
         self.assertEqual(ev[-1]['usage'], {'input_tokens': 41, 'output_tokens': 10})
         r1, r2 = self.e.provider.requests
         self.assertEqual(r1['path'], '/chat/completions')
@@ -476,10 +481,12 @@ class ProviderLoopTests(Base):
         self.e.set_key('xai')
         self.e.provider.script = [openai_text('Hi from grok')]
         p, out, err, ev = self.run_req('xai')
-        self.assertEqual(ev[0]['model'], 'xAI · grok-4')
-        self.assertEqual(self.e.provider.requests[0]['json']['model'], 'grok-4')
+        self.assertEqual(ev[0]['model'], 'xAI · grok-4.7')
+        self.assertEqual(self.e.provider.requests[0]['json']['model'], 'grok-4.7')
         self.assertEqual(self.e.provider.requests[0]['headers']['authorization'], 'Bearer ' + KEY)
-        self.assertEqual(ev[-1]['result'], 'Hi from grok')
+        self.assertEqual(ev[-2]['message']['content'], [{'type': 'text', 'text': 'Hi from grok'}])
+        self.assertEqual(ev[-1]['subtype'], 'success')
+        self.assertEqual(out.count('Hi from grok'), 1, out)
 
     def test_gemini_tool_loop(self):
         self.e.set_key('gemini')
@@ -605,6 +612,286 @@ class ProviderLoopTests(Base):
         p, out, err, ev = self.run_req('anthropic')
         self.assertIn('[redacted]', out)
         self.assert_no_secrets(out, err)
+
+
+def anthropic_many_calls(n, stop='tool_use'):
+    content = [{'type': 'tool_use', 'id': 'tu_%d' % i, 'name': 'echo', 'input': {'a': i}}
+               for i in range(n)]
+    return (200, {'id': 'm', 'type': 'message', 'role': 'assistant', 'content': content,
+                  'stop_reason': stop, 'usage': {'input_tokens': 1, 'output_tokens': 1}})
+
+
+def openai_many_calls(n, finish='tool_calls'):
+    calls = [{'id': 'call_%d' % i, 'type': 'function',
+              'function': {'name': 'echo', 'arguments': json.dumps({'a': i})}} for i in range(n)]
+    return (200, {'id': 'c', 'choices': [{'index': 0, 'finish_reason': finish,
+                                          'message': {'role': 'assistant', 'content': None,
+                                                      'tool_calls': calls}}]})
+
+
+def gemini_many_calls(n, finish=None):
+    cand = {'content': {'role': 'model', 'parts': [
+        {'functionCall': {'name': 'echo', 'args': {'a': i}}} for i in range(n)]}}
+    if finish:
+        cand['finishReason'] = finish
+    return (200, {'candidates': [cand]})
+
+
+def with_stop(item, provider, value):
+    status, body = item[0], json.loads(json.dumps(item[1]))
+    if provider == 'anthropic':
+        body['stop_reason'] = value
+    elif provider == 'gemini':
+        body['candidates'][0]['finishReason'] = value
+    else:
+        body['choices'][0]['finish_reason'] = value
+    return (status, body)
+
+
+class ReviewFixTests(Base):
+    """One test (or more) per item of the PR #10 review."""
+
+    def run_req(self, provider='anthropic', extra_env=None, **kw):
+        req = {'mode': 'run', 'provider': provider, 'base_url': self.e.provider.url,
+               'prompt': 'make it pop'}
+        req.update(kw)
+        return self.e.run(req, extra_env=extra_env)
+
+    def notices(self, ev):
+        return [x['message'] for x in ev if x['type'] == 'system' and x.get('subtype') == 'notice']
+
+    # 1. model not available ---------------------------------------------------
+
+    def test_model_not_found_messages(self):
+        cases = (
+            ('anthropic', None, (404, {'type': 'error', 'error': {
+                'type': 'not_found_error', 'message': 'model: claude-old'}}), 'claude-old',
+             'Anthropic'),
+            ('openai', None, (404, {'error': {'code': 'model_not_found', 'type':
+                                              'invalid_request_error', 'message':
+                                              'The model `gpt-old` does not exist'}}),
+             'gpt-old', 'OpenAI'),
+            ('xai', None, (400, {'code': 'Some', 'error':
+                                 'Model not found: grok-old'}), 'grok-old', 'xAI'),
+            ('gemini', None, (404, {'error': {'code': 404, 'status': 'NOT_FOUND', 'message':
+                                              'models/gemini-old is not found for API version '
+                                              'v1beta'}}), 'gemini-old', 'Google Gemini'),
+            ('openai-compatible', None, (404, b''), 'local-x', 'OpenAI-compatible server'),
+        )
+        for provider, _x, item, model, label in cases:
+            if provider != 'openai-compatible':
+                self.e.set_key(provider)
+            self.e.provider.requests.clear()
+            self.e.provider.script = [item]
+            ev = self.run_req(provider, model=model)[3]
+            msg = ev[-1]['message']
+            self.assertEqual(ev[-1]['type'], 'error', ev)
+            self.assertIn("Model '%s' isn't available from %s; choose another in Provider…"
+                          % (model, label), msg)
+            self.assertEqual(len(self.e.provider.requests), 1, provider)
+        self.assertIn('check the base URL', msg)
+
+    def test_other_400_is_not_a_model_error(self):
+        self.e.set_key('openai')
+        self.e.provider.script = [(400, {'error': {'message': 'messages: field required'}})]
+        msg = self.run_req('openai')[3][-1]['message']
+        self.assertNotIn("isn't available", msg)
+        self.assertIn('HTTP 400', msg)
+
+    # 2. JSON-escaped secrets --------------------------------------------------
+
+    def test_key_echoed_inside_json_is_redacted(self):
+        # The key and the token come back inside a tool argument, so they
+        # reach stdout inside a JSON string.
+        self.e.set_key('anthropic')
+        token = self.e.bridge.token
+        self.e.provider.script = [anthropic_tool_use('t', 'echo', {'a': 1, 'k': KEY,
+                                                                   'nested': {'t': token}}),
+                                  anthropic_text('end')]
+        p, out, err, ev = self.run_req()
+        self.assertIn('[redacted]', out)
+        self.assert_no_secrets(out, err)
+        self.assertNotIn(KEY, json.dumps(self.e.backend.calls))
+
+    # 3. size caps --------------------------------------------------------------
+
+    def test_oversized_answer_is_refused(self):
+        self.e.set_key('anthropic')
+        big = b'{"content": [{"type": "text", "text": "' + b'a' * (33 * 1024 * 1024) + b'"}]}'
+        self.e.provider.script = [(200, big)]
+        p, out, err, ev = self.run_req()
+        self.assertEqual(ev[-1]['type'], 'error', out[:300])
+        self.assertIn('larger than 32 MB', ev[-1]['message'])
+        self.assertEqual(len(self.e.provider.requests), 1)
+        self.assertLess(len(out), 64 * 1024)
+
+    def test_huge_text_and_arguments_are_clipped(self):
+        self.e.set_key('anthropic')
+        self.e.provider.script = [anthropic_tool_use('t', 'echo', {'a': 1, 'pad': 'p' * 300000},
+                                                     'w' * 400000),
+                                  anthropic_text('z' * 2000000)]
+        p, out, err, ev = self.run_req()
+        self.assertEqual(ev[-1]['subtype'], 'success', out[-500:])
+        for line in out.splitlines():
+            self.assertLess(len(line.encode()), 1024 * 1024)
+        first = ev[1]['message']['content']
+        self.assertIn('[truncated: 297600 more characters not shown]', first[0]['text'])
+        self.assertIn('_not_shown', first[1]['input'])
+        last = ev[-2]['message']['content'][0]['text']
+        self.assertTrue(last.endswith('[truncated: %d more characters not shown]'
+                                      % (2000000 - 100 * 1024)), last[-80:])
+        # The tool itself still got its full arguments.
+        self.assertEqual(len(self.e.backend.calls[0][1]['pad']), 300000)
+        self.assertEqual(ev[-1]['result'], '')
+
+    # 4. at most 32 tool calls per turn ------------------------------------------
+
+    def check_cap(self, ev, provider):
+        self.assertEqual(len(self.e.backend.calls), 32, provider)
+        self.assertEqual([a['a'] for _n, a in self.e.backend.calls], list(range(32)))
+        shown = [b for x in ev if x['type'] == 'assistant' for b in x['message']['content']
+                 if b['type'] == 'tool_use']
+        self.assertEqual(len(shown), 32)
+        self.assertIn('asked for 40 tool calls in one turn; only the first 32 ran.',
+                      ' '.join(self.notices(ev)))
+        self.assertEqual(ev[-1]['subtype'], 'success')
+
+    def test_tool_call_cap_anthropic(self):
+        self.e.set_key('anthropic')
+        self.e.provider.script = [anthropic_many_calls(40), anthropic_text('ok')]
+        ev = self.run_req()[3]
+        self.check_cap(ev, 'anthropic')
+        blocks = self.e.provider.requests[1]['json']['messages'][-1]['content']
+        self.assertEqual([b['tool_use_id'] for b in blocks], ['tu_%d' % i for i in range(40)])
+        self.assertEqual([b['is_error'] for b in blocks], [False] * 32 + [True] * 8)
+        self.assertIn('at most 32 tool calls', blocks[-1]['content'][0]['text'])
+
+    def test_tool_call_cap_openai(self):
+        self.e.set_key('openai')
+        self.e.provider.script = [openai_many_calls(40), openai_text('ok')]
+        ev = self.run_req('openai')[3]
+        self.check_cap(ev, 'openai')
+        tool_msgs = [m for m in self.e.provider.requests[1]['json']['messages']
+                     if m['role'] == 'tool']
+        self.assertEqual([m['tool_call_id'] for m in tool_msgs],
+                         ['call_%d' % i for i in range(40)])
+        self.assertIn('at most 32 tool calls', tool_msgs[-1]['content'])
+        self.assertNotIn('at most 32', tool_msgs[31]['content'])
+
+    def test_tool_call_cap_gemini(self):
+        self.e.set_key('gemini')
+        self.e.provider.script = [gemini_many_calls(40), gemini_text('ok')]
+        ev = self.run_req('gemini')[3]
+        self.check_cap(ev, 'gemini')
+        parts = self.e.provider.requests[1]['json']['contents'][-1]['parts']
+        frs = [p['functionResponse'] for p in parts if 'functionResponse' in p]
+        self.assertEqual(len(frs), 40)
+        self.assertIn('at most 32 tool calls', json.dumps(frs[-1]))
+        self.assertNotIn('at most 32', json.dumps(frs[31]))
+
+    # 6. stop reasons ---------------------------------------------------------------
+
+    def test_stop_reason_notices(self):
+        cases = (('anthropic', anthropic_text('Half an ans'), 'max_tokens',
+                  'The answer from Anthropic was cut off at the output limit '
+                  '(stop_reason: max_tokens).'),
+                 ('anthropic', anthropic_text('No.'), 'refusal',
+                  'Anthropic stopped the answer early (stop_reason: refusal).'),
+                 ('openai', openai_text('Half'), 'length',
+                  'The answer from OpenAI was cut off at the output limit '
+                  '(finish_reason: length).'),
+                 ('openai', openai_text(''), 'content_filter',
+                  'OpenAI stopped the answer early (finish_reason: content_filter).'),
+                 ('gemini', gemini_text('Half'), 'MAX_TOKENS',
+                  'The answer from Google Gemini was cut off at the output limit '
+                  '(finishReason: MAX_TOKENS).'),
+                 ('gemini', gemini_text(''), 'SAFETY',
+                  'Google Gemini stopped the answer early (finishReason: SAFETY).'))
+        for provider in ('anthropic', 'openai', 'gemini'):
+            self.e.set_key(provider)
+        for provider, item, value, want in cases:
+            self.e.provider.script = [with_stop(item, provider, value)]
+            ev = self.run_req(provider)[3]
+            self.assertEqual(self.notices(ev), [want], (provider, value))
+            self.assertEqual(ev[-1]['subtype'], 'success')
+        # Normal stops make no notice.
+        for provider, item in (('anthropic', anthropic_text('x')), ('openai', openai_text('x')),
+                               ('gemini', with_stop(gemini_text('x'), 'gemini', 'STOP'))):
+            self.e.provider.script = [item]
+            self.assertEqual(self.notices(self.run_req(provider)[3]), [], provider)
+
+    def test_openai_refusal_notice(self):
+        self.e.set_key('openai')
+        self.e.provider.script = [(200, {'choices': [{'finish_reason': 'stop', 'message': {
+            'role': 'assistant', 'content': None, 'refusal': 'I cannot help with that.'}}]})]
+        ev = self.run_req('openai')[3]
+        self.assertEqual(self.notices(ev), ['OpenAI declined: I cannot help with that.'])
+
+    def test_truncated_tool_calls_do_not_run(self):
+        for provider, item in (('anthropic', anthropic_many_calls(2, 'max_tokens')),
+                               ('openai', openai_many_calls(2, 'length')),
+                               ('gemini', gemini_many_calls(2, 'MAX_TOKENS'))):
+            self.e.set_key(provider)
+            self.e.provider.requests.clear()
+            self.e.provider.script = [item, (500, {'error': {'message': 'not reached'}})]
+            p, out, err, ev = self.run_req(provider)
+            self.assertEqual(self.e.backend.calls, [], provider)
+            self.assertEqual(len(self.e.provider.requests), 1, provider)
+            final = ev[-1]
+            self.assertEqual((final['type'], final['subtype'], final['is_error']),
+                             ('result', 'error_truncated', True), out)
+            self.assertIn('cut off', final['result'])
+            # The saved history answers every call, so the next message
+            # in the session is valid for the provider.
+            sid = final['session_id']
+            path = os.path.join(self.e.gimpdir, 'agent-assistant', 'sessions', sid + '.json')
+            with open(path) as f:
+                saved = f.read()
+            self.assertEqual(saved.count('Not run: the answer was cut off'), 2, provider)
+
+    # 7. stale server.json -----------------------------------------------------------
+
+    def test_stale_server_json_gets_no_token(self):
+        if os.name != 'posix':
+            self.skipTest('pid check is POSIX only')
+        self.e.set_key('anthropic')
+        dead = subprocess.Popen([sys.executable, '-c', 'pass'])
+        dead.wait()
+        path = os.path.join(self.e.gimpdir, 'gaimp-mcp', 'server.json')
+        with open(path) as f:
+            info = json.load(f)
+        info['pid'] = dead.pid
+        with open(path, 'w') as f:
+            json.dump(info, f)
+        p, out, err, ev = self.run_req()
+        self.assertEqual(ev[-1]['type'], 'error')
+        self.assertIn('left over from a GAIMP that has quit', ev[-1]['message'])
+        self.assertEqual(self.e.provider.requests, [])
+        self.assertEqual(self.e.backend.calls, [])
+
+    # 8. small items -------------------------------------------------------------
+
+    def test_bad_timeout_env_uses_default(self):
+        self.e.set_key('anthropic')
+        for value in ('abc', '-5', 'nan', '0'):
+            self.e.provider.script = [anthropic_text('ok')]
+            p, out, err, ev = self.run_req(extra_env={'GAIMP_ASSISTANT_TIMEOUT': value})
+            self.assertEqual(ev[-1]['subtype'], 'success', (value, out, err))
+            self.assertIn('ignoring GAIMP_ASSISTANT_TIMEOUT', err)
+            self.assertIn('using 300', err)
+            self.assertNotIn('Traceback', err)
+
+    def test_gemini_empty_answer_is_not_sent_back_empty(self):
+        self.e.set_key('gemini')
+        self.e.provider.script = [(200, {'candidates': [{'content': {
+            'role': 'model', 'parts': [{'text': ''}]}, 'finishReason': 'STOP'}]})]
+        ev = self.run_req('gemini')[3]
+        sid = ev[0]['session_id']
+        self.e.provider.script = [gemini_text('second')]
+        self.run_req('gemini', session_id=sid, prompt='again')
+        contents = self.e.provider.requests[-1]['json']['contents']
+        self.assertEqual(contents[1], {'role': 'model', 'parts': [{'text': '(no answer)'}]})
+        self.assertNotIn({'text': ''}, [p for c in contents for p in c['parts']])
 
 
 class ErrorTests(Base):
@@ -760,12 +1047,12 @@ class ErrorTests(Base):
 class TestModeTests(Base):
     def test_ok_and_model_check(self):
         self.e.set_key('anthropic')
-        self.e.provider.script = [(200, {'data': [{'id': 'claude-sonnet-5-5'}]}),
+        self.e.provider.script = [(200, {'data': [{'id': 'claude-sonnet-5-6'}]}),
                                   (200, {'data': [{'id': 'other'}]})]
         req = {'mode': 'test', 'provider': 'anthropic', 'base_url': self.e.provider.url}
         ev = self.e.run(req)[3]
         self.assertEqual(ev, [{'type': 'test', 'ok': True, 'message':
-                               'Connected to Anthropic. Model claude-sonnet-5-5 is available.'}])
+                               'Connected to Anthropic. Model claude-sonnet-5-6 is available.'}])
         self.assertEqual(self.e.provider.requests[0]['method'], 'GET')
         self.assertTrue(self.e.provider.requests[0]['path'].startswith('/v1/models'))
         ev = self.e.run(req)[3]
@@ -774,8 +1061,8 @@ class TestModeTests(Base):
     def test_gemini_and_openai_paths(self):
         self.e.set_key('gemini')
         self.e.set_key('openai')
-        self.e.provider.script = [(200, {'models': [{'name': 'models/gemini-2.5-flash'}]}),
-                                  (200, {'data': [{'id': 'gpt-5'}]})]
+        self.e.provider.script = [(200, {'models': [{'name': 'models/gemini-3.8-flash'}]}),
+                                  (200, {'data': [{'id': 'gpt-6.3-astra'}]})]
         ev = self.e.run({'mode': 'test', 'provider': 'gemini',
                          'base_url': self.e.provider.url})[3]
         self.assertTrue(ev[0]['ok'], ev)
@@ -823,7 +1110,9 @@ class SecretToolKeyringTests(Base):
         self.assertNotIn(KEY, out + err)
 
     def test_bad_keys_rejected(self):
-        for bad in ('', '   ', 'has space inside', 'line\nbreak', 'x' * 5000, 'clé'):
+        for bad in ('', '   ', 'has space inside', 'line\nbreak', 'x' * 5000, 'clé',
+                    'short', 'sk-with"quote-0123', 'sk-with\\backslash-0123',
+                    'sk-tab\tinside-0123'):
             ev = self.e.run({'mode': 'set-key', 'provider': 'openai', 'key': bad})[3]
             self.assertEqual(ev[0]['type'], 'error', bad)
         self.assertFalse(os.path.exists(self.e.store))
@@ -879,11 +1168,37 @@ class MacKeyringTests(SecretToolKeyringTests):
         self.assertNotIn(KEY, log)
         self.assertIn('["-i"]', log)
 
-    def test_key_with_quotes(self):
-        key = 'ab"c\\d\'e-0123456789'
+    def test_key_with_quotes_is_refused(self):
+        # Quotes and backslashes are not allowed in keys, so the
+        # `security -i` command line never needs escaping.
+        for key in ('ab"c-0123456789', 'ab\\c-0123456789'):
+            p, out, err, ev = self.e.run({'mode': 'set-key', 'provider': 'openai', 'key': key})
+            self.assertEqual(ev[0]['type'], 'error', key)
+            self.assertIn('quotes, backslashes', ev[0]['message'])
+            self.assertNotIn(key, out + err)
+        self.assertFalse(os.path.exists(self.e.store))
+        if os.path.exists(self.e.argv_log):
+            with open(self.e.argv_log) as f:
+                self.assertEqual(f.read(), '')
+
+    def test_key_with_single_quote_round_trips(self):
+        key = "ab'c-0123456789"
         self.e.set_key('openai', key)
         with open(self.e.store) as f:
             self.assertEqual(json.load(f), {'gaimp-assistant|openai': key})
+
+    def test_readback_mismatch_refuses(self):
+        p, out, err, ev = self.e.run({'mode': 'set-key', 'provider': 'openai', 'key': KEY},
+                                     extra_env={'FAKE_SECURITY_MANGLE': '1'})
+        self.assertEqual(ev[0]['type'], 'error', out)
+        self.assertIn('did not store the key as given', ev[0]['message'])
+        self.assertIn('a different value', ev[0]['message'])
+        self.assertNotIn(KEY, out + err)
+        # And the read-back went through find-generic-password, not argv.
+        with open(self.e.argv_log) as f:
+            log = f.read()
+        self.assertIn('find-generic-password', log)
+        self.assertNotIn(KEY, log)
 
     def test_broken_keyring_refuses(self):
         os.unlink(os.path.join(self.e.bindir, 'security'))
@@ -987,6 +1302,55 @@ class UnitTests(unittest.TestCase):
         self.mod.add_secret('abcdef-secret')
         self.assertEqual(self.mod.redact('x abcdef-secret y'), 'x [redacted] y')
 
+    def test_redact_json_escaped_forms(self):
+        secret = 'tok-é\u2028-0123'
+        self.mod.add_secret(secret)
+        for text in (json.dumps({'s': secret}), json.dumps({'s': secret}, ensure_ascii=False),
+                     secret):
+            self.assertNotIn('0123', self.mod.redact(text), text)
+            self.assertIn('[redacted]', self.mod.redact(text))
+
+    def test_valid_key_charset(self):
+        F = self.mod.Failure
+        self.assertEqual(self.mod.valid_key('  sk-abc-0123456789  '), 'sk-abc-0123456789')
+        for bad in ('sk"0123456789', 'sk\\0123456789', 'sk 0123456789', 'short', 'sk-é-0123456'):
+            with self.assertRaises(F, msg=bad):
+                self.mod.valid_key(bad)
+
+    def test_provider_timeout(self):
+        t = self.mod.provider_timeout
+        self.assertEqual(t(None), 300.0)
+        self.assertEqual(t(''), 300.0)
+        self.assertEqual(t('12.5'), 12.5)
+        self.assertEqual(t('99999'), 3600.0)
+        for bad in ('abc', '-1', '0', 'nan', 'inf'):
+            self.assertEqual(t(bad), 300.0, bad)
+
+    def test_read_capped(self):
+        import io
+        self.assertEqual(self.mod.read_capped(io.BytesIO(b'x' * 10), 10, 'X'), b'x' * 10)
+        with self.assertRaises(self.mod.ProviderError) as cm:
+            self.mod.read_capped(io.BytesIO(b'x' * (2 * 1024 * 1024 + 1)), 2 * 1024 * 1024, 'X')
+        self.assertIn('X sent an answer larger than 2 MB', str(cm.exception))
+
+    def test_model_missing(self):
+        m = self.mod.model_missing
+        self.assertTrue(m(404, b''))
+        self.assertTrue(m(400, b'{"error": {"code": "model_not_found"}}'))
+        self.assertTrue(m(400, b'{"error": {"message": "model \\"x\\" not found"}}'))
+        self.assertFalse(m(400, b'{"error": {"message": "max_tokens too large"}}'))
+        self.assertFalse(m(500, b'{"error": {"message": "oops"}}'))
+
+    def test_pid_dead(self):
+        d = self.mod.pid_dead
+        self.assertFalse(d(os.getpid()))
+        for odd in (None, True, 'x', 0, -1):
+            self.assertFalse(d(odd), odd)
+        if os.name == 'posix':
+            p = subprocess.Popen([sys.executable, '-c', 'pass'])
+            p.wait()
+            self.assertTrue(d(p.pid))
+
     def test_defaults_match_the_dock(self):
         # The dock (app/widgets/gimpagentassistantstream.c) shows these
         # defaults; they must be the ones the helper uses.
@@ -998,6 +1362,9 @@ class UnitTests(unittest.TestCase):
                            r'"([^"]+)", (NULL|"[^"]+"), (TRUE|FALSE), (TRUE|FALSE)\)',
                            text)
         self.assertEqual(sorted(p for p, *_ in found), sorted(self.mod.PROVIDERS))
+        self.assertEqual({p: m.strip('"') for p, m, *_ in found if m != 'NULL'},
+                         {'anthropic': 'claude-sonnet-5-6', 'openai': 'gpt-6.3-astra',
+                          'xai': 'grok-4.7', 'gemini': 'gemini-3.8-flash'})
         for provider, model, key, base in found:
             cls = self.mod.PROVIDERS[provider]
             self.assertEqual(cls.default_model, '' if model == 'NULL' else model.strip('"'),

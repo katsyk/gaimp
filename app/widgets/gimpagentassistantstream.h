@@ -165,6 +165,13 @@ gchar       * gimp_agent_provider_request     (GimpAgentProviderMode  mode,
 /* Overwrites @secret with zeros, then frees it. */
 void          gimp_agent_secret_free          (gchar             *secret);
 
+/* Longest API key accepted (the helper checks the same). */
+#define GIMP_AGENT_API_KEY_MAX 4096
+/* Whether @key can be an API key: 8 to GIMP_AGENT_API_KEY_MAX printable
+ * ASCII characters without spaces, quotes or backslashes.
+ */
+gboolean      gimp_agent_api_key_valid        (const gchar       *key);
+
 /* What the helper answered in a key or test mode. */
 typedef struct
 {

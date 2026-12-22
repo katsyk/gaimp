@@ -2579,6 +2579,13 @@ provider_save_key_clicked (GtkWidget          *button,
       gtk_label_set_text (GTK_LABEL (pd->result_label),
                           _("Paste the API key into the field first."));
     }
+  else if (! gimp_agent_api_key_valid (key))
+    {
+      gtk_label_set_text (GTK_LABEL (pd->result_label),
+                          _("That does not look like an API key: keys are "
+                            "8 or more characters without spaces, quotes "
+                            "or backslashes.  Nothing was saved."));
+    }
   else
     {
       provider_dialog_run (assistant, GIMP_AGENT_PROVIDER_SET_KEY, key,

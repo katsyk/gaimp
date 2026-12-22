@@ -541,8 +541,22 @@ static void
 claude_system (GimpAgentStream *stream,
                JsonObject      *event)
 {
-  if (! g_strcmp0 (get_string (event, "subtype"), "init"))
-    add_started (stream, event);
+  const gchar *subtype = get_string (event, "subtype");
+
+  if (! g_strcmp0 (subtype, "init"))
+    {
+      add_started (stream, event);
+    }
+  else if (! g_strcmp0 (subtype, "notice") &&
+           gimp_agent_backend_is_direct (stream->backend) &&
+           get_string (event, "message"))
+    {
+      /* The helper's notes: an answer cut off at the output limit,
+       * a refusal, the tool call cap.
+       */
+      add_row (stream, GIMP_AGENT_ROW_INFO, get_string (event, "message"),
+               ERROR_CHARS);
+    }
 }
 
 static JsonArray *
@@ -1096,16 +1110,16 @@ static const BackendInfo backends[GIMP_AGENT_N_BACKENDS] =
 
   [GIMP_AGENT_BACKEND_ANTHROPIC] =
     DIRECT ("anthropic", N_("Anthropic API"),
-            "anthropic", "claude-sonnet-5-5", TRUE, FALSE),
+            "anthropic", "claude-sonnet-5-6", TRUE, FALSE),
   [GIMP_AGENT_BACKEND_OPENAI] =
     DIRECT ("openai", N_("OpenAI API"),
-            "openai", "gpt-5", TRUE, FALSE),
+            "openai", "gpt-6.3-astra", TRUE, FALSE),
   [GIMP_AGENT_BACKEND_XAI] =
     DIRECT ("xai", N_("xAI API"),
-            "xai", "grok-4", TRUE, FALSE),
+            "xai", "grok-4.7", TRUE, FALSE),
   [GIMP_AGENT_BACKEND_GEMINI] =
     DIRECT ("gemini", N_("Google Gemini API"),
-            "gemini", "gemini-2.5-flash", TRUE, FALSE),
+            "gemini", "gemini-3.8-flash", TRUE, FALSE),
   [GIMP_AGENT_BACKEND_OPENAI_COMPATIBLE] =
     DIRECT ("openai-compatible", N_("OpenAI-compatible server"),
             "openai-compatible", NULL, FALSE, TRUE)
@@ -1384,6 +1398,30 @@ gimp_agent_provider_request (GimpAgentProviderMode            mode,
   g_object_unref (builder);
 
   return line;
+}
+
+gboolean
+gimp_agent_api_key_valid (const gchar *key)
+{
+  const gchar *c;
+  gsize        len;
+
+  if (! key)
+    return FALSE;
+
+  len = strlen (key);
+  if (len < 8 || len > GIMP_AGENT_API_KEY_MAX)
+    return FALSE;
+
+  /* Same rule as the helper: printable ASCII without spaces, quotes or
+   * backslashes.  Every provider's keys fit, and the key then has one
+   * spelling everywhere, raw or JSON-escaped.
+   */
+  for (c = key; *c; c++)
+    if (*c < 0x21 || *c > 0x7e || *c == '"' || *c == '\\')
+      return FALSE;
+
+  return TRUE;
 }
 
 void

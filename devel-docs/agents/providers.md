@@ -7,11 +7,18 @@ program, `gaimp-assistant`:
 
 | Agent menu entry | Provider ID | API used | Default model | Key |
 | --- | --- | --- | --- | --- |
-| Anthropic API | `anthropic` | Messages API (`/v1/messages`) | `claude-sonnet-5-5` | needed |
-| OpenAI API | `openai` | Chat Completions (`/v1/chat/completions`) | `gpt-5` | needed |
-| xAI API | `xai` | OpenAI-compatible Chat Completions at `https://api.x.ai/v1` | `grok-4` | needed |
-| Google Gemini API | `gemini` | `generateContent` (`/v1beta/models/<model>:generateContent`) | `gemini-2.5-flash` | needed |
+| Anthropic API | `anthropic` | Messages API (`/v1/messages`) | `claude-sonnet-5-6` | needed |
+| OpenAI API | `openai` | Chat Completions (`/v1/chat/completions`) | `gpt-6.3-astra` | needed |
+| xAI API | `xai` | OpenAI-compatible Chat Completions at `https://api.x.ai/v1` | `grok-4.7` | needed |
+| Google Gemini API | `gemini` | `generateContent` (`/v1beta/models/<model>:generateContent`) | `gemini-3.8-flash` | needed |
 | OpenAI-compatible server | `openai-compatible` | Chat Completions at a base URL you set | none, you set it | optional |
+
+**Default models go stale.** The defaults above were checked against each
+provider's model list in December 2026. Providers retire models often, so
+a default may stop working after that. Any model the provider offers can
+be set in **Provider…** → **Model**, which overrides the default. When the
+provider says the model does not exist, the dock shows "Model 'X' isn't
+available from <provider>; choose another in Provider…".
 
 The OpenAI-compatible entry is meant for local servers such as Ollama
 (`http://127.0.0.1:11434/v1`), llama.cpp's `llama-server`
@@ -33,7 +40,13 @@ does not work.
      **New key** and press **Save Key** to set or replace it, or press
      **Clear Key** to remove it. The entry is emptied as soon as you press
      Save Key. A saved key can never be shown again, not even masked to
-     its last characters: GAIMP never reads it back.
+     its last characters: GAIMP never reads it back. A key must be 8 to
+     4096 printable ASCII characters without spaces, quotes (`"`) or
+     backslashes (`\`). Every provider's keys fit this, and it gives a
+     key a single spelling everywhere: raw, inside JSON, and on the
+     Keychain command line. That keeps the redaction filter and the macOS
+     quoting simple. GAIMP refuses anything else before it reaches the
+     keyring.
    * **Model**: empty means the default in the table above (shown greyed
      out in the field). The OpenAI-compatible server has no default.
    * **Server URL** (OpenAI-compatible only): the base URL, ending in
@@ -70,6 +83,26 @@ be used.
 * The helper feeds each result back and repeats until the model answers
   without a tool call, for at most 20 rounds. Then it stops with "The run
   failed (error_max_turns)".
+* At most 32 tool calls run per model turn. When a model asks for more,
+  the first 32 run, every call after that gets an error result ("Not run:
+  at most 32 tool calls run per turn; …") in the provider's own format,
+  and the dock shows a note.
+* **Stop reasons.** When the provider ends an answer for any reason other
+  than finishing it or asking for tools, the dock shows a note row:
+  * Anthropic: a `stop_reason` other than `end_turn`, `tool_use` or
+    `stop_sequence`, for example "The answer from Anthropic was cut off
+    at the output limit (stop_reason: max_tokens)." or `refusal`. The
+    helper asks Anthropic for up to 16384 output tokens per turn.
+  * OpenAI, xAI and OpenAI-compatible servers: `finish_reason` `length`
+    or `content_filter` (or any other unknown value), and the `refusal`
+    text if the model declined.
+  * Gemini: `finishReason` `MAX_TOKENS`, `SAFETY` or any other value but
+    `STOP`.
+
+  If an answer was cut off at the output limit while it contained tool
+  calls, none of them run (their arguments may be incomplete). Each gets
+  an error result so the conversation stays valid, and the run ends with
+  "The run failed (error_truncated)". Send another message to continue.
 * `render_view` images go back to the model as image content (Anthropic,
   OpenAI, xAI, Gemini, and the OpenAI-compatible server with **Send
   images** on). For other models the tool result gets a note in place
@@ -84,7 +117,11 @@ be used.
   of a conversation.
 * The helper writes the same JSON-lines events as Claude Code's
   `stream-json` output, so the dock shows the run with the same rows:
-  text, tool calls, tool results, errors and a summary with tokens.
+  text, tool calls, tool results, errors and a summary with tokens. What
+  one event shows is capped: a text longer than 100 KiB is cut with a
+  "[truncated: N more characters not shown]" line, and tool arguments
+  over 16 KiB are shown as "arguments too large to show". The model and
+  the tools still get the full text and arguments.
 * **Conversations:** the next Send continues the conversation until **New
   conversation**. The helper keeps the history (text and tool calls only,
   no images, no keys) in
@@ -103,7 +140,7 @@ Only in the system keyring:
 | System | Keyring | How the helper uses it |
 | --- | --- | --- |
 | Linux and other freedesktop systems | Secret Service (GNOME Keyring, KWallet and others) through libsecret | the `secret-tool` program (package `libsecret-tools` on Debian and Ubuntu), attributes `service gaimp-assistant` and `provider <ID>`; the key is written to `secret-tool store` on stdin |
-| macOS | the login Keychain | `/usr/bin/security`; service `gaimp-assistant`, account `<ID>`. The key is stored through `security -i` with the command on stdin, so it is never on a command line |
+| macOS | the login Keychain | `/usr/bin/security`; service `gaimp-assistant`, account `<ID>`. The key is stored through `security -i` with the command on stdin, so it is never on a command line. Then the helper reads it back (`find-generic-password -w`) and compares it in memory; if the Keychain stored something else, Save Key fails with a message |
 | Windows | Credential Manager | `CredReadW`, `CredWriteW` and `CredDeleteW` through ctypes, generic credential `gaimp-assistant/<ID>` for the current user |
 
 If there is no keyring (no `secret-tool`, no Secret Service running, a
@@ -120,8 +157,9 @@ itself. GAIMP never has it again after Save Key. The key is never:
 * in the dock, the Agent Activity log or `activity.jsonl`,
 * in anything the helper prints. Every line it writes, and every request
   body it sends to the provider, is passed through a filter that replaces
-  the key and the bridge token with `[redacted]`. So a tool result that
-  happened to contain one would not leak it.
+  the key and the bridge token with `[redacted]`. The filter knows each
+  secret both as it is and as it looks inside a JSON string. So a tool
+  result that happened to contain one would not leak it.
 
 GAIMP wipes its own copies of the request with zeros when it is done with
 them. It cannot wipe the text GTK keeps for the entry field or the copies
@@ -135,6 +173,13 @@ the same way the `gaimp-mcp` stdio shim does, and sends the token only to
 the bridge on 127.0.0.1. GAIMP never passes the token to the helper. The
 token is in the redaction filter, so it is never sent to a provider and
 never printed.
+
+On Linux and macOS the helper also checks that the process named by the
+`pid` in `server.json` is still running before it sends the token. A
+`server.json` left behind by a GAIMP that has quit gives "The GAIMP MCP
+bridge is not running (it was left over from a GAIMP that has quit)", and
+whatever listens on that port now gets nothing. On Windows this check is
+not made (there is no cheap way to make it without extra code there).
 
 ## Network rules
 
@@ -150,6 +195,12 @@ never printed.
 * A 429 or 5xx answer is retried twice. GAIMP waits for the
   `Retry-After` time, but never more than 10 seconds.
 * A provider request times out after 300 seconds, a tool call after 900.
+  `GAIMP_ASSISTANT_TIMEOUT` (seconds, at most 3600) changes the first; a
+  value that is not a positive number is ignored with a warning on
+  stderr.
+* An answer larger than 32 MiB (from the provider or the bridge) is not
+  read: the run stops with "… sent an answer larger than 32 MB; GAIMP
+  stopped reading it." Error bodies are read up to 64 KiB.
 
 ## Errors
 
@@ -160,8 +211,11 @@ The dock shows a provider error as one error row, for example:
 * "… is rate limiting requests or the account is out of quota (HTTP 429)
   …"
 * "… had a server error (HTTP 503) … Try again later."
-* "… answered "not found" (HTTP 404) … Check the model name and the base
-  URL."
+* "Model 'gpt-x' isn't available from OpenAI; choose another in
+  Provider… (HTTP 404) (…)." for a 404, an error code `model_not_found`,
+  or a 400 whose message says the model does not exist or is unknown
+* "… answered "not found" (HTTP 404) …" for a 404 that is not about a
+  model (Test connection)
 * "… sent an answer that is not valid JSON."
 * "Cannot reach … at 127.0.0.1:11434: Connection refused"
 * "The GAIMP MCP bridge is not running …"
@@ -188,12 +242,14 @@ It writes JSON lines to stdout:
 
 ```
 {"type":"system","subtype":"init","session_id":"…","model":"Anthropic · claude-…"}
+{"type":"system","subtype":"notice","message":"…"}  // a stop-reason or cap note
 {"type":"assistant","message":{"content":[{"type":"text","text":"…"},
   {"type":"tool_use","id":"…","name":"…","input":{…}}]}}
 {"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"…",
   "content":"…","is_error":false}]}}
 {"type":"result","subtype":"success","is_error":false,"num_turns":2,
- "duration_ms":…,"usage":{"input_tokens":…,"output_tokens":…},"session_id":"…"}
+ "duration_ms":…,"usage":{"input_tokens":…,"output_tokens":…},"session_id":"…",
+ "result":""}   // the answer text is only in the assistant events
 {"type":"error","message":"…"}                  // a failure, safe to show
 {"type":"key","provider":"anthropic","set":true} // the key modes
 {"type":"test","ok":true,"message":"…"}         // test
@@ -211,8 +267,10 @@ system without a keyring.
 
 * **Tested only against fakes.** Anthropic, OpenAI, xAI, Gemini and the
   OpenAI-compatible servers (Ollama, llama.cpp, LM Studio) were not run
-  against the real services. Model names change; set the model in
-  Provider… if the default is refused.
+  against the real services. The default model names were checked
+  against the providers' published model lists in December 2026, not by
+  calling the models; they will go stale. Set the model in Provider… if
+  the default is refused.
 * The macOS Keychain and Windows Credential Manager code was tested only
   against fakes of `security` and of `advapi32` on Linux. The
   `secret-tool` code was tested against a fake `secret-tool`, never
@@ -224,6 +282,7 @@ system without a keyring.
   may leave the helper running until its current request ends. None of
   this, nor finding `python.exe`, was tested on Windows.
 * No streaming: text appears per model turn, not word by word.
+* The stale-`server.json` check is POSIX only (not on Windows).
 * OpenAI uses Chat Completions, not the Responses API.
 * The dock does not show the images that tools return.
 * The helper keeps at most 4 MiB of history per conversation and drops
@@ -240,7 +299,9 @@ system without a keyring.
 * a fake provider server (`http.server` on 127.0.0.1) that speaks the
   Anthropic, OpenAI/xAI/OpenAI-compatible and Gemini wire formats,
   including tool calls, images, 401, 403, 429 with `Retry-After`, 503
-  retries, and malformed JSON;
+  retries, malformed JSON, "model not found" errors, answers over the
+  32 MiB cap, more than 32 tool calls in one turn, and the stop reasons
+  above (also cut-off answers that contain tool calls);
 * fake `secret-tool` and `security` programs on an isolated `PATH`, and a
   fake `advapi32` for the Windows code. The real user keyring is never
   used.

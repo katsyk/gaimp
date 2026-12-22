@@ -819,6 +819,64 @@ test_direct_stream (void)
 }
 
 static void
+test_direct_notice (void)
+{
+  /* The helper's notes (cut-off answer, refusal, tool call cap) show as
+   * info rows; a CLI's unknown system subtypes stay hidden.  The success
+   * result carries no text: the answer was in the assistant event.
+   */
+  static const gchar text[] =
+    "{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":"
+    "\"text\",\"text\":\"Half an ans\"}]}}\n"
+    "{\"type\":\"system\",\"subtype\":\"notice\",\"message\":\"The answer "
+    "from Anthropic was cut off at the output limit (stop_reason: "
+    "max_tokens).\"}\n"
+    "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,"
+    "\"num_turns\":1,\"result\":\"\"}\n";
+  gchar *rows;
+
+  rows = parse (GIMP_AGENT_BACKEND_ANTHROPIC, text, sizeof (text) - 1, 0, 0,
+                NULL);
+  g_assert_nonnull (strstr (rows, "text: Half an ans\n"));
+  g_assert_nonnull (strstr (rows, "info: The answer from Anthropic was cut "
+                                  "off at the output limit (stop_reason: "
+                                  "max_tokens).\n"));
+  g_assert_null (strstr (rows, "error"));
+  g_free (rows);
+
+  rows = parse (GIMP_AGENT_BACKEND_CLAUDE_CODE, text, sizeof (text) - 1, 0, 0,
+                NULL);
+  g_assert_null (strstr (rows, "info: The answer"));
+  g_free (rows);
+}
+
+static void
+test_api_key_valid (void)
+{
+  gchar *big;
+
+  g_assert_true (gimp_agent_api_key_valid ("sk-ant-0123456789_abc"));
+  g_assert_true (gimp_agent_api_key_valid ("AIza0123456789-._~+/="));
+  g_assert_false (gimp_agent_api_key_valid (NULL));
+  g_assert_false (gimp_agent_api_key_valid (""));
+  g_assert_false (gimp_agent_api_key_valid ("short"));
+  g_assert_false (gimp_agent_api_key_valid ("sk-0123456789\"x"));
+  g_assert_false (gimp_agent_api_key_valid ("sk-0123456789\\x"));
+  g_assert_false (gimp_agent_api_key_valid ("sk-0123 456789"));
+  g_assert_false (gimp_agent_api_key_valid ("sk-0123\t456789"));
+  g_assert_false (gimp_agent_api_key_valid ("sk-0123456789\n"));
+  g_assert_false (gimp_agent_api_key_valid ("sk-0123456789\177"));
+  g_assert_false (gimp_agent_api_key_valid ("sk-0123456789\303\251"));
+
+  big = g_strnfill (GIMP_AGENT_API_KEY_MAX, 'a');
+  g_assert_true (gimp_agent_api_key_valid (big));
+  g_free (big);
+  big = g_strnfill (GIMP_AGENT_API_KEY_MAX + 1, 'a');
+  g_assert_false (gimp_agent_api_key_valid (big));
+  g_free (big);
+}
+
+static void
 test_prompt (void)
 {
   const gint  layers[] = { 4, 7 };
@@ -1370,6 +1428,10 @@ main (int    argc,
   g_test_add_func ("/gaimp/agent-assistant/direct", test_direct);
   g_test_add_func ("/gaimp/agent-assistant/direct-stream",
                    test_direct_stream);
+  g_test_add_func ("/gaimp/agent-assistant/direct-notice",
+                   test_direct_notice);
+  g_test_add_func ("/gaimp/agent-assistant/api-key-valid",
+                   test_api_key_valid);
   g_test_add_func ("/gaimp/agent-assistant/prompt", test_prompt);
 #ifndef G_OS_WIN32
   g_test_add_func ("/gaimp/agent-assistant/stop", test_stop);
