@@ -190,7 +190,7 @@ register_plug_in_compat_procs (GimpPDB *pdb)
                                "gimp-online-main-web-site");
   gimp_procedure_set_static_help (procedure,
                                   "Main Web Site",
-                                  "Bookmark to the GAIMP web site\n"
+                                  "Bookmark to the GIMP web site\n"
                                   "\n"
                                   "Deprecated: Use plug_in_web_browser() instead.",
                                   NULL);
@@ -246,7 +246,7 @@ register_plug_in_compat_procs (GimpPDB *pdb)
                                "gimp-online-bugs-features");
   gimp_procedure_set_static_help (procedure,
                                   "Bug Tracker",
-                                  "Bookmark to the bug tracker of GAIMP\n"
+                                  "Bookmark to the bug tracker of GIMP\n"
                                   "\n"
                                   "Deprecated: Use plug_in_web_browser() instead.",
                                   NULL);

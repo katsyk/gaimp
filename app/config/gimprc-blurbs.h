@@ -748,7 +748,7 @@ _("Use a single toolbox button for grouped tools.")
 _("Show the currently active image in the toolbox.")
 
 #define TOOLBOX_WILBER_BLURB \
-_("Show the GAIMP mascot at the top of the toolbox.")
+_("Show the GIMP mascot at the top of the toolbox.")
 
 #define TRANSPARENCY_CUSTOM_COLOR1_BLURB \
 _("The first color to use in the transparency checkerboard, " \

@@ -57,7 +57,7 @@ sub gimp_online_main_web_site {
     $blurb = 'Main Web Site';
 
     $help = <<'HELP';
-Bookmark to the GAIMP web site
+Bookmark to the GIMP web site
 HELP
 
     &std_pdb_misc;
@@ -109,7 +109,7 @@ sub gimp_online_bugs_features {
     $blurb = 'Bug Tracker';
 
     $help = <<'HELP';
-Bookmark to the bug tracker of GAIMP
+Bookmark to the bug tracker of GIMP
 HELP
 
     &std_pdb_misc;
