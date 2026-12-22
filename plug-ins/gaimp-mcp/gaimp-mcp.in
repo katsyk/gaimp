@@ -179,6 +179,29 @@ class Bridge:
                     child.kill()
             except OSError:
                 pass
+        self._remove_stale_info()
+
+    def _remove_stale_info(self):
+        # The GAIMP we started is gone; don't leave its server.json behind
+        # if the bridge did not get to remove it itself.
+        try:
+            with open(self.server_json, 'r', encoding='utf-8') as f:
+                pid = json.load(f).get('pid')
+        except (OSError, ValueError, AttributeError):
+            return
+        if sys.platform == 'win32' or not isinstance(pid, int):
+            return
+        try:
+            os.kill(pid, 0)
+            return
+        except ProcessLookupError:
+            pass
+        except PermissionError:
+            return
+        try:
+            os.unlink(self.server_json)
+        except OSError:
+            pass
 
     # forwarding ------------------------------------------------------------
 

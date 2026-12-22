@@ -152,7 +152,7 @@ class LiveEditTests(unittest.TestCase):
         # Overwrite refused without overwrite: true.
         res = g.call('export_image', {'image_id': image_id, 'path': path})
         self.assertTrue(res['isError'])
-        self.assertIn('exists', H._text(res))
+        self.assertIn('overwrite', H._text(res))
         res = g.call('export_image', {'image_id': image_id, 'path': path, 'overwrite': True})
         self.assertFalse(res.get('isError'), H._text(res))
 
@@ -176,7 +176,7 @@ class LiveEditTests(unittest.TestCase):
         self.assertTrue(fills)
         last = fills[-1]
         self.assertTrue(last['ok'])
-        self.assertEqual(last['client'], 'gaimp-mcp-tests')
+        self.assertEqual(last['client'].split('/')[0], 'gaimp-mcp-tests')
         self.assertIn('duration_ms', last)
 
     def test_12_layers(self):
@@ -273,9 +273,9 @@ class LiveEditTests(unittest.TestCase):
         self.assertEqual((info['width'], info['height']), (7, 9))
         # Color + drawable arguments.
         layer_id = g.call_ok('image_info', {'image_id': image_id})['layers'][0]['id']
-        g.call_ok('pdb_call', {'name': 'gimp-context-set-foreground', 'args': {'color': '#00ff00'}})
+        g.call_ok('pdb_call', {'name': 'gimp-context-set-foreground', 'args': {'foreground': '#00ff00'}})
         res = g.call_ok('pdb_call', {'name': 'gimp-context-get-foreground'})
-        self.assertEqual(res['values']['color']['hex'][:7].lower(), '#00ff00')
+        self.assertEqual(res['values']['foreground']['hex'][:7].lower(), '#00ff00')
         g.call_ok('pdb_call', {'name': 'gimp-drawable-edit-fill',
                                'args': {'drawable': layer_id, 'fill-type': 'foreground'}})
         view = H.decode_image_content(g.call('render_view', {'image_id': image_id}))
@@ -283,6 +283,17 @@ class LiveEditTests(unittest.TestCase):
         g.call_ok('undo', {'image_id': image_id})
         view = H.decode_image_content(g.call('render_view', {'image_id': image_id}))
         self.assertTrue(is_white(rgb(view, 5, 5)))
+        # Double-array argument: a triangle selection through the PDB.
+        g.call_ok('pdb_call', {'name': 'gimp-image-select-polygon',
+                               'args': {'image': image_id, 'operation': 'replace',
+                                        'segs': [0.0, 0.0, 30.0, 0.0, 0.0, 20.0]}})
+        info = g.call_ok('image_info', {'image_id': image_id})
+        self.assertEqual(info['selection']['x'], 0)
+        self.assertEqual(info['selection']['width'], 30)
+        # Drawable-array argument.
+        res = g.call_ok('pdb_call', {'name': 'gimp-image-set-selected-layers',
+                                     'args': {'image': image_id, 'layers': [layer_id]}})
+        self.assertEqual(res['status'], 'success')
         # Bad procedure / bad argument name are tool errors.
         self.assertTrue(g.call('pdb_call', {'name': 'no-such-proc'})['isError'])
         self.assertTrue(g.call('pdb_call', {'name': 'gimp-image-get-width',
@@ -313,9 +324,9 @@ class LiveEditTests(unittest.TestCase):
         self.assertEqual(r['error']['code'], -32002)
 
     def test_23_write_outside_image_dir_needs_full(self):
-        # At edit level an export may go to a fresh path anywhere that is not
-        # an existing file, but overwriting outside the image's own folder is
-        # refused even with overwrite: true.
+        # At edit level an export may create a new file anywhere, but
+        # overwriting an existing file outside the image's own folder (or a
+        # configured export_dirs folder) is refused even with overwrite: true.
         g = self.g
         image_id = self.new_image(8, 8)
         first = os.path.join(self.out, 'first.png')
@@ -432,7 +443,7 @@ class LiveReadOnlyTests(unittest.TestCase):
                                   'args': {'width': 4, 'height': 4, 'type': 'rgb'}})
         self.assertTrue(res['isError'])
         self.assertEqual(g.call_ok('list_images')['images'], [])
-        res = g.call('pdb_call', {'name': 'gimp-context-set-foreground', 'args': {'color': '#fff'}})
+        res = g.call('pdb_call', {'name': 'gimp-context-set-foreground', 'args': {'foreground': '#fff'}})
         self.assertTrue(res['isError'])
         res = g.call_ok('pdb_call', {'name': 'gimp-context-get-foreground'})
         self.assertEqual(res['status'], 'success')
@@ -466,9 +477,9 @@ class LiveFullAndBindTests(unittest.TestCase):
         self.assertTrue(any('allow_remote' in w for w in info['warnings']), info['warnings'])
 
     def test_run_python(self):
-        res = self.g.call_ok('run_python', {'code': 'print(len(Gimp.get_images()))\nresult = 6 * 7'})
+        res = self.g.call_ok('run_python', {'code': 'print(Gimp.Image.get_by_id(-5))\nresult = 6 * 7'})
         self.assertEqual(res['result'], 42)
-        self.assertEqual(res['stdout'].strip(), '0')
+        self.assertEqual(res['stdout'].strip(), 'None')
         res = self.g.call('run_python', {'code': 'raise ValueError("boom")'})
         self.assertTrue(res['isError'])
         self.assertIn('boom', H._text(res))

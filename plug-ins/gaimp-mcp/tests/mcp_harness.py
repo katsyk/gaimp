@@ -114,8 +114,8 @@ class GaimpInstance:
                 shutil.copy(os.path.join(PLUGIN_SRC, name), os.path.join(dst, name))
             os.chmod(os.path.join(dst, 'gaimp-mcp.py'), 0o755)
             root = env['GIMP_GLOBAL_BUILD_ROOT']
-            png = os.path.join(root, 'plug-ins', 'common', 'file-png', 'file-png')
-            if os.path.exists(png):
+            png = os.path.join(root, 'plug-ins', 'common', 'file-png')
+            if os.path.isfile(png):
                 os.makedirs(os.path.join(plugdir, 'file-png'))
                 shutil.copy(png, os.path.join(plugdir, 'file-png', 'file-png'))
             env['GIMP_TESTING_PLUGINDIRS'] = plugdir

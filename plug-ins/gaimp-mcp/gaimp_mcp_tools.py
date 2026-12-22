@@ -341,6 +341,15 @@ def _pytype(spec):
         return None
 
 
+def _enum_class(spec):
+    # spec.default_value is a plain int for enum specs; the Python enum class
+    # comes from the value GType.
+    pt = _pytype(spec)
+    if isinstance(pt, type) and issubclass(pt, GObject.GEnum):
+        return pt
+    return type(spec.default_value)
+
+
 def spec_description(spec):
     """JSON description of a GParamSpec for pdb_describe."""
     vt = spec.value_type
@@ -356,8 +365,9 @@ def spec_description(spec):
         elif fund in (GObject.TYPE_BOOLEAN, GObject.TYPE_STRING):
             d['default'] = spec.default_value
         elif fund == GObject.TYPE_ENUM:
-            d['default'] = _enum_out(spec.default_value)
-            d['values'] = _enum_nicks(type(spec.default_value))
+            enum_cls = _enum_class(spec)
+            d['default'] = _enum_out(enum_cls(spec.default_value))
+            d['values'] = _enum_nicks(enum_cls)
         elif fund == GObject.TYPE_FLAGS:
             d['default'] = int(spec.default_value)
     except (AttributeError, TypeError):
@@ -521,7 +531,7 @@ def set_config_arg(config, spec, value):
     elif fund == GObject.TYPE_STRING:
         config.set_property(spec.name, _check_type(value, str, what))
     elif fund == GObject.TYPE_ENUM:
-        config.set_property(spec.name, _enum_member(type(spec.default_value), value, what))
+        config.set_property(spec.name, _enum_member(_enum_class(spec), value, what))
     elif fund == GObject.TYPE_FLAGS:
         config.set_property(spec.name, _check_type(value, int, what))
     elif fund == GObject.TYPE_OBJECT or fund == GObject.TYPE_INTERFACE:
@@ -531,6 +541,36 @@ def set_config_arg(config, spec, value):
         config.set_property(spec.name, _object_from_json(pt, value, what))
     else:
         raise ToolError('%s: arguments of type %s are not supported over MCP' % (what, tname))
+
+
+def _boxed_to_list(value, type_name, getter):
+    gv = GObject.Value()
+    gv.init(GObject.type_from_name(type_name))
+    gv.set_boxed(value)
+    return list(getter(gv) or [])
+
+
+def _return_value(values, index, spec):
+    """Read return value *index* of a Gimp.ValueArray as a Python value.
+
+    Boxed array types come back from ValueArray.index() as opaque
+    gobject.GBoxed, so read them with the typed accessors instead."""
+    tname = spec.value_type.name
+    try:
+        if tname == 'GimpCoreObjectArray':
+            return list(values.get_core_object_array(index) or [])
+        if tname == 'GimpColorArray':
+            return list(values.get_color_array(index) or [])
+        value = values.index(index)
+        if tname == 'GimpInt32Array':
+            Gimp.Int32Array  # make sure the GType is registered
+            return _boxed_to_list(value, tname, Gimp.value_get_int32_array)
+        if tname == 'GimpDoubleArray':
+            Gimp.DoubleArray
+            return _boxed_to_list(value, tname, Gimp.value_get_double_array)
+        return value
+    except Exception as e:  # never fail the whole call on one odd return
+        return '<unconvertible %s: %s>' % (tname, e)
 
 
 def value_to_json(value, depth=0):
@@ -567,7 +607,10 @@ def value_to_json(value, depth=0):
         return {'type': 'bytes', 'base64': base64.b64encode(bytes(value)).decode('ascii')}
     if isinstance(value, (list, tuple)):
         return [value_to_json(v, depth + 1) for v in value]
-    return repr(value)
+    try:
+        return repr(value)
+    except Exception:
+        return '<%s>' % type(value).__name__
 
 
 # ---------------------------------------------------------------------------
@@ -711,8 +754,10 @@ class Backend:
 
     def list_tools(self, permission):
         out = []
+        rank = LEVEL_RANK.get(permission, 0)
         for tool in self.tools.values():
-            if tool.name == 'run_python' and permission != 'full':
+            # Only advertise what the current level can actually run.
+            if LEVEL_RANK[tool.level] > rank:
                 continue
             out.append(tool.to_mcp())
         return out
@@ -792,16 +837,22 @@ class Backend:
         if level == 'read-only':
             raise ToolError('permission denied: writing files needs permission level "edit"')
         real = os.path.realpath(path)
-        if os.path.exists(real) and not overwrite:
+        exists = os.path.exists(real)
+        if exists and not overwrite:
             raise ToolError('refusing to overwrite existing file %s (pass overwrite: true)' % path)
-        if level != 'full':
+        if exists and os.path.isdir(real):
+            raise ToolError('%s is a folder' % path)
+        if exists and level != 'full':
+            # New files may go anywhere; replacing an existing file is only
+            # allowed next to the image's own file or in a configured
+            # export_dirs folder unless the level is "full".
             allowed = set(image_dirs(image)) if image is not None else set()
             allowed.update(os.path.realpath(d) for d in ctx['settings']['export_dirs'])
             parent = os.path.dirname(real)
             if not any(parent == d or parent.startswith(d.rstrip(os.sep) + os.sep) for d in allowed):
-                raise ToolError('permission denied: at level "edit" files can only be written '
-                                'next to the image\'s own file or into a configured export_dirs '
-                                'folder; %s needs level "full"' % parent)
+                raise ToolError('permission denied: at level "edit" existing files can only be '
+                                'overwritten next to the image\'s own file or in a configured '
+                                'export_dirs folder; overwriting %s needs level "full"' % path)
         if not os.path.isdir(os.path.dirname(real)):
             raise ToolError('folder does not exist: %s' % os.path.dirname(real))
         return real
@@ -1404,7 +1455,7 @@ class Backend:
         out = {}
         for i, spec in enumerate(rets):
             if i + 1 < n:
-                out[spec.name] = value_to_json(values.index(i + 1))
+                out[spec.name] = value_to_json(_return_value(values, i + 1, spec))
         return {'procedure': name, 'status': 'success', 'values': out}
 
     def t_run_python(self, args, ctx):

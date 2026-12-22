@@ -52,6 +52,10 @@ class GaimpMcp(Gimp.PlugIn):
 
     # GimpPlugIn virtual methods -----------------------------------------
 
+    def do_set_i18n(self, procname):
+        # No translations shipped yet; skip the catalog lookup (and its log noise).
+        return False, None, None
+
     def do_query_procedures(self):
         return [EXTENSION_PROC]
 
@@ -111,12 +115,31 @@ class GaimpMcp(Gimp.PlugIn):
         procedure.persistent_ready()
         self.persistent_enable()
         self.loop = GLib.MainLoop()
+        self._install_signal_handlers()
         try:
             self.loop.run()
         finally:
             if self.server is not None:
                 self.server.stop()
         return procedure.new_return_values(Gimp.PDBStatusType.SUCCESS, None)
+
+    def _install_signal_handlers(self):
+        # A terminal or a launcher (the stdio shim) may signal the whole
+        # process group; clean up server.json before going away.
+        if not hasattr(GLib, 'unix_signal_add'):
+            return
+        import signal
+
+        def on_signal(signum):
+            if self.server is not None:
+                self.server.stop()
+                self.server = None
+            if self.loop is not None:
+                self.loop.quit()
+            os._exit(0)
+
+        for signum in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+            GLib.unix_signal_add(GLib.PRIORITY_HIGH, signum, on_signal, signum)
 
     # undo steps ---------------------------------------------------------
     #
