@@ -2149,6 +2149,7 @@ subdir('gimp-data/images/')
 # Unit testing
 subdir('app/tests')
 subdir('libgimp/tests')
+subdir('plug-ins/gaimp-mcp/tests')
 
 # UI testing (real gimp under headless mutter, driven over AT-SPI)
 subdir('app/tests/uitests')

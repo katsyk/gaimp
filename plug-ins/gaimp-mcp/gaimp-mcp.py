@@ -86,6 +86,7 @@ class GaimpMcp(Gimp.PlugIn):
             except Exception:
                 disabled = False
         if disabled:
+            sys.stderr.write('gaimp-mcp: bridge disabled (GAIMP_MCP_DISABLE or settings.json)\n')
             procedure.persistent_ready()
             return procedure.new_return_values(Gimp.PDBStatusType.SUCCESS, None)
 
