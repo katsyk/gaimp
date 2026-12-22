@@ -3,7 +3,7 @@
    "GIMP -> GAIMP msgid map for build/gaimp/rebrand-strings.py.",
    "entries: msgids that GAIMP rewrites (the C/XML sources already carry \"new\").",
    "keep: msgids that name GIMP on purpose and stay as they are.",
-   "rule \"all\" (default) renames every GIMP/Gimp token of the msgstr; \"prepend\" adds \"GAIMP;\" in front (desktop keywords); \"migrate-message\" renames the token that is not followed by a version number."
+   "rule \"all\" (default) renames every GIMP/Gimp token of the msgstr; \"prepend\" adds \"GAIMP;\" in front (desktop keywords); \"migrate-message\" renames the token that is not followed by a version number. \"copy\" keeps the entry as it is and adds a renamed copy (a msgid the sources use both ways, e.g. the GIMP and GAIMP search keywords)."
  ],
  "urls": [
   {"domain": "po-plug-ins", "old": "https://gitlab.gnome.org/GNOME/gimp/issues", "new": "https://github.com/katsyk/gaimp/issues"}
@@ -20,7 +20,7 @@
   {"domain": "po", "msgid": "Do not use shared memory between GIMP and plug-ins", "new": "Do not use shared memory between GAIMP and plug-ins"},
   {"domain": "po", "msgid": "Eeek! It looks like GIMP recovered from a crash!", "new": "Eeek! It looks like GAIMP recovered from a crash!"},
   {"domain": "po", "msgid": "Experimental multi-display stuff!\nClick OK and have fun crashing GIMP...", "new": "Experimental multi-display stuff!\nClick OK and have fun crashing GAIMP..."},
-  {"domain": "po", "msgid": "GIMP", "new": "GAIMP"},
+  {"domain": "po", "msgid": "GIMP", "new": "GAIMP", "rule": "copy"},
   {"domain": "po", "msgid": "GIMP Crash Debug", "new": "GAIMP Crash Debug"},
   {"domain": "po", "msgid": "GIMP Debug", "new": "GAIMP Debug"},
   {"domain": "po", "msgid": "GIMP Message", "new": "GAIMP Message"},
@@ -245,6 +245,8 @@
   {"domain": "po-plug-ins", "msgid": "New GIMP patterns can be created by exporting them in the appropriate place with this plug-in."},
   {"domain": "po-plug-ins", "msgid": "The GIMP user manual is not available."},
   {"domain": "po-plug-ins", "msgid": "This plug-in exports an image in the GIMP brush pipe format. For a colored brush pipe, RGBA layers are used, otherwise the layers should be grayscale masks. The image can be multi-layered, and additionally the layers can be divided into a rectangular array of brushes."},
+  {"domain": "po", "msgid": "AI-native image editor based on GIMP, the GNU Image Manipulation Program"},
+  {"domain": "po", "msgid": "GAIMP is an AI-native image editor. It is a fork of GIMP, the GNU Image Manipulation Program, and is Free Software for high-end image creation and manipulation."},
   {"domain": "po-tips", "msgid": "Saving an image uses XCF, GIMP's native file format (file extension <tt>.xcf</tt>). This preserves the layers and many aspects of your work-in-progress, allowing to work on it again later. Once a project is completed, you can export it as JPEG, PNG, GIF, etc."}
  ]
 }

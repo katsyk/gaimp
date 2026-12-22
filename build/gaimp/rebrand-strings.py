@@ -19,7 +19,10 @@ have been taken from upstream:
         # name GIMP and are in neither "entries" nor "keep" of the JSON file.
 
 It is idempotent: an entry is only matched by its old (GIMP) msgid, so a
-second run changes nothing.  Lines are edited in place, so wrapping, comments
+second run changes nothing.  Entries with rule "copy" (a msgid that the
+sources use both as it is and renamed, e.g. the "GIMP" and "GAIMP" search
+keywords) keep the original entry and add a renamed copy after it, unless the
+catalog already has the new msgid.  Lines are edited in place, so wrapping, comments
 and line endings are kept.  Obsolete (#~) entries are rewritten too.
 
 msgstr rules: every Latin "GIMP" or "Gimp" token, including inflected forms
@@ -131,6 +134,8 @@ def transform_entry(b, entry, urls, stats):
     if r is None:
         return False
     rule = r.get('rule', 'all')
+    if rule == 'copy':
+        rule = 'all'    # the caller keeps the original entry
     if rule == 'prepend':
         prepend(b, fd['msgid'], 'GAIMP;')
     elif rule == 'migrate-message':
@@ -167,10 +172,20 @@ def transform_entry(b, entry, urls, stats):
     return True
 
 
+def block_msgid(block):
+    """Unescaped msgid of an entry (#~ prefix already removed), or None."""
+    fd = {f[0]: f for f in fields_of(block)}
+    return unesc(raw(block, fd['msgid'])) if 'msgid' in fd else None
+
+
 def process_file(path, entry, urls, stats):
     text = open(path, encoding='utf-8', newline='').read()
     lines = text.split('\n')   # some catalogs mix CRLF and LF: keep each \r
     out, cur = [], []
+    # msgids already in the catalog, so that "copy" entries are added once
+    have = {unesc(m.group(2)) for m in
+            (KEY.match(l[len(OBS):] if l.startswith(OBS) else l) for l in lines)
+            if m and m.group(1) == 'msgid'}
 
     def flush():
         if not cur:
@@ -181,11 +196,20 @@ def process_file(path, entry, urls, stats):
             pre = [l.startswith(OBS) for l in cur]
         else:
             b = list(cur)
-        if transform_entry(b, entry, urls, stats):
+        r = entry.get(block_msgid(b))
+        copy = r is not None and r.get('rule') == 'copy'
+        if copy and r['new'] in have:
+            out.extend(cur)
+        elif transform_entry(b, entry, urls, stats):
             stats['entries'] += 1
             if obs:
                 # set_field may change the line count: prefix all msg lines
                 b = [OBS + l if (KEY.match(l) or CONT.match(l)) else l for l in b]
+            if copy:
+                # the original entry, a blank line, then the renamed copy
+                out.extend(cur)
+                out.append('\r' if cur[-1].endswith('\r') else '')
+                have.add(r['new'])
             out.extend(b)
         else:
             out.extend(cur)
@@ -230,8 +254,10 @@ def pot_msgids(path):
 
 
 def report(potdir, data):
-    old = {(e['domain'], e['msgid']) for e in data['entries']}
-    known = old | {(e['domain'], e['new']) for e in data['entries']} | \
+    # "copy" msgids stay in the sources as they are: not a missed rename
+    old = {(e['domain'], e['msgid']) for e in data['entries']
+           if e.get('rule') != 'copy'}
+    known = {(e['domain'], e[k]) for e in data['entries'] for k in ('msgid', 'new')} | \
         {(k['domain'], k['msgid']) for k in data['keep']}
     bad = 0
     for dom in DOMAINS:

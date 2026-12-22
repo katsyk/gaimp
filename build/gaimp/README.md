@@ -17,4 +17,6 @@ gimp30-std-plug-ins-pot gimp30-python-pot gimp30-script-fu-pot gimp30-tips-pot`,
 which write `po*/*.pot`) and run `python3 build/gaimp/rebrand-strings.py
 --report .` (or pass a directory of `<domain>.pot` files).
 Add each new msgid to `entries` (rename) or `keep` (names GIMP on purpose) in
-the JSON file.
+the JSON file. A msgid that the sources use both as it is and renamed (the
+"GIMP" and "GAIMP" search keywords) gets `"rule": "copy"`: the catalogs keep
+the original entry and gain a renamed copy.
