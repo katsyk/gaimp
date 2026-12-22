@@ -123,7 +123,8 @@ gimp_user_install_items[] =
 static gboolean  user_install_detect_old         (GimpUserInstall    *install,
                                                   const gchar        *gimp_dir,
                                                   gboolean            sandbox_fallbacks,
-                                                  gboolean            current_minor);
+                                                  gboolean            current_minor,
+                                                  gboolean            all_minors);
 static gchar   * user_install_old_style_gimpdir  (void);
 
 #ifdef G_OS_UNIX
@@ -177,8 +178,11 @@ gimp_user_install_new (GObject  *gimp,
 
   /* Earlier GAIMP versions only: the flatpak and snap fallbacks are
    * GIMP's own paths, they must not win over a newer GIMP below.
+   * GAIMP's own folders are usually development (odd) versions such
+   * as GAIMP/3.3, so every minor version below this one is tried,
+   * odd and even, newest first.
    */
-  user_install_detect_old (install, gimp_directory (), FALSE, FALSE);
+  user_install_detect_old (install, gimp_directory (), FALSE, FALSE, TRUE);
 
   if (! install->old_dir)
     {
@@ -198,7 +202,7 @@ gimp_user_install_new (GObject  *gimp,
           gchar *dir  = g_build_filename (root, "GIMP", GIMP_USER_VERSION,
                                           NULL);
 
-          user_install_detect_old (install, dir, TRUE, TRUE);
+          user_install_detect_old (install, dir, TRUE, TRUE, FALSE);
 
           g_free (dir);
           g_free (root);
@@ -231,7 +235,7 @@ gimp_user_install_new (GObject  *gimp,
 
       [pool drain];
 
-      user_install_detect_old (install, dir, TRUE, FALSE);
+      user_install_detect_old (install, dir, TRUE, FALSE, FALSE);
       g_free (dir);
     }
 
@@ -243,7 +247,7 @@ gimp_user_install_new (GObject  *gimp,
        * the "old-style" path in the home folder.
        */
       gchar *dir = user_install_old_style_gimpdir ();
-      user_install_detect_old (install, dir, TRUE, FALSE);
+      user_install_detect_old (install, dir, TRUE, FALSE, FALSE);
       g_free (dir);
     }
 
@@ -324,7 +328,8 @@ static gboolean
 user_install_detect_old (GimpUserInstall *install,
                          const gchar     *gimp_dir,
                          gboolean         sandbox_fallbacks,
-                         gboolean         current_minor)
+                         gboolean         current_minor,
+                         gboolean         all_minors)
 {
   gchar    *dir     = g_strconcat (gimp_dir, "ZZZ", NULL);
   gchar    *version;
@@ -357,12 +362,22 @@ user_install_detect_old (GimpUserInstall *install,
 
           /* Only stable (even) versions are looked for, unless
            * current_minor asks to also try this exact version first
-           * (GAIMP importing GIMP's settings for the same version).
+           * (GAIMP importing GIMP's settings for the same version), or
+           * all_minors asks for every version below this one, odd and
+           * even (GAIMP's own folders, e.g. GAIMP/3.3 from 3.4 or 3.5).
+           * minor stays in 0..99, so it fits the two characters
+           * written below.
            */
-          for (minor = ((current_minor && major == GIMP_MAJOR_VERSION) ?
-                        max_minor : (max_minor & ~1));
+          if (all_minors)
+            minor = (major == GIMP_MAJOR_VERSION) ? max_minor - 1 : max_minor;
+          else if (current_minor && major == GIMP_MAJOR_VERSION)
+            minor = max_minor;
+          else
+            minor = max_minor & ~1;
+
+          for (;
                minor >= 0;
-               minor = (minor & 1) ? minor - 1 : minor - 2)
+               minor = (all_minors || (minor & 1)) ? minor - 1 : minor - 2)
             {
               /*  we assume that GIMP_APP_VERSION is in the form '2.x'  */
               g_snprintf (version + 2, 3, "%d", minor);
