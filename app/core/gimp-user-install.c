@@ -121,7 +121,9 @@ gimp_user_install_items[] =
 
 
 static gboolean  user_install_detect_old         (GimpUserInstall    *install,
-                                                  const gchar        *gimp_dir);
+                                                  const gchar        *gimp_dir,
+                                                  gboolean            sandbox_fallbacks,
+                                                  gboolean            current_minor);
 static gchar   * user_install_old_style_gimpdir  (void);
 
 #ifdef G_OS_UNIX
@@ -173,7 +175,10 @@ gimp_user_install_new (GObject  *gimp,
   install->buffered_lines = NULL;
   install->drop_buffered  = FALSE;
 
-  user_install_detect_old (install, gimp_directory ());
+  /* Earlier GAIMP versions only: the flatpak and snap fallbacks are
+   * GIMP's own paths, they must not win over a newer GIMP below.
+   */
+  user_install_detect_old (install, gimp_directory (), FALSE, FALSE);
 
   if (! install->old_dir)
     {
@@ -181,6 +186,8 @@ gimp_user_install_new (GObject  *gimp,
        * (e.g. ~/.config/GAIMP/3.x and ~/.config/GIMP/3.x). On first
        * run, import the settings of an installed GIMP if there are
        * any, using the same migration as between GIMP versions.
+       * Newest first, including GIMP's settings for this same version
+       * (e.g. a GIMP 3.3 development build): 3.3, 3.2, 3.0, 2.10.
        */
       gchar *parent = g_path_get_dirname (gimp_directory ());
       gchar *base   = g_path_get_basename (parent);
@@ -191,7 +198,7 @@ gimp_user_install_new (GObject  *gimp,
           gchar *dir  = g_build_filename (root, "GIMP", GIMP_USER_VERSION,
                                           NULL);
 
-          user_install_detect_old (install, dir);
+          user_install_detect_old (install, dir, TRUE, TRUE);
 
           g_free (dir);
           g_free (root);
@@ -224,7 +231,7 @@ gimp_user_install_new (GObject  *gimp,
 
       [pool drain];
 
-      user_install_detect_old (install, dir);
+      user_install_detect_old (install, dir, TRUE, FALSE);
       g_free (dir);
     }
 
@@ -236,7 +243,7 @@ gimp_user_install_new (GObject  *gimp,
        * the "old-style" path in the home folder.
        */
       gchar *dir = user_install_old_style_gimpdir ();
-      user_install_detect_old (install, dir);
+      user_install_detect_old (install, dir, TRUE, FALSE);
       g_free (dir);
     }
 
@@ -315,7 +322,9 @@ gimp_user_install_set_log_handler (GimpUserInstall        *install,
 
 static gboolean
 user_install_detect_old (GimpUserInstall *install,
-                         const gchar     *gimp_dir)
+                         const gchar     *gimp_dir,
+                         gboolean         sandbox_fallbacks,
+                         gboolean         current_minor)
 {
   gchar    *dir     = g_strconcat (gimp_dir, "ZZZ", NULL);
   gchar    *version;
@@ -346,7 +355,14 @@ user_install_detect_old (GimpUserInstall *install,
               g_return_val_if_reached (FALSE);
             }
 
-          for (minor = (max_minor & ~1); minor >= 0; minor -= 2)
+          /* Only stable (even) versions are looked for, unless
+           * current_minor asks to also try this exact version first
+           * (GAIMP importing GIMP's settings for the same version).
+           */
+          for (minor = ((current_minor && major == GIMP_MAJOR_VERSION) ?
+                        max_minor : (max_minor & ~1));
+               minor >= 0;
+               minor = (minor & 1) ? minor - 1 : minor - 2)
             {
               /*  we assume that GIMP_APP_VERSION is in the form '2.x'  */
               g_snprintf (version + 2, 3, "%d", minor);
@@ -362,7 +378,7 @@ user_install_detect_old (GimpUserInstall *install,
                 }
 
 #ifdef G_OS_UNIX
-              if (major == 2 && minor == 10)
+              if (sandbox_fallbacks && major == 2 && minor == 10)
                 {
                   /* This is special-casing for GIMP 2.10 as flatpak where
                    * we had this weird inconsistency: depending on whether a
@@ -411,7 +427,7 @@ user_install_detect_old (GimpUserInstall *install,
                     }
                 }
 
-              if (major == 3 && minor == 0)
+              if (sandbox_fallbacks && major == 3 && minor == 0)
                 {
                   /* This is special-casing for GIMP 3.0 as snap where
                    * the config folder would be in $HOME/snap/<etc> (see #15547).
