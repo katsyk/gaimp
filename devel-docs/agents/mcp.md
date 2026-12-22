@@ -459,6 +459,13 @@ argument cannot reorder or hide text in the dock.
   and whether it accepts remote connections. When the bridge is off it says
   why: turned off in Preferences, or `settings.json` not valid.
 
+### AI Assistant dock
+
+**Windows → Dockable Dialogs → AI Assistant** runs an agent CLI that is
+connected to GAIMP (Claude Code, Codex, Grok Build or Gemini CLI) on a
+prompt and shows its output as it streams, with Stop and an "Undo last
+agent step" button. See [assistant.md](assistant.md).
+
 ### Preferences → AI Agents
 
 A page for `settings.json`: whether the bridge starts, its permission level,

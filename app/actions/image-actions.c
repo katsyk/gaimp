@@ -157,7 +157,14 @@ static const GimpActionEntry image_actions[] =
     NC_("image-action", "Image Pr_operties"), NULL, { "<alt>Return", NULL },
     NC_("image-action", "Display information about this image"),
     image_properties_cmd_callback,
-    GIMP_HELP_IMAGE_PROPERTIES }
+    GIMP_HELP_IMAGE_PROPERTIES },
+
+  { "image-ask-assistant", GIMP_ICON_DIALOG_QUESTION,
+    NC_("image-action", "As_k AI Assistant…"), NULL, { NULL },
+    NC_("image-action",
+        "Ask the AI Assistant about this image or its selected layer"),
+    image_ask_assistant_cmd_callback,
+    GIMP_HELP_AGENT_ASSISTANT_DIALOG }
 };
 
 static const GimpToggleActionEntry image_toggle_actions[] =
@@ -580,6 +587,7 @@ image_actions_update (GimpActionGroup *group,
   SET_SENSITIVE ("image-flatten",             image && !aux && lp);
   SET_SENSITIVE ("image-configure-grid",      image);
   SET_SENSITIVE ("image-properties",          image);
+  SET_SENSITIVE ("image-ask-assistant",       image);
 
 #undef SET_LABEL
 #undef SET_SENSITIVE

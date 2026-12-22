@@ -33,5 +33,6 @@
   <item><attribute name="action">@GROUP@.dialogs-templates</attribute></item>
   <item><attribute name="action">@GROUP@.dialogs-error-console</attribute></item>
   <item><attribute name="action">@GROUP@.dialogs-agent-activity</attribute></item>
+  <item><attribute name="action">@GROUP@.dialogs-agent-assistant</attribute></item>
   <item><attribute name="action">@GROUP@.dialogs-dashboard</attribute></item>
 </section>

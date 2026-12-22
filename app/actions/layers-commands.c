@@ -69,6 +69,7 @@
 #include "text/gimptextlayer.h"
 
 #include "widgets/gimpaction.h"
+#include "widgets/gimpagentassistant.h"
 #include "widgets/gimpdock.h"
 #include "widgets/gimphelp-ids.h"
 #include "widgets/gimpopendialog.h"
@@ -215,6 +216,24 @@ layers_edit_cmd_callback (GimpAction *action,
     layers_edit_vector_cmd_callback (action, value, data);
   else
     layers_edit_attributes_cmd_callback (action, value, data);
+}
+
+void
+layers_ask_assistant_cmd_callback (GimpAction *action,
+                                   GVariant   *value,
+                                   gpointer    data)
+{
+  GimpImage *image;
+  GList     *layers;
+  GtkWidget *widget;
+  return_if_no_layers (image, layers, data);
+  return_if_no_widget (widget, data);
+
+  if (g_list_length (layers) != 1)
+    return;
+
+  gimp_agent_assistant_ask (image->gimp, gimp_widget_get_monitor (widget),
+                            image, layers->data);
 }
 
 void

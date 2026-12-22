@@ -410,6 +410,7 @@
       <section>
         <attribute name="section-name" translatable="no">Properties</attribute>
         <item><attribute name="action">app.image-properties</attribute></item>
+        <item><attribute name="action">app.image-ask-assistant</attribute></item>
         <submenu>
           <attribute name="label" translatable="yes" context="image-action">Meta_data</attribute>
         </submenu>

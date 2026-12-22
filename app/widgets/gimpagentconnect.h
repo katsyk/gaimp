@@ -213,3 +213,46 @@ void          gimp_agent_connect_run_async     (gchar                ***commands
 gboolean      gimp_agent_connect_run_finish    (GAsyncResult           *result,
                                                 gchar                 **output,
                                                 GError                **error);
+
+
+/*  Client processes  */
+
+/* A command GAIMP started, and everything it starts in turn.  On POSIX
+ * this is a process group led by a small keeper process that GAIMP
+ * reaps only after it has killed the group, so the group can be
+ * signalled safely for as long as the GimpAgentGroup exists, also after
+ * the command itself has exited (see gimpagentconnect.c).
+ */
+typedef struct _GimpAgentGroup GimpAgentGroup;
+
+/* Starts @argv (no shell) the way the client commands above are run:
+ * the environment cleaned of GAIMP's own library settings, HOME, PATH
+ * (plus the fallback folders), CLAUDE_CONFIG_DIR and CODEX_HOME from
+ * @env, and on POSIX in a process group of its own.  On success *@group
+ * (which must be NULL) is set; free it with gimp_agent_group_unref().
+ * @cwd may be NULL.
+ */
+GSubprocess *    gimp_agent_process_spawn      (const gchar * const    *argv,
+                                                GimpAgentConnectEnv    *env,
+                                                GSubprocessFlags        flags,
+                                                const gchar            *cwd,
+                                                GimpAgentGroup        **group,
+                                                GError                **error);
+
+GimpAgentGroup * gimp_agent_group_ref          (GimpAgentGroup         *group);
+/* Dropping the last reference sends SIGKILL to whatever is left. */
+void             gimp_agent_group_unref        (GimpAgentGroup         *group);
+/* SIGTERM to the whole group now, SIGKILL to the whole group one second
+ * later (from the main loop; the pending kill keeps its own reference).
+ * Called again while that is pending: SIGKILL now.
+ */
+void             gimp_agent_group_stop         (GimpAgentGroup         *group);
+/* Without a main loop, for quitting: SIGTERM to the group, wait up to
+ * @timeout_ms for the command to exit, then SIGKILL to the group.
+ */
+void             gimp_agent_group_terminate    (GimpAgentGroup         *group,
+                                                guint                   timeout_ms);
+/* TRUE once the group has been killed. */
+gboolean         gimp_agent_group_is_ended     (GimpAgentGroup         *group);
+/* The process group ID (POSIX), for tests; 0 once ended. */
+gint             gimp_agent_group_get_id       (GimpAgentGroup         *group);

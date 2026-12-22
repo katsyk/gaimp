@@ -33,7 +33,10 @@
 #include <signal.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
 #include <unistd.h>
+
+#include <glib-unix.h>
 #endif
 
 #include "gimpagentbridge.h"
@@ -3657,106 +3660,301 @@ typedef struct
   GString               *output;
   GCancellable          *wait;       /* stops waiting on the pipes */
   gulong                 cancel_id;
-  gint                   pgid;       /* POSIX: the command's group */
+  GimpAgentGroup        *group;      /* the command and all it starts */
 } RunData;
 
 static void run_next (GTask *task);
 
+
+/*  Process groups  */
+
+struct _GimpAgentGroup
+{
+  gint         refs;
+  GSubprocess *process;   /* the command GAIMP started */
+  guint        kill_id;   /* pending SIGKILL after a stop */
 #ifndef G_OS_WIN32
-/* Runs in the child: a group of its own, so that everything the client
- * starts can be stopped together.
+  pid_t        keeper;    /* the group's leader; 0 once reaped */
+  gint         control;   /* write end of the keeper's pipe, or -1 */
+#endif
+};
+
+#ifndef G_OS_WIN32
+/* How the group is kept safe to signal
+ *
+ * A process group's ID is its leader's PID.  If the command itself led
+ * the group, GLib would reap it as soon as it exited, and from then on
+ * GAIMP could not be sure the ID still named the command's group: once
+ * the group is empty, the number can be handed to a new process.  So
+ * the command's children could only be signalled while the command was
+ * still alive, and a child that outlived it (or ignored SIGTERM while
+ * the command exited) could be left behind.
+ *
+ * Instead, GAIMP first starts a small "keeper" process that leads a new
+ * group and does nothing but wait; the command is then started inside
+ * that group.  GLib never watches the keeper; only GAIMP reaps it, and
+ * only after it has sent SIGKILL to the whole group.  As long as the
+ * keeper is alive or an unreaped zombie, its PID, and so the group ID,
+ * cannot be reused, so signalling the group is always safe: whether the
+ * command has exited or not, and however often Stop is clicked.
+ *
+ * The keeper is "/bin/sh" running a one-line script (KEEPER_SCRIPT),
+ * not a bare fork() of GAIMP: a fork that never calls exec() would keep
+ * a copy-on-write image of all of GAIMP's memory, and every page GAIMP
+ * changes during the run (image tiles, say) would become a private copy
+ * in the keeper.  The absolute path keeps PATH out of it, and it gets an
+ * empty environment.
+ *
+ * It ignores SIGTERM, SIGINT, SIGHUP and SIGQUIT (set before exec() and
+ * again by the script's trap), so a stop's SIGTERM reaches the command
+ * and its children but leaves the group in place for the SIGKILL.  GLib
+ * closes every file descriptor except stdin/stdout/stderr (all
+ * /dev/null) and fd 3, the read end of a pipe whose write end only GAIMP
+ * holds and never writes to.  The script blocks reading fd 3.  "read"
+ * only returns at end of file, that is when GAIMP closes its end (on
+ * unref) or exits or crashes; the script then sends SIGKILL to its own
+ * group, so nothing GAIMP started outlives it.  A normal end of a run
+ * does not wait for that: GAIMP sends SIGKILL to the group itself first
+ * (see group_kill_now()).
+ */
+#define KEEPER_SCRIPT "trap '' TERM INT HUP QUIT; read _ <&3; kill -KILL 0"
+
+/* Runs in the keeper's child between fork() and exec(): only
+ * async-signal-safe calls.
  */
 static void
-run_child_setup (gpointer user_data)
+keeper_child_setup (gpointer user_data)
 {
-  setpgid (0, 0);
+  struct sigaction sa;
+
+  sa.sa_handler = SIG_IGN;
+  sa.sa_flags   = 0;
+  sigemptyset (&sa.sa_mask);
+  sigaction (SIGTERM, &sa, NULL);
+  sigaction (SIGINT,  &sa, NULL);
+  sigaction (SIGHUP,  &sa, NULL);
+  sigaction (SIGQUIT, &sa, NULL);
+
+  if (setpgid (0, 0) != 0)
+    _exit (127);
 }
 
-/* Set once GLib has reaped the command (its wait finished). */
-#define RUN_REAPED_KEY "gimp-agent-run-reaped"
-
-static void
-run_reaped (GObject      *source,
-            GAsyncResult *result,
-            gpointer      user_data)
+static pid_t
+keeper_spawn (gint    *control,
+              GError **error)
 {
-  g_subprocess_wait_finish (G_SUBPROCESS (source), result, NULL);
-  g_object_set_data (source, RUN_REAPED_KEY, GINT_TO_POINTER (TRUE));
+  const gchar *argv[] = { "/bin/sh", "-c", KEEPER_SCRIPT, NULL };
+  const gchar *envp[] = { NULL };
+  gint         fds[2];
+  gint         target = 3;
+  GPid         pid    = 0;
+
+  /* GLib 2.78 wants O_CLOEXEC here and logs a debug line for the old
+   * FD_CLOEXEC; older GLib only takes FD_CLOEXEC.
+   */
+#if GLIB_CHECK_VERSION (2, 78, 0)
+  if (! g_unix_open_pipe (fds, O_CLOEXEC, error))
+#else
+  if (! g_unix_open_pipe (fds, FD_CLOEXEC, error))
+#endif
+    return 0;
+
+  /* GLib returns only once the exec() has succeeded, so by then the
+   * child_setup has made the keeper the leader of its own group.
+   */
+  if (! g_spawn_async_with_pipes_and_fds (NULL, argv, envp,
+                                          G_SPAWN_DO_NOT_REAP_CHILD |
+                                          G_SPAWN_STDIN_FROM_DEV_NULL |
+                                          G_SPAWN_STDOUT_TO_DEV_NULL |
+                                          G_SPAWN_STDERR_TO_DEV_NULL,
+                                          keeper_child_setup, NULL,
+                                          -1, -1, -1,
+                                          &fds[0], &target, 1,
+                                          &pid, NULL, NULL, NULL,
+                                          error))
+    {
+      close (fds[0]);
+      close (fds[1]);
+      return 0;
+    }
+
+  close (fds[0]);
+
+  *control = fds[1];
+
+  return pid;
 }
 
-static gboolean
-run_reaped_already (GSubprocess *process)
-{
-  return g_object_get_data (G_OBJECT (process), RUN_REAPED_KEY) != NULL;
-}
-
-/* The group ID is the command's own PID.  The kernel does not hand that
- * number out again while the command is alive or an unreaped zombie, or
- * while any process is still in the group; so the group is signalled
- * only while the command has not been reaped yet.  Trade-off: if the
- * command exits on SIGTERM and is reaped while some of its children
- * ignore SIGTERM, those children are not sent SIGKILL; and if the
- * command has already exited and been reaped when the timeout comes,
- * its children are not signalled at all.  They could be reached only
- * through a group ID GAIMP can no longer be sure is theirs.  GAIMP
- * still stops waiting for them.
- * What remains is the moment between GLib reaping the command in its
- * worker thread and run_reaped() running here; for that to matter, the
- * whole group would also have to be gone and the PID reused by a new
- * group leader within it.
+/* Runs in the command's child: join the keeper's group.  If that fails
+ * the command is not run at all, rather than run where Stop cannot
+ * reach what it starts.
  */
-static gboolean
-run_kill_group_hard (gpointer user_data)
+static void
+group_child_setup (gpointer user_data)
 {
-  GSubprocess *process = user_data;
-  gint         pgid;
-
-  pgid = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (process),
-                                             "gimp-agent-run-pgid"));
-
-  if (pgid > 1 && ! run_reaped_already (process))
-    kill (- pgid, SIGKILL);
-
-  /* Whatever happened to the group, do not leave the command itself. */
-  g_subprocess_force_exit (process);
-
-  return G_SOURCE_REMOVE;
+  if (setpgid (0, (pid_t) GPOINTER_TO_INT (user_data)) != 0)
+    _exit (127);
 }
 #endif
 
-/* Stops the command and whatever it started.  A grandchild that keeps
- * the pipes open would otherwise keep GAIMP waiting forever.
- * On POSIX: SIGTERM to the group now, SIGKILL to the group one second
- * later.  The command itself is not killed before that, so that it
- * stays unreaped and its group ID stays its own (see above).
- */
 static void
-run_stop (RunData *data)
+group_kill_now (GimpAgentGroup *group)
 {
-  if (! data->process)
-    return;
+  if (group->kill_id)
+    {
+      guint id = group->kill_id;
+
+      /* Removing the source drops its reference; callers hold one. */
+      group->kill_id = 0;
+      g_source_remove (id);
+    }
 
 #ifndef G_OS_WIN32
-  if (data->pgid > 1)
+  if (group->keeper > 0)
     {
-      if (! run_reaped_already (data->process))
-        {
-          kill (- data->pgid, SIGTERM);
+      kill (- group->keeper, SIGKILL);
 
-          g_object_set_data (G_OBJECT (data->process), "gimp-agent-run-pgid",
-                             GINT_TO_POINTER (data->pgid));
-          g_timeout_add_seconds_full (G_PRIORITY_DEFAULT, 1,
-                                      run_kill_group_hard,
-                                      g_object_ref (data->process),
-                                      g_object_unref);
-        }
+      /* SIGKILL cannot be ignored; this returns at once. */
+      while (waitpid (group->keeper, NULL, 0) < 0 && errno == EINTR);
 
-      data->pgid = 0;
+      group->keeper = 0;
+    }
+
+  if (group->control >= 0)
+    {
+      close (group->control);
+      group->control = -1;
+    }
+#endif
+
+  /* Already part of the group on POSIX; this is all there is on
+   * Windows.
+   */
+  if (group->process && g_subprocess_get_identifier (group->process))
+    g_subprocess_force_exit (group->process);
+}
+
+static gboolean
+group_kill_timeout (gpointer user_data)
+{
+  GimpAgentGroup *group = user_data;
+
+  group->kill_id = 0;
+  group_kill_now (group);
+
+  return G_SOURCE_REMOVE;
+}
+
+GimpAgentGroup *
+gimp_agent_group_ref (GimpAgentGroup *group)
+{
+  g_return_val_if_fail (group != NULL, NULL);
+
+  group->refs++;
+
+  return group;
+}
+
+void
+gimp_agent_group_unref (GimpAgentGroup *group)
+{
+  g_return_if_fail (group != NULL);
+
+  if (--group->refs > 0)
+    return;
+
+  /* Nobody is left to stop it, so end whatever is still there. */
+  group->refs = 1;
+  group_kill_now (group);
+
+  g_clear_object (&group->process);
+  g_slice_free (GimpAgentGroup, group);
+}
+
+void
+gimp_agent_group_stop (GimpAgentGroup *group)
+{
+  g_return_if_fail (group != NULL);
+
+  if (group->kill_id)
+    {
+      /* Stopped already: do not wait for the rest of the second. */
+      group_kill_now (group);
+      return;
+    }
+
+#ifndef G_OS_WIN32
+  if (group->keeper > 0)
+    {
+      kill (- group->keeper, SIGTERM);
+
+      group->kill_id = g_timeout_add_full (G_PRIORITY_DEFAULT, 1000,
+                                           group_kill_timeout,
+                                           gimp_agent_group_ref (group),
+                                           (GDestroyNotify)
+                                           gimp_agent_group_unref);
       return;
     }
 #endif
 
-  g_subprocess_force_exit (data->process);
+  group_kill_now (group);
+}
+
+void
+gimp_agent_group_terminate (GimpAgentGroup *group,
+                            guint           timeout_ms)
+{
+  g_return_if_fail (group != NULL);
+
+#ifndef G_OS_WIN32
+  if (group->keeper > 0)
+    {
+      gint64 end = g_get_monotonic_time () + (gint64) timeout_ms * 1000;
+
+      kill (- group->keeper, SIGTERM);
+
+      /* GLib reaps the command in its worker thread, so this needs no
+       * main loop.
+       */
+      while (group->process &&
+             g_subprocess_get_identifier (group->process) &&
+             g_get_monotonic_time () < end)
+        g_usleep (G_USEC_PER_SEC / 50);
+    }
+#endif
+
+  group_kill_now (group);
+}
+
+gboolean
+gimp_agent_group_is_ended (GimpAgentGroup *group)
+{
+  g_return_val_if_fail (group != NULL, TRUE);
+
+#ifndef G_OS_WIN32
+  return group->keeper == 0;
+#else
+  return ! (group->process && g_subprocess_get_identifier (group->process));
+#endif
+}
+
+gint
+gimp_agent_group_get_id (GimpAgentGroup *group)
+{
+  g_return_val_if_fail (group != NULL, 0);
+
+#ifndef G_OS_WIN32
+  return group->keeper;
+#else
+  return 0;
+#endif
+}
+
+static void
+run_stop (RunData *data)
+{
+  if (data->group)
+    gimp_agent_group_stop (data->group);
 }
 
 static void
@@ -3793,6 +3991,7 @@ run_data_free (RunData *data)
     g_source_remove (data->timeout_id);
 
   run_data_end_wait (data);
+  g_clear_pointer (&data->group, gimp_agent_group_unref);
   g_clear_object (&data->process);
   gimp_agent_connect_commands_free (data->commands);
   gimp_agent_connect_env_free (data->env);
@@ -3918,7 +4117,8 @@ run_communicated (GObject      *source,
       g_free (out);
 
       data->index++;
-      data->pgid = 0;
+      /* Ends anything the command left running. */
+      g_clear_pointer (&data->group, gimp_agent_group_unref);
       g_clear_object (&data->process);
       run_next (task);
     }
@@ -4010,12 +4210,91 @@ run_clean_env (GSubprocessLauncher *launcher,
   g_free (prefix);
 }
 
+GSubprocess *
+gimp_agent_process_spawn (const gchar * const  *argv,
+                          GimpAgentConnectEnv  *env,
+                          GSubprocessFlags      flags,
+                          const gchar          *cwd,
+                          GimpAgentGroup      **group,
+                          GError              **error)
+{
+  GSubprocessLauncher *launcher;
+  GSubprocess         *process;
+#ifndef G_OS_WIN32
+  pid_t                keeper  = 0;
+  gint                 control = -1;
+#endif
+
+  g_return_val_if_fail (argv != NULL && argv[0] != NULL, NULL);
+  g_return_val_if_fail (env != NULL, NULL);
+  g_return_val_if_fail (group != NULL && *group == NULL, NULL);
+
+#ifndef G_OS_WIN32
+  keeper = keeper_spawn (&control, error);
+  if (! keeper)
+    return NULL;
+#endif
+
+  launcher = g_subprocess_launcher_new (flags);
+
+  run_clean_env (launcher, env);
+
+  if (env->home)
+    g_subprocess_launcher_setenv (launcher, "HOME", env->home, TRUE);
+  if (env->path || env->fallback_path)
+    {
+      /* The program may have been found in a fallback folder, and may
+       * need its neighbours (node next to an npm script, say).
+       */
+      gchar *path = g_strjoin (G_SEARCHPATH_SEPARATOR_S,
+                               env->path ? env->path : "",
+                               env->fallback_path ? env->fallback_path : "",
+                               NULL);
+
+      g_subprocess_launcher_setenv (launcher, "PATH", path, TRUE);
+      g_free (path);
+    }
+  if (env->claude_config_dir)
+    g_subprocess_launcher_setenv (launcher, "CLAUDE_CONFIG_DIR",
+                                  env->claude_config_dir, TRUE);
+  if (env->codex_home)
+    g_subprocess_launcher_setenv (launcher, "CODEX_HOME",
+                                  env->codex_home, TRUE);
+
+  if (cwd)
+    g_subprocess_launcher_set_cwd (launcher, cwd);
+
+#ifndef G_OS_WIN32
+  g_subprocess_launcher_set_child_setup (launcher, group_child_setup,
+                                         GINT_TO_POINTER (keeper), NULL);
+#endif
+
+  process = g_subprocess_launcher_spawnv (launcher, argv, error);
+  g_object_unref (launcher);
+
+  *group = g_slice_new0 (GimpAgentGroup);
+  (*group)->refs    = 1;
+  (*group)->process = process ? g_object_ref (process) : NULL;
+#ifndef G_OS_WIN32
+  (*group)->keeper  = keeper;
+  (*group)->control = control;
+#endif
+
+  if (! process)
+    {
+      /* Reaps the keeper again. */
+      g_clear_pointer (group, gimp_agent_group_unref);
+      return NULL;
+    }
+
+  return process;
+}
+
 static void
 run_next (GTask *task)
 {
-  RunData             *data = g_task_get_task_data (task);
-  GSubprocessLauncher *launcher;
-  GError              *error = NULL;
+  RunData *data  = g_task_get_task_data (task);
+  GError  *error = NULL;
 
   if (! data->commands[data->index])
     {
@@ -4027,62 +4306,19 @@ run_next (GTask *task)
     return;
 
   /* stdin is /dev/null, so a client can never wait for an answer. */
-  launcher = g_subprocess_launcher_new (G_SUBPROCESS_FLAGS_STDOUT_PIPE |
-                                        G_SUBPROCESS_FLAGS_STDERR_PIPE);
-
-  run_clean_env (launcher, data->env);
-
-  if (data->env->home)
-    g_subprocess_launcher_setenv (launcher, "HOME", data->env->home, TRUE);
-  if (data->env->path || data->env->fallback_path)
-    {
-      /* The program may have been found in a fallback folder, and may
-       * need its neighbours (node next to an npm script, say).
-       */
-      gchar *path = g_strjoin (G_SEARCHPATH_SEPARATOR_S,
-                               data->env->path ? data->env->path : "",
-                               data->env->fallback_path ?
-                               data->env->fallback_path : "",
-                               NULL);
-
-      g_subprocess_launcher_setenv (launcher, "PATH", path, TRUE);
-      g_free (path);
-    }
-  if (data->env->claude_config_dir)
-    g_subprocess_launcher_setenv (launcher, "CLAUDE_CONFIG_DIR",
-                                  data->env->claude_config_dir, TRUE);
-  if (data->env->codex_home)
-    g_subprocess_launcher_setenv (launcher, "CODEX_HOME",
-                                  data->env->codex_home, TRUE);
-
-#ifndef G_OS_WIN32
-  g_subprocess_launcher_set_child_setup (launcher, run_child_setup,
-                                         NULL, NULL);
-#endif
-
   data->timed_out = FALSE;
-  data->process   = g_subprocess_launcher_spawnv (launcher,
-                                                  (const gchar * const *)
-                                                  data->commands[data->index],
-                                                  &error);
-  g_object_unref (launcher);
+  data->process   = gimp_agent_process_spawn ((const gchar * const *)
+                                              data->commands[data->index],
+                                              data->env,
+                                              G_SUBPROCESS_FLAGS_STDOUT_PIPE |
+                                              G_SUBPROCESS_FLAGS_STDERR_PIPE,
+                                              NULL, &data->group, &error);
 
   if (! data->process)
     {
       g_task_return_error (task, error);
       return;
     }
-
-#ifndef G_OS_WIN32
-  {
-    const gchar *id = g_subprocess_get_identifier (data->process);
-
-    /* run_child_setup() made the child a group leader. */
-    data->pgid = id ? atoi (id) : 0;
-
-    g_subprocess_wait_async (data->process, NULL, run_reaped, NULL);
-  }
-#endif
 
   data->wait = g_cancellable_new ();
   if (g_task_get_cancellable (task))

@@ -115,6 +115,27 @@ test('agent-connect',
   timeout: 60,
 )
 
+# GAIMP: the AI Assistant's stream parsers (recorded and documented CLI
+# output), command lines, and stopping a run.
+test_agent_assistant = executable('test-agent-assistant',
+  'test-agent-assistant.c',
+  files('../widgets/gimpagentassistantstream.c',
+        '../widgets/gimpagentconnect.c', '../widgets/gimpagentbridge.c'),
+  dependencies: [ glib, gio, json_glib ],
+  include_directories: [ rootInclude, rootAppInclude ],
+  c_args: '-DG_LOG_DOMAIN="Gimp-Tests"',
+)
+
+test('agent-assistant',
+  test_agent_assistant,
+  env: [
+    'GAIMP_ASSISTANT_FIXTURES=' + meson.current_source_dir() / 'files'
+      / 'agent-assistant',
+  ],
+  suite: [ 'app', 'gaimp' ],
+  timeout: 60,
+)
+
 ## Newer Tests using GIMP directly ##
 
 if not meson.can_run_host_binaries()

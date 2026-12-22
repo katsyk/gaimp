@@ -35,6 +35,8 @@ libappwidgets_sources = [
   'gimpactionimpl.c',
   'gimpactionview.c',
   'gimpagentactivity.c',
+  'gimpagentassistant.c',
+  'gimpagentassistantstream.c',
   'gimpagentbridge.c',
   'gimpagentconnect.c',
   'gimpblobeditor.c',
