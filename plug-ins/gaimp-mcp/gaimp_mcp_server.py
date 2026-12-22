@@ -532,31 +532,60 @@ class ActivityLog:
         return json.dumps(minimal, ensure_ascii=True, allow_nan=False) + '\n'
 
 
+_INT64_MIN = -2 ** 63
+_INT64_MAX = 2 ** 63 - 1
+
+
 def _safe_text(value):
-    """Replace lone surrogates (which cannot be encoded) with U+FFFD."""
-    return _SURROGATE.sub('\ufffd', value)
+    """Replace what the dock's strict parser refuses in a string: lone
+    surrogates (which cannot be encoded) and U+0000 become U+FFFD.
+    """
+    return _SURROGATE.sub('\ufffd', value).replace('\x00', '\ufffd')
+
+
+def _safe_int(value):
+    """An int the dock reads as an int64; others become a (short) string,
+    so the row stays readable and keeps its tool name.
+    """
+    if _INT64_MIN <= value <= _INT64_MAX:
+        return value
+    try:
+        text = str(value)
+    except ValueError:  # more digits than sys.get_int_max_str_digits()
+        return '<integer of %d bits>' % value.bit_length()
+    return text if len(text) <= 64 else text[:64] + '...(%d digits)' % len(text)
 
 
 def _json_safe(value, depth=0):
-    """A copy of value that strict JSON can encode: lone surrogates become
-    U+FFFD, non-finite numbers become strings, unknown types become str().
+    """A copy of value that strict JSON can encode and the dock accepts:
+    lone surrogates and U+0000 become U+FFFD, integers outside int64 and
+    non-finite numbers become strings, unknown types become str().
     """
     if depth > 16:
         return '...'
     if value is None or isinstance(value, bool):
         return value
     if isinstance(value, int):
-        return value
+        return _safe_int(value)
     if isinstance(value, float):
         return value if math.isfinite(value) else repr(value)
     if isinstance(value, str):
         return _safe_text(value)
     if isinstance(value, dict):
-        return {_safe_text(str(k)): _json_safe(v, depth + 1) for k, v in value.items()}
+        return {_json_safe_key(k): _json_safe(v, depth + 1) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
         return [_json_safe(v, depth + 1) for v in value]
     try:
         return _safe_text(str(value))
+    except Exception:  # noqa: BLE001
+        return '<unprintable>'
+
+
+def _json_safe_key(key):
+    if isinstance(key, int) and not isinstance(key, bool):
+        key = _safe_int(key)
+    try:
+        return _safe_text(str(key))
     except Exception:  # noqa: BLE001
         return '<unprintable>'
 

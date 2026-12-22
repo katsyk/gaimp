@@ -640,6 +640,15 @@ gimp_agent_activity_set_status (GimpAgentActivity *activity,
                              "restarting GAIMP."));
         }
     }
+  else if (settings && settings->invalid)
+    {
+      /* Fail closed: the bridge refuses the whole file, whatever its
+       * "enabled" says, so do not blame the Preferences switch.
+       */
+      g_string_append (status,
+                       _("Bridge off: settings.json is not valid; the bridge "
+                         "stays off until it is fixed."));
+    }
   else if (settings && ! settings->enabled)
     {
       g_string_append (status,

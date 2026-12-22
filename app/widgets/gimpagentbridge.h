@@ -30,6 +30,7 @@
 #define GIMP_AGENT_BRIDGE_DIRNAME      "gaimp-mcp"
 #define GIMP_AGENT_ACTIVITY_FILENAME   "activity.jsonl"
 #define GIMP_AGENT_SETTINGS_FILENAME   "settings.json"
+#define GIMP_AGENT_SETTINGS_BACKUP_SUFFIX ".bak"
 #define GIMP_AGENT_SERVER_FILENAME     "server.json"
 #define GIMP_AGENT_TOKEN_FILENAME      "token"
 #define GIMP_AGENT_TOKEN_REGENERATE    "token.regenerate"
@@ -167,6 +168,19 @@ gchar             * gimp_agent_settings_to_data      (GimpAgentSettings  *settin
 gboolean            gimp_agent_settings_save         (GimpAgentSettings  *settings,
                                                       const gchar        *directory,
                                                       GError            **error);
+/* Copies settings.json to settings.json.bak (0600, written by rename so
+ * a symlinked .bak is replaced, not followed).  TRUE with nothing done if
+ * there is no settings.json or it is a symlink.
+ */
+gboolean            gimp_agent_settings_backup       (const gchar        *directory,
+                                                      GError            **error);
+/* Whether Preferences should write settings.json: only if the page was
+ * edited (@touched), and for an invalid file only if it was also @shown.
+ */
+gboolean            gimp_agent_settings_needs_save   (GimpAgentSettings  *orig,
+                                                      GimpAgentSettings  *edited,
+                                                      gboolean            shown,
+                                                      gboolean            touched);
 gboolean            gimp_agent_settings_equal        (GimpAgentSettings  *a,
                                                       GimpAgentSettings  *b);
 void                gimp_agent_settings_free         (GimpAgentSettings  *settings);

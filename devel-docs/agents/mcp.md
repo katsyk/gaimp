@@ -187,8 +187,11 @@ exists but cannot be used fails closed:** if it cannot be read, is not
 strict JSON (below), or has any known key with an invalid value, the bridge
 does not start, and GAIMP's output says why. It does not fall back to the
 defaults, because the file may have been written to turn the bridge off or
-down. Preferences → AI Agents shows the same warning; pressing OK there
-writes a valid file (still with the bridge off) that you can then change.
+down. Preferences → AI Agents shows the same warning, and the Agent
+Activity dock says "settings.json is not valid". Pressing OK in Preferences
+leaves the file exactly as it is unless you opened the AI Agents page and
+changed something there; only then is it replaced by a valid file, and your
+version is first kept as `settings.json.bak` (mode `0600`).
 
 Strict JSON means RFC 8259 and UTF-8, with nothing more. Both the bridge and
 the Preferences page refuse:
@@ -323,7 +326,9 @@ Environment variables:
   name/version (from `initialize`), session, tool, a size-bounded summary of
   the arguments, `ok`/error, the undo step label and duration. The Agent
   Activity dock shows it (see below). Lines are ASCII-only strict JSON:
-  lone surrogates become U+FFFD and non-finite numbers become strings. If
+  lone surrogates and U+0000 become U+FFFD, and non-finite numbers and
+  integers outside the 64-bit range become strings, so every row keeps its
+  tool name. If
   the arguments or the whole record cannot be logged, the call still gets a
   row, with `<unloggable arguments>` in place of the arguments.
 
@@ -438,7 +443,8 @@ argument cannot reorder or hide text in the dock.
   manager.
 * The status line shows whether the bridge is running (from `server.json`
   and a check that its process still exists), its port and permission level,
-  and whether it accepts remote connections.
+  and whether it accepts remote connections. When the bridge is off it says
+  why: turned off in Preferences, or `settings.json` not valid.
 
 ### Preferences → AI Agents
 
@@ -452,9 +458,14 @@ Configuration). Keys the page does not edit (`bind`, `allowed_origins`,
 bridge would ignore (relative ones, or ones inside the GAIMP configuration
 folder) are marked. Choosing `full` or allowing remote connections shows a
 warning. Folder and host names must be valid UTF-8 (a folder whose name is
-not is refused with a message). The file is written when something changed,
-or when the existing file is unusable, atomically (the folder is synced
-after the rename on POSIX) and with mode `0600`.
+not is refused with a message). The file is written only when something on
+the page was changed (pressing OK on another page never touches it),
+atomically (the folder is synced after the rename on POSIX) and with mode
+`0600`. An unusable file is replaced only if the page was shown and edited,
+and is first copied to `settings.json.bak` (`0600`; a symlinked
+`settings.json` is not followed and needs no copy, since the save replaces
+the link and not its target). If that copy cannot be made, nothing is
+written and an error is shown.
 
 The bridge reads its settings only at startup, on purpose, so the page
 always says that changes take effect after restarting GAIMP. Nothing is

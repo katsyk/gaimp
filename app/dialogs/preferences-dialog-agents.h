@@ -29,9 +29,10 @@ void       prefs_agents_page_add (Gimp         *gimp,
                                   GtkWidget    *dialog,
                                   GimpPrefsBox *prefs_box);
 
-/* Writes settings.json if the page changed anything.  Returns TRUE if it
- * was written (the change takes effect after restarting GAIMP).  Errors
- * are shown to the user.
+/* Writes settings.json if the page changed anything.  An invalid file is
+ * only replaced if the page was shown and edited, and is first kept as
+ * settings.json.bak.  Returns TRUE if it was written (the change takes
+ * effect after restarting GAIMP).  Errors are shown to the user.
  */
 gboolean   prefs_agents_apply    (GtkWidget    *dialog);
 

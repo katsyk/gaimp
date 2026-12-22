@@ -1174,6 +1174,118 @@ test_settings_save_roundtrip (Fixture       *f,
 }
 
 static void
+test_settings_needs_save (void)
+{
+  GimpAgentSettings *valid   = gimp_agent_settings_new_default ();
+  GimpAgentSettings *edited  = gimp_agent_settings_new_default ();
+  GimpAgentSettings *invalid = gimp_agent_settings_parse ("{\"enabled\": 1",
+                                                          -1, NULL);
+
+  g_assert_true (invalid->invalid);
+
+  /* Valid file: written only if the page changed something. */
+  g_assert_false (gimp_agent_settings_needs_save (valid, edited, FALSE, FALSE));
+  g_assert_false (gimp_agent_settings_needs_save (valid, edited, TRUE, FALSE));
+  g_assert_false (gimp_agent_settings_needs_save (valid, edited, TRUE, TRUE));
+
+  edited->port = 40001;
+  g_assert_false (gimp_agent_settings_needs_save (valid, edited, TRUE, FALSE));
+  g_assert_true (gimp_agent_settings_needs_save (valid, edited, TRUE, TRUE));
+  g_assert_true (gimp_agent_settings_needs_save (valid, edited, FALSE, TRUE));
+
+  /* Invalid file: never on a plain OK, nor after a reset of a page that
+   * was never shown; only after the page was shown and edited.
+   */
+  g_assert_false (gimp_agent_settings_needs_save (invalid, edited, FALSE, FALSE));
+  g_assert_false (gimp_agent_settings_needs_save (invalid, edited, TRUE, FALSE));
+  g_assert_false (gimp_agent_settings_needs_save (invalid, edited, FALSE, TRUE));
+  g_assert_true (gimp_agent_settings_needs_save (invalid, edited, TRUE, TRUE));
+
+  gimp_agent_settings_free (invalid);
+  gimp_agent_settings_free (edited);
+  gimp_agent_settings_free (valid);
+}
+
+static void
+test_settings_backup (Fixture       *f,
+                      gconstpointer  data)
+{
+  const gchar  hand[]  = "{ \"enabled\": true, // my note\n \"port\": 4 }\n";
+  gchar       *path    = g_build_filename (f->dir, GIMP_AGENT_SETTINGS_FILENAME,
+                                           NULL);
+  gchar       *backup  = g_strconcat (path, GIMP_AGENT_SETTINGS_BACKUP_SUFFIX,
+                                      NULL);
+  gchar       *text    = NULL;
+  gsize        len     = 0;
+  GError      *error   = NULL;
+  GStatBuf     st;
+
+  /* No settings.json: nothing to keep, and no .bak made. */
+  g_assert_true (gimp_agent_settings_backup (f->dir, &error));
+  g_assert_no_error (error);
+  g_assert_false (g_file_test (backup, G_FILE_TEST_EXISTS));
+
+  /* The exact bytes of a hand-edited (invalid) file, private. */
+  g_assert_true (g_file_set_contents (path, hand, sizeof (hand) - 1, &error));
+  g_assert_true (gimp_agent_settings_backup (f->dir, &error));
+  g_assert_no_error (error);
+  g_assert_true (g_file_get_contents (backup, &text, &len, &error));
+  g_assert_cmpmem (text, len, hand, sizeof (hand) - 1);
+  g_clear_pointer (&text, g_free);
+
+#ifndef G_OS_WIN32
+  g_assert_cmpint (g_stat (backup, &st), ==, 0);
+  g_assert_cmpint (st.st_mode & 0777, ==, 0600);
+
+  /* A symlink planted as the .bak is replaced, not written through. */
+  {
+    gchar *victim = g_build_filename (f->dir, "victim", NULL);
+
+    g_assert_true (g_file_set_contents (victim, "keep", -1, &error));
+    g_unlink (backup);
+    g_assert_cmpint (symlink (victim, backup), ==, 0);
+
+    g_assert_true (gimp_agent_settings_backup (f->dir, &error));
+    g_assert_no_error (error);
+
+    g_assert_true (g_file_get_contents (victim, &text, NULL, &error));
+    g_assert_cmpstr (text, ==, "keep");
+    g_clear_pointer (&text, g_free);
+
+    g_assert_cmpint (g_lstat (backup, &st), ==, 0);
+    g_assert_true (S_ISREG (st.st_mode));
+    g_assert_cmpint (st.st_mode & 0777, ==, 0600);
+
+    /* A symlinked settings.json is not followed: the link's target is
+     * never read, and the old .bak is left as it was.
+     */
+    g_unlink (path);
+    g_assert_cmpint (symlink (victim, path), ==, 0);
+    g_assert_true (gimp_agent_settings_backup (f->dir, &error));
+    g_assert_no_error (error);
+    g_assert_true (g_file_get_contents (backup, &text, &len, &error));
+    g_assert_cmpmem (text, len, hand, sizeof (hand) - 1);
+    g_clear_pointer (&text, g_free);
+
+    /* Something that is not a regular file cannot be kept: refuse, so
+     * the caller does not replace it either.
+     */
+    g_unlink (path);
+    g_assert_cmpint (g_mkdir (path, 0700), ==, 0);
+    g_assert_false (gimp_agent_settings_backup (f->dir, &error));
+    g_assert_nonnull (error);
+    g_clear_error (&error);
+    g_rmdir (path);
+
+    g_free (victim);
+  }
+#endif
+
+  g_free (backup);
+  g_free (path);
+}
+
+static void
 test_settings_equal (void)
 {
   GimpAgentSettings *a = gimp_agent_settings_new_default ();
@@ -1376,6 +1488,9 @@ main (int    argc,
   ADD ("settings/load-fail-closed", test_settings_load_fail_closed);
   ADD ("two-values", test_two_values);
   ADD ("settings/save-roundtrip", test_settings_save_roundtrip);
+  ADD ("settings/backup", test_settings_backup);
+  g_test_add_func ("/gaimp/agent-bridge/settings/needs-save",
+                   test_settings_needs_save);
   g_test_add_func ("/gaimp/agent-bridge/settings/equal", test_settings_equal);
   g_test_add_func ("/gaimp/agent-bridge/settings/permission-strings",
                    test_permission_strings);

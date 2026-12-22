@@ -201,6 +201,62 @@ class CoreTests(unittest.TestCase):
         with open(self.log.path, 'rb') as f:
             self.assertTrue(all(b < 0x80 for b in f.read()))
 
+    def test_log_nul_and_big_int_keep_tool_name(self):
+        # PR #6 review: U+0000 (the dock's strict parser refuses \u0000)
+        # and integers outside int64 (json-glib cannot hold them) made the
+        # whole row "unreadable entry" and lost its tool name.
+        resp, session = self.rpc('initialize', {'protocolVersion': '2025-06-18',
+                                                'clientInfo': {'name': 'nul\x00client'},
+                                                'capabilities': {}})
+        big = 2 ** 63
+        self.rpc('tools/call', {'name': 'echo',
+                                'arguments': {'k\x00ey': 'v\x00al', 'big': big,
+                                              'neg': -big - 1, 'max': big - 1,
+                                              'min': -big, 'huge': 10 ** 5000,
+                                              'nested': [{'n': -(10 ** 30)}],
+                                              big: 'int key'}}, session)
+        self.rpc('tools/call', {'name': 'no\x00such'}, session)
+        with open(self.log.path, 'rb') as f:
+            raw = f.read()
+        self.assertNotIn(b'\\u0000', raw)
+        echo, nosuch = self._records()
+        self.assertEqual(echo['tool'], 'echo')
+        self.assertEqual(echo['client'], 'nul\ufffdclient')
+        args = echo['args']
+        self.assertEqual(args['k\ufffdey'], 'v\ufffdal')
+        self.assertEqual(args['big'], str(big))
+        self.assertEqual(args['neg'], str(-big - 1))
+        self.assertEqual(args['max'], big - 1)
+        self.assertEqual(args['min'], -big)
+        self.assertIsInstance(args['huge'], str)
+        self.assertLess(len(args['huge']), 100)
+        self.assertEqual(args['nested'], [{'n': str(-(10 ** 30))}])
+        self.assertEqual(args[str(big)], 'int key')
+        self.assertEqual(nosuch['tool'], 'no\ufffdsuch')
+        self.assertIs(nosuch['ok'], False)
+
+        def ints(value):
+            if isinstance(value, bool):
+                return []
+            if isinstance(value, int):
+                return [value]
+            if isinstance(value, dict):
+                return [i for v in value.values() for i in ints(v)]
+            if isinstance(value, list):
+                return [i for v in value for i in ints(v)]
+            return []
+        for record in (echo, nosuch):
+            for i in ints(record):
+                self.assertTrue(-2 ** 63 <= i < 2 ** 63, i)
+
+    def test_json_safe_helpers(self):
+        self.assertEqual(srv._safe_text('a\x00b\ud800'), 'a\ufffdb\ufffd')
+        self.assertEqual(srv._json_safe(2 ** 63 - 1), 2 ** 63 - 1)
+        self.assertEqual(srv._json_safe(-2 ** 63), -2 ** 63)
+        self.assertEqual(srv._json_safe(2 ** 63), '9223372036854775808')
+        self.assertIs(srv._json_safe(True), True)
+        self.assertEqual(srv._json_safe({'\x00': 1}), {'\ufffd': 1})
+
     def test_log_row_even_if_args_cannot_be_logged(self):
         _, session = self.init()
         with mock.patch.object(srv, 'summarize_args', side_effect=RuntimeError('no')):

@@ -1614,6 +1614,205 @@ gimp_agent_settings_save (GimpAgentSettings  *settings,
   return success;
 }
 
+#if defined(O_NOFOLLOW)
+#define BACKUP_NOFOLLOW O_NOFOLLOW
+#else
+#define BACKUP_NOFOLLOW 0
+#endif
+#if defined(O_NONBLOCK)
+#define BACKUP_NONBLOCK O_NONBLOCK
+#else
+#define BACKUP_NONBLOCK 0
+#endif
+#if defined(O_CLOEXEC)
+#define BACKUP_CLOEXEC O_CLOEXEC
+#else
+#define BACKUP_CLOEXEC 0
+#endif
+
+/* settings.json is small; anything much larger is not a settings file. */
+#define BACKUP_MAX_BYTES (4 * 1024 * 1024)
+
+gboolean
+gimp_agent_settings_backup (const gchar  *directory,
+                            GError      **error)
+{
+  gchar    *path;
+  gchar    *backup;
+  GString  *data;
+  GStatBuf  st;
+#ifndef G_OS_WIN32
+  struct stat fst;
+  gint      fd;
+#endif
+  gboolean  success = FALSE;
+
+  g_return_val_if_fail (directory != NULL, FALSE);
+  g_return_val_if_fail (error == NULL || *error == NULL, FALSE);
+
+  path   = g_build_filename (directory, GIMP_AGENT_SETTINGS_FILENAME, NULL);
+  backup = g_strconcat (path, GIMP_AGENT_SETTINGS_BACKUP_SUFFIX, NULL);
+
+  /* Never follow a symlink: saving renames over the link itself, so
+   * whatever it points to is left as it is and needs no copy.
+   */
+  if (g_lstat (path, &st) != 0)
+    {
+      gint err = errno;
+
+      if (err == ENOENT)
+        success = TRUE;
+      else
+        g_set_error (error, G_FILE_ERROR, g_file_error_from_errno (err),
+                     _("Could not keep a copy of '%s': %s"),
+                     path, g_strerror (err));
+      goto out;
+    }
+
+#ifdef S_ISLNK
+  if (S_ISLNK (st.st_mode))
+    {
+      success = TRUE;
+      goto out;
+    }
+#endif
+
+#ifdef G_OS_WIN32
+  {
+    gchar *contents = NULL;
+    gsize  len      = 0;
+
+    if (! g_file_get_contents (path, &contents, &len, error))
+      goto out;
+
+    data    = g_string_new_len (contents, len);
+    success = TRUE;
+    g_free (contents);
+  }
+#else
+  fd = g_open (path,
+               O_RDONLY | BACKUP_NOFOLLOW | BACKUP_NONBLOCK | BACKUP_CLOEXEC,
+               0);
+  if (fd < 0)
+    {
+      gint err = errno;
+
+      g_set_error (error, G_FILE_ERROR, g_file_error_from_errno (err),
+                   _("Could not keep a copy of '%s': %s"),
+                   path, g_strerror (err));
+      goto out;
+    }
+
+  if (fstat (fd, &fst) != 0 || ! S_ISREG (fst.st_mode) ||
+      fst.st_size > BACKUP_MAX_BYTES)
+    {
+      g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_INVAL,
+                   _("Could not keep a copy of '%s': it is not a regular "
+                     "settings file."), path);
+      g_close (fd, NULL);
+      goto out;
+    }
+
+  data = g_string_sized_new ((gsize) fst.st_size + 1);
+
+  while (data->len <= BACKUP_MAX_BYTES)
+    {
+      gchar   buf[8192];
+      gssize  n = read (fd, buf, sizeof (buf));
+
+      if (n < 0 && errno == EINTR)
+        continue;
+
+      if (n < 0)
+        {
+          gint err = errno;
+
+          g_set_error (error, G_FILE_ERROR, g_file_error_from_errno (err),
+                       _("Could not keep a copy of '%s': %s"),
+                       path, g_strerror (err));
+          break;
+        }
+
+      if (n == 0)
+        {
+          success = TRUE;
+          break;
+        }
+
+      g_string_append_len (data, buf, n);
+    }
+  g_close (fd, NULL);
+
+  if (! success && data->len > BACKUP_MAX_BYTES)
+    {
+      g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_INVAL,
+                   _("Could not keep a copy of '%s': it is not a regular "
+                     "settings file."), path);
+    }
+
+#endif
+
+  /* A new 0600 file renamed over the old copy. Any old .bak (or a
+   * symlink planted there) is removed first: it is never written
+   * through, and its permissions are never carried over.
+   */
+  if (success)
+    {
+      if (g_unlink (backup) != 0 && errno != ENOENT)
+        {
+          gint saved_errno = errno;
+
+          g_set_error (error, G_FILE_ERROR,
+                       g_file_error_from_errno (saved_errno),
+                       _("Could not keep a copy of '%s': %s"),
+                       backup,
+                       g_strerror (saved_errno));
+          success = FALSE;
+        }
+    }
+
+  if (success)
+    {
+      success = g_file_set_contents_full (backup, data->str,
+                                          (gssize) data->len,
+                                          G_FILE_SET_CONTENTS_CONSISTENT,
+                                          0600, error);
+      if (success)
+        sync_dir (directory);
+    }
+
+  g_string_free (data, TRUE);
+
+ out:
+  g_free (backup);
+  g_free (path);
+
+  return success;
+}
+
+gboolean
+gimp_agent_settings_needs_save (GimpAgentSettings *orig,
+                                GimpAgentSettings *edited,
+                                gboolean           shown,
+                                gboolean           touched)
+{
+  g_return_val_if_fail (orig != NULL && edited != NULL, FALSE);
+
+  /* Nothing done on the page: leave the file exactly as it is, valid or
+   * not, so that hand edits survive pressing OK elsewhere.
+   */
+  if (! touched)
+    return FALSE;
+
+  /* An unusable file is replaced only after the user saw the page (and
+   * its warning) and changed something there.
+   */
+  if (orig->invalid)
+    return shown;
+
+  return ! gimp_agent_settings_equal (orig, edited);
+}
+
 gboolean
 gimp_agent_settings_equal (GimpAgentSettings *a,
                            GimpAgentSettings *b)
