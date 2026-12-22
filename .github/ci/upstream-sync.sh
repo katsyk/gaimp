@@ -8,8 +8,17 @@
 # - Clean merge: push it to $SYNC_BRANCH and open (or update) a PR to master.
 # - Conflicts: push upstream's master unchanged to $CONFLICT_BRANCH and open
 #   (or update) a PR explaining the conflicts, for a human to resolve. The
-#   job fails once per new upstream commit, not on every run.
+#   job fails once per new upstream commit, not on every run. Upstream
+#   commits almost daily, so an unresolved conflict fails nearly every day.
 # Nothing is ever force-pushed. Set DRY_RUN=1 to stop before pushing.
+#
+# PRs opened and branches pushed with GITHUB_TOKEN do not trigger other
+# workflows, so the script starts build.yml on $SYNC_BRANCH itself whenever
+# it opens a sync PR, pushes to it, or finds its head not built yet.
+#
+# If upstream ever adds or changes files under .github/workflows, pushes
+# made with GITHUB_TOKEN are rejected (it has no `workflows` permission).
+# A human with that permission then has to push the merge to $SYNC_BRANCH.
 
 set -euo pipefail
 
@@ -23,13 +32,20 @@ REPO="${GITHUB_REPOSITORY:?GITHUB_REPOSITORY must be set (owner/name)}"
 
 SETTING_HINT="If this is a permissions error, enable \"Allow GitHub Actions to create and approve pull requests\" in Settings > Actions > General of ${REPO}, then re-run this workflow."
 
-git remote get-url upstream >/dev/null 2>&1 || git remote add upstream "$UPSTREAM_URL"
-git fetch --no-tags upstream "$UPSTREAM_BRANCH"
+# A dedicated remote, always pointed at $UPSTREAM_URL, so an existing
+# `upstream` remote in the clone cannot redirect the fetch.
+UPSTREAM_REMOTE=gnome-upstream
+if git remote get-url "$UPSTREAM_REMOTE" >/dev/null 2>&1; then
+  git remote set-url "$UPSTREAM_REMOTE" "$UPSTREAM_URL"
+else
+  git remote add "$UPSTREAM_REMOTE" "$UPSTREAM_URL"
+fi
+git fetch --no-tags "$UPSTREAM_REMOTE" "$UPSTREAM_BRANCH"
 git fetch --no-tags origin "$BASE_BRANCH"
 git fetch --no-tags origin "$SYNC_BRANCH" 2>/dev/null || true
 git fetch --no-tags origin "$CONFLICT_BRANCH" 2>/dev/null || true
 
-upstream_sha="$(git rev-parse "upstream/$UPSTREAM_BRANCH")"
+upstream_sha="$(git rev-parse "$UPSTREAM_REMOTE/$UPSTREAM_BRANCH")"
 short="$(git rev-parse --short=10 "$upstream_sha")"
 base_ref="origin/$BASE_BRANCH"
 sync_ref="origin/$SYNC_BRANCH"
@@ -37,19 +53,44 @@ conflict_ref="origin/$CONFLICT_BRANCH"
 
 has_ref () { git rev-parse --verify -q "$1" >/dev/null; }
 
+# Open PR from a branch of this repository (PRs from forks are ignored).
+# A failing gh call fails the caller's assignment, and so the script.
 pr_for_head ()
 {
   gh pr list --repo "$REPO" --head "$1" --base "$BASE_BRANCH" \
-    --state open --json number --jq '.[0].number // empty'
+    --state open --json number,isCrossRepository \
+    --jq '[.[] | select(.isCrossRepository == false)][0].number // empty'
 }
 
-create_pr ()  # head title body
+create_pr ()  # head title body [extra gh pr create flags...]
 {
-  if ! gh pr create --repo "$REPO" --base "$BASE_BRANCH" --head "$1" \
-         --title "$2" --body "$3"; then
-    echo "::error::Could not open a pull request from $1 to $BASE_BRANCH. $SETTING_HINT"
+  local head="$1" title="$2" pr_body="$3" out
+  shift 3
+  if ! out="$(gh pr create --repo "$REPO" --base "$BASE_BRANCH" --head "$head" \
+                --title "$title" --body "$pr_body" "$@" 2>&1)"; then
+    echo "$out" >&2
+    echo "::error::Could not open a pull request from $head to $BASE_BRANCH: ${out//$'\n'/ }. $SETTING_HINT"
     exit 1
   fi
+  echo "$out"
+}
+
+# Start build.yml on the sync branch: GITHUB_TOKEN pushes and PRs do not
+# trigger it.
+start_build ()
+{
+  gh workflow run build.yml --repo "$REPO" --ref "$SYNC_BRANCH" ||
+    echo "::warning::Could not start build.yml for $SYNC_BRANCH; start it from the Actions tab."
+}
+
+# True if build.yml already ran (or is running) on commit $1 of the sync
+# branch. Unknown counts as not built.
+head_was_built ()
+{
+  local shas
+  shas="$(gh run list --repo "$REPO" --workflow build.yml --branch "$SYNC_BRANCH" \
+            --limit 100 --json headSha --jq '.[].headSha')" || return 1
+  grep -qxF "$1" <<<"$shas"
 }
 
 close_conflict_pr ()
@@ -91,9 +132,14 @@ if git merge-base --is-ancestor "$upstream_sha" "$start"; then
     echo "DRY_RUN=1: not touching PRs."
     exit 0
   fi
-  if [ -z "$(pr_for_head "$SYNC_BRANCH")" ]; then
+  pr="$(pr_for_head "$SYNC_BRANCH")"
+  if [ -z "$pr" ]; then
     echo "No open PR for $SYNC_BRANCH; opening one."
     create_pr "$SYNC_BRANCH" "$sync_title" "$sync_body"
+    start_build
+  elif ! head_was_built "$(git rev-parse "$sync_ref")"; then
+    echo "PR #$pr: head of $SYNC_BRANCH has not been built; starting build.yml."
+    start_build
   fi
   close_conflict_pr
   exit 0
@@ -122,11 +168,7 @@ if git merge --no-ff --no-edit -m "$msg" "$upstream_sha"; then
     create_pr "$SYNC_BRANCH" "$sync_title" "$sync_body"
   fi
   close_conflict_pr
-
-  # Pushes made with GITHUB_TOKEN do not trigger other workflows, so start
-  # the build for the sync branch explicitly.
-  gh workflow run build.yml --repo "$REPO" --ref "$SYNC_BRANCH" ||
-    echo "::warning::Could not start build.yml for $SYNC_BRANCH"
+  start_build
   exit 0
 fi
 
@@ -184,9 +226,10 @@ $finish"
 if [ -n "$conflict_pr" ]; then
   gh pr comment "$conflict_pr" --repo "$REPO" --body "$body"
 else
+  # Draft: its head is raw upstream, which must never be merged as is.
   create_pr "$CONFLICT_BRANCH" \
     "Upstream sync needs a human: conflicts with GNOME/gimp $UPSTREAM_BRANCH" \
-    "$body"
+    "$body" --draft
 fi
 # Fail once per new upstream commit so the conflict is noticed.
 exit 1

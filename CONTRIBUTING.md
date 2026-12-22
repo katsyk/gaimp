@@ -58,8 +58,10 @@ project.
   compare page check that the base repository is `katsyk/gaimp`.
 - Do not use GitHub's "Sync fork" button. Upstream changes arrive only
   through the automated sync pull requests, which must be merged with a
-  merge commit (never squash or rebase). Other pull requests are normally
-  squashed or rebased.
+  merge commit (never squash or rebase). If one is squashed by mistake,
+  merge the sync pull request that the next sync run reopens, using a merge
+  commit (see `AGENTS.md`). Other pull requests are normally squashed or
+  rebased.
 - Keep each pull request focused on one change.
 - Prefer new files over large edits to upstream files; it keeps upstream
   syncs easy.

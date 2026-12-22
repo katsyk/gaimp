@@ -23,9 +23,15 @@ unrelated changes; the identity rename is tracked as its own change.
 - Sync PRs MUST be merged with "Create a merge commit", never squash or
   rebase. Otherwise upstream's history is not an ancestor of `master` and
   every later sync conflicts. If a sync PR was squashed or rebased by
-  mistake, revert that commit on `master` and merge the upstream commit
-  again with a real merge commit (`git merge <upstream sha>`) through a new
-  PR.
+  mistake, the next sync run reopens a sync PR from the same `upstream-sync`
+  branch; merge that PR with a merge commit and history is repaired.
+  Deleting the `upstream-sync` branch resets the flow: the next run starts
+  a fresh sync branch from `master`.
+- To pause syncing, disable the "Upstream sync" workflow (Actions tab, or
+  `gh workflow disable upstream-sync.yml --repo katsyk/gaimp`). To drop a
+  pending sync instead, delete the `upstream-sync` branch; the next run
+  starts over from `master`. Closing the sync PR alone does not stop
+  anything: the next run opens it again.
 - Other PRs: squash or rebase merges are preferred, keeping `master` linear
   apart from sync merges.
 - We never send anything upstream: no merge requests, issues, patches or
@@ -158,9 +164,12 @@ call into the core.
      `libgimp/gimp.h`).
 - Do not run `pdbgen.pl` by hand. `ninja -C _build` regenerates the
   generated sources in the source tree (`app/pdb/*-cmds.c`,
-  `app/pdb/internal-procs.c`, `libgimp/gimp*_pdb.[ch]`) via
-  `pdb/meson-pdbgen.py`. Commit the regenerated files together with the
-  `.pdb` change. CI fails if a build leaves tracked files modified.
+  `app/pdb/internal-procs.c`, `app/pdb/internal-procs.h`,
+  `libgimp/gimp*_pdb.[ch]`) via `pdb/meson-pdbgen.py`. Commit the
+  regenerated files together with the `.pdb` change. CI fails if a build
+  leaves tracked files modified, but it only sees tracked files: newly
+  generated files (such as those of a new group) must be added with
+  `git add` by hand.
 - New public libgimp functions must also be added to `libgimp/gimp.def`
   (or `libgimp/gimpui.def`), sorted.
 

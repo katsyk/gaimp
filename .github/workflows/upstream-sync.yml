@@ -4,6 +4,9 @@
 # branch and opens or updates a PR to master (merge it with a merge commit,
 # never squash or rebase). On conflicts it opens a PR from
 # `upstream-sync-conflict` describing them for a human; nothing is forced.
+# The job fails once per new upstream commit while a conflict is unresolved;
+# upstream commits almost daily, so expect a failure nearly every day until
+# a human resolves it.
 # Logic: .github/ci/upstream-sync.sh.
 #
 # Requires the repository setting "Allow GitHub Actions to create and approve
