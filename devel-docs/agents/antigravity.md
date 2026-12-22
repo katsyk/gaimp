@@ -72,7 +72,7 @@ Manage MCP Servers; refresh, and `gaimp` should list its tools.
 
 Delete the `gaimp` entry from `mcpServers`.
 
-## Manual checklist (Katsy, Mother)
+## Manual checklist (maintainer, on a machine with the client installed)
 
 Before starting: in Preferences → AI Agents, add `/tmp` to **Export
 Folders** and restart GAIMP. At the default `edit` level the bridge only
