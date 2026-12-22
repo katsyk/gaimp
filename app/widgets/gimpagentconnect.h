@@ -213,3 +213,25 @@ void          gimp_agent_connect_run_async     (gchar                ***commands
 gboolean      gimp_agent_connect_run_finish    (GAsyncResult           *result,
                                                 gchar                 **output,
                                                 GError                **error);
+
+
+/*  Client processes  */
+
+/* Starts @argv (no shell) the way the client commands above are run:
+ * the environment cleaned of GAIMP's own library settings, HOME, PATH
+ * (plus the fallback folders), CLAUDE_CONFIG_DIR and CODEX_HOME from
+ * @env, and on POSIX in a process group of its own, whose ID is stored
+ * in @pgid for gimp_agent_process_stop().  @cwd may be NULL.
+ */
+GSubprocess * gimp_agent_process_spawn         (const gchar * const    *argv,
+                                                GimpAgentConnectEnv    *env,
+                                                GSubprocessFlags        flags,
+                                                const gchar            *cwd,
+                                                gint                   *pgid,
+                                                GError                **error);
+/* SIGTERM to the group now, SIGKILL one second later if the process has
+ * not been reaped by then (POSIX); otherwise force-exits it.  Clears
+ * @pgid, so a second call only force-exits.
+ */
+void          gimp_agent_process_stop          (GSubprocess            *process,
+                                                gint                   *pgid);

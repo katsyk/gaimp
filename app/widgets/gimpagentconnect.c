@@ -3730,33 +3730,40 @@ run_kill_group_hard (gpointer user_data)
  * later.  The command itself is not killed before that, so that it
  * stays unreaped and its group ID stays its own (see above).
  */
-static void
-run_stop (RunData *data)
+void
+gimp_agent_process_stop (GSubprocess *process,
+                         gint        *pgid)
 {
-  if (! data->process)
+  if (! process)
     return;
 
 #ifndef G_OS_WIN32
-  if (data->pgid > 1)
+  if (pgid && *pgid > 1)
     {
-      if (! run_reaped_already (data->process))
+      if (! run_reaped_already (process))
         {
-          kill (- data->pgid, SIGTERM);
+          kill (- *pgid, SIGTERM);
 
-          g_object_set_data (G_OBJECT (data->process), "gimp-agent-run-pgid",
-                             GINT_TO_POINTER (data->pgid));
+          g_object_set_data (G_OBJECT (process), "gimp-agent-run-pgid",
+                             GINT_TO_POINTER (*pgid));
           g_timeout_add_seconds_full (G_PRIORITY_DEFAULT, 1,
                                       run_kill_group_hard,
-                                      g_object_ref (data->process),
+                                      g_object_ref (process),
                                       g_object_unref);
         }
 
-      data->pgid = 0;
+      *pgid = 0;
       return;
     }
 #endif
 
-  g_subprocess_force_exit (data->process);
+  g_subprocess_force_exit (process);
+}
+
+static void
+run_stop (RunData *data)
+{
+  gimp_agent_process_stop (data->process, &data->pgid);
 }
 
 static void
@@ -4010,12 +4017,83 @@ run_clean_env (GSubprocessLauncher *launcher,
   g_free (prefix);
 }
 
+GSubprocess *
+gimp_agent_process_spawn (const gchar * const  *argv,
+                          GimpAgentConnectEnv  *env,
+                          GSubprocessFlags      flags,
+                          const gchar          *cwd,
+                          gint                 *pgid,
+                          GError              **error)
+{
+  GSubprocessLauncher *launcher;
+  GSubprocess         *process;
+
+  g_return_val_if_fail (argv != NULL && argv[0] != NULL, NULL);
+  g_return_val_if_fail (env != NULL, NULL);
+
+  if (pgid)
+    *pgid = 0;
+
+  launcher = g_subprocess_launcher_new (flags);
+
+  run_clean_env (launcher, env);
+
+  if (env->home)
+    g_subprocess_launcher_setenv (launcher, "HOME", env->home, TRUE);
+  if (env->path || env->fallback_path)
+    {
+      /* The program may have been found in a fallback folder, and may
+       * need its neighbours (node next to an npm script, say).
+       */
+      gchar *path = g_strjoin (G_SEARCHPATH_SEPARATOR_S,
+                               env->path ? env->path : "",
+                               env->fallback_path ? env->fallback_path : "",
+                               NULL);
+
+      g_subprocess_launcher_setenv (launcher, "PATH", path, TRUE);
+      g_free (path);
+    }
+  if (env->claude_config_dir)
+    g_subprocess_launcher_setenv (launcher, "CLAUDE_CONFIG_DIR",
+                                  env->claude_config_dir, TRUE);
+  if (env->codex_home)
+    g_subprocess_launcher_setenv (launcher, "CODEX_HOME",
+                                  env->codex_home, TRUE);
+
+  if (cwd)
+    g_subprocess_launcher_set_cwd (launcher, cwd);
+
+#ifndef G_OS_WIN32
+  g_subprocess_launcher_set_child_setup (launcher, run_child_setup,
+                                         NULL, NULL);
+#endif
+
+  process = g_subprocess_launcher_spawnv (launcher, argv, error);
+  g_object_unref (launcher);
+
+  if (! process)
+    return NULL;
+
+#ifndef G_OS_WIN32
+  {
+    const gchar *id = g_subprocess_get_identifier (process);
+
+    /* run_child_setup() made the child a group leader. */
+    if (pgid)
+      *pgid = id ? atoi (id) : 0;
+
+    g_subprocess_wait_async (process, NULL, run_reaped, NULL);
+  }
+#endif
+
+  return process;
+}
+
 static void
 run_next (GTask *task)
 {
-  RunData             *data = g_task_get_task_data (task);
-  GSubprocessLauncher *launcher;
-  GError              *error = NULL;
+  RunData *data  = g_task_get_task_data (task);
+  GError  *error = NULL;
 
   if (! data->commands[data->index])
     {
@@ -4027,62 +4105,19 @@ run_next (GTask *task)
     return;
 
   /* stdin is /dev/null, so a client can never wait for an answer. */
-  launcher = g_subprocess_launcher_new (G_SUBPROCESS_FLAGS_STDOUT_PIPE |
-                                        G_SUBPROCESS_FLAGS_STDERR_PIPE);
-
-  run_clean_env (launcher, data->env);
-
-  if (data->env->home)
-    g_subprocess_launcher_setenv (launcher, "HOME", data->env->home, TRUE);
-  if (data->env->path || data->env->fallback_path)
-    {
-      /* The program may have been found in a fallback folder, and may
-       * need its neighbours (node next to an npm script, say).
-       */
-      gchar *path = g_strjoin (G_SEARCHPATH_SEPARATOR_S,
-                               data->env->path ? data->env->path : "",
-                               data->env->fallback_path ?
-                               data->env->fallback_path : "",
-                               NULL);
-
-      g_subprocess_launcher_setenv (launcher, "PATH", path, TRUE);
-      g_free (path);
-    }
-  if (data->env->claude_config_dir)
-    g_subprocess_launcher_setenv (launcher, "CLAUDE_CONFIG_DIR",
-                                  data->env->claude_config_dir, TRUE);
-  if (data->env->codex_home)
-    g_subprocess_launcher_setenv (launcher, "CODEX_HOME",
-                                  data->env->codex_home, TRUE);
-
-#ifndef G_OS_WIN32
-  g_subprocess_launcher_set_child_setup (launcher, run_child_setup,
-                                         NULL, NULL);
-#endif
-
   data->timed_out = FALSE;
-  data->process   = g_subprocess_launcher_spawnv (launcher,
-                                                  (const gchar * const *)
-                                                  data->commands[data->index],
-                                                  &error);
-  g_object_unref (launcher);
+  data->process   = gimp_agent_process_spawn ((const gchar * const *)
+                                              data->commands[data->index],
+                                              data->env,
+                                              G_SUBPROCESS_FLAGS_STDOUT_PIPE |
+                                              G_SUBPROCESS_FLAGS_STDERR_PIPE,
+                                              NULL, &data->pgid, &error);
 
   if (! data->process)
     {
       g_task_return_error (task, error);
       return;
     }
-
-#ifndef G_OS_WIN32
-  {
-    const gchar *id = g_subprocess_get_identifier (data->process);
-
-    /* run_child_setup() made the child a group leader. */
-    data->pgid = id ? atoi (id) : 0;
-
-    g_subprocess_wait_async (data->process, NULL, run_reaped, NULL);
-  }
-#endif
 
   data->wait = g_cancellable_new ();
   if (g_task_get_cancellable (task))
