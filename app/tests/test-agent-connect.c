@@ -1505,20 +1505,23 @@ run_commands (Home       *h,
 }
 
 #ifndef G_OS_WIN32
-/* A zombie nobody reaps (no init in a container) counts as gone. */
+/* A zombie nobody reaps (no init in a container) counts as gone, and so
+ * does one that is reaped between the kill() and the read: the
+ * process state comes from /proc only, and a missing entry is gone.
+ */
 static gboolean
 process_alive (gint pid)
 {
   gchar    *stat_path = g_strdup_printf ("/proc/%d/stat", pid);
   gchar    *stat      = NULL;
-  gboolean  alive     = kill (pid, 0) == 0;
+  gboolean  alive     = FALSE;
 
-  if (alive && g_file_get_contents (stat_path, &stat, NULL, NULL))
+  if (kill (pid, 0) == 0 &&
+      g_file_get_contents (stat_path, &stat, NULL, NULL))
     {
       const gchar *end = strrchr (stat, ')');
 
-      if (end && end[1] == ' ' && end[2] == 'Z')
-        alive = FALSE;
+      alive = ! (end && end[1] == ' ' && (end[2] == 'Z' || end[2] == 'X'));
     }
 
   g_free (stat);

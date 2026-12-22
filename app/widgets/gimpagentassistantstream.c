@@ -1279,6 +1279,19 @@ gimp_agent_assistant_about (gint         image_id,
   return text;
 }
 
+glong
+gimp_agent_assistant_about_len (const gchar *text,
+                                const gchar *prefix)
+{
+  if (! text || ! prefix || ! *prefix)
+    return 0;
+
+  if (! g_str_has_prefix (text, prefix))
+    return 0;
+
+  return g_utf8_strlen (prefix, -1);
+}
+
 gchar *
 gimp_agent_assistant_prompt (const gchar *context,
                              const gchar *text)

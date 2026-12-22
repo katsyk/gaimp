@@ -66,6 +66,7 @@
 
 #include "tools/tools-types.h" /* FIXME: widgets should not use tools */
 #include "tools/gimptool.h"
+#include "tools/gimptoolcontrol.h"
 #include "tools/tool_manager.h"
 
 #include "gimpagentassistant.h"
@@ -128,6 +129,7 @@ struct _GimpAgentAssistantPrivate
   GtkWidget            *status_label;
   GtkWidget            *setup_button;
   GtkWidget            *prompt_view;
+  gchar                *about_prefix;  /* what the last ask inserted */
 
   GtkWidget            *send_button;
   GtkWidget            *stop_button;
@@ -184,6 +186,12 @@ static void       gimp_agent_assistant_map           (GtkWidget          *widget
 static void       gimp_agent_assistant_refresh       (GimpAgentAssistant *assistant);
 static void       gimp_agent_assistant_update        (GimpAgentAssistant *assistant);
 static void       gimp_agent_assistant_update_undo   (GimpAgentAssistant *assistant);
+static gboolean   undo_query_tooltip                 (GtkWidget          *button,
+                                                      gint                x,
+                                                      gint                y,
+                                                      gboolean            keyboard_mode,
+                                                      GtkTooltip         *tooltip,
+                                                      GimpAgentAssistant *assistant);
 static GimpAgentBackend
                   gimp_agent_assistant_backend       (GimpAgentAssistant *assistant);
 
@@ -451,6 +459,9 @@ gimp_agent_assistant_constructed (GObject *object)
                             G_CALLBACK (gimp_agent_assistant_undo_clicked),
                             NULL,
                             G_OBJECT (assistant));
+  g_signal_connect (priv->undo_button, "query-tooltip",
+                    G_CALLBACK (undo_query_tooltip),
+                    assistant);
 
   priv->new_button =
     gimp_editor_add_button (GIMP_EDITOR (assistant),
@@ -519,6 +530,7 @@ gimp_agent_assistant_finalize (GObject *object)
     g_string_free (priv->stderr_text, TRUE);
 
   g_clear_pointer (&priv->env, gimp_agent_connect_env_free);
+  g_clear_pointer (&priv->about_prefix, g_free);
 
   for (i = 0; i < GIMP_AGENT_N_BACKENDS; i++)
     g_free (priv->programs[i]);
@@ -618,41 +630,122 @@ context_image_changed (GimpContext        *context,
   gimp_agent_assistant_update_undo (assistant);
 }
 
+#define TOOL_BUSY_TEXT N_("Finish or cancel the current tool first")
+
+/* Whether the active tool has unfinished work on @image.  Edit → Undo
+ * would then undo the tool's own last step, or commit or cancel the
+ * tool's pending change before undoing the image (the tool's "dirty
+ * action").  The agent's step is not what either would undo, and the
+ * dock must not finish or throw away the user's work for them, so it
+ * leaves the undo to the user until the tool is done.
+ */
+static gboolean
+tool_busy_on (GimpImage *image)
+{
+  GimpTool    *tool = tool_manager_get_active (image->gimp);
+  GimpDisplay *display;
+
+  if (! tool)
+    return FALSE;
+
+  display = gimp_tool_has_image (tool, image);
+  if (! display)
+    return FALSE;
+
+  if (tool_manager_can_undo_active (image->gimp, display))
+    return TRUE;
+
+  return (! gimp_tool_control_get_preserve (tool->control) &&
+          gimp_tool_control_get_dirty_mask (tool->control) != GIMP_DIRTY_NONE);
+}
+
+static void
+context_tool_changed (GimpContext        *context,
+                      GimpToolInfo       *tool_info,
+                      GimpAgentAssistant *assistant)
+{
+  gimp_agent_assistant_update_undo (assistant);
+}
+
+/* The Undo button's tooltip for @image (NULL: nothing to undo). */
+static gchar *
+undo_tooltip_text (GimpImage *image)
+{
+  GimpUndo *undo;
+  gchar    *name;
+  gchar    *image_name;
+  gchar    *tip;
+
+  if (! image)
+    return g_strdup (_("Undo the last agent step"));
+
+  if (tool_busy_on (image))
+    return g_strdup (_(TOOL_BUSY_TEXT));
+
+  undo       = gimp_undo_stack_peek (gimp_image_get_undo_stack (image));
+  name       = gimp_agent_display_text (gimp_object_get_name (undo), 80);
+  image_name = gimp_agent_display_text (gimp_image_get_display_name (image),
+                                        80);
+  tip        = g_strdup_printf (_("Undo \"%s\" in %s"), name, image_name);
+
+  g_free (image_name);
+  g_free (name);
+
+  return tip;
+}
+
+static GimpImage *
+undo_button_target (GimpAgentAssistant *assistant)
+{
+  return assistant->priv->process ? NULL : undo_target (assistant);
+}
+
 static void
 gimp_agent_assistant_update_undo (GimpAgentAssistant *assistant)
 {
   GimpAgentAssistantPrivate *priv = assistant->priv;
   GimpImage                 *image;
+  gchar                     *tip;
 
   if (priv->disposed || ! priv->undo_button)
     return;
 
-  image = priv->process ? NULL : undo_target (assistant);
+  image = undo_button_target (assistant);
 
+  /* A tool can finish or cancel its work without any signal the dock
+   * sees, so a busy tool does not make the button insensitive (it
+   * could stay stuck that way).  A click re-checks and refuses, and
+   * the tooltip is recomputed each time it is shown.
+   */
   gtk_widget_set_sensitive (priv->undo_button, image != NULL);
 
-  if (image)
-    {
-      GimpUndo *undo  = gimp_undo_stack_peek (gimp_image_get_undo_stack (image));
-      gchar    *name  = gimp_agent_display_text (gimp_object_get_name (undo),
-                                                 80);
-      gchar    *image_name =
-        gimp_agent_display_text (gimp_image_get_display_name (image), 80);
-      gchar    *tip   = g_strdup_printf (_("Undo \"%s\" in %s"),
-                                         name, image_name);
+  tip = undo_tooltip_text (image);
+  gimp_help_set_help_data (priv->undo_button, tip,
+                           GIMP_HELP_AGENT_ASSISTANT_DIALOG);
+  g_free (tip);
+}
 
-      gimp_help_set_help_data (priv->undo_button, tip,
-                               GIMP_HELP_AGENT_ASSISTANT_DIALOG);
-      g_free (tip);
-      g_free (image_name);
-      g_free (name);
-    }
-  else
-    {
-      gimp_help_set_help_data (priv->undo_button,
-                               _("Undo the last agent step"),
-                               GIMP_HELP_AGENT_ASSISTANT_DIALOG);
-    }
+static gboolean
+undo_query_tooltip (GtkWidget          *button,
+                    gint                x,
+                    gint                y,
+                    gboolean            keyboard_mode,
+                    GtkTooltip         *tooltip,
+                    GimpAgentAssistant *assistant)
+{
+  gchar *tip;
+
+  if (assistant->priv->disposed)
+    return FALSE;
+
+  /* Set on the tooltip only: changing the widget's tooltip text here
+   * would queue another query.
+   */
+  tip = undo_tooltip_text (undo_button_target (assistant));
+  gtk_tooltip_set_text (tooltip, tip);
+  g_free (tip);
+
+  return TRUE;
 }
 
 static void
@@ -663,22 +756,19 @@ gimp_agent_assistant_undo_clicked (GtkWidget          *button,
 
   if (image && ! assistant->priv->process)
     {
-      Gimp        *gimp    = image->gimp;
-      GimpTool    *tool    = tool_manager_get_active (gimp);
-      GimpDisplay *display = tool ? gimp_tool_has_image (tool, image) : NULL;
-
-      /* Like Edit → Undo, do not undo the image underneath a tool that
-       * is still working on it (a live preview, say): commit the tool
-       * first.  Committing can add an undo step of its own, and then
-       * the agent's step is no longer the last one; leave it.
-       */
-      if (display)
-        tool_manager_control_active (gimp, GIMP_TOOL_ACTION_COMMIT,
-                                     display);
-
-      /* The image's own undo: an agent's tool call is one undo group. */
-      if (top_undo_is_agent (image) && gimp_image_undo (image))
-        gimp_image_flush (image);
+      if (tool_busy_on (image))
+        {
+          /* Leave the tool's unfinished work to the user. */
+          gimp_agent_assistant_add_row (assistant, GIMP_AGENT_ROW_INFO,
+                                        _(TOOL_BUSY_TEXT));
+        }
+      else if (gimp_image_undo (image))
+        {
+          /* The image's own undo: an agent's tool call is one undo
+           * group.
+           */
+          gimp_image_flush (image);
+        }
     }
 
   gimp_agent_assistant_update_undo (assistant);
@@ -1562,6 +1652,9 @@ gimp_agent_assistant_new (GimpContext *context)
   g_signal_connect_object (priv->context, "image-changed",
                            G_CALLBACK (context_image_changed),
                            assistant, 0);
+  g_signal_connect_object (priv->context, "tool-changed",
+                           G_CALLBACK (context_tool_changed),
+                           assistant, 0);
 
   g_signal_connect_object (priv->gimp->images, "add",
                            G_CALLBACK (gimp_agent_assistant_image_added),
@@ -1591,14 +1684,34 @@ gimp_agent_assistant_set_prompt (GimpAgentAssistant *assistant,
 
   if (! priv->process && text)
     {
-      GtkTextIter start;
+      GtkTextIter  start;
+      GtkTextIter  stop;
+      gchar       *current;
+      glong        old_len;
 
       /* Keep a draft that is already there: the prefix goes in front of
-       * it, and the cursor right after the prefix.
+       * it, and the cursor right after the prefix.  An "About …: "
+       * prefix an earlier ask put there is replaced, not stacked; the
+       * user's own text after it stays.
        */
+      gtk_text_buffer_get_bounds (buffer, &start, &stop);
+      current = gtk_text_buffer_get_text (buffer, &start, &stop, FALSE);
+      old_len = gimp_agent_assistant_about_len (current, priv->about_prefix);
+      g_free (current);
+
+      if (old_len > 0)
+        {
+          gtk_text_buffer_get_start_iter (buffer, &start);
+          gtk_text_buffer_get_iter_at_offset (buffer, &stop, old_len);
+          gtk_text_buffer_delete (buffer, &start, &stop);
+        }
+
       gtk_text_buffer_get_start_iter (buffer, &start);
       gtk_text_buffer_insert (buffer, &start, text, -1);
       gtk_text_buffer_place_cursor (buffer, &start);
+
+      g_free (priv->about_prefix);
+      priv->about_prefix = g_strdup (text);
     }
   else
     {

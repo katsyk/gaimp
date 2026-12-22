@@ -114,6 +114,14 @@ gchar       * gimp_agent_assistant_about      (gint               image_id,
                                                const gchar       *image_name,
                                                gint               layer_id,
                                                const gchar       *layer_name);
+/* How many characters at the start of @text are an earlier "About …: "
+ * prefix that "Ask AI Assistant…" put there (@prefix, the exact text it
+ * inserted last time), so a new ask can replace it instead of stacking
+ * a second one.  0 if @text does not start with @prefix, or @prefix is
+ * NULL or empty.  The user's own text after it is never counted.
+ */
+glong         gimp_agent_assistant_about_len  (const gchar       *text,
+                                               const gchar       *prefix);
 /* @context, a blank line and @text (cut to GIMP_AGENT_ASSISTANT_MAX_PROMPT). */
 gchar       * gimp_agent_assistant_prompt     (const gchar       *context,
                                                const gchar       *text);

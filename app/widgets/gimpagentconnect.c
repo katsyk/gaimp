@@ -32,7 +32,6 @@
 #ifndef G_OS_WIN32
 #include <signal.h>
 #include <sys/types.h>
-#include <sys/resource.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -3691,7 +3690,7 @@ struct _GimpAgentGroup
  * still alive, and a child that outlived it (or ignored SIGTERM while
  * the command exited) could be left behind.
  *
- * Instead, GAIMP first forks a small "keeper" process that leads a new
+ * Instead, GAIMP first starts a small "keeper" process that leads a new
  * group and does nothing but wait; the command is then started inside
  * that group.  GLib never watches the keeper; only GAIMP reaps it, and
  * only after it has sent SIGKILL to the whole group.  As long as the
@@ -3699,23 +3698,34 @@ struct _GimpAgentGroup
  * cannot be reused, so signalling the group is always safe: whether the
  * command has exited or not, and however often Stop is clicked.
  *
- * The keeper ignores SIGTERM (so a stop's SIGTERM reaches the command
- * and its children but leaves the group in place for the SIGKILL),
- * closes every file descriptor except the read end of a pipe whose
- * write end only GAIMP holds, and blocks reading it.  If GAIMP exits or
- * crashes, the pipe closes and the keeper sends SIGKILL to its own
- * group, so nothing GAIMP started outlives it.
+ * The keeper is "/bin/sh" running a one-line script (KEEPER_SCRIPT),
+ * not a bare fork() of GAIMP: a fork that never calls exec() would keep
+ * a copy-on-write image of all of GAIMP's memory, and every page GAIMP
+ * changes during the run (image tiles, say) would become a private copy
+ * in the keeper.  The absolute path keeps PATH out of it, and it gets an
+ * empty environment.
  *
- * Between fork() and _exit() the keeper only calls async-signal-safe
- * functions.
+ * It ignores SIGTERM, SIGINT, SIGHUP and SIGQUIT (set before exec() and
+ * again by the script's trap), so a stop's SIGTERM reaches the command
+ * and its children but leaves the group in place for the SIGKILL.  GLib
+ * closes every file descriptor except stdin/stdout/stderr (all
+ * /dev/null) and fd 3, the read end of a pipe whose write end only GAIMP
+ * holds and never writes to.  The script blocks reading fd 3.  "read"
+ * only returns at end of file, that is when GAIMP closes its end (on
+ * unref) or exits or crashes; the script then sends SIGKILL to its own
+ * group, so nothing GAIMP started outlives it.  A normal end of a run
+ * does not wait for that: GAIMP sends SIGKILL to the group itself first
+ * (see group_kill_now()).
+ */
+#define KEEPER_SCRIPT "trap '' TERM INT HUP QUIT; read _ <&3; kill -KILL 0"
+
+/* Runs in the keeper's child between fork() and exec(): only
+ * async-signal-safe calls.
  */
 static void
-keeper_main (gint control,
-             gint max_fd)
+keeper_child_setup (gpointer user_data)
 {
   struct sigaction sa;
-  gint             fd;
-  gchar            c;
 
   sa.sa_handler = SIG_IGN;
   sa.sa_flags   = 0;
@@ -3724,65 +3734,51 @@ keeper_main (gint control,
   sigaction (SIGINT,  &sa, NULL);
   sigaction (SIGHUP,  &sa, NULL);
   sigaction (SIGQUIT, &sa, NULL);
-  sigaction (SIGPIPE, &sa, NULL);
 
-  setpgid (0, 0);
-
-  for (fd = 0; fd < max_fd; fd++)
-    if (fd != control)
-      close (fd);
-
-  for (;;)
-    {
-      if (read (control, &c, 1) < 0 && errno == EINTR)
-        continue;
-
-      /* GAIMP is gone (or wrote, which it never does). */
-      break;
-    }
-
-  kill (0, SIGKILL);
-  _exit (0);
+  if (setpgid (0, 0) != 0)
+    _exit (127);
 }
 
 static pid_t
 keeper_spawn (gint    *control,
               GError **error)
 {
-  struct rlimit rl;
-  gint          fds[2];
-  gint          max_fd = 1024;
-  pid_t         pid;
+  const gchar *argv[] = { "/bin/sh", "-c", KEEPER_SCRIPT, NULL };
+  const gchar *envp[] = { NULL };
+  gint         fds[2];
+  gint         target = 3;
+  GPid         pid    = 0;
 
+  /* GLib 2.78 wants O_CLOEXEC here and logs a debug line for the old
+   * FD_CLOEXEC; older GLib only takes FD_CLOEXEC.
+   */
+#if GLIB_CHECK_VERSION (2, 78, 0)
+  if (! g_unix_open_pipe (fds, O_CLOEXEC, error))
+#else
   if (! g_unix_open_pipe (fds, FD_CLOEXEC, error))
+#endif
     return 0;
 
-  /* Worked out before fork(): sysconf() is not async-signal-safe. */
-  if (getrlimit (RLIMIT_NOFILE, &rl) == 0 && rl.rlim_cur != RLIM_INFINITY)
-    max_fd = (gint) MIN (rl.rlim_cur, (rlim_t) 65536);
-  max_fd = MAX (max_fd, fds[0] + 1);
-
-  pid = fork ();
-
-  if (pid == 0)
-    keeper_main (fds[0], max_fd);
-
-  close (fds[0]);
-
-  if (pid < 0)
+  /* GLib returns only once the exec() has succeeded, so by then the
+   * child_setup has made the keeper the leader of its own group.
+   */
+  if (! g_spawn_async_with_pipes_and_fds (NULL, argv, envp,
+                                          G_SPAWN_DO_NOT_REAP_CHILD |
+                                          G_SPAWN_STDIN_FROM_DEV_NULL |
+                                          G_SPAWN_STDOUT_TO_DEV_NULL |
+                                          G_SPAWN_STDERR_TO_DEV_NULL,
+                                          keeper_child_setup, NULL,
+                                          -1, -1, -1,
+                                          &fds[0], &target, 1,
+                                          &pid, NULL, NULL, NULL,
+                                          error))
     {
-      gint saved = errno;
-
+      close (fds[0]);
       close (fds[1]);
-      g_set_error (error, G_IO_ERROR, g_io_error_from_errno (saved),
-                   "fork: %s", g_strerror (saved));
       return 0;
     }
 
-  /* Also from here, so that the group exists before the command joins
-   * it, whichever process runs first.
-   */
-  setpgid (pid, pid);
+  close (fds[0]);
 
   *control = fds[1];
 

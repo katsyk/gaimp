@@ -41,7 +41,11 @@ line says what is missing, and **Set Up…** opens Preferences → AI Agents.
   undo step named "Agent: <tool>", so this is GAIMP's normal undo (Edit →
   Undo and the Undo History show the same steps). It works on the active
   image, or on the image the agent last changed. It is off while a run is
-  going on, and when the image's last step is not an agent's. A tool that
+  going on, and when the image's last step is not an agent's. While a
+  tool has unfinished work on the image (an open Free Select polygon, an
+  uncommitted transform, a text being edited), the button does nothing
+  and says "Finish or cancel the current tool first": it never commits
+  or cancels your tool work for you. A tool that
   creates a new image (`new_image`) adds no undo step: close the image to
   get rid of it.
 * **New conversation** forgets the conversation so far (see below).
@@ -131,7 +135,9 @@ change that configuration for you.
   CLI reaches GAIMP through the MCP entry Connect an Agent added, and that
   entry's `gaimp-mcp` shim reads the token itself.
 * The CLI's process group belongs to a small helper process GAIMP starts
-  for each run. The helper does nothing but wait; while it exists, the
+  for each run: `/bin/sh` running a one-line script, with an empty
+  environment, so it takes only a few hundred KB of memory and shows up
+  as `sh` in the process list. The helper does nothing but wait; while it exists, the
   group's number cannot be given to anything else, so signals to the group
   reach only the CLI and what it started, even after the CLI has exited.
   If GAIMP crashes, the helper notices and kills the group.

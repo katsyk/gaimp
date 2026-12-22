@@ -626,6 +626,25 @@ test_prompt (void)
   g_assert_cmpstr (text, ==, "About image \"photo.png\" (ID 3): ");
   g_free (text);
 
+  /* A second ask replaces the first prefix, never the user's draft. */
+  {
+    const gchar *old = "About image \"\303\251.png\" (ID 3): ";
+
+    g_assert_cmpint (gimp_agent_assistant_about_len (
+                       "About image \"\303\251.png\" (ID 3): make it red",
+                       old), ==, g_utf8_strlen (old, -1));
+    g_assert_cmpint (gimp_agent_assistant_about_len ("make it red", old),
+                     ==, 0);
+    g_assert_cmpint (gimp_agent_assistant_about_len (
+                       "my note About image \"\303\251.png\" (ID 3): ",
+                       old), ==, 0);
+    g_assert_cmpint (gimp_agent_assistant_about_len ("About image", old),
+                     ==, 0);
+    g_assert_cmpint (gimp_agent_assistant_about_len ("x", NULL), ==, 0);
+    g_assert_cmpint (gimp_agent_assistant_about_len ("x", ""), ==, 0);
+    g_assert_cmpint (gimp_agent_assistant_about_len (NULL, old), ==, 0);
+  }
+
   /* The context comes first, so the prompt never starts with "-". */
   prompt = gimp_agent_assistant_prompt ("[GAIMP context: no image is open]",
                                         "-rf \"x\"\nmore");
@@ -648,20 +667,23 @@ test_prompt (void)
 /*  Running and stopping  */
 
 #ifndef G_OS_WIN32
-/* A zombie nobody reaps (no init in a container) counts as gone. */
+/* A zombie nobody reaps (no init in a container) counts as gone, and so
+ * does one that is reaped between the kill() and the read: the
+ * process state comes from /proc only, and a missing entry is gone.
+ */
 static gboolean
 process_alive (gint pid)
 {
   gchar    *stat_path = g_strdup_printf ("/proc/%d/stat", pid);
   gchar    *stat      = NULL;
-  gboolean  alive     = kill (pid, 0) == 0;
+  gboolean  alive     = FALSE;
 
-  if (alive && g_file_get_contents (stat_path, &stat, NULL, NULL))
+  if (kill (pid, 0) == 0 &&
+      g_file_get_contents (stat_path, &stat, NULL, NULL))
     {
       const gchar *end = strrchr (stat, ')');
 
-      if (end && end[1] == ' ' && end[2] == 'Z')
-        alive = FALSE;
+      alive = ! (end && end[1] == ' ' && (end[2] == 'Z' || end[2] == 'X'));
     }
 
   g_free (stat);
