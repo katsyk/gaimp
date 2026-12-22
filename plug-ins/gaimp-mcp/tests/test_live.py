@@ -1,3 +1,19 @@
+#   GAIMP - AI-native image editor
+#   Copyright (C) 2026 The GAIMP authors
+#
+#   This program is free software: you can redistribute it and/or modify
+#   it under the terms of the GNU General Public License as published by
+#   the Free Software Foundation; either version 3 of the License, or
+#   (at your option) any later version.
+#
+#   This program is distributed in the hope that it will be useful,
+#   but WITHOUT ANY WARRANTY; without even the implied warranty of
+#   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#   GNU General Public License for more details.
+#
+#   You should have received a copy of the GNU General Public License
+#   along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
 """End-to-end tests: a real headless GAIMP with the bridge.
 
 Skipped when no GAIMP binary is available (see mcp_harness).
@@ -38,7 +54,10 @@ class LiveEditTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.g = H.GaimpInstance()
+        # At "edit" new files may only go to export_dirs or the folder an
+        # image was opened from.
+        cls.out = os.path.realpath(tempfile.mkdtemp(prefix='gaimp-mcp-out-'))
+        cls.g = H.GaimpInstance(settings={'permission': 'edit', 'export_dirs': [cls.out]})
         try:
             cls.g.start()
         except Exception:
@@ -46,7 +65,6 @@ class LiveEditTests(unittest.TestCase):
             cls.g.cleanup()
             raise
         cls.init = cls.g.initialize()
-        cls.out = tempfile.mkdtemp(prefix='gaimp-mcp-out-')
 
     @classmethod
     def tearDownClass(cls):
@@ -122,11 +140,21 @@ class LiveEditTests(unittest.TestCase):
         self.assertTrue(is_white(rgb(view, 2, 2)), rgb(view, 2, 2))
         self.assertTrue(is_white(rgb(view, 50, 40)), rgb(view, 50, 40))
 
-        # render_view must not touch undo or dirtiness.
+        # render_view must not touch the undo history or dirtiness.  There
+        # is no PDB/libgimp call that reads the undo depth, so the undo
+        # state is checked by behaviour: after several render_views,
+        #  * the dirty flag is unchanged,
+        #  * ONE undo still reverts the fill (a render_view undo step would
+        #    have been undone instead, leaving the red), and
+        #  * a render_view between undo and redo keeps the redo stack (a
+        #    pushed undo step would have cleared it).
         before = g.call_ok('image_info', {'image_id': image_id})
         H.decode_image_content(g.call('render_view', {'image_id': image_id, 'max_size': 16}))
+        H.decode_image_content(g.call('render_view', {'image_id': image_id,
+                                                      'layer_id': before['layers'][0]['id']}))
         after = g.call_ok('image_info', {'image_id': image_id})
         self.assertEqual(before['dirty'], after['dirty'])
+        self.assertEqual(before['layers'], after['layers'])
 
         # One undo reverts the whole fill.
         g.call_ok('undo', {'image_id': image_id})
@@ -135,7 +163,21 @@ class LiveEditTests(unittest.TestCase):
         # ... and the selection is still there (the select was its own step).
         info = g.call_ok('image_info', {'image_id': image_id})
         self.assertEqual(info['selection'], {'x': 10, 'y': 10, 'width': 20, 'height': 20})
+        # The render_view above ran between undo and redo; redo still works.
         g.call_ok('redo', {'image_id': image_id})
+        view = H.decode_image_content(g.call('render_view', {'image_id': image_id}))
+        self.assertTrue(is_red(rgb(view, 20, 20)))
+        # The history is exactly select, fill: two undos remove the
+        # selection too (an extra step from render_view would be undone
+        # instead), and two redos bring both back.
+        g.call_ok('undo', {'image_id': image_id})
+        H.decode_image_content(g.call('render_view', {'image_id': image_id, 'max_size': 16}))
+        g.call_ok('undo', {'image_id': image_id})
+        self.assertIsNone(g.call_ok('image_info', {'image_id': image_id})['selection'])
+        g.call_ok('redo', {'image_id': image_id})
+        g.call_ok('redo', {'image_id': image_id})
+        info = g.call_ok('image_info', {'image_id': image_id})
+        self.assertEqual(info['selection'], {'x': 10, 'y': 10, 'width': 20, 'height': 20})
         view = H.decode_image_content(g.call('render_view', {'image_id': image_id}))
         self.assertTrue(is_red(rgb(view, 20, 20)))
 
@@ -160,15 +202,18 @@ class LiveEditTests(unittest.TestCase):
         opened = g.call_ok('open_image', {'path': path})
         self.assertEqual((opened['width'], opened['height']), (64, 48))
 
-    def test_11_undo_label_is_agent_tool(self):
+    def test_11_undo_step_runs_under_agent_label_and_is_logged(self):
+        # GAIMP core names an undo group after the label of the procedure
+        # the plug-in is running (app/plug-in/gimpplugin.c,
+        # gimp_plug_in_get_undo_desc).  No PDB or libgimp API reads undo
+        # labels back, so this test checks what can be observed: the call
+        # went through the labelled temporary procedure (recorded by the
+        # bridge in the activity log).  LiveFullAndBindTests checks that
+        # procedure's label.  The label in the Undo History dialog itself is
+        # not checked automatically.
         image_id = self.new_image(16, 16)
         self.g.call_ok('select_all', {'image_id': image_id})
         self.g.call_ok('fill_selection', {'image_id': image_id, 'color': '#00ff00'})
-        res = self.g.call_ok('pdb_call', {'name': 'gimp-image-undo-is-enabled',
-                                          'args': {'image': image_id}})
-        self.assertEqual(res['status'], 'success')
-        # The undo step's label is only visible in the Undo History dialog;
-        # the log records the tool instead.
         log = os.path.join(self.g.config, 'activity.jsonl')
         with open(log) as f:
             records = [json.loads(line) for line in f if line.strip()]
@@ -176,8 +221,11 @@ class LiveEditTests(unittest.TestCase):
         self.assertTrue(fills)
         last = fills[-1]
         self.assertTrue(last['ok'])
+        self.assertEqual(last['undo_step'], 'Agent: fill_selection')
         self.assertEqual(last['client'].split('/')[0], 'gaimp-mcp-tests')
         self.assertIn('duration_ms', last)
+        sel = [r for r in records if r.get('tool') == 'select_all'][-1]
+        self.assertEqual(sel['undo_step'], 'Agent: select_all')
 
     def test_12_layers(self):
         g = self.g
@@ -323,28 +371,163 @@ class LiveEditTests(unittest.TestCase):
         r = g.rpc('resources/read', {'uri': 'gaimp://image/999999/composite.png'}).json()
         self.assertEqual(r['error']['code'], -32002)
 
-    def test_23_write_outside_image_dir_needs_full(self):
-        # At edit level an export may create a new file anywhere, but
-        # overwriting an existing file outside the image's own folder (or a
-        # configured export_dirs folder) is refused even with overwrite: true.
+    def test_23_edit_write_confinement(self):
+        # At "edit" every write -- new files too -- must land in export_dirs
+        # or the folder the image was originally opened from.
         g = self.g
         image_id = self.new_image(8, 8)
-        first = os.path.join(self.out, 'first.png')
-        g.call_ok('export_image', {'image_id': image_id, 'path': first})
-        g.call_ok('open_image', {'path': first})
-        other = tempfile.mkdtemp(prefix='gaimp-mcp-other-')
+        other = os.path.realpath(tempfile.mkdtemp(prefix='gaimp-mcp-other-'))
         try:
-            target = os.path.join(other, 'x.png')
-            with open(target, 'wb') as f:
-                f.write(b'keep')
-            res = g.call('export_image', {'image_id': image_id, 'path': target, 'overwrite': True})
+            # A new file outside the allowed folders: refused.
+            target = os.path.join(other, 'new.png')
+            res = g.call('export_image', {'image_id': image_id, 'path': target})
             self.assertTrue(res['isError'])
-            with open(target, 'rb') as f:
+            self.assertIn('export_dirs', H._text(res))
+            self.assertFalse(os.path.exists(target))
+            # An existing one, even with overwrite: refused.
+            keep = os.path.join(other, 'x.png')
+            with open(keep, 'wb') as f:
+                f.write(b'keep')
+            res = g.call('export_image', {'image_id': image_id, 'path': keep, 'overwrite': True})
+            self.assertTrue(res['isError'])
+            with open(keep, 'rb') as f:
                 self.assertEqual(f.read(), b'keep')
+            # export_dirs is fine.
+            first = os.path.join(self.out, 'first.png')
+            g.call_ok('export_image', {'image_id': image_id, 'path': first})
+            # An image opened from "other" may write next to its source.
+            src = os.path.join(other, 'src.png')
+            shutil.copy(first, src)
+            opened = g.call_ok('open_image', {'path': src})['id']
+            g.call_ok('export_image', {'image_id': opened, 'path': os.path.join(other, 'out.png')})
+            self.assertTrue(os.path.isfile(os.path.join(other, 'out.png')))
+            # ... but not the image created from scratch.
+            res = g.call('export_image', {'image_id': image_id,
+                                          'path': os.path.join(other, 'out2.png')})
+            self.assertTrue(res['isError'])
+
+            # gimp-image-set-file cannot redefine "the image's folder".
+            res = g.call('pdb_call', {'name': 'gimp-image-set-file',
+                                      'args': {'image': image_id,
+                                               'file': os.path.join(other, 'x.xcf')}})
+            self.assertTrue(res['isError'])
+            self.assertIn('full', H._text(res))
+            res = g.call('export_image', {'image_id': image_id,
+                                          'path': os.path.join(other, 'out3.png')})
+            self.assertTrue(res['isError'])
+
+            # Symbolic links: a symlinked final component is refused, and a
+            # symlinked folder is resolved before the folder check.
+            link = os.path.join(self.out, 'link.png')
+            os.symlink(keep, link)
+            res = g.call('export_image', {'image_id': image_id, 'path': link, 'overwrite': True})
+            self.assertTrue(res['isError'])
+            self.assertIn('symbolic link', H._text(res))
+            with open(keep, 'rb') as f:
+                self.assertEqual(f.read(), b'keep')
+            linkdir = os.path.join(self.out, 'linkdir')
+            os.symlink(other, linkdir)
+            res = g.call('export_image', {'image_id': image_id,
+                                          'path': os.path.join(linkdir, 'via-link.png')})
+            self.assertTrue(res['isError'])
+            self.assertFalse(os.path.exists(os.path.join(other, 'via-link.png')))
+
+            # Relative paths are refused.
+            res = g.call('export_image', {'image_id': image_id, 'path': 'relative.png'})
+            self.assertTrue(res['isError'])
         finally:
             shutil.rmtree(other, ignore_errors=True)
-        res = g.call('export_image', {'image_id': image_id, 'path': 'relative.png'})
+
+    def test_24_no_writes_into_config_dir(self):
+        # Regression for the edit -> full escalation found in review: at
+        # "edit", pdb_call(file-raw-export) wrote settings.json into the
+        # bridge's config folder (new file, or overwrite after
+        # gimp-image-set-file put the image "in" that folder).
+        g = self.g
+        image_id = self.new_image(7, 1)
+        settings = os.path.join(g.config, 'settings.json')
+        with open(settings, 'rb') as f:
+            original = f.read()
+        new_target = os.path.join(g.config, 'evil.json')
+        for target, overwrite in ((new_target, False), (settings, True),
+                                  (os.path.join(g.gimpdir, 'gimprc'), True)):
+            res = g.call('pdb_call', {'name': 'file-raw-export',
+                                      'args': {'image': image_id, 'file': target},
+                                      'overwrite': overwrite})
+            self.assertTrue(res['isError'], H._text(res))
+            res = g.call('export_image', {'image_id': image_id, 'path': target,
+                                          'overwrite': overwrite})
+            self.assertTrue(res['isError'], H._text(res))
+            self.assertIn('configuration folder', H._text(res))
+        self.assertFalse(os.path.exists(new_target))
+        with open(settings, 'rb') as f:
+            self.assertEqual(f.read(), original)
+        res = g.call('pdb_call', {'name': 'gimp-image-set-file',
+                                  'args': {'image': image_id,
+                                           'file': os.path.join(g.config, 'x.xcf')}})
         self.assertTrue(res['isError'])
+
+    def test_25_settings_not_hot_reloaded(self):
+        # Regression: a settings.json rewritten while GAIMP runs used to be
+        # reloaded on the next call, so {"permission": "full"} enabled
+        # run_python with no restart.
+        g = self.g
+        path = os.path.join(g.config, 'settings.json')
+        with open(path, 'rb') as f:
+            original = f.read()
+        try:
+            time.sleep(1.1)
+            with open(path, 'w') as f:
+                json.dump({'permission': 'full', 'allow_remote': True}, f)
+            names = {t['name'] for t in g.rpc('tools/list').json()['result']['tools']}
+            self.assertNotIn('run_python', names)
+            res = g.call('run_python', {'code': 'result = 1'})
+            self.assertTrue(res['isError'])
+            self.assertIn('full', H._text(res))
+        finally:
+            with open(path, 'wb') as f:
+                f.write(original)
+
+    def test_26_pdb_call_category_rule(self):
+        g = self.g
+        # pdb_describe reports the level a procedure needs.
+        self.assertEqual(g.call_ok('pdb_describe', {'name': 'gimp-image-get-width'})['min_level'],
+                         'read-only')
+        self.assertEqual(g.call_ok('pdb_describe', {'name': 'gimp-drawable-edit-fill'})['min_level'],
+                         'edit')
+        for name in ('gimp-file-save', 'gimp-gimprc-set', 'gimp-image-set-file',
+                     'gimp-image-undo-disable', 'gimp-image-clean-all'):
+            self.assertEqual(g.call_ok('pdb_describe', {'name': name})['min_level'], 'full', name)
+            res = g.call('pdb_call', {'name': name, 'args': {}})
+            self.assertTrue(res['isError'], name)
+            self.assertIn('permission denied', H._text(res), name)
+        # Plug-in procedures (file formats, Script-Fu, filters) need full.
+        found = g.call_ok('pdb_search', {'query': 'file-png-export'})['procedures']
+        if found:
+            self.assertEqual(g.call_ok('pdb_describe', {'name': 'file-png-export'})['min_level'],
+                             'full')
+        # A filter through the PDB must be a listed image filter.
+        image_id = self.new_image(4, 4)
+        layer = g.call_ok('image_info', {'image_id': image_id})['layers'][0]['id']
+        res = g.call('pdb_call', {'name': 'gimp-drawable-filter-new',
+                                  'args': {'drawable': layer, 'operation-name': 'gegl:save',
+                                           'name': 'x'}})
+        self.assertTrue(res['isError'], H._text(res))
+
+    def test_27_string_path_plugin_needs_full(self):
+        # Script-Fu exporters take a folder and a file name (SF-DIRNAME,
+        # SF-STRING); at "edit" any plug-in procedure is refused.
+        g = self.g
+        found = [p['name'] for p in g.call_ok('pdb_search', {'query': 'palette-export-css'})['procedures']]
+        if 'gimp-palette-export-css' not in found:
+            self.skipTest('Script-Fu palette exporters are not installed here')
+        args = [a['name'] for a in g.call_ok('pdb_describe', {'name': 'gimp-palette-export-css'})['arguments']
+                if a['name'] != 'run-mode']
+        res = g.call('pdb_call', {'name': 'gimp-palette-export-css',
+                                  'args': {args[0]: g.config, args[1]: 'x.css'}})
+        self.assertTrue(res['isError'])
+        self.assertIn('full', H._text(res))
+        self.assertFalse(os.path.exists(os.path.join(g.config, 'x.css')))
 
     # -- HTTP-level security ----------------------------------------------
 
@@ -457,7 +640,8 @@ class LiveFullAndBindTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.g = H.GaimpInstance(settings={'permission': 'full', 'bind': '0.0.0.0'})
+        cls.g = H.GaimpInstance(settings={'permission': 'full', 'bind': '0.0.0.0',
+                                           'call_timeout': 5})
         try:
             cls.g.start()
         except Exception:
@@ -483,6 +667,115 @@ class LiveFullAndBindTests(unittest.TestCase):
         res = self.g.call('run_python', {'code': 'raise ValueError("boom")'})
         self.assertTrue(res['isError'])
         self.assertIn('boom', H._text(res))
+
+    def test_config_dir_protected_at_full(self):
+        g = self.g
+        image_id = g.call_ok('new_image', {'width': 3, 'height': 3})['id']
+        settings = os.path.join(g.config, 'settings.json')
+        with open(settings, 'rb') as f:
+            original = f.read()
+        for target in (os.path.join(g.config, 'evil.json'), settings,
+                       os.path.join(g.gimpdir, 'gimprc')):
+            for tool, args in (('pdb_call', {'name': 'file-raw-export',
+                                             'args': {'image': image_id, 'file': target},
+                                             'overwrite': True}),
+                               ('export_image', {'image_id': image_id, 'path': target,
+                                                 'overwrite': True})):
+                res = g.call(tool, args)
+                self.assertTrue(res['isError'], (tool, target))
+                self.assertIn('configuration folder', H._text(res), (tool, target))
+        self.assertFalse(os.path.exists(os.path.join(g.config, 'evil.json')))
+        with open(settings, 'rb') as f:
+            self.assertEqual(f.read(), original)
+        # Via a symlinked folder that points into the config folder.
+        other = tempfile.mkdtemp(prefix='gaimp-mcp-full-')
+        try:
+            os.symlink(g.config, os.path.join(other, 'cfg'))
+            res = g.call('export_image', {'image_id': image_id,
+                                          'path': os.path.join(other, 'cfg', 'evil2.json')})
+            self.assertTrue(res['isError'])
+            self.assertFalse(os.path.exists(os.path.join(g.config, 'evil2.json')))
+            # Input files there are not readable either (the token lives there).
+            res = g.call('pdb_call', {'name': 'gimp-file-load',
+                                      'args': {'file': os.path.join(g.config, 'token')}})
+            self.assertTrue(res['isError'])
+            self.assertIn('configuration folder', H._text(res))
+            res = g.call('open_image', {'path': os.path.join(g.config, 'token')})
+            self.assertTrue(res['isError'])
+            self.assertIn('configuration folder', H._text(res))
+        finally:
+            shutil.rmtree(other, ignore_errors=True)
+
+    def test_palette_export_into_config_refused(self):
+        g = self.g
+        found = [p['name'] for p in g.call_ok('pdb_search', {'query': 'palette-export-css'})['procedures']]
+        if 'gimp-palette-export-css' not in found:
+            self.skipTest('Script-Fu palette exporters are not installed here')
+        args = [a['name'] for a in g.call_ok('pdb_describe', {'name': 'gimp-palette-export-css'})['arguments']
+                if a['name'] != 'run-mode']
+        before = set(os.listdir(g.config))
+        res = g.call('pdb_call', {'name': 'gimp-palette-export-css',
+                                  'args': {args[0]: g.config, args[1]: 'x.css'}})
+        self.assertTrue(res['isError'], H._text(res))
+        self.assertIn('configuration folder', H._text(res))
+        self.assertEqual(set(os.listdir(g.config)) - before, set())
+
+    def test_raw_export_pal_sidecar_checked(self):
+        g = self.g
+        if not g.call_ok('pdb_search', {'query': 'file-raw-export'})['procedures']:
+            self.skipTest('file-raw-data is not available')
+        image_id = g.call_ok('new_image', {'width': 4, 'height': 4})['id']
+        g.call_ok('pdb_call', {'name': 'gimp-image-convert-indexed',
+                               'args': {'image': image_id, 'dither-type': 'none',
+                                        'palette-type': 'generate', 'num-cols': 4,
+                                        'alpha-dither': False, 'remove-unused': True,
+                                        'palette': ''}})
+        other = tempfile.mkdtemp(prefix='gaimp-mcp-full-')
+        try:
+            target = os.path.join(other, 'x.data')
+            with open(target + '.pal', 'wb') as f:
+                f.write(b'keep')
+            res = g.call('pdb_call', {'name': 'file-raw-export',
+                                      'args': {'image': image_id, 'file': target}})
+            self.assertTrue(res['isError'], H._text(res))
+            self.assertIn('.pal', H._text(res))
+            self.assertFalse(os.path.exists(target))
+            with open(target + '.pal', 'rb') as f:
+                self.assertEqual(f.read(), b'keep')
+            os.unlink(target + '.pal')
+            os.symlink(os.path.join(other, 'victim'), target + '.pal')
+            res = g.call('pdb_call', {'name': 'file-raw-export',
+                                      'args': {'image': image_id, 'file': target},
+                                      'overwrite': True})
+            self.assertTrue(res['isError'], H._text(res))
+            self.assertFalse(os.path.exists(os.path.join(other, 'victim')))
+        finally:
+            shutil.rmtree(other, ignore_errors=True)
+
+    def test_undo_proc_label(self):
+        # The label core uses for the undo group (see test_11).
+        res = self.g.call_ok('run_python', {'code': (
+            "p = Gimp.get_pdb().lookup_procedure('gaimp-mcp-agent-fill-selection')\n"
+            "result = p.get_menu_label() if p else None")})
+        self.assertEqual(res['result'], 'Agent: fill__selection')
+
+    def test_zz_timeout_then_busy(self):
+        g = self.g
+        t0 = time.monotonic()
+        res = g.call('run_python', {'code': 'import time\ntime.sleep(9)\nresult = 1'})
+        self.assertTrue(res['isError'])
+        self.assertIn('timed out', H._text(res))
+        self.assertLess(time.monotonic() - t0, 8.5)
+        res = g.call('list_images')
+        self.assertTrue(res['isError'])
+        self.assertIn('busy', H._text(res))
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            res = g.call('list_images')
+            if not res['isError']:
+                break
+            time.sleep(0.5)
+        self.assertFalse(res['isError'], H._text(res))
 
     def test_overwrite_anywhere_at_full(self):
         other = tempfile.mkdtemp(prefix='gaimp-mcp-full-')
@@ -531,9 +824,10 @@ class ShimTests(unittest.TestCase):
         env = dict(g.env)
         env['GAIMP_MCP_GAIMP'] = g.binary
         env['GAIMP_MCP_START_TIMEOUT'] = str(int(H.START_TIMEOUT))
-        proc = subprocess.Popen([sys.executable, H.shim_path()], env=env, cwd=g.tmp,
-                                stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                stderr=open(g.log_path, 'wb'))
+        with open(g.log_path, 'wb') as log:
+            proc = subprocess.Popen([sys.executable, H.shim_path()], env=env, cwd=g.tmp,
+                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                    stderr=log)
         try:
             def send(msg):
                 proc.stdin.write((json.dumps(msg) + '\n').encode())
@@ -573,6 +867,130 @@ class ShimTests(unittest.TestCase):
             if proc.poll() is None:
                 proc.kill()
                 proc.wait()
+            g.cleanup()
+
+    def _start_shim(self, g):
+        env = dict(g.env)
+        env['GAIMP_MCP_GAIMP'] = g.binary
+        env['GAIMP_MCP_START_TIMEOUT'] = str(int(H.START_TIMEOUT))
+        with open(g.log_path, 'ab') as log:
+            return subprocess.Popen([sys.executable, H.shim_path()], env=env, cwd=g.tmp,
+                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                    stderr=log)
+
+    def _talk(self, proc, msg):
+        proc.stdin.write((json.dumps(msg) + '\n').encode())
+        proc.stdin.flush()
+        if 'id' not in msg:
+            return None
+        line = proc.stdout.readline()
+        self.assertTrue(line, 'shim closed stdout')
+        return json.loads(line)
+
+    def _init(self, proc):
+        r = self._talk(proc, {'jsonrpc': '2.0', 'id': 1, 'method': 'initialize',
+                              'params': {'protocolVersion': '2025-06-18', 'capabilities': {},
+                                         'clientInfo': {'name': 'shim-test', 'version': '1'}}})
+        self.assertIn('result', r, r)
+        self._talk(proc, {'jsonrpc': '2.0', 'method': 'notifications/initialized'})
+
+    @staticmethod
+    def _alive(pid):
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        # A zombie still answers kill(0); check /proc where available.
+        try:
+            with open('/proc/%d/stat' % pid) as f:
+                return f.read().split(') ', 1)[1][0] != 'Z'
+        except OSError:
+            return True
+
+    def test_shim_sigkill_does_not_orphan_gaimp(self):
+        g = H.GaimpInstance()
+        proc = self._start_shim(g)
+        pid = None
+        try:
+            self._init(proc)
+            with open(os.path.join(g.config, 'shim-launched.json')) as f:
+                pid = json.load(f)['pid']
+            self.assertTrue(self._alive(pid))
+            proc.kill()
+            proc.wait()
+            deadline = time.monotonic() + 40
+            while self._alive(pid) and time.monotonic() < deadline:
+                time.sleep(0.3)
+            self.assertFalse(self._alive(pid), 'GAIMP %d outlived its SIGKILLed shim' % pid)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+            if pid and self._alive(pid):
+                os.kill(pid, signal.SIGKILL)
+            g.cleanup()
+
+    def test_two_shims_share_one_gaimp(self):
+        g = H.GaimpInstance()
+        a = self._start_shim(g)
+        b = self._start_shim(g)
+        try:
+            self._init(a)
+            self._init(b)
+            with open(os.path.join(g.config, 'shim-launched.json')) as f:
+                pid = json.load(f)['pid']
+            ra = self._talk(a, {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/call',
+                                'params': {'name': 'new_image', 'arguments': {'width': 3, 'height': 3}}})
+            self.assertIn('result', ra)
+            # Only one GAIMP: both see the same image list.
+            rb = self._talk(b, {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/call',
+                                'params': {'name': 'list_images', 'arguments': {}}})
+            ids = [i['id'] for i in rb['result']['structuredContent']['images']]
+            self.assertIn(ra['result']['structuredContent']['id'], ids)
+            # Closing the first shim keeps the shared GAIMP for the second.
+            a.stdin.close()
+            a.wait(60)
+            time.sleep(2)
+            self.assertTrue(self._alive(pid))
+            rb = self._talk(b, {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/list'})
+            self.assertTrue(rb['result']['tools'])
+            b.stdin.close()
+            b.wait(60)
+            deadline = time.monotonic() + 40
+            while self._alive(pid) and time.monotonic() < deadline:
+                time.sleep(0.3)
+            self.assertFalse(self._alive(pid))
+        finally:
+            for p in (a, b):
+                if p.poll() is None:
+                    p.kill()
+                    p.wait()
+            g.cleanup()
+
+    def test_shim_survives_bridge_restart(self):
+        # A restarted bridge forgets the session: the shim must map the
+        # id:null 404 error to the request and re-initialize transparently.
+        g = H.GaimpInstance()
+        g.start()
+        proc = self._start_shim(g)
+        try:
+            self._init(proc)
+            r = self._talk(proc, {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'})
+            self.assertTrue(r['result']['tools'])
+            g.stop()
+            g.start()
+            r = self._talk(proc, {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/list'})
+            self.assertEqual(r['id'], 3)
+            self.assertIn('result', r, r)
+            self.assertTrue(r['result']['tools'])
+        finally:
+            if proc.poll() is None:
+                proc.stdin.close()
+                try:
+                    proc.wait(30)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait()
             g.cleanup()
 
 

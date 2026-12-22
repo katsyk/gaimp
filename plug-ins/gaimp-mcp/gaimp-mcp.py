@@ -49,6 +49,10 @@ class GaimpMcp(Gimp.PlugIn):
         self.loop = None
         self._pending = None
         self._undo_procs = {}
+        # Undo label of the last run_undo_step ("Agent: <tool>"), or None
+        # when it fell back to an unlabelled group.  Read by the backend
+        # for the activity log.
+        self.last_undo_label = None
 
     # GimpPlugIn virtual methods -----------------------------------------
 
@@ -175,6 +179,7 @@ class GaimpMcp(Gimp.PlugIn):
 
     def run_undo_step(self, image, tool, fn):
         """Run fn() (main thread) so that it forms one undo step on image."""
+        self.last_undo_label = None
         try:
             if tool in self._undo_procs and self._pending is None:
                 box = {}
@@ -183,6 +188,7 @@ class GaimpMcp(Gimp.PlugIn):
                 if proc is not None:
                     proc.run(proc.create_config())
                 if self._pending is None and box:
+                    self.last_undo_label = 'Agent: %s' % tool
                     if 'error' in box:
                         raise box['error']
                     return box.get('result')

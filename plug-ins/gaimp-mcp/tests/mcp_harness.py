@@ -1,3 +1,19 @@
+#   GAIMP - AI-native image editor
+#   Copyright (C) 2026 The GAIMP authors
+#
+#   This program is free software: you can redistribute it and/or modify
+#   it under the terms of the GNU General Public License as published by
+#   the Free Software Foundation; either version 3 of the License, or
+#   (at your option) any later version.
+#
+#   This program is distributed in the hope that it will be useful,
+#   but WITHOUT ANY WARRANTY; without even the implied warranty of
+#   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#   GNU General Public License for more details.
+#
+#   You should have received a copy of the GNU General Public License
+#   along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
 """Test harness for the gaimp-mcp bridge.
 
 Starts a headless ``gaimp-console -i`` with a throw-away configuration
@@ -7,8 +23,8 @@ Two ways to find GAIMP:
 
 * in-build (``meson test``): ``GIMP_SELF_IN_BUILD`` and
   ``GIMP_GLOBAL_BUILD_ROOT`` come from the build's run environment.  The
-  bridge sources and the file-png plug-in are copied into a private
-  ``GIMP_TESTING_PLUGINDIRS`` directory, so only those two plug-ins load.
+  bridge sources and the file-png and file-raw-data plug-ins are copied
+  into a private ``GIMP_TESTING_PLUGINDIRS`` directory, so only those load.
 * installed: ``GAIMP_MCP_TEST_GAIMP=/prefix/bin/gaimp-console-3.3``; the
   installed plug-ins are used and only the configuration is temporary.
 
@@ -114,10 +130,13 @@ class GaimpInstance:
                 shutil.copy(os.path.join(PLUGIN_SRC, name), os.path.join(dst, name))
             os.chmod(os.path.join(dst, 'gaimp-mcp.py'), 0o755)
             root = env['GIMP_GLOBAL_BUILD_ROOT']
-            png = os.path.join(root, 'plug-ins', 'common', 'file-png')
-            if os.path.isfile(png):
-                os.makedirs(os.path.join(plugdir, 'file-png'))
-                shutil.copy(png, os.path.join(plugdir, 'file-png', 'file-png'))
+            # file-png for exports; file-raw-data for the write-policy
+            # regression tests (its .pal sidecar, raw exports).
+            for plug in ('file-png', 'file-raw-data'):
+                exe = os.path.join(root, 'plug-ins', 'common', plug)
+                if os.path.isfile(exe):
+                    os.makedirs(os.path.join(plugdir, plug))
+                    shutil.copy(exe, os.path.join(plugdir, plug, plug))
             env['GIMP_TESTING_PLUGINDIRS'] = plugdir
             env.pop('GIMP_TESTING_PLUG_INS', None)
         if extra:

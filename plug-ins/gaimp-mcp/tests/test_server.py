@@ -20,12 +20,17 @@ These need neither GAIMP nor the Gimp module and always run.
 """
 
 import http.client
+import http.server
+import threading
 import json
 import os
 import shutil
+import socket
 import stat
+import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -51,7 +56,7 @@ class FakeBackend:
     def has_tool(self, name):
         return name in ('echo', 'fail', 'crash', 'danger')
 
-    def call_tool(self, name, args, settings):
+    def call_tool(self, name, args, settings, record=None):
         self.calls.append((name, args, settings['permission']))
         if name == 'fail':
             raise srv.ToolError('it failed')
@@ -154,11 +159,20 @@ class CoreTests(unittest.TestCase):
         _, session = self.init()
         resp, _ = self.rpc('tools/list', {}, session)
         self.assertEqual([t['name'] for t in resp['result']['tools']], ['echo'])
+
+    def test_settings_not_hot_reloaded(self):
+        # Review finding 1c: an agent that manages to write settings.json
+        # must not get a new permission level without a GAIMP restart.
+        _, session = self.init()
         with open(os.path.join(self.dir, 'settings.json'), 'w') as f:
             json.dump({'permission': 'full'}, f)
         os.utime(os.path.join(self.dir, 'settings.json'), ns=(1, 1))
         resp, _ = self.rpc('tools/list', {}, session)
-        self.assertEqual([t['name'] for t in resp['result']['tools']], ['echo', 'danger'])
+        self.assertEqual([t['name'] for t in resp['result']['tools']], ['echo'])
+        self.rpc('tools/call', {'name': 'echo', 'arguments': {}}, session)
+        self.assertEqual(self.backend.calls[-1][2], 'edit')
+        # A fresh start does read it.
+        self.assertEqual(srv.Settings(self.dir).get('permission'), 'full')
 
 
 class SettingsTokenTests(unittest.TestCase):
@@ -192,6 +206,40 @@ class SettingsTokenTests(unittest.TestCase):
         self.assertEqual(stat.S_IMODE(os.stat(path).st_mode), 0o600)
         again, _ = srv.read_or_create_token(self.dir)
         self.assertEqual(token, again)
+
+    def test_token_perms_repaired(self):
+        token, path = srv.read_or_create_token(self.dir)
+        os.chmod(path, 0o644)
+        again, _ = srv.read_or_create_token(self.dir)
+        self.assertEqual(token, again)
+        self.assertEqual(stat.S_IMODE(os.stat(path).st_mode), 0o600)
+
+    def test_token_symlink_not_followed(self):
+        target = os.path.join(self.dir, 'elsewhere')
+        with open(target, 'w') as f:
+            f.write('x' * 64)
+        _, path = srv.read_or_create_token(self.dir)
+        os.unlink(path)
+        os.symlink(target, path)
+        token, path2 = srv.read_or_create_token(self.dir)
+        self.assertFalse(os.path.islink(path2))
+        self.assertNotEqual(token, 'x' * 64)
+        with open(target) as f:
+            self.assertEqual(f.read(), 'x' * 64)
+
+    def test_token_creation_race(self):
+        # Review finding 3: concurrent first starts must agree on one token.
+        script = ('import sys; sys.path.insert(0, %r); import gaimp_mcp_server as s; '
+                  'print(s.read_or_create_token(sys.argv[1])[0])' % os.path.dirname(HERE))
+        for round_ in range(5):
+            d = os.path.join(self.dir, 'r%d' % round_)
+            os.makedirs(d)
+            procs = [subprocess.Popen([sys.executable, '-c', script, d], stdout=subprocess.PIPE)
+                     for _ in range(8)]
+            tokens = {p.communicate(timeout=60)[0].strip() for p in procs}
+            self.assertEqual(len(tokens), 1, tokens)
+            with open(os.path.join(d, 'token'), 'rb') as f:
+                self.assertEqual(f.read().strip(), tokens.pop())
 
     def test_loopback_detection(self):
         for host in ('127.0.0.1', '::1', 'localhost'):
@@ -250,6 +298,105 @@ class HttpTests(unittest.TestCase):
         self.bridge.stop()
         self.assertFalse(os.path.exists(path))
 
+    def _init_msg(self):
+        return {'jsonrpc': '2.0', 'id': 1, 'method': 'initialize',
+                'params': {'protocolVersion': '2025-06-18', 'capabilities': {},
+                           'clientInfo': {'name': 'unit'}}}
+
+    def test_session_required(self):
+        # Review finding 7: after initialize every request needs a session.
+        ping = {'jsonrpc': '2.0', 'id': 2, 'method': 'ping'}
+        resp, _ = self.post(ping)
+        self.assertEqual(resp.status, 400)
+        resp, _ = self.post(ping, headers={'Mcp-Session-Id': 'nope'})
+        self.assertEqual(resp.status, 404)
+        resp, _ = self.post(self._init_msg())
+        sid = resp.getheader('Mcp-Session-Id')
+        resp, data = self.post(ping, headers={'Mcp-Session-Id': sid})
+        self.assertEqual(resp.status, 200)
+        self.assertEqual(json.loads(data)['result'], {})
+
+    def test_accept_header(self):
+        resp, _ = self.post(self._init_msg(), headers={'Accept': 'text/html'})
+        self.assertEqual(resp.status, 406)
+        resp, _ = self.post(self._init_msg(), headers={'Accept': 'application/json;q=0'})
+        self.assertEqual(resp.status, 406)
+        for accept in ('application/json', '*/*', 'text/event-stream, application/*'):
+            resp, _ = self.post(self._init_msg(), headers={'Accept': accept})
+            self.assertEqual(resp.status, 200, accept)
+
+    def test_idle_connection_timeout(self):
+        old = srv._Handler.timeout
+        srv._Handler.timeout = 1
+        try:
+            s = socket.create_connection(('127.0.0.1', self.info['port']), 5)
+            s.settimeout(10)
+            t0 = time.monotonic()
+            data = s.recv(100)   # server must hang up on the idle client
+            self.assertEqual(data, b'')
+            self.assertLess(time.monotonic() - t0, 8)
+            s.close()
+        finally:
+            srv._Handler.timeout = old
+
+    def test_connection_cap(self):
+        d = tempfile.mkdtemp(prefix='gaimp-mcp-unit-')
+        old = srv.MAX_CONNECTIONS
+        srv.MAX_CONNECTIONS = 2
+        b = srv.BridgeServer(d, FakeBackend(), env={'GAIMP_MCP_PORT': '0'})
+        info = b.start()
+        srv.MAX_CONNECTIONS = old
+        try:
+            idle = [socket.create_connection(('127.0.0.1', info['port']), 5) for _ in range(2)]
+            time.sleep(0.3)
+            s = socket.create_connection(('127.0.0.1', info['port']), 5)
+            s.settimeout(5)
+            self.assertTrue(s.recv(100).startswith(b'HTTP/1.1 503'))
+            s.close()
+            for c in idle:
+                c.close()
+            time.sleep(0.3)
+            conn = http.client.HTTPConnection('127.0.0.1', info['port'], timeout=5)
+            conn.request('GET', '/mcp')
+            self.assertEqual(conn.getresponse().status, 401)
+            conn.close()
+        finally:
+            b.stop()
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_host_checked_in_remote_mode(self):
+        # Review finding 5: remote mode keeps a Host allowlist.
+        d = tempfile.mkdtemp(prefix='gaimp-mcp-unit-')
+        try:
+            os.makedirs(os.path.join(d, 'gaimp-mcp'))
+            with open(os.path.join(d, 'gaimp-mcp', 'settings.json'), 'w') as f:
+                json.dump({'bind': '0.0.0.0', 'allow_remote': True,
+                           'allowed_hosts': ['gaimp.example']}, f)
+            b = srv.BridgeServer(d, FakeBackend(), env={'GAIMP_MCP_PORT': '0'})
+            info = b.start()
+            try:
+                self.assertTrue(info['remote'])
+
+                def go(host):
+                    conn = http.client.HTTPConnection('127.0.0.1', info['port'], timeout=10)
+                    conn.putrequest('POST', '/mcp', skip_host=True)
+                    body = json.dumps(self._init_msg()).encode()
+                    for k, v in (('Host', host), ('Content-Type', 'application/json'),
+                                 ('Authorization', 'Bearer ' + b.token),
+                                 ('Content-Length', str(len(body)))):
+                        conn.putheader(k, v)
+                    conn.endheaders(body)
+                    st = conn.getresponse().status
+                    conn.close()
+                    return st
+                self.assertEqual(go('evil.example:%d' % info['port']), 403)
+                self.assertEqual(go('gaimp.example:%d' % info['port']), 200)
+                self.assertEqual(go('127.0.0.1:%d' % info['port']), 200)
+            finally:
+                b.stop()
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
     def test_remote_bind_refused_without_opt_in(self):
         d = tempfile.mkdtemp(prefix='gaimp-mcp-unit-')
         try:
@@ -266,6 +413,113 @@ class HttpTests(unittest.TestCase):
                 b.stop()
         finally:
             shutil.rmtree(d, ignore_errors=True)
+
+
+class _FakeBridgeHandler(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def do_POST(self):
+        st = self.server.state
+        msg = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+        sid = self.headers.get('Mcp-Session-Id')
+        st['seen'].append((msg.get('method'), msg.get('id'), sid))
+
+        def send(code, obj, headers=()):
+            body = json.dumps(obj).encode() if obj is not None else b''
+            self.send_response(code)
+            for k, v in headers:
+                self.send_header(k, v)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        if msg.get('method') == 'initialize':
+            st['n'] += 1
+            st['session'] = 's%d' % st['n']
+            send(200, {'jsonrpc': '2.0', 'id': msg['id'],
+                       'result': {'protocolVersion': '2025-06-18', 'capabilities': {},
+                                  'serverInfo': {'name': 'fake'}}},
+                 [('Mcp-Session-Id', st['session'])])
+        elif 'id' not in msg:
+            send(202, None)
+        elif sid != st['session']:
+            send(404, {'jsonrpc': '2.0', 'id': None,
+                       'error': {'code': -32600, 'message': 'Unknown session'}})
+        elif msg.get('method') == 'bad':
+            send(400, {'jsonrpc': '2.0', 'id': None,
+                       'error': {'code': -32600, 'message': 'rejected'}})
+        else:
+            send(200, {'jsonrpc': '2.0', 'id': msg['id'], 'result': {'ok': sid}})
+
+
+class ShimUnitTests(unittest.TestCase):
+    """The stdio shim against a fake bridge (no GAIMP needed)."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp(prefix='gaimp-mcp-shim-')
+        os.makedirs(os.path.join(self.dir, 'gaimp-mcp'))
+        with open(os.path.join(os.path.dirname(HERE), 'gaimp-mcp.in')) as f:
+            src = f.read()
+        for k, v in (('GIMPDIR', 'GAIMP'), ('GIMP_APP_VERSION', '3.3'),
+                     ('GIMP_CONSOLE', 'gaimp-console-3.3'), ('GIMP_VERSION', 'test')):
+            src = src.replace('@%s@' % k, v)
+        self.shim = os.path.join(self.dir, 'gaimp-mcp-shim.py')
+        with open(self.shim, 'w') as f:
+            f.write(src)
+        self.httpd = http.server.ThreadingHTTPServer(('127.0.0.1', 0), _FakeBridgeHandler)
+        self.httpd.state = {'n': 0, 'session': None, 'seen': []}
+        threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+        port = self.httpd.server_address[1]
+        token = os.path.join(self.dir, 'gaimp-mcp', 'token')
+        with open(token, 'w') as f:
+            f.write('t' * 40)
+        with open(os.path.join(self.dir, 'gaimp-mcp', 'server.json'), 'w') as f:
+            json.dump({'url': 'http://127.0.0.1:%d/mcp' % port, 'host': '127.0.0.1',
+                       'port': port, 'pid': os.getpid(), 'token_file': token}, f)
+
+    def tearDown(self):
+        self.httpd.shutdown()
+        self.httpd.server_close()
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def test_error_ids_and_session_recovery(self):
+        env = dict(os.environ, GIMP3_DIRECTORY=self.dir, GAIMP_MCP_NO_LAUNCH='1')
+        p = subprocess.Popen([sys.executable, self.shim], stdin=subprocess.PIPE,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, text=True)
+
+        def ask(msg):
+            p.stdin.write(json.dumps(msg) + '\n')
+            p.stdin.flush()
+            return json.loads(p.stdout.readline())
+        try:
+            r = ask({'jsonrpc': '2.0', 'id': 1, 'method': 'initialize',
+                     'params': {'protocolVersion': '2025-06-18', 'capabilities': {},
+                                'clientInfo': {'name': 'unit'}}})
+            self.assertEqual(r['id'], 1)
+            p.stdin.write(json.dumps({'jsonrpc': '2.0', 'method': 'notifications/initialized'})
+                          + '\n')
+            r = ask({'jsonrpc': '2.0', 'id': 2, 'method': 'ping'})
+            self.assertEqual(r, {'jsonrpc': '2.0', 'id': 2, 'result': {'ok': 's1'}})
+            # An HTTP-level error without an id is answered with the
+            # client's request id instead of id: null (review finding 6c).
+            r = ask({'jsonrpc': '2.0', 'id': 3, 'method': 'bad'})
+            self.assertEqual(r['id'], 3)
+            self.assertEqual(r['error']['message'], 'rejected')
+            # The bridge "restarts" and forgets the session: the shim
+            # re-initializes transparently and retries.
+            self.httpd.state['session'] = 'gone'
+            r = ask({'jsonrpc': '2.0', 'id': 4, 'method': 'ping'})
+            self.assertEqual(r, {'jsonrpc': '2.0', 'id': 4, 'result': {'ok': 's2'}})
+            methods = [m for m, _, _ in self.httpd.state['seen']]
+            self.assertEqual(methods[-4:], ['ping', 'initialize', 'notifications/initialized',
+                                            'ping'])
+        finally:
+            p.stdin.close()
+            p.wait(20)
+            p.stdout.close()
+            p.stderr.close()
 
 
 class PngTests(unittest.TestCase):

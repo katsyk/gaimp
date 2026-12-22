@@ -32,6 +32,7 @@ import re
 import threading
 import time
 import traceback
+import urllib.parse
 
 import gi
 gi.require_version('Gimp', '3.0')
@@ -58,9 +59,22 @@ class MainThreadRunner:
     """Run callables on the GLib main loop and wait for their result."""
 
     def __init__(self):
-        self._busy = threading.Lock()
+        self._lock = threading.Lock()
+        # Event of a call that timed out while already running on the main
+        # thread; until it finishes, new calls are refused as "busy" instead
+        # of silently piling up behind it.
+        self._stuck = None
+
+    def busy(self):
+        with self._lock:
+            if self._stuck is not None and self._stuck.is_set():
+                self._stuck = None
+            return self._stuck is not None
 
     def run(self, fn, timeout):
+        if self.busy():
+            raise ToolError('busy: an earlier call timed out and is still running in GAIMP; '
+                            'retry in a moment')
         done = threading.Event()
         box = {'state': 'queued'}
         lock = threading.Lock()
@@ -86,6 +100,8 @@ class MainThreadRunner:
                 if not started:
                     box['state'] = 'abandoned'
             if started:
+                with self._lock:
+                    self._stuck = done
                 raise ToolError('timed out after %ss; the operation is still running in GAIMP '
                                 'and its result will be discarded (check image_info before '
                                 'retrying)' % timeout)
@@ -302,9 +318,12 @@ def image_full_info(image):
     return info
 
 
-def image_dirs(image):
+def image_dirs(image, include_exported=True):
+    getters = ['get_file', 'get_xcf_file', 'get_imported_file']
+    if include_exported:
+        getters.append('get_exported_file')
     dirs = set()
-    for getter in ('get_file', 'get_xcf_file', 'get_imported_file', 'get_exported_file'):
+    for getter in getters:
         f = getattr(image, getter)()
         path = f.get_path() if f is not None else None
         if path:
@@ -347,6 +366,14 @@ def _enum_class(spec):
     pt = _pytype(spec)
     if isinstance(pt, type) and issubclass(pt, GObject.GEnum):
         return pt
+    # The wrapper class is created lazily: until something touches e.g.
+    # Gimp.ConvertDitherType, the GType has no Python type yet.
+    gname = spec.value_type.name
+    for prefix, module in (('Gimp', Gimp), ('Gegl', Gegl)):
+        if gname.startswith(prefix):
+            cls = getattr(module, gname[len(prefix):], None)
+            if isinstance(cls, type) and issubclass(cls, GObject.GEnum):
+                return cls
     return type(spec.default_value)
 
 
@@ -616,14 +643,76 @@ def value_to_json(value, depth=0):
 # ---------------------------------------------------------------------------
 # Permissions
 
-# Procedures that can run arbitrary code, change global state or talk to
-# the plug-in machinery: only at "full".
-FULL_ONLY_PREFIXES = (
-    'python-fu-eval', 'plug-in-script-fu-eval', 'plug-in-script-fu-console',
-    'plug-in-script-fu-server', 'plug-in-script-fu-text-console', 'gimp-quit',
-    'gimp-gimprc-set', 'gimp-pdb-set-', 'gimp-pdb-temp', 'gimp-pdb-dump', 'gimp-plug-in',
-    'extension-', 'gimp-temp-file', 'gimp-pdb-set-data',
+# pdb_call permission policy
+#
+#   read-only: pure core query procedures only (pdb_is_query).
+#   edit:      queries, plus core (INTERNAL) procedures from the families
+#              below that act on images, items or the bridge's own PDB
+#              context, and take no file argument.  Everything else --
+#              plug-ins (filters, file formats, Script-Fu, Python-Fu),
+#              file I/O, preferences (gimprc), the PDB itself, global
+#              resources (brushes, palettes, fonts, ...), clipboard
+#              buffers, displays, help, quit -- needs "full".  Unknown
+#              procedures are denied by default.
+#   full:      anything except the bridge's own procedures.
+#
+# gimp-context-* procedures only change the PDB context GAIMP created for
+# this plug-in (app/pdb/gimppdbcontext.c: all properties defined locally,
+# the user's context is only the parent), not the user's tool options.
+EDIT_FAMILIES = (
+    'gimp-image-', 'gimp-layer-', 'gimp-drawable-', 'gimp-item-', 'gimp-channel-',
+    'gimp-selection-', 'gimp-path-', 'gimp-text-layer-', 'gimp-text-', 'gimp-group-layer-',
+    'gimp-floating-sel-', 'gimp-context-',
 )
+
+# Core procedures inside those families that still need "full": they set
+# file names (which would redefine "the image's folder"), mark images
+# clean, or switch undo off/around (which would defeat one-call-one-undo).
+EDIT_DENY = frozenset((
+    'gimp-image-set-file', 'gimp-image-clean-all',
+    'gimp-image-undo-disable', 'gimp-image-undo-enable', 'gimp-image-undo-freeze',
+    'gimp-image-undo-thaw', 'gimp-image-undo-group-start', 'gimp-image-undo-group-end',
+    'gimp-image-import-paths-from-file', 'gimp-image-export-path-to-file',
+    'gimp-image-set-color-profile-from-file', 'gimp-image-set-simulation-profile-from-file',
+    'gimp-image-convert-color-profile-from-file',
+))
+
+# Never callable through pdb_call, at any level.
+NEVER = ('extension-gaimp-mcp',)
+
+# String argument names that suggest a file system path.
+_PATHISH = re.compile(r'(file|uri|url|dir|folder|filename|path-name)', re.I)
+
+
+def _has_file_args(proc):
+    for spec in proc.get_arguments():
+        vt = spec.value_type
+        if vt.is_a(Gio.File.__gtype__):
+            return True
+        if GObject.type_fundamental(vt) == GObject.TYPE_STRING and _PATHISH.search(spec.name):
+            return True
+    return False
+
+
+def _file_action(spec):
+    """GimpFileChooserAction of a GFile argument (ANY if unknown)."""
+    try:
+        return Gimp.param_spec_file_get_action(spec)
+    except Exception:
+        return Gimp.FileChooserAction.ANY
+
+
+def pdb_required_level(name, proc):
+    """Lowest permission level at which pdb_call may run @proc, or None."""
+    if name.startswith(TEMP_PROC_PREFIX) or name in NEVER:
+        return None
+    if pdb_is_query(name, proc):
+        return 'read-only'
+    if (proc.get_proc_type() == Gimp.PDBProcType.INTERNAL and name.startswith(EDIT_FAMILIES)
+            and name not in EDIT_DENY and not _has_file_args(proc)):
+        return 'edit'
+    return 'full'
+
 
 # Read-only rule for pdb_call: an internal (core) procedure whose name
 # contains a query verb and no mutating verb.  Everything else is denied.
@@ -642,6 +731,8 @@ _MUTATING_WORDS = {'set', 'new', 'delete', 'remove', 'add', 'insert', 'save', 'e
 def pdb_is_query(name, proc):
     words = set(name.split('-'))
     if words & _MUTATING_WORDS or not words & _QUERY_WORDS:
+        return False
+    if _has_file_args(proc):
         return False
     if name in ('gimp-pdb-get-data', 'gimp-pdb-get-data-size'):
         return True
@@ -727,8 +818,12 @@ run-mode defaults to non-interactive.
 GEGL filter (e.g. "gegl:gaussian-blur" with {"std-dev-x": 4}); \
 list_filters(query) finds operation names.
 * Exports never overwrite an existing file unless you pass \
-overwrite: true. Overwriting a file outside the image's own folder (or \
-a folder listed in export_dirs) needs the "full" permission level.
+overwrite: true. At the "edit" level files can only be written to the \
+folder the image was opened from or to a folder listed in export_dirs; \
+nothing can ever be written into GAIMP's configuration folder.
+* pdb_call at "edit" covers image/layer/selection/path/text/context \
+procedures without file arguments; plug-ins, file procedures and \
+global settings need "full" (pdb_describe shows min_level).
 * The user picks the permission level (read-only, edit, full); a refused \
 call says which level it needs. Do not try to work around refusals.
 * Calls are logged in GAIMP's agent activity log.
@@ -742,6 +837,8 @@ class Backend:
         self.plugin = plugin
         self.runner = runner
         self.tools = {}
+        # image id -> frozenset of real folders the image came from
+        self.origin_dirs = {}
         self._register()
 
     # interface used by McpCore -------------------------------------------
@@ -762,7 +859,7 @@ class Backend:
             out.append(tool.to_mcp())
         return out
 
-    def call_tool(self, name, args, settings):
+    def call_tool(self, name, args, settings, record=None):
         tool = self.tools[name]
         level = settings['permission']
         if LEVEL_RANK[level] < LEVEL_RANK[tool.level]:
@@ -781,7 +878,11 @@ class Backend:
         ctx = {'settings': settings, 'level': level, 'tool': tool}
 
         def work():
-            return tool.handler(args, ctx)
+            self._note_images()
+            try:
+                return tool.handler(args, ctx)
+            finally:
+                self._note_images()
 
         try:
             result = self.runner.run(work, settings['call_timeout'])
@@ -789,6 +890,9 @@ class Backend:
             raise
         except GLib.Error as e:
             raise ToolError('%s failed: %s' % (name, e.message))
+        finally:
+            if record is not None and 'undo_step' in ctx:
+                record['undo_step'] = ctx['undo_step']
         if isinstance(result, tuple):
             return result
         return [{'type': 'text', 'text': json.dumps(result, indent=1, default=str)}], \
@@ -826,36 +930,128 @@ class Backend:
 
     def _undoable(self, ctx, image, fn):
         """Run fn() as one undo step on image, labelled after the tool."""
-        return self.plugin.run_undo_step(image, ctx['tool'].name, fn)
+        try:
+            return self.plugin.run_undo_step(image, ctx['tool'].name, fn)
+        finally:
+            ctx['undo_step'] = getattr(self.plugin, 'last_undo_label', None) or 'unlabelled'
 
-    def _check_write(self, ctx, path, image, overwrite):
+    # write policy ---------------------------------------------------------
+
+    @staticmethod
+    def forbidden_roots():
+        """Folders no agent write may ever land in, at any permission level:
+        the GAIMP config dir (gimprc, plug-in settings, scripts, ...) and the
+        bridge's own config dir inside it (token, settings.json)."""
+        roots = set()
+        for d in (Gimp.directory(), os.path.join(Gimp.directory(), 'gaimp-mcp')):
+            if d:
+                roots.add(os.path.normcase(os.path.realpath(d)))
+                roots.add(os.path.normcase(os.path.abspath(d)))
+        return roots
+
+    @staticmethod
+    def _inside(path, root):
+        path = os.path.normcase(path)
+        root = os.path.normcase(root).rstrip(os.sep) or os.sep
+        return path == root or path.startswith(root.rstrip(os.sep) + os.sep)
+
+    def _in_forbidden(self, path):
+        return any(self._inside(path, r) for r in self.forbidden_roots())
+
+    def _note_images(self):
+        """Remember each image's load folder the first time the bridge sees
+        it.  Later agent-settable state (gimp-image-set-file, exports) never
+        changes what counts as "the image's folder"."""
+        for image in Gimp.get_images():
+            iid = image.get_id()
+            if iid not in self.origin_dirs:
+                self.origin_dirs[iid] = frozenset(image_dirs(image, include_exported=False))
+
+    def _check_write(self, ctx, path, image, overwrite, sidecars=()):
+        """Validate a file the bridge is about to write; return the path to use.
+
+        The returned path has every parent folder resolved, so the caller
+        writes exactly what was checked.  A symlink as the final component
+        is refused.  @sidecars are extra suffixes the writer also creates
+        next to the file (e.g. ".pal").
+        """
         if not isinstance(path, str) or not path:
             raise ToolError('path must be a non-empty string')
+        if '://' in path:
+            raise ToolError('only local file paths are supported for writing: %s' % path)
         if not os.path.isabs(path):
             raise ToolError('path must be absolute: %s' % path)
         level = ctx['level']
         if level == 'read-only':
             raise ToolError('permission denied: writing files needs permission level "edit"')
-        real = os.path.realpath(path)
-        exists = os.path.exists(real)
-        if exists and not overwrite:
-            raise ToolError('refusing to overwrite existing file %s (pass overwrite: true)' % path)
-        if exists and os.path.isdir(real):
-            raise ToolError('%s is a folder' % path)
-        if exists and level != 'full':
-            # New files may go anywhere; replacing an existing file is only
-            # allowed next to the image's own file or in a configured
-            # export_dirs folder unless the level is "full".
-            allowed = set(image_dirs(image)) if image is not None else set()
-            allowed.update(os.path.realpath(d) for d in ctx['settings']['export_dirs'])
-            parent = os.path.dirname(real)
-            if not any(parent == d or parent.startswith(d.rstrip(os.sep) + os.sep) for d in allowed):
-                raise ToolError('permission denied: at level "edit" existing files can only be '
-                                'overwritten next to the image\'s own file or in a configured '
-                                'export_dirs folder; overwriting %s needs level "full"' % path)
-        if not os.path.isdir(os.path.dirname(real)):
-            raise ToolError('folder does not exist: %s' % os.path.dirname(real))
+        path = os.path.normpath(path)
+        parent = os.path.realpath(os.path.dirname(path))
+        base = os.path.basename(path)
+        if not base or base in ('.', '..'):
+            raise ToolError('not a file name: %s' % path)
+        real = os.path.join(parent, base)
+        if self._in_forbidden(real) or self._in_forbidden(os.path.abspath(path)):
+            raise ToolError('permission denied: %s is inside the GAIMP configuration folder; '
+                            'agents may never write there' % path)
+        if not os.path.isdir(parent):
+            raise ToolError('folder does not exist: %s' % os.path.dirname(path))
+        if level != 'full':
+            allowed = set(self.origin_dirs.get(image.get_id(), ())) if image is not None else set()
+            allowed.update(os.path.realpath(d) for d in ctx['settings']['export_dirs']
+                           if os.path.isabs(d))
+            allowed = {d for d in allowed if not self._in_forbidden(d)}
+            if not any(self._inside(parent, d) for d in allowed):
+                raise ToolError(
+                    'permission denied: at level "edit" files can only be written to the folder '
+                    'the image was opened from or to a folder listed in "export_dirs" in the '
+                    'gaimp-mcp settings.json (none matches %s). Ask the user to add an export '
+                    'folder, or to switch to level "full".' % os.path.dirname(path))
+        for target in [real] + [real + sfx for sfx in sidecars]:
+            if os.path.islink(target):
+                raise ToolError('refusing to write through a symbolic link: %s' % target)
+            if os.path.lexists(target):
+                if os.path.isdir(target):
+                    raise ToolError('%s is a folder' % target)
+                if not overwrite:
+                    raise ToolError('refusing to overwrite existing file %s (pass overwrite: true)'
+                                    % target)
         return real
+
+    def _check_folder(self, ctx, path):
+        """Validate a folder a procedure will write into (Script-Fu
+        SF-DIRNAME and similar); return its resolved path."""
+        if '://' in path or not os.path.isabs(path):
+            raise ToolError('folder must be an absolute local path: %s' % path)
+        if ctx['level'] != 'full':
+            raise ToolError('permission denied: procedures that write into a folder need '
+                            'permission level "full"')
+        real = os.path.realpath(path)
+        if self._in_forbidden(real) or self._in_forbidden(os.path.abspath(path)):
+            raise ToolError('permission denied: %s is inside the GAIMP configuration folder; '
+                            'agents may never write there' % path)
+        if not os.path.isdir(real):
+            raise ToolError('folder does not exist: %s' % path)
+        return real
+
+    def _check_string_arg(self, name, value):
+        """At full level plug-ins may take folder/file names as plain strings
+        (Script-Fu SF-DIRNAME, SF-FILENAME, ...).  Refuse any string that
+        points into the configuration folders."""
+        if not isinstance(value, str) or not value:
+            return
+        candidates = [value]
+        if value.startswith('file://'):
+            candidates.append(urllib.parse.unquote(value[len('file://'):]))
+        for v in candidates:
+            if os.path.isabs(v):
+                if self._in_forbidden(os.path.realpath(v)) or self._in_forbidden(os.path.abspath(v)):
+                    raise ToolError('permission denied: argument %s points into the GAIMP '
+                                    'configuration folder' % name)
+        low = os.path.normcase(value)
+        for root in self.forbidden_roots():
+            if root in low:
+                raise ToolError('permission denied: argument %s points into the GAIMP '
+                                'configuration folder' % name)
 
     # registration ---------------------------------------------------------
 
@@ -959,9 +1155,12 @@ class Backend:
         A('crop', 'Crop image', 'Crop the canvas to a rectangle.',
           crop, self.t_crop, level='edit', mutating=True, undo=True, destructive=True,
           required=('x', 'y', 'width', 'height'))
-        A('undo', 'Undo', 'Undo the last step of an image (agent or human).',
+        A('undo', 'Undo', 'Undo the last step of an image (agent or human). GAIMP reports success '
+          'even when there is nothing left to undo, so check the result with render_view '
+          'or image_info.',
           {'image_id': _ID}, self.t_undo, level='edit', mutating=True)
-        A('redo', 'Redo', 'Redo the last undone step of an image.',
+        A('redo', 'Redo', 'Redo the last undone step of an image. Like undo, this succeeds (as a no-op) '
+          'when there is nothing to redo.',
           {'image_id': _ID}, self.t_redo, level='edit', mutating=True)
         A('export_image', 'Export image',
           'Export (flattened) to a file; the format follows the extension (.png, .jpg, .webp, '
@@ -982,8 +1181,10 @@ class Backend:
         A('pdb_call', 'Call procedure',
           'Call a PDB procedure. args maps argument names (see pdb_describe) to JSON values: '
           'images/items as ids, colours as "#rrggbb", files as paths, enums by name. '
-          'run-mode defaults to non-interactive. At read-only only pure query procedures '
-          '(get/is/has/list...) are allowed.',
+          'run-mode defaults to non-interactive. read-only allows pure core queries '
+          '(get/is/has/list...); edit adds core image/layer/selection/path/text/context '
+          'procedures without file arguments; everything else (plug-ins, file I/O, global '
+          'settings) needs full. pdb_describe reports min_level.',
           {'name': {'type': 'string'}, 'args': {'type': 'object'},
            'overwrite': {'type': 'boolean', 'default': False,
                          'description': 'Allow file arguments to overwrite existing files'}},
@@ -1073,9 +1274,14 @@ class Backend:
             raise ToolError('path must be absolute')
         if not os.path.isfile(path):
             raise ToolError('no such file: %s' % path)
-        image = Gimp.file_load(Gimp.RunMode.NONINTERACTIVE, Gio.File.new_for_path(path))
+        real = os.path.realpath(path)
+        # The token lives in the config folder; never read from there.
+        self._check_string_arg('path', real)
+        self._check_string_arg('path', path)
+        image = Gimp.file_load(Gimp.RunMode.NONINTERACTIVE, Gio.File.new_for_path(real))
         if image is None:
             raise ToolError('GAIMP could not open %s' % path)
+        self.origin_dirs[image.get_id()] = frozenset([os.path.dirname(real)])
         self.plugin.show_image(image)
         return image_full_info(image)
 
@@ -1330,7 +1536,9 @@ class Backend:
         ok = image.undo()
         Gimp.displays_flush()
         if not ok:
-            raise ToolError('nothing to undo')
+            # Core returns FALSE only while an undo group is open; an empty
+            # stack is a silent no-op (app/core/gimpimage-undo.c).
+            raise ToolError('GAIMP refused to undo right now (an undo group is open)')
         return {'image_id': image.get_id(), 'undone': True}
 
     def t_redo(self, args, ctx):
@@ -1340,7 +1548,9 @@ class Backend:
         ok = image.redo()
         Gimp.displays_flush()
         if not ok:
-            raise ToolError('nothing to redo')
+            # Core returns FALSE only while an undo group is open; an empty
+            # stack is a silent no-op (app/core/gimpimage-undo.c).
+            raise ToolError('GAIMP refused to redo right now (an undo group is open)')
         return {'image_id': image.get_id(), 'redone': True}
 
     def t_export_image(self, args, ctx):
@@ -1393,6 +1603,7 @@ class Backend:
             'arguments': [spec_description(s) for s in proc.get_arguments()],
             'return_values': [spec_description(s) for s in proc.get_return_values()],
             'read_only_safe': pdb_is_query(name, proc),
+            'min_level': pdb_required_level(name, proc) or 'never',
         }
 
     def t_pdb_call(self, args, ctx):
@@ -1401,12 +1612,15 @@ class Backend:
         overwrite = _opt(args, 'overwrite', bool, False)
         proc = self._lookup(name)
         level = ctx['level']
-        if name.startswith(FULL_ONLY_PREFIXES) and level != 'full':
-            raise ToolError('permission denied: %s needs permission level "full"' % name)
+        required = pdb_required_level(name, proc)
+        if required is None:
+            raise ToolError('permission denied: %s cannot be called through the bridge' % name)
+        if LEVEL_RANK[level] < LEVEL_RANK[required]:
+            raise ToolError('permission denied: %s needs permission level "%s" (current: "%s"). '
+                            'At "edit" only image/layer/selection/path/text/context procedures '
+                            'without file arguments are allowed; use the curated tools '
+                            '(export_image, open_image) for files.' % (name, required, level))
         is_query = pdb_is_query(name, proc)
-        if level == 'read-only' and not is_query:
-            raise ToolError('permission denied: GAIMP is in read-only mode and %s is not a pure '
-                            'query procedure' % name)
         specs = {s.name: s for s in proc.get_arguments()}
         unknown = set(call_args) - set(specs)
         if unknown:
@@ -1414,7 +1628,8 @@ class Backend:
                             % (name, ', '.join(sorted(unknown)), ', '.join(specs)))
         config = proc.create_config()
         image = None
-        files = []
+        is_loader = 'load' in name.split('-')
+        sidecars = ('.pal',) if name.startswith('file-raw') else ()
         for key, spec in specs.items():
             if key == 'run-mode' and key not in call_args:
                 config.set_property(key, Gimp.RunMode.NONINTERACTIVE)
@@ -1428,14 +1643,36 @@ class Backend:
                     image = value
                 elif isinstance(value, Gimp.Item):
                     image = value.get_image()
+        if name == 'gimp-drawable-filter-new' and level != 'full':
+            op = config.get_property('operation-name') if 'operation-name' in specs else None
+            if op not in set(Gimp.DrawableFilter.operation_get_available()):
+                raise ToolError('permission denied: operation %r is not an available image '
+                                'filter (see apply_filter)' % op)
+        # Every file and path-like argument is vetted: never into the config
+        # folders, and (except for loaders' inputs) under the write rules.
+        for key, spec in specs.items():
+            if key not in call_args:
+                continue
+            value = config.get_property(key)
             if isinstance(value, Gio.File):
-                files.append(value)
-        if not is_query and 'load' not in name.split('-'):
-            for f in files:
-                path = f.get_path()
+                path = value.get_path()
                 if path is None:
-                    raise ToolError('only local file paths are supported')
-                self._check_write(ctx, path, image, overwrite)
+                    raise ToolError('argument %s: only local file paths are supported' % key)
+                action = _file_action(spec)
+                if action == Gimp.FileChooserAction.OPEN or (
+                        is_loader and action != Gimp.FileChooserAction.SAVE):
+                    # An input file: it may be read from anywhere except
+                    # the configuration folders (the token lives there).
+                    self._check_string_arg(key, path)
+                    continue
+                if action in (Gimp.FileChooserAction.SELECT_FOLDER,
+                              Gimp.FileChooserAction.CREATE_FOLDER):
+                    real = self._check_folder(ctx, path)
+                else:
+                    real = self._check_write(ctx, path, image, overwrite, sidecars)
+                config.set_property(key, Gio.File.new_for_path(real))
+            elif isinstance(value, str):
+                self._check_string_arg(key, value)
 
         def call():
             return proc.run(config)

@@ -65,8 +65,14 @@ DEFAULT_SETTINGS = {
     'allowed_origins': [],
     'permission': 'edit',
     'export_dirs': [],
+    'allowed_hosts': [],
     'call_timeout': 60,
 }
+
+# Concurrent HTTP connections served at once; more get 503.
+MAX_CONNECTIONS = 32
+# Per-connection socket timeout (seconds) against slow or stalled clients.
+SOCKET_TIMEOUT = 30
 
 # JSON-RPC error codes
 PARSE_ERROR = -32700
@@ -108,23 +114,74 @@ def ensure_dir(path):
 
 
 def read_or_create_token(directory):
-    """Return the bearer token, creating a 0600 token file on first start."""
+    """Return the bearer token, creating a 0600 token file on first start.
+
+    Creation is atomic (O_CREAT | O_EXCL): when several GAIMP instances
+    start at once exactly one of them writes the token and the others read
+    the winner's file, so every client ends up with the token the running
+    bridge accepts.  An existing token file with looser permissions than
+    0600 is tightened.
+    """
     ensure_dir(directory)
     path = os.path.join(directory, 'token')
+    for _attempt in range(50):
+        try:
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | _O_NOFOLLOW, 0o600)
+        except FileExistsError:
+            token = _read_token(path)
+            if token is not None:
+                return token, path
+            if token is None and _token_is_stale(path):
+                # Empty or garbage and not being written: replace it.
+                try:
+                    os.unlink(path)
+                except FileNotFoundError:
+                    pass
+                continue
+            time.sleep(0.02)  # another process is writing it right now
+            continue
+        token = secrets.token_urlsafe(32)
+        with os.fdopen(fd, 'w', encoding='ascii') as f:
+            f.write(token + '\n')
+        return token, path
+    raise OSError('could not create or read the token file %s' % path)
+
+
+try:
+    _O_NOFOLLOW = os.O_NOFOLLOW
+except AttributeError:  # pragma: no cover - Windows
+    _O_NOFOLLOW = 0
+
+
+def _read_token(path):
     try:
+        st = os.lstat(path)
+        if not stat_is_regular(st):
+            # A symlink or other planted object is never trusted or
+            # followed: remove it so a fresh token is created.
+            os.unlink(path)
+            return None
+        if os.name == 'posix' and (st.st_mode & 0o077):
+            os.chmod(path, 0o600)
         with open(path, 'r', encoding='ascii') as f:
             token = f.read().strip()
-        if len(token) >= 32:
-            return token, path
     except FileNotFoundError:
-        pass
-    token = secrets.token_urlsafe(32)
-    tmp = path + '.%d.tmp' % os.getpid()
-    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, 'w', encoding='ascii') as f:
-        f.write(token + '\n')
-    os.replace(tmp, path)
-    return token, path
+        return None
+    except UnicodeDecodeError:
+        return None
+    return token if len(token) >= 32 else None
+
+
+def _token_is_stale(path):
+    try:
+        return time.time() - os.lstat(path).st_mtime > 2.0
+    except OSError:
+        return True
+
+
+def stat_is_regular(st):
+    import stat
+    return stat.S_ISREG(st.st_mode)
 
 
 def write_json_atomic(path, obj):
@@ -146,67 +203,66 @@ def is_loopback_host(host):
 
 
 class Settings:
-    """settings.json in the bridge config dir, re-read when it changes."""
+    """settings.json in the bridge config dir, read ONCE at startup.
+
+    Nothing is hot-reloaded: an agent that somehow managed to write this
+    file must not be able to raise its own permission level (or turn on
+    remote access) for the running bridge.  Changes take effect when GAIMP
+    is restarted.
+    """
 
     def __init__(self, directory):
         self.path = os.path.join(directory, 'settings.json')
-        self._mtime = None
         self._values = dict(DEFAULT_SETTINGS)
         self.warnings = []
-        self._lock = threading.Lock()
-        self.reload()
+        self._load()
 
-    def reload(self):
-        with self._lock:
+    def _load(self):
+        try:
+            mtime = os.stat(self.path).st_mtime_ns
+        except OSError:
+            mtime = None
+        values = dict(DEFAULT_SETTINGS)
+        warnings = []
+        if mtime is not None:
             try:
-                mtime = os.stat(self.path).st_mtime_ns
-            except OSError:
-                mtime = None
-            if mtime == self._mtime and self._mtime is not None:
-                return
-            self._mtime = mtime
-            values = dict(DEFAULT_SETTINGS)
-            warnings = []
-            if mtime is not None:
-                try:
-                    with open(self.path, 'r', encoding='utf-8') as f:
-                        data = json.load(f)
-                    if not isinstance(data, dict):
-                        raise ValueError('top level must be an object')
-                    for key, value in data.items():
-                        if key not in DEFAULT_SETTINGS:
-                            continue
-                        default = DEFAULT_SETTINGS[key]
-                        if isinstance(default, bool):
-                            ok = isinstance(value, bool)
-                        elif isinstance(default, int):
-                            ok = isinstance(value, int) and not isinstance(value, bool)
-                        elif isinstance(default, list):
-                            ok = isinstance(value, list) and all(isinstance(v, str) for v in value)
-                        else:
-                            ok = isinstance(value, str)
-                        if key == 'permission' and value not in PERMISSION_LEVELS:
-                            ok = False
-                        if key == 'port' and ok and not (0 <= value <= 65535):
-                            ok = False
-                        if key == 'call_timeout' and ok and not (1 <= value <= 3600):
-                            ok = False
-                        if ok:
-                            values[key] = value
-                        else:
-                            warnings.append('ignoring invalid setting %s=%r' % (key, value))
-                except (OSError, ValueError) as e:
-                    warnings.append('could not read %s: %s' % (self.path, e))
-            self._values = values
-            self.warnings = warnings
+                with open(self.path, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                if not isinstance(data, dict):
+                    raise ValueError('top level must be an object')
+                for key, value in data.items():
+                    if key not in DEFAULT_SETTINGS:
+                        continue
+                    default = DEFAULT_SETTINGS[key]
+                    if isinstance(default, bool):
+                        ok = isinstance(value, bool)
+                    elif isinstance(default, int):
+                        ok = isinstance(value, int) and not isinstance(value, bool)
+                    elif isinstance(default, list):
+                        ok = isinstance(value, list) and all(isinstance(v, str) for v in value)
+                    else:
+                        ok = isinstance(value, str)
+                    if key == 'permission' and value not in PERMISSION_LEVELS:
+                        ok = False
+                    if key == 'port' and ok and not (0 <= value <= 65535):
+                        ok = False
+                    if key == 'call_timeout' and ok and not (1 <= value <= 3600):
+                        ok = False
+                    if ok:
+                        values[key] = value
+                    else:
+                        warnings.append('ignoring invalid setting %s=%r' % (key, value))
+            except (OSError, ValueError) as e:
+                warnings.append('could not read %s: %s' % (self.path, e))
+        self._values = values
+        self.warnings = warnings
 
     def get(self, key):
-        self.reload()
-        return self._values[key]
+        value = self._values[key]
+        return list(value) if isinstance(value, list) else value
 
     def snapshot(self):
-        self.reload()
-        return dict(self._values)
+        return {k: (list(v) if isinstance(v, list) else v) for k, v in self._values.items()}
 
 
 class ActivityLog:
@@ -406,7 +462,7 @@ class McpCore:
         try:
             if not self.backend.has_tool(name):
                 raise RpcError(INVALID_PARAMS, 'Unknown tool: %s' % name)
-            content, structured = self.backend.call_tool(name, args, settings)
+            content, structured = self.backend.call_tool(name, args, settings, record=record)
             result = {'content': content, 'isError': False}
             version = (session.protocol_version if session else header_version) or LATEST_PROTOCOL_VERSION
             if structured is not None and version >= '2025-06-18':
@@ -475,9 +531,38 @@ def _summarize_content(content):
 # HTTP transport
 
 
+def _accepts_json(accept):
+    """True unless an Accept header is present and rules out JSON.
+
+    The bridge never streams (no SSE), so every POST is answered with
+    application/json.  Clients are supposed to send
+    "Accept: application/json, text/event-stream"; a missing header is
+    tolerated, one that allows neither JSON nor a wildcard gets 406.
+    """
+    if accept is None or not accept.strip():
+        return True
+    for part in accept.split(','):
+        media, _, params = part.strip().partition(';')
+        media = media.strip().lower()
+        q = 1.0
+        for param in params.split(';'):
+            k, _, v = param.strip().partition('=')
+            if k.strip().lower() == 'q':
+                try:
+                    q = float(v)
+                except ValueError:
+                    q = 0.0
+        if q > 0 and media in ('application/json', 'application/*', '*/*'):
+            return True
+    return False
+
+
 class _Handler(http.server.BaseHTTPRequestHandler):
     server_version = 'gaimp-mcp/' + SERVER_VERSION
     protocol_version = 'HTTP/1.1'
+    # Per-connection socket timeout: a client that stops sending mid-request
+    # (slowloris) or idles on a keep-alive connection is dropped.
+    timeout = SOCKET_TIMEOUT
 
     # The bridge owns the log; keep stderr quiet.
     def log_message(self, fmt, *args):
@@ -517,12 +602,13 @@ class _Handler(http.server.BaseHTTPRequestHandler):
             return False
         bridge = self.bridge
         # DNS-rebinding protection: a browser page on an attacker domain that
-        # resolves to 127.0.0.1 still sends its own Host and Origin.
-        if not bridge.remote_enabled:
-            host = self.headers.get('Host', '')
-            if host.lower() not in bridge.allowed_hosts:
-                self._send_error(403, INVALID_REQUEST, 'Forbidden Host header')
-                return False
+        # resolves to 127.0.0.1 still sends its own Host and Origin.  The
+        # Host check also applies in remote mode, against the bound address
+        # plus the "allowed_hosts" setting.
+        host = self.headers.get('Host', '')
+        if host.lower() not in bridge.allowed_hosts:
+            self._send_error(403, INVALID_REQUEST, 'Forbidden Host header')
+            return False
         origin = self.headers.get('Origin')
         if origin is not None and origin.lower() not in bridge.allowed_origins():
             self._send_error(403, INVALID_REQUEST, 'Forbidden Origin')
@@ -570,6 +656,11 @@ class _Handler(http.server.BaseHTTPRequestHandler):
         header_version, ok = self._check_protocol_header()
         if not ok:
             return
+        if not _accepts_json(self.headers.get('Accept')):
+            self._send_error(406, INVALID_REQUEST,
+                             'This server only sends application/json responses; '
+                             'the Accept header must allow application/json')
+            return
         ctype = self.headers.get('Content-Type', '')
         if 'json' not in ctype.lower():
             self._send_error(415, INVALID_REQUEST, 'Content-Type must be application/json')
@@ -599,7 +690,13 @@ class _Handler(http.server.BaseHTTPRequestHandler):
         session = None
         sid = self.headers.get('Mcp-Session-Id')
         is_initialize = isinstance(msg, dict) and msg.get('method') == 'initialize'
-        if sid and not is_initialize:
+        if not is_initialize:
+            # Sessions are always issued, so every later message must carry
+            # one (MCP 2025-06-18, "Session Management").
+            if not sid:
+                self._send_error(400, INVALID_REQUEST,
+                                 'Missing Mcp-Session-Id header; call initialize first')
+                return
             session = core.get_session(sid)
             if session is None:
                 self._send_error(404, INVALID_REQUEST, 'Unknown or expired session; re-initialize')
@@ -623,12 +720,42 @@ class _HttpServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
     daemon_threads = True
     allow_reuse_address = True
 
-    def __init__(self, addr, handler, bridge):
+    def __init__(self, addr, handler, bridge, max_connections=None):
         self.bridge = bridge
+        self._slots = threading.BoundedSemaphore(max_connections or MAX_CONNECTIONS)
         if ':' in addr[0]:
             import socket
             self.address_family = socket.AF_INET6
         super().__init__(addr, handler)
+
+    def process_request(self, request, client_address):
+        # Cap the number of worker threads; refuse the excess right away
+        # instead of letting idle connections pile up threads.
+        if not self._slots.acquire(blocking=False):
+            try:
+                body = json.dumps({'jsonrpc': '2.0', 'id': None,
+                                   'error': {'code': INTERNAL_ERROR,
+                                             'message': 'Too many connections'}}).encode()
+                request.settimeout(2)
+                request.sendall(b'HTTP/1.1 503 Service Unavailable\r\n'
+                                b'Content-Type: application/json\r\n'
+                                b'Retry-After: 1\r\nConnection: close\r\n'
+                                b'Content-Length: %d\r\n\r\n' % len(body) + body)
+            except OSError:
+                pass
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except Exception:
+            self._slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._slots.release()
 
 
 class BridgeServer:
@@ -659,6 +786,26 @@ class BridgeServer:
                    'http://[::1]:%d' % port}
         origins.update(o.lower().rstrip('/') for o in self.settings.get('allowed_origins'))
         return origins
+
+    def _compute_allowed_hosts(self, host, remote):
+        port = self.port
+        hosts = {'127.0.0.1:%d' % port, 'localhost:%d' % port, '[::1]:%d' % port}
+        if remote:
+            if host not in ('0.0.0.0', '::'):
+                hosts.add(('[%s]:%d' if ':' in host else '%s:%d') % (host.lower(), port))
+            for entry in self.settings.get('allowed_hosts'):
+                entry = entry.strip().lower()
+                if not entry:
+                    continue
+                if entry.startswith('['):
+                    hosts.add(entry if ']:' in entry else '%s:%d' % (entry, port))
+                elif entry.count(':') == 1:
+                    hosts.add(entry)
+                elif ':' in entry:  # bare IPv6 literal
+                    hosts.add('[%s]:%d' % (entry, port))
+                else:
+                    hosts.add('%s:%d' % (entry, port))
+        return hosts
 
     def _choose_bind(self):
         settings = self.settings.snapshot()
@@ -695,8 +842,7 @@ class BridgeServer:
         url_host = '[%s]' % host if ':' in host else host
         if host in ('0.0.0.0', '::'):
             url_host = '127.0.0.1'
-        self.allowed_hosts = {'127.0.0.1:%d' % self.port, 'localhost:%d' % self.port,
-                              '[::1]:%d' % self.port}
+        self.allowed_hosts = self._compute_allowed_hosts(host, remote)
         self.thread = threading.Thread(target=self.httpd.serve_forever, name='gaimp-mcp-http',
                                        kwargs={'poll_interval': 0.5}, daemon=True)
         self.thread.start()

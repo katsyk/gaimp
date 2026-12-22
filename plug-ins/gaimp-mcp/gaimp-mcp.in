@@ -31,6 +31,11 @@ Environment:
   GAIMP_MCP_NO_LAUNCH=1   never start GAIMP, fail instead
   GAIMP_MCP_START_TIMEOUT seconds to wait for a started GAIMP (default 90)
   GIMP3_DIRECTORY     GAIMP config directory (same meaning as for GAIMP)
+
+A headless GAIMP started by a shim is shared by all shims and stopped as
+soon as the last shim exits, even if shims are killed (Unix: lock files
+plus a small supervisor process; Windows: the starting shim stops it).
+Its output goes to <config dir>/gaimp-mcp/headless.log.
 """
 
 import json
@@ -70,16 +75,98 @@ def config_dir():
     return os.path.join(base, GIMPDIR, APP_VERSION)
 
 
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None
+
+
+# Started (detached, in its own session) by the shim that launches a headless
+# GAIMP.  It owns that GAIMP: it stops it as soon as no shim holds a shared
+# lock on shim-users.lock any more -- also when shims die from SIGKILL, since
+# the kernel drops their locks -- and, on Linux, GAIMP gets
+# PR_SET_PDEATHSIG so it cannot outlive the supervisor either.
+SUPERVISOR = r"""
+import fcntl, json, os, signal, subprocess, sys, time
+prog, users, server_json, launched, logpath = sys.argv[1:6]
+
+def pdeath():
+    try:
+        import ctypes
+        ctypes.CDLL(None, use_errno=True).prctl(1, signal.SIGTERM, 0, 0, 0)
+    except Exception:
+        pass
+
+log = open(logpath, 'ab')
+child = subprocess.Popen([prog, '-i'], stdin=subprocess.DEVNULL, stdout=log, stderr=log,
+                         start_new_session=True,
+                         preexec_fn=pdeath if sys.platform.startswith('linux') else None)
+tmp = launched + '.tmp'
+with open(tmp, 'w') as f:
+    json.dump({'pid': child.pid, 'supervisor': os.getpid()}, f)
+os.replace(tmp, launched)
+fd = os.open(users, os.O_RDWR | os.O_CREAT, 0o600)
+while child.poll() is None:
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        time.sleep(0.2)
+        continue
+    try:
+        os.killpg(child.pid, signal.SIGTERM)
+        child.wait(15)
+    except (OSError, subprocess.TimeoutExpired):
+        try:
+            os.killpg(child.pid, signal.SIGKILL)
+        except OSError:
+            pass
+        child.wait()
+    break
+try:
+    with open(server_json) as f:
+        if json.load(f).get('pid') == child.pid:
+            os.unlink(server_json)
+except (OSError, ValueError, AttributeError):
+    pass
+try:
+    os.unlink(launched)
+except OSError:
+    pass
+sys.exit(child.returncode if child.returncode and child.returncode > 0 else 0)
+"""
+
+
+class SessionLost(Exception):
+    pass
+
+
 class Bridge:
     def __init__(self):
         self.dir = os.path.join(config_dir(), 'gaimp-mcp')
         self.server_json = os.path.join(self.dir, 'server.json')
-        self.child = None
+        self.child = None          # Windows fallback: the GAIMP we started
+        self.supervisor = None     # Unix: our headless-GAIMP supervisor
+        self.users_fd = None
         self.url = None
         self.token = None
         self.session = None
         self.protocol = None
+        self.init_msg = None
+        self.reinit_lock = threading.Lock()
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+    # locks -----------------------------------------------------------------
+
+    def _lockfile(self, name):
+        os.makedirs(self.dir, mode=0o700, exist_ok=True)
+        return os.open(os.path.join(self.dir, name), os.O_RDWR | os.O_CREAT, 0o600)
+
+    def register_user(self):
+        """Hold a shared lock for as long as this shim runs."""
+        if fcntl is None or self.users_fd is not None:
+            return
+        self.users_fd = self._lockfile('shim-users.lock')
+        fcntl.flock(self.users_fd, fcntl.LOCK_SH)
 
     # discovery -------------------------------------------------------------
 
@@ -128,6 +215,24 @@ class Bridge:
                 return cand
         return shutil.which(CONSOLE) or CONSOLE
 
+    def _start(self, prog):
+        """Start a headless GAIMP; return a Popen to poll for early exit."""
+        logpath = os.path.join(self.dir, 'headless.log')
+        if fcntl is None:
+            # Windows: no flock, so keep the simple model -- we own the
+            # GAIMP we start and stop it when this shim exits.
+            self.child = subprocess.Popen([prog, '-i'], stdin=subprocess.DEVNULL,
+                                          stdout=open(logpath, 'ab'),
+                                          stderr=subprocess.STDOUT)
+            return self.child
+        self.supervisor = subprocess.Popen(
+            [sys.executable, '-I', '-c', SUPERVISOR, prog,
+             os.path.join(self.dir, 'shim-users.lock'), self.server_json,
+             os.path.join(self.dir, 'shim-launched.json'), logpath],
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            start_new_session=True)
+        return self.supervisor
+
     def launch(self):
         if os.environ.get('GAIMP_MCP_NO_LAUNCH', '') in ('1', 'true', 'yes'):
             raise RuntimeError('GAIMP is not running (and GAIMP_MCP_NO_LAUNCH is set)')
@@ -137,121 +242,150 @@ class Bridge:
             os.unlink(self.server_json)  # stale
         except OSError:
             pass
-        kwargs = {}
-        if sys.platform != 'win32':
-            kwargs['start_new_session'] = True
-        # stdout is our MCP channel: never let GAIMP write to it.
-        self.child = subprocess.Popen([prog, '-i'], stdin=subprocess.DEVNULL,
-                                      stdout=sys.stderr.fileno(), stderr=sys.stderr.fileno(),
-                                      **kwargs)
+        proc = self._start(prog)
         deadline = time.monotonic() + float(os.environ.get('GAIMP_MCP_START_TIMEOUT', '90'))
         while time.monotonic() < deadline:
-            if self.child.poll() is not None:
-                raise RuntimeError('%s exited with status %s before the MCP bridge started'
-                                   % (prog, self.child.returncode))
+            if proc.poll() is not None:
+                raise RuntimeError('%s exited with status %s before the MCP bridge started '
+                                   '(see %s)' % (prog, proc.returncode,
+                                                 os.path.join(self.dir, 'headless.log')))
             if self.find():
                 log('connected to %s' % self.url)
                 return
             time.sleep(0.25)
-        self.stop_child()
+        self._stop_started()
         raise RuntimeError('timed out waiting for the GAIMP MCP bridge to start '
                            '(is it disabled in gaimp-mcp/settings.json or by GAIMP_MCP_DISABLE?)')
 
     def connect(self):
-        if not self.find():
+        self.register_user()
+        if self.find():
+            return
+        if fcntl is None:
             self.launch()
+            return
+        # One launcher at a time: whoever gets the lock first starts GAIMP,
+        # the others find it once they get the lock.
+        fd = self._lockfile('launch.lock')
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            if not self.find():
+                self.launch()
+        finally:
+            os.close(fd)
+
+    def _stop_started(self):
+        """Stop a GAIMP this shim started that never came up."""
+        if self.supervisor is not None and self.supervisor.poll() is None:
+            try:
+                with open(os.path.join(self.dir, 'shim-launched.json')) as f:
+                    pid = json.load(f)['pid']
+                os.killpg(pid, signal.SIGKILL)
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
+            self.supervisor.terminate()
+        self.stop_child()
 
     def stop_child(self):
         child, self.child = self.child, None
         if child is None or child.poll() is not None:
             return
         try:
-            if sys.platform != 'win32':
-                os.killpg(child.pid, signal.SIGTERM)
-            else:
-                child.terminate()
+            child.terminate()
             child.wait(15)
         except (OSError, subprocess.TimeoutExpired):
             try:
-                if sys.platform != 'win32':
-                    os.killpg(child.pid, signal.SIGKILL)
-                else:
-                    child.kill()
+                child.kill()
             except OSError:
                 pass
-        self._remove_stale_info()
-
-    def _remove_stale_info(self):
-        # The GAIMP we started is gone; don't leave its server.json behind
-        # if the bridge did not get to remove it itself.
-        try:
-            with open(self.server_json, 'r', encoding='utf-8') as f:
-                pid = json.load(f).get('pid')
-        except (OSError, ValueError, AttributeError):
-            return
-        if sys.platform == 'win32' or not isinstance(pid, int):
-            return
-        try:
-            os.kill(pid, 0)
-            return
-        except ProcessLookupError:
-            pass
-        except PermissionError:
-            return
-        try:
-            os.unlink(self.server_json)
-        except OSError:
-            pass
 
     # forwarding ------------------------------------------------------------
 
-    def _request(self, method, body=None):
+    def _request(self, method, body=None, session=None):
         headers = {'Authorization': 'Bearer ' + self.token,
                    'Accept': 'application/json, text/event-stream'}
         if body is not None:
             headers['Content-Type'] = 'application/json'
-        if self.session:
-            headers['Mcp-Session-Id'] = self.session
+        if session:
+            headers['Mcp-Session-Id'] = session
         if self.protocol:
             headers['MCP-Protocol-Version'] = self.protocol
         req = urllib.request.Request(self.url, data=body, headers=headers, method=method)
         return self.opener.open(req, timeout=3600)
 
+    def _post_once(self, msg):
+        body = json.dumps(msg).encode('utf-8')
+        is_init = isinstance(msg, dict) and msg.get('method') == 'initialize'
+        session = None if is_init else self.session
+        try:
+            with self._request('POST', body, session) as resp:
+                sid = resp.headers.get('Mcp-Session-Id')
+                if sid:
+                    self.session = sid
+                data = resp.read()
+        except urllib.error.HTTPError as e:
+            data = e.read()
+            if e.code == 404 and not is_init:
+                raise SessionLost(session)
+            try:
+                return json.loads(data)
+            except ValueError:
+                raise RuntimeError('bridge answered HTTP %d' % e.code)
+        except (urllib.error.URLError, ConnectionError, socket.timeout) as e:
+            raise SessionLost(session) from e
+        if is_init and data:
+            try:
+                self.protocol = json.loads(data)['result']['protocolVersion']
+            except (ValueError, KeyError, TypeError):
+                pass
+        return json.loads(data) if data else None
+
+    def _reinit(self, lost_session):
+        """The bridge forgot our session (GAIMP restarted): find it again and
+        replay initialize + notifications/initialized once."""
+        with self.reinit_lock:
+            if self.session is not None and self.session != lost_session:
+                return  # another thread already did it
+            try:
+                self.connect()
+            except Exception as e:
+                raise RuntimeError('cannot reach the GAIMP MCP bridge: %s' % e)
+            init = dict(self.init_msg, id='gaimp-mcp-shim-reinit')
+            resp = self._post_once(init)
+            if not resp or 'error' in resp:
+                raise RuntimeError('re-initializing the GAIMP MCP session failed: %s'
+                                   % (resp or {}).get('error'))
+            self._post_once({'jsonrpc': '2.0', 'method': 'notifications/initialized'})
+            log('GAIMP MCP session re-established')
+
     def post(self, msg):
         """Forward one JSON-RPC message; return the response object or None."""
-        body = json.dumps(msg).encode('utf-8')
-        for attempt in (0, 1):
-            try:
-                with self._request('POST', body) as resp:
-                    sid = resp.headers.get('Mcp-Session-Id')
-                    if sid:
-                        self.session = sid
-                    data = resp.read()
-                if isinstance(msg, dict) and msg.get('method') == 'initialize' and data:
-                    try:
-                        self.protocol = json.loads(data)['result']['protocolVersion']
-                    except (ValueError, KeyError, TypeError):
-                        pass
-                return json.loads(data) if data else None
-            except urllib.error.HTTPError as e:
-                data = e.read()
-                try:
-                    return json.loads(data)
-                except ValueError:
-                    raise RuntimeError('bridge answered HTTP %d' % e.code)
-            except (urllib.error.URLError, ConnectionError, socket.timeout) as e:
-                # GAIMP restarted? Re-discover once; the session is gone.
-                if attempt == 0 and self.find():
-                    self.session = None
-                    continue
-                raise RuntimeError('cannot reach the GAIMP MCP bridge: %s' % e)
+        if isinstance(msg, dict) and msg.get('method') == 'initialize':
+            self.init_msg = msg
+        try:
+            return self._post_once(msg)
+        except SessionLost as lost:
+            if self.init_msg is None or msg is self.init_msg:
+                if self.find() and msg is self.init_msg:
+                    return self._post_once(msg)
+                raise RuntimeError('cannot reach the GAIMP MCP bridge')
+            self._reinit(lost.args[0] if lost.args else None)
+        try:
+            return self._post_once(msg)
+        except SessionLost:
+            raise RuntimeError('lost the GAIMP MCP session again; giving up on this request')
 
     def close(self):
         if self.session and self.url:
             try:
-                self._request('DELETE').close()
+                self._request('DELETE', session=self.session).close()
             except Exception:
                 pass
+        # Unix: dropping our shared lock lets the supervisor stop the
+        # headless GAIMP once no other shim uses it.
+        if self.users_fd is not None:
+            os.close(self.users_fd)
+            self.users_fd = None
         self.stop_child()
 
 
@@ -281,6 +415,10 @@ def main():
         try:
             resp = bridge.post(msg)
             if resp is not None and is_request:
+                if isinstance(resp, dict) and resp.get('id') is None:
+                    # e.g. an HTTP-level error the bridge could not tie to
+                    # a request: answer the request the client is waiting on.
+                    resp = dict(resp, id=msg.get('id'))
                 emit(resp)
         except Exception as e:
             if is_request:
