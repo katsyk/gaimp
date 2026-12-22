@@ -1,0 +1,738 @@
+#   GAIMP - AI-native image editor
+#   Copyright (C) 2026 The GAIMP authors
+#
+#   This program is free software: you can redistribute it and/or modify
+#   it under the terms of the GNU General Public License as published by
+#   the Free Software Foundation; either version 3 of the License, or
+#   (at your option) any later version.
+#
+#   This program is distributed in the hope that it will be useful,
+#   but WITHOUT ANY WARRANTY; without even the implied warranty of
+#   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#   GNU General Public License for more details.
+#
+#   You should have received a copy of the GNU General Public License
+#   along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+"""Transport half of the gaimp-mcp bridge.
+
+Everything here is plain standard-library Python and never touches the
+Gimp module, so it can run on HTTP worker threads and be unit-tested
+without a running GAIMP:
+
+  * settings.json / token / server.json / activity log in the config dir,
+  * MCP Streamable HTTP transport (POST-only, JSON responses, no SSE),
+  * JSON-RPC 2.0 framing and the MCP lifecycle/tools/resources methods,
+  * bearer-token authentication, Host and Origin checks.
+
+The image-editing work is delegated to a "backend" object (see
+gaimp_mcp_tools.Backend) whose methods marshal onto the GAIMP main thread.
+"""
+
+import hmac
+import http.server
+import ipaddress
+import json
+import os
+import secrets
+import socketserver
+import sys
+import threading
+import time
+import urllib.parse
+import uuid
+
+SERVER_NAME = 'gaimp-mcp'
+SERVER_TITLE = 'GAIMP'
+SERVER_VERSION = '0.1.0'
+
+# Newest first.  The 2026-07-28 revision drops initialize/sessions and is
+# not implemented yet; clients speaking it fall back to 2025-11-25.
+SUPPORTED_PROTOCOL_VERSIONS = ('2025-11-25', '2025-06-18', '2025-03-26')
+LATEST_PROTOCOL_VERSION = SUPPORTED_PROTOCOL_VERSIONS[0]
+
+DEFAULT_PORT = 39217
+MCP_PATH = '/mcp'
+MAX_BODY = 32 * 1024 * 1024
+
+PERMISSION_LEVELS = ('read-only', 'edit', 'full')
+
+DEFAULT_SETTINGS = {
+    'enabled': True,
+    'port': DEFAULT_PORT,
+    'bind': '127.0.0.1',
+    'allow_remote': False,
+    'allowed_origins': [],
+    'permission': 'edit',
+    'export_dirs': [],
+    'call_timeout': 60,
+}
+
+# JSON-RPC error codes
+PARSE_ERROR = -32700
+INVALID_REQUEST = -32600
+METHOD_NOT_FOUND = -32601
+INVALID_PARAMS = -32602
+INTERNAL_ERROR = -32603
+RESOURCE_NOT_FOUND = -32002
+
+
+class RpcError(Exception):
+    """A JSON-RPC protocol error (as opposed to a tool execution error)."""
+
+    def __init__(self, code, message, data=None):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+        self.data = data
+
+
+class ToolError(Exception):
+    """A tool ran but failed; reported as a tool result with isError."""
+
+
+# ---------------------------------------------------------------------------
+# Config directory helpers
+
+
+def config_dir(gimp_directory):
+    return os.path.join(gimp_directory, 'gaimp-mcp')
+
+
+def ensure_dir(path):
+    os.makedirs(path, mode=0o700, exist_ok=True)
+    try:
+        os.chmod(path, 0o700)
+    except OSError:
+        pass
+
+
+def read_or_create_token(directory):
+    """Return the bearer token, creating a 0600 token file on first start."""
+    ensure_dir(directory)
+    path = os.path.join(directory, 'token')
+    try:
+        with open(path, 'r', encoding='ascii') as f:
+            token = f.read().strip()
+        if len(token) >= 32:
+            return token, path
+    except FileNotFoundError:
+        pass
+    token = secrets.token_urlsafe(32)
+    tmp = path + '.%d.tmp' % os.getpid()
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, 'w', encoding='ascii') as f:
+        f.write(token + '\n')
+    os.replace(tmp, path)
+    return token, path
+
+
+def write_json_atomic(path, obj):
+    tmp = path + '.%d.tmp' % os.getpid()
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, indent=2)
+        f.write('\n')
+    os.replace(tmp, path)
+
+
+def is_loopback_host(host):
+    if host in ('localhost', 'localhost.'):
+        return True
+    try:
+        return ipaddress.ip_address(host.strip('[]')).is_loopback
+    except ValueError:
+        return False
+
+
+class Settings:
+    """settings.json in the bridge config dir, re-read when it changes."""
+
+    def __init__(self, directory):
+        self.path = os.path.join(directory, 'settings.json')
+        self._mtime = None
+        self._values = dict(DEFAULT_SETTINGS)
+        self.warnings = []
+        self._lock = threading.Lock()
+        self.reload()
+
+    def reload(self):
+        with self._lock:
+            try:
+                mtime = os.stat(self.path).st_mtime_ns
+            except OSError:
+                mtime = None
+            if mtime == self._mtime and self._mtime is not None:
+                return
+            self._mtime = mtime
+            values = dict(DEFAULT_SETTINGS)
+            warnings = []
+            if mtime is not None:
+                try:
+                    with open(self.path, 'r', encoding='utf-8') as f:
+                        data = json.load(f)
+                    if not isinstance(data, dict):
+                        raise ValueError('top level must be an object')
+                    for key, value in data.items():
+                        if key not in DEFAULT_SETTINGS:
+                            continue
+                        default = DEFAULT_SETTINGS[key]
+                        if isinstance(default, bool):
+                            ok = isinstance(value, bool)
+                        elif isinstance(default, int):
+                            ok = isinstance(value, int) and not isinstance(value, bool)
+                        elif isinstance(default, list):
+                            ok = isinstance(value, list) and all(isinstance(v, str) for v in value)
+                        else:
+                            ok = isinstance(value, str)
+                        if key == 'permission' and value not in PERMISSION_LEVELS:
+                            ok = False
+                        if key == 'port' and ok and not (0 <= value <= 65535):
+                            ok = False
+                        if key == 'call_timeout' and ok and not (1 <= value <= 3600):
+                            ok = False
+                        if ok:
+                            values[key] = value
+                        else:
+                            warnings.append('ignoring invalid setting %s=%r' % (key, value))
+                except (OSError, ValueError) as e:
+                    warnings.append('could not read %s: %s' % (self.path, e))
+            self._values = values
+            self.warnings = warnings
+
+    def get(self, key):
+        self.reload()
+        return self._values[key]
+
+    def snapshot(self):
+        self.reload()
+        return dict(self._values)
+
+
+class ActivityLog:
+    """Append-only JSONL log of every tool call (read by the Phase 1b dock)."""
+
+    MAX_BYTES = 8 * 1024 * 1024
+
+    def __init__(self, directory):
+        self.path = os.path.join(directory, 'activity.jsonl')
+        self._lock = threading.Lock()
+
+    def write(self, record):
+        line = json.dumps(record, ensure_ascii=False, default=str) + '\n'
+        with self._lock:
+            try:
+                if os.path.exists(self.path) and os.path.getsize(self.path) > self.MAX_BYTES:
+                    os.replace(self.path, self.path + '.1')
+                fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+                with os.fdopen(fd, 'a', encoding='utf-8') as f:
+                    f.write(line)
+            except OSError as e:
+                sys.stderr.write('gaimp-mcp: cannot write activity log: %s\n' % e)
+
+
+def summarize_args(value, depth=0):
+    """A compact, size-bounded copy of tool arguments for the activity log."""
+    if depth > 4:
+        return '...'
+    if isinstance(value, str):
+        return value if len(value) <= 200 else value[:200] + '...(%d chars)' % len(value)
+    if isinstance(value, dict):
+        return {str(k): summarize_args(v, depth + 1) for k, v in list(value.items())[:32]}
+    if isinstance(value, list):
+        items = [summarize_args(v, depth + 1) for v in value[:16]]
+        if len(value) > 16:
+            items.append('...(%d items)' % len(value))
+        return items
+    return value
+
+
+# ---------------------------------------------------------------------------
+# MCP protocol handling
+
+
+class Session:
+    def __init__(self, protocol_version, client_info):
+        self.id = uuid.uuid4().hex
+        self.protocol_version = protocol_version
+        self.client_info = client_info or {}
+        self.created = time.time()
+        self.initialized = False
+
+    @property
+    def client_name(self):
+        name = self.client_info.get('name') or 'unknown'
+        version = self.client_info.get('version')
+        return '%s/%s' % (name, version) if version else name
+
+
+class McpCore:
+    """JSON-RPC + MCP method dispatch, independent of the HTTP layer."""
+
+    def __init__(self, backend, settings, log):
+        self.backend = backend
+        self.settings = settings
+        self.log = log
+        self.sessions = {}
+        self._lock = threading.Lock()
+
+    # sessions -------------------------------------------------------------
+
+    def get_session(self, session_id):
+        with self._lock:
+            return self.sessions.get(session_id)
+
+    def end_session(self, session_id):
+        with self._lock:
+            return self.sessions.pop(session_id, None) is not None
+
+    # dispatch -------------------------------------------------------------
+
+    def handle_message(self, msg, session, header_version=None):
+        """Handle one JSON-RPC message.
+
+        Returns (response_dict_or_None, new_session_or_None).
+        """
+        if not isinstance(msg, dict) or msg.get('jsonrpc') != '2.0':
+            return self._error(None, INVALID_REQUEST, 'Invalid JSON-RPC 2.0 message'), None
+        if 'method' not in msg:
+            # A response from the client (we never send requests): ignore.
+            return None, None
+        method = msg.get('method')
+        is_request = 'id' in msg
+        req_id = msg.get('id')
+        if is_request and (isinstance(req_id, bool) or
+                           not (req_id is None or isinstance(req_id, (str, int)))):
+            return self._error(None, INVALID_REQUEST, 'Invalid request id'), None
+        if not isinstance(method, str):
+            return self._error(req_id, INVALID_REQUEST, 'method must be a string'), None
+        params = msg.get('params', {})
+        if params is None:
+            params = {}
+        if not isinstance(params, dict):
+            return self._error(req_id, INVALID_PARAMS, 'params must be an object'), None
+
+        if not is_request:
+            if method == 'notifications/initialized' and session is not None:
+                session.initialized = True
+            # Other notifications (cancelled, roots/list_changed, ...) are ignored.
+            return None, None
+
+        new_session = None
+        try:
+            if method == 'initialize':
+                result, new_session = self._initialize(params)
+            elif method == 'ping':
+                result = {}
+            elif method == 'tools/list':
+                result = {'tools': self.backend.list_tools(self.settings.get('permission'))}
+            elif method == 'tools/call':
+                result = self._tools_call(params, session, header_version)
+            elif method == 'resources/list':
+                result = {'resources': self.backend.list_resources()}
+            elif method == 'resources/templates/list':
+                result = {'resourceTemplates': self.backend.list_resource_templates()}
+            elif method == 'resources/read':
+                result = self._resources_read(params, session)
+            elif method == 'logging/setLevel':
+                result = {}
+            else:
+                raise RpcError(METHOD_NOT_FOUND, 'Method not found: %s' % method)
+        except RpcError as e:
+            return self._error(req_id, e.code, e.message, e.data), None
+        except Exception as e:  # pragma: no cover - defensive
+            return self._error(req_id, INTERNAL_ERROR, 'Internal error: %s' % e), None
+        return {'jsonrpc': '2.0', 'id': req_id, 'result': result}, new_session
+
+    @staticmethod
+    def _error(req_id, code, message, data=None):
+        err = {'code': code, 'message': message}
+        if data is not None:
+            err['data'] = data
+        return {'jsonrpc': '2.0', 'id': req_id, 'error': err}
+
+    def _initialize(self, params):
+        requested = params.get('protocolVersion')
+        if requested in SUPPORTED_PROTOCOL_VERSIONS:
+            version = requested
+        else:
+            version = LATEST_PROTOCOL_VERSION
+        client_info = params.get('clientInfo')
+        if not isinstance(client_info, dict):
+            client_info = {}
+        session = Session(version, client_info)
+        with self._lock:
+            # Keep the table bounded; drop the oldest sessions.
+            if len(self.sessions) >= 256:
+                for sid, _s in sorted(self.sessions.items(), key=lambda kv: kv[1].created)[:64]:
+                    del self.sessions[sid]
+            self.sessions[session.id] = session
+        result = {
+            'protocolVersion': version,
+            'capabilities': {
+                'tools': {'listChanged': False},
+                'resources': {'subscribe': False, 'listChanged': False},
+                'logging': {},
+            },
+            'serverInfo': {
+                'name': SERVER_NAME,
+                'title': SERVER_TITLE,
+                'version': SERVER_VERSION,
+            },
+            'instructions': self.backend.instructions(),
+        }
+        return result, session
+
+    def _tools_call(self, params, session, header_version):
+        name = params.get('name')
+        args = params.get('arguments', {})
+        if args is None:
+            args = {}
+        if not isinstance(name, str):
+            raise RpcError(INVALID_PARAMS, 'tools/call needs a string "name"')
+        if not isinstance(args, dict):
+            raise RpcError(INVALID_PARAMS, '"arguments" must be an object')
+        if not self.backend.has_tool(name):
+            raise RpcError(INVALID_PARAMS, 'Unknown tool: %s' % name)
+
+        settings = self.settings.snapshot()
+        client = session.client_name if session else 'unknown'
+        started = time.monotonic()
+        record = {
+            'ts': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
+            'client': client,
+            'session': session.id[:8] if session else None,
+            'tool': name,
+            'args': summarize_args(args),
+            'permission': settings['permission'],
+        }
+        try:
+            content, structured = self.backend.call_tool(name, args, settings)
+            result = {'content': content, 'isError': False}
+            version = (session.protocol_version if session else header_version) or LATEST_PROTOCOL_VERSION
+            if structured is not None and version >= '2025-06-18':
+                result['structuredContent'] = structured
+            record['ok'] = True
+            record['result'] = _summarize_content(content)
+        except ToolError as e:
+            result = {'content': [{'type': 'text', 'text': str(e)}], 'isError': True}
+            record['ok'] = False
+            record['error'] = str(e)
+        except RpcError as e:
+            record['ok'] = False
+            record['error'] = e.message
+            record['duration_ms'] = round((time.monotonic() - started) * 1000, 1)
+            self.log.write(record)
+            raise
+        except Exception as e:
+            result = {'content': [{'type': 'text', 'text': 'Internal error in %s: %s' % (name, e)}],
+                      'isError': True}
+            record['ok'] = False
+            record['error'] = 'internal: %s' % e
+        record['duration_ms'] = round((time.monotonic() - started) * 1000, 1)
+        self.log.write(record)
+        return result
+
+    def _resources_read(self, params, session):
+        uri = params.get('uri')
+        if not isinstance(uri, str):
+            raise RpcError(INVALID_PARAMS, 'resources/read needs a string "uri"')
+        settings = self.settings.snapshot()
+        started = time.monotonic()
+        record = {
+            'ts': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
+            'client': session.client_name if session else 'unknown',
+            'session': session.id[:8] if session else None,
+            'tool': 'resources/read',
+            'args': {'uri': uri},
+            'permission': settings['permission'],
+        }
+        try:
+            contents = self.backend.read_resource(uri, settings)
+            record['ok'] = True
+            return {'contents': contents}
+        except ToolError as e:
+            record['ok'] = False
+            record['error'] = str(e)
+            raise RpcError(RESOURCE_NOT_FOUND, str(e), {'uri': uri})
+        finally:
+            record['duration_ms'] = round((time.monotonic() - started) * 1000, 1)
+            self.log.write(record)
+
+
+def _summarize_content(content):
+    out = []
+    for item in content:
+        kind = item.get('type')
+        if kind == 'text':
+            text = item.get('text', '')
+            out.append(text if len(text) <= 300 else text[:300] + '...')
+        else:
+            out.append('<%s %s>' % (kind, item.get('mimeType', '')))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# HTTP transport
+
+
+class _Handler(http.server.BaseHTTPRequestHandler):
+    server_version = 'gaimp-mcp/' + SERVER_VERSION
+    protocol_version = 'HTTP/1.1'
+
+    # The bridge owns the log; keep stderr quiet.
+    def log_message(self, fmt, *args):
+        if os.environ.get('GAIMP_MCP_DEBUG'):
+            sys.stderr.write('gaimp-mcp: %s - %s\n' % (self.address_string(), fmt % args))
+
+    @property
+    def bridge(self):
+        return self.server.bridge
+
+    def _send(self, status, body=None, headers=None):
+        data = b''
+        ctype = None
+        if body is not None:
+            data = json.dumps(body).encode('utf-8')
+            ctype = 'application/json'
+        self.send_response(status)
+        if ctype:
+            self.send_header('Content-Type', ctype)
+        self.send_header('Content-Length', str(len(data)))
+        self.send_header('Cache-Control', 'no-store')
+        for k, v in (headers or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        if data and self.command != 'HEAD':
+            self.wfile.write(data)
+
+    def _send_error(self, status, code, message, headers=None):
+        self._send(status, {'jsonrpc': '2.0', 'id': None,
+                            'error': {'code': code, 'message': message}}, headers)
+
+    def _check_common(self):
+        """Path, Host, Origin and bearer checks.  Returns True if OK."""
+        path = urllib.parse.urlsplit(self.path).path
+        if path != MCP_PATH:
+            self._send_error(404, INVALID_REQUEST, 'Not found; the MCP endpoint is %s' % MCP_PATH)
+            return False
+        bridge = self.bridge
+        # DNS-rebinding protection: a browser page on an attacker domain that
+        # resolves to 127.0.0.1 still sends its own Host and Origin.
+        if not bridge.remote_enabled:
+            host = self.headers.get('Host', '')
+            if host.lower() not in bridge.allowed_hosts:
+                self._send_error(403, INVALID_REQUEST, 'Forbidden Host header')
+                return False
+        origin = self.headers.get('Origin')
+        if origin is not None and origin.lower() not in bridge.allowed_origins():
+            self._send_error(403, INVALID_REQUEST, 'Forbidden Origin')
+            return False
+        auth = self.headers.get('Authorization', '')
+        scheme, _, token = auth.partition(' ')
+        if scheme.lower() != 'bearer' or not hmac.compare_digest(token.strip().encode(), bridge.token.encode()):
+            bridge.log.write({'ts': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'tool': None,
+                              'event': 'auth_failed', 'peer': self.client_address[0],
+                              'ok': False})
+            self._send_error(401, INVALID_REQUEST, 'Missing or invalid bearer token',
+                             {'WWW-Authenticate': 'Bearer realm="gaimp-mcp"'})
+            return False
+        return True
+
+    def _check_protocol_header(self):
+        version = self.headers.get('MCP-Protocol-Version')
+        if version is not None and version not in SUPPORTED_PROTOCOL_VERSIONS:
+            self._send_error(400, INVALID_REQUEST,
+                             'Unsupported MCP-Protocol-Version %s; supported: %s'
+                             % (version, ', '.join(SUPPORTED_PROTOCOL_VERSIONS)))
+            return None, False
+        return version, True
+
+    def do_GET(self):
+        if not self._check_common():
+            return
+        # No server-initiated messages: we do not offer an SSE stream.
+        self._send(405, None, {'Allow': 'POST, DELETE'})
+
+    def do_DELETE(self):
+        if not self._check_common():
+            return
+        sid = self.headers.get('Mcp-Session-Id')
+        if not sid:
+            self._send_error(400, INVALID_REQUEST, 'Missing Mcp-Session-Id')
+        elif self.bridge.core.end_session(sid):
+            self._send(204)
+        else:
+            self._send_error(404, INVALID_REQUEST, 'Unknown session')
+
+    def do_POST(self):
+        if not self._check_common():
+            return
+        header_version, ok = self._check_protocol_header()
+        if not ok:
+            return
+        ctype = self.headers.get('Content-Type', '')
+        if 'json' not in ctype.lower():
+            self._send_error(415, INVALID_REQUEST, 'Content-Type must be application/json')
+            return
+        try:
+            length = int(self.headers.get('Content-Length', ''))
+        except ValueError:
+            self._send_error(411, INVALID_REQUEST, 'Content-Length required')
+            return
+        if length < 0 or length > MAX_BODY:
+            self._send_error(413, INVALID_REQUEST, 'Request body too large')
+            return
+        raw = self.rfile.read(length)
+        try:
+            msg = json.loads(raw.decode('utf-8'))
+        except (UnicodeDecodeError, ValueError):
+            self._send(400, {'jsonrpc': '2.0', 'id': None,
+                             'error': {'code': PARSE_ERROR, 'message': 'Parse error'}})
+            return
+        if isinstance(msg, list):
+            self._send(400, {'jsonrpc': '2.0', 'id': None,
+                             'error': {'code': INVALID_REQUEST,
+                                       'message': 'JSON-RPC batches are not supported'}})
+            return
+
+        core = self.bridge.core
+        session = None
+        sid = self.headers.get('Mcp-Session-Id')
+        is_initialize = isinstance(msg, dict) and msg.get('method') == 'initialize'
+        if sid and not is_initialize:
+            session = core.get_session(sid)
+            if session is None:
+                self._send_error(404, INVALID_REQUEST, 'Unknown or expired session; re-initialize')
+                return
+
+        response, new_session = core.handle_message(msg, session, header_version)
+        if response is None:
+            self._send(202)
+            return
+        headers = {}
+        if new_session is not None:
+            headers['Mcp-Session-Id'] = new_session.id
+        status = 200
+        if 'error' in response and response['error']['code'] in (INVALID_REQUEST, PARSE_ERROR) \
+                and response.get('id') is None:
+            status = 400
+        self._send(status, response, headers)
+
+
+class _HttpServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+    def __init__(self, addr, handler, bridge):
+        self.bridge = bridge
+        if ':' in addr[0]:
+            import socket
+            self.address_family = socket.AF_INET6
+        super().__init__(addr, handler)
+
+
+class BridgeServer:
+    """Owns the HTTP server, token, settings, log and server.json."""
+
+    def __init__(self, gimp_directory, backend, env=None):
+        env = os.environ if env is None else env
+        self.directory = config_dir(gimp_directory)
+        ensure_dir(self.directory)
+        self.settings = Settings(self.directory)
+        self.log = ActivityLog(self.directory)
+        self.token, self.token_path = read_or_create_token(self.directory)
+        self.backend = backend
+        self.core = McpCore(backend, self.settings, self.log)
+        self.server_json = os.path.join(self.directory, 'server.json')
+        self.env = env
+        self.httpd = None
+        self.thread = None
+        self.warnings = []
+        self.remote_enabled = False
+        self.allowed_hosts = set()
+        self.host = None
+        self.port = None
+
+    def allowed_origins(self):
+        port = self.port
+        origins = {'http://127.0.0.1:%d' % port, 'http://localhost:%d' % port,
+                   'http://[::1]:%d' % port}
+        origins.update(o.lower().rstrip('/') for o in self.settings.get('allowed_origins'))
+        return origins
+
+    def _choose_bind(self):
+        settings = self.settings.snapshot()
+        host = settings['bind'] or '127.0.0.1'
+        if not is_loopback_host(host) and not settings['allow_remote']:
+            self.warnings.append('bind address %r is not loopback and allow_remote is false; '
+                                 'refusing it and binding 127.0.0.1 instead' % host)
+            host = '127.0.0.1'
+        port = settings['port']
+        env_port = self.env.get('GAIMP_MCP_PORT')
+        if env_port:
+            try:
+                port = int(env_port)
+                if not 0 <= port <= 65535:
+                    raise ValueError
+            except ValueError:
+                self.warnings.append('ignoring invalid GAIMP_MCP_PORT=%r' % env_port)
+                port = settings['port']
+        return host, port, not is_loopback_host(host)
+
+    def start(self):
+        self.warnings.extend(self.settings.warnings)
+        host, port, remote = self._choose_bind()
+        try:
+            self.httpd = _HttpServer((host, port), _Handler, self)
+        except OSError as e:
+            if port == 0:
+                raise
+            self.warnings.append('port %d unavailable (%s); using a free port' % (port, e.strerror))
+            self.httpd = _HttpServer((host, 0), _Handler, self)
+        self.host = host
+        self.port = self.httpd.server_address[1]
+        self.remote_enabled = remote
+        url_host = '[%s]' % host if ':' in host else host
+        if host in ('0.0.0.0', '::'):
+            url_host = '127.0.0.1'
+        self.allowed_hosts = {'127.0.0.1:%d' % self.port, 'localhost:%d' % self.port,
+                              '[::1]:%d' % self.port}
+        self.thread = threading.Thread(target=self.httpd.serve_forever, name='gaimp-mcp-http',
+                                       kwargs={'poll_interval': 0.5}, daemon=True)
+        self.thread.start()
+        self.url = 'http://%s:%d%s' % (url_host, self.port, MCP_PATH)
+        info = {
+            'name': SERVER_NAME,
+            'version': SERVER_VERSION,
+            'url': self.url,
+            'host': host,
+            'port': self.port,
+            'pid': os.getpid(),
+            'token_file': self.token_path,
+            'protocol_versions': list(SUPPORTED_PROTOCOL_VERSIONS),
+            'permission': self.settings.get('permission'),
+            'remote': remote,
+            'started': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
+            'warnings': self.warnings,
+        }
+        write_json_atomic(self.server_json, info)
+        for w in self.warnings:
+            sys.stderr.write('gaimp-mcp: warning: %s\n' % w)
+        self.log.write({'ts': info['started'], 'event': 'started', 'url': self.url,
+                        'tool': None, 'ok': True, 'warnings': self.warnings})
+        return info
+
+    def stop(self):
+        if self.httpd is not None:
+            self.httpd.shutdown()
+            self.httpd.server_close()
+            self.httpd = None
+        # Only remove server.json if it still describes us.
+        try:
+            with open(self.server_json, 'r', encoding='utf-8') as f:
+                info = json.load(f)
+            if info.get('pid') == os.getpid():
+                os.unlink(self.server_json)
+        except (OSError, ValueError):
+            pass

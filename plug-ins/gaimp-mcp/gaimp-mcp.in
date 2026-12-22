@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+
+#   GAIMP - AI-native image editor
+#   Copyright (C) 2026 The GAIMP authors
+#
+#   This program is free software: you can redistribute it and/or modify
+#   it under the terms of the GNU General Public License as published by
+#   the Free Software Foundation; either version 3 of the License, or
+#   (at your option) any later version.
+#
+#   This program is distributed in the hope that it will be useful,
+#   but WITHOUT ANY WARRANTY; without even the implied warranty of
+#   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#   GNU General Public License for more details.
+#
+#   You should have received a copy of the GNU General Public License
+#   along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+"""gaimp-mcp: stdio <-> Streamable HTTP shim for the GAIMP MCP bridge.
+
+MCP clients that launch local servers (Claude Code, Codex, Grok Build,
+Antigravity, Gemini CLI ...) run this command.  It reads JSON-RPC
+messages from stdin, forwards them to the bridge inside a running GAIMP
+(found through <config dir>/gaimp-mcp/server.json) and writes the answers
+to stdout.  If no GAIMP is running it starts a headless one
+(gaimp-console -i) and stops it again when the client disconnects.
+
+Environment:
+  GAIMP_MCP_GAIMP     program to start when GAIMP is not running
+                      (default: @GIMP_CONSOLE@ next to this script, or on PATH)
+  GAIMP_MCP_NO_LAUNCH=1   never start GAIMP, fail instead
+  GAIMP_MCP_START_TIMEOUT seconds to wait for a started GAIMP (default 90)
+  GIMP3_DIRECTORY     GAIMP config directory (same meaning as for GAIMP)
+"""
+
+import json
+import os
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+GIMPDIR = '@GIMPDIR@'
+APP_VERSION = '@GIMP_APP_VERSION@'
+CONSOLE = '@GIMP_CONSOLE@'
+SHIM_VERSION = '@GIMP_VERSION@'
+
+
+def log(msg):
+    sys.stderr.write('gaimp-mcp: %s\n' % msg)
+    sys.stderr.flush()
+
+
+def config_dir():
+    d = os.environ.get('GIMP3_DIRECTORY')
+    if d:
+        return os.path.abspath(os.path.expanduser(d))
+    if sys.platform == 'win32':
+        base = os.environ.get('APPDATA') or os.path.expanduser('~')
+    elif sys.platform == 'darwin':
+        base = os.path.expanduser('~/Library/Application Support')
+    else:
+        base = os.environ.get('XDG_CONFIG_HOME') or os.path.expanduser('~/.config')
+    return os.path.join(base, GIMPDIR, APP_VERSION)
+
+
+class Bridge:
+    def __init__(self):
+        self.dir = os.path.join(config_dir(), 'gaimp-mcp')
+        self.server_json = os.path.join(self.dir, 'server.json')
+        self.child = None
+        self.url = None
+        self.token = None
+        self.session = None
+        self.protocol = None
+        self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+    # discovery -------------------------------------------------------------
+
+    def _read_info(self):
+        try:
+            with open(self.server_json, 'r', encoding='utf-8') as f:
+                info = json.load(f)
+            with open(info['token_file'], 'r', encoding='utf-8') as f:
+                token = f.read().strip()
+            return info, token
+        except (OSError, ValueError, KeyError, TypeError):
+            return None, None
+
+    @staticmethod
+    def _alive(info):
+        pid = info.get('pid')
+        if sys.platform != 'win32' and isinstance(pid, int):
+            try:
+                os.kill(pid, 0)
+            except ProcessLookupError:
+                return False
+            except PermissionError:
+                pass
+        try:
+            with socket.create_connection((info.get('host') or '127.0.0.1', info['port']), 2):
+                return True
+        except (OSError, KeyError, TypeError):
+            return False
+
+    def find(self):
+        info, token = self._read_info()
+        if info and token and self._alive(info):
+            self.url, self.token = info['url'], token
+            if info.get('host') in ('0.0.0.0', '::'):
+                self.url = 'http://127.0.0.1:%d/mcp' % info['port']
+            return True
+        return False
+
+    def _program(self):
+        prog = os.environ.get('GAIMP_MCP_GAIMP')
+        if prog:
+            return prog
+        here = os.path.dirname(os.path.realpath(__file__))
+        for cand in (os.path.join(here, CONSOLE), os.path.join(here, CONSOLE + '.exe')):
+            if os.path.isfile(cand) and os.access(cand, os.X_OK):
+                return cand
+        return shutil.which(CONSOLE) or CONSOLE
+
+    def launch(self):
+        if os.environ.get('GAIMP_MCP_NO_LAUNCH', '') in ('1', 'true', 'yes'):
+            raise RuntimeError('GAIMP is not running (and GAIMP_MCP_NO_LAUNCH is set)')
+        prog = self._program()
+        log('GAIMP is not running; starting %s -i' % prog)
+        try:
+            os.unlink(self.server_json)  # stale
+        except OSError:
+            pass
+        kwargs = {}
+        if sys.platform != 'win32':
+            kwargs['start_new_session'] = True
+        # stdout is our MCP channel: never let GAIMP write to it.
+        self.child = subprocess.Popen([prog, '-i'], stdin=subprocess.DEVNULL,
+                                      stdout=sys.stderr.fileno(), stderr=sys.stderr.fileno(),
+                                      **kwargs)
+        deadline = time.monotonic() + float(os.environ.get('GAIMP_MCP_START_TIMEOUT', '90'))
+        while time.monotonic() < deadline:
+            if self.child.poll() is not None:
+                raise RuntimeError('%s exited with status %s before the MCP bridge started'
+                                   % (prog, self.child.returncode))
+            if self.find():
+                log('connected to %s' % self.url)
+                return
+            time.sleep(0.25)
+        self.stop_child()
+        raise RuntimeError('timed out waiting for the GAIMP MCP bridge to start '
+                           '(is it disabled in gaimp-mcp/settings.json or by GAIMP_MCP_DISABLE?)')
+
+    def connect(self):
+        if not self.find():
+            self.launch()
+
+    def stop_child(self):
+        child, self.child = self.child, None
+        if child is None or child.poll() is not None:
+            return
+        try:
+            if sys.platform != 'win32':
+                os.killpg(child.pid, signal.SIGTERM)
+            else:
+                child.terminate()
+            child.wait(15)
+        except (OSError, subprocess.TimeoutExpired):
+            try:
+                if sys.platform != 'win32':
+                    os.killpg(child.pid, signal.SIGKILL)
+                else:
+                    child.kill()
+            except OSError:
+                pass
+
+    # forwarding ------------------------------------------------------------
+
+    def _request(self, method, body=None):
+        headers = {'Authorization': 'Bearer ' + self.token,
+                   'Accept': 'application/json, text/event-stream'}
+        if body is not None:
+            headers['Content-Type'] = 'application/json'
+        if self.session:
+            headers['Mcp-Session-Id'] = self.session
+        if self.protocol:
+            headers['MCP-Protocol-Version'] = self.protocol
+        req = urllib.request.Request(self.url, data=body, headers=headers, method=method)
+        return self.opener.open(req, timeout=3600)
+
+    def post(self, msg):
+        """Forward one JSON-RPC message; return the response object or None."""
+        body = json.dumps(msg).encode('utf-8')
+        for attempt in (0, 1):
+            try:
+                with self._request('POST', body) as resp:
+                    sid = resp.headers.get('Mcp-Session-Id')
+                    if sid:
+                        self.session = sid
+                    data = resp.read()
+                if isinstance(msg, dict) and msg.get('method') == 'initialize' and data:
+                    try:
+                        self.protocol = json.loads(data)['result']['protocolVersion']
+                    except (ValueError, KeyError, TypeError):
+                        pass
+                return json.loads(data) if data else None
+            except urllib.error.HTTPError as e:
+                data = e.read()
+                try:
+                    return json.loads(data)
+                except ValueError:
+                    raise RuntimeError('bridge answered HTTP %d' % e.code)
+            except (urllib.error.URLError, ConnectionError, socket.timeout) as e:
+                # GAIMP restarted? Re-discover once; the session is gone.
+                if attempt == 0 and self.find():
+                    self.session = None
+                    continue
+                raise RuntimeError('cannot reach the GAIMP MCP bridge: %s' % e)
+
+    def close(self):
+        if self.session and self.url:
+            try:
+                self._request('DELETE').close()
+            except Exception:
+                pass
+        self.stop_child()
+
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ('-h', '--help'):
+        print(__doc__.strip())
+        return 0
+    if len(sys.argv) > 1 and sys.argv[1] == '--version':
+        print('gaimp-mcp %s' % SHIM_VERSION)
+        return 0
+    if len(sys.argv) > 1 and sys.argv[1] == '--print-config-dir':
+        print(os.path.join(config_dir(), 'gaimp-mcp'))
+        return 0
+
+    bridge = Bridge()
+    out_lock = threading.Lock()
+    workers = []
+
+    def emit(obj):
+        line = json.dumps(obj, separators=(',', ':'))
+        with out_lock:
+            sys.stdout.write(line + '\n')
+            sys.stdout.flush()
+
+    def handle(msg):
+        is_request = isinstance(msg, dict) and 'method' in msg and 'id' in msg
+        try:
+            resp = bridge.post(msg)
+            if resp is not None and is_request:
+                emit(resp)
+        except Exception as e:
+            if is_request:
+                emit({'jsonrpc': '2.0', 'id': msg.get('id'),
+                      'error': {'code': -32603, 'message': str(e)}})
+            else:
+                log(str(e))
+
+    def on_term(signum, frame):
+        bridge.close()
+        os._exit(0)
+
+    if sys.platform != 'win32':
+        signal.signal(signal.SIGTERM, on_term)
+        signal.signal(signal.SIGHUP, on_term)
+
+    try:
+        bridge.connect()
+    except Exception as e:
+        log(str(e))
+        # Answer requests with the error so the client shows something useful.
+        for line in sys.stdin:
+            try:
+                msg = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(msg, dict) and 'id' in msg and 'method' in msg:
+                emit({'jsonrpc': '2.0', 'id': msg['id'],
+                      'error': {'code': -32603, 'message': 'GAIMP unavailable: %s' % e}})
+        return 1
+
+    try:
+        for line in sys.stdin:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                msg = json.loads(line)
+            except ValueError:
+                emit({'jsonrpc': '2.0', 'id': None,
+                      'error': {'code': -32700, 'message': 'parse error'}})
+                continue
+            if isinstance(msg, dict) and msg.get('method') == 'initialize':
+                handle(msg)  # must finish first: it creates the session
+                continue
+            t = threading.Thread(target=handle, args=(msg,), daemon=True)
+            t.start()
+            workers.append(t)
+            workers = [w for w in workers if w.is_alive()]
+    except KeyboardInterrupt:
+        pass
+    finally:
+        for t in workers:
+            t.join(60)
+        bridge.close()
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
