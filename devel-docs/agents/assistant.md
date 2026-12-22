@@ -64,13 +64,19 @@ prompt.
 | --- | --- | --- |
 | Claude Code | `claude -p --output-format stream-json --verbose --allowedTools mcp__gaimp [--resume <id>] -- <prompt>` | tested with a real recording |
 | Codex | `codex exec --json --skip-git-repo-check -- <prompt>` | parser tested with example output only |
-| Grok Build | `grok --output-format streaming-json --single=<prompt>` | parser tested with example output only |
+| Grok Build | `grok --output-format streaming-json --single <prompt>` | parser tested with example output only |
 | Gemini CLI | `gemini --output-format stream-json --prompt=<prompt>` | parser tested with example output only |
 
-The prompt is always a single argument: after `--`, or as the value of
-`--single=` or `--prompt=`. So a prompt that starts with `-`, or has quotes,
-`$(...)` or newlines in it, can never be read as an option or run as a
-command.
+The prompt is always a single argument: after `--`, as the value of
+`--prompt=`, or after `--single` (the prompt GAIMP sends always starts
+with `[GAIMP context`; one that started with `-` would go in
+`--single=<prompt>` instead). So a prompt that starts with `-`, or has
+quotes, `$(...)` or newlines in it, can never be read as an option or run
+as a command.
+
+Because the prompt is a command-line argument, other users logged in to
+the same computer can see it in the process list (`ps`) while the agent
+runs. Do not put secrets in a prompt.
 
 Each CLI's headless flags and its JSON-lines events come from its
 documentation:
@@ -124,10 +130,23 @@ change that configuration for you.
   the prompt or the environment, and it is never shown in the dock. The
   CLI reaches GAIMP through the MCP entry Connect an Agent added, and that
   entry's `gaimp-mcp` shim reads the token itself.
-* **Stop** sends SIGTERM to the whole process group (the CLI and anything
-  it started), then SIGKILL one second later if the CLI has not exited.
-  A run is stopped the same way after 30 minutes, or when the dock is
-  closed or GAIMP quits.
+* The CLI's process group belongs to a small helper process GAIMP starts
+  for each run. The helper does nothing but wait; while it exists, the
+  group's number cannot be given to anything else, so signals to the group
+  reach only the CLI and what it started, even after the CLI has exited.
+  If GAIMP crashes, the helper notices and kills the group.
+* **Stop** sends SIGTERM to the whole group (the CLI and anything it
+  started), then SIGKILL to the whole group one second later, whether or
+  not the CLI has exited by then. Clicking Stop again before that sends
+  SIGKILL at once. A run is stopped the same way after 30 minutes.
+* When the CLI exits by itself, anything it left running in the group
+  gets the same SIGTERM, then SIGKILL a second later. If something that
+  left the group still holds the CLI's output open, the dock waits two
+  seconds, stops the group, and stops reading two seconds after that.
+* When the dock is closed or GAIMP quits during a run, GAIMP sends SIGTERM
+  to the group, waits up to one second for the CLI to exit, then sends
+  SIGKILL to the group before it goes on.
+* Connect an Agent runs its commands the same way.
 * Output is read as JSON lines without blocking the UI. A line longer than
   1 MiB, or one that is not a JSON object, shows as a single "Unparsed
   output" row with its start. The last few lines of the CLI's stderr are

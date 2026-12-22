@@ -837,7 +837,7 @@ static const EventHandler codex_handlers[] =
 };
 
 
-/*  Grok Build: grok --output-format streaming-json --single=<prompt>
+/*  Grok Build: grok --output-format streaming-json --single <prompt>
  *  Lines: {"type": "text", "data"}, {"type": "tool_call", "toolCallId",
  *  "toolName", "rawInput"}, {"type": "tool_call_update", "toolCallId",
  *  "status", "rawOutput"}, {"type": "error", "message"},
@@ -1026,7 +1026,9 @@ static const EventHandler gemini_handlers[] =
 typedef enum
 {
   PROMPT_AFTER_DASHES,   /* …, "--", prompt             */
-  PROMPT_LONG_OPTION     /* …, "--option=" prompt       */
+  PROMPT_LONG_OPTION,    /* …, "--option=" prompt       */
+  PROMPT_OPTION_ARG      /* …, "--option", prompt;
+                          * "--option=" prompt if it starts with "-"  */
 } PromptForm;
 
 typedef struct
@@ -1037,7 +1039,7 @@ typedef struct
   gboolean            supported;
   const gchar        *args[8];       /* after the program            */
   PromptForm          prompt_form;
-  const gchar        *prompt_option; /* for PROMPT_LONG_OPTION       */
+  const gchar        *prompt_option; /* without "="                  */
   const gchar        *resume_option; /* NULL: cannot resume          */
   const EventHandler *handlers;
 } BackendInfo;
@@ -1068,13 +1070,13 @@ static const BackendInfo backends[GIMP_AGENT_N_BACKENDS] =
   {
     "grok-build", N_("Grok Build"), GIMP_AGENT_CLIENT_GROK_BUILD, TRUE,
     { "--output-format", "streaming-json", NULL },
-    PROMPT_LONG_OPTION, "--single=", NULL, grok_handlers
+    PROMPT_OPTION_ARG, "--single", NULL, grok_handlers
   },
   [GIMP_AGENT_BACKEND_GEMINI_CLI] =
   {
     "gemini-cli", N_("Gemini CLI"), GIMP_AGENT_CLIENT_GEMINI_CLI, TRUE,
     { "--output-format", "stream-json", NULL },
-    PROMPT_LONG_OPTION, "--prompt=", NULL, gemini_handlers
+    PROMPT_LONG_OPTION, "--prompt", NULL, gemini_handlers
   }
 };
 
@@ -1174,7 +1176,26 @@ gimp_agent_backend_argv (GimpAgentBackend  backend,
       /* The value of "--option=…" is taken as it is, even if it
        * starts with "-".
        */
-      g_ptr_array_add (argv, g_strconcat (info->prompt_option, prompt, NULL));
+      g_ptr_array_add (argv, g_strconcat (info->prompt_option, "=",
+                                          prompt, NULL));
+      break;
+
+    case PROMPT_OPTION_ARG:
+      /* The documented form.  A value that starts with "-" could be
+       * read as an option, so that one goes in "--option=…" instead.
+       * GAIMP's prompts start with "[GAIMP context", so it never does
+       * in practice.
+       */
+      if (prompt[0] == '-')
+        {
+          g_ptr_array_add (argv, g_strconcat (info->prompt_option, "=",
+                                              prompt, NULL));
+        }
+      else
+        {
+          g_ptr_array_add (argv, g_strdup (info->prompt_option));
+          g_ptr_array_add (argv, g_strdup (prompt));
+        }
       break;
     }
 

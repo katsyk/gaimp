@@ -521,6 +521,16 @@ test_argv (void)
     g_free (single);
   }
   {
+    /* What GAIMP really sends: the documented separate form. */
+    static const gchar context[] = "[GAIMP context: no image is open]\n"
+                                   "--help \"x\"";
+    const gchar *const expected[] =
+      { "/opt/bin/cli", "--output-format", "streaming-json", "--single",
+        context, NULL };
+
+    check_prompt_argv (GIMP_AGENT_BACKEND_GROK_BUILD, context, expected);
+  }
+  {
     gchar *option = g_strconcat ("--prompt=", prompt, NULL);
     const gchar *const expected[] =
       { "/opt/bin/cli", "--output-format", "stream-json", option, NULL };
@@ -713,7 +723,7 @@ test_stop (void)
   GSubprocess         *process;
   GError              *error = NULL;
   ReadState            state = { g_string_new (NULL), FALSE };
-  gint                 pgid  = 0;
+  GimpAgentGroup      *group = NULL;
   gint                 pid;
   gint                 tries;
   gint64               start;
@@ -746,11 +756,15 @@ test_stop (void)
                                       G_SUBPROCESS_FLAGS_STDOUT_PIPE |
                                       G_SUBPROCESS_FLAGS_STDERR_SILENCE |
                                       G_SUBPROCESS_FLAGS_STDIN_INHERIT,
-                                      dir, &pgid, &error);
+                                      dir, &group, &error);
   g_assert_no_error (error);
   g_assert_nonnull (process);
-  g_assert_cmpint (pgid, >, 1);
-  g_assert_cmpint (pgid, !=, getpgrp ());
+  g_assert_nonnull (group);
+  g_assert_cmpint (gimp_agent_group_get_id (group), >, 1);
+  g_assert_cmpint (gimp_agent_group_get_id (group), !=, getpgrp ());
+  g_assert_cmpint (getpgid (g_ascii_strtoll (g_subprocess_get_identifier
+                                             (process), NULL, 10)),
+                   ==, gimp_agent_group_get_id (group));
 
   g_input_stream_read_bytes_async (g_subprocess_get_stdout_pipe (process),
                                    4096, G_PRIORITY_DEFAULT, NULL, read_some,
@@ -777,8 +791,8 @@ test_stop (void)
   }
 
   start = g_get_monotonic_time ();
-  gimp_agent_process_stop (process, &pgid);
-  g_assert_cmpint (pgid, ==, 0);
+  gimp_agent_group_stop (group);
+  g_assert_false (gimp_agent_group_is_ended (group));
 
   /* SIGTERM is ignored; the SIGKILL one second later ends it all. */
   for (tries = 0; tries < 100 && ! state.eof; tries++)
@@ -815,7 +829,15 @@ test_stop (void)
   g_assert_null (g_subprocess_get_identifier (process));
 
   /* Stopping again is harmless. */
-  gimp_agent_process_stop (process, &pgid);
+  for (tries = 0; tries < 50 && ! gimp_agent_group_is_ended (group); tries++)
+    {
+      while (g_main_context_iteration (NULL, FALSE));
+      g_usleep (G_USEC_PER_SEC / 10);
+    }
+  g_assert_true (gimp_agent_group_is_ended (group));
+  g_assert_cmpint (gimp_agent_group_get_id (group), ==, 0);
+  gimp_agent_group_stop (group);
+  gimp_agent_group_unref (group);
 
   g_object_unref (process);
   g_strfreev (argv);
@@ -831,6 +853,252 @@ test_stop (void)
   g_free (pidfile);
   g_free (cli);
   g_free (dir);
+}
+
+/*  The group outlives the CLI: what the CLI started is killed whatever
+ *  the CLI itself does.
+ */
+
+typedef struct
+{
+  gchar          *dir;
+  gchar          *pidfile;
+  GSubprocess    *process;
+  GimpAgentGroup *group;
+  gint            child;  /* what the CLI started */
+} Fake;
+
+/* @body runs in sh; it must start "sleep 60" in the background with its
+ * stdout and stderr closed, and write its PID to "$1".
+ */
+static void
+fake_spawn (Fake        *fake,
+            const gchar *body)
+{
+  GimpAgentConnectEnv *env;
+  GError              *error = NULL;
+  gchar               *cli;
+  gchar               *script;
+  gchar               *pid_text = NULL;
+  gint                 tries;
+
+  fake->dir = g_dir_make_tmp ("gaimp-assistant-XXXXXX", &error);
+  g_assert_no_error (error);
+  fake->pidfile = g_build_filename (fake->dir, "child.pid", NULL);
+  fake->group   = NULL;
+
+  cli    = g_build_filename (fake->dir, "cli", NULL);
+  script = g_strdup_printf ("#!/bin/sh\n%s\n", body);
+  g_file_set_contents (cli, script, -1, &error);
+  g_assert_no_error (error);
+  g_assert_cmpint (g_chmod (cli, 0700), ==, 0);
+
+  {
+    const gchar *argv[] = { cli, fake->pidfile, NULL };
+
+    env = gimp_agent_connect_env_new ("/opt/gaimp/bin/gaimp-mcp");
+    fake->process = gimp_agent_process_spawn (argv, env,
+                                              G_SUBPROCESS_FLAGS_STDOUT_SILENCE |
+                                              G_SUBPROCESS_FLAGS_STDERR_SILENCE |
+                                              G_SUBPROCESS_FLAGS_STDIN_INHERIT,
+                                              fake->dir, &fake->group,
+                                              &error);
+    gimp_agent_connect_env_free (env);
+  }
+  g_assert_no_error (error);
+  g_assert_nonnull (fake->process);
+
+  for (tries = 0; tries < 100; tries++)
+    {
+      if (g_file_get_contents (fake->pidfile, &pid_text, NULL, NULL) &&
+          strchr (pid_text, '\n'))
+        break;
+
+      g_clear_pointer (&pid_text, g_free);
+      g_usleep (G_USEC_PER_SEC / 20);
+    }
+  g_assert_nonnull (pid_text);
+  fake->child = atoi (pid_text);
+  g_assert_cmpint (fake->child, >, 1);
+  g_assert_true (process_alive (fake->child));
+  g_free (pid_text);
+
+  g_unlink (cli);
+  g_free (script);
+  g_free (cli);
+}
+
+/* Runs the main loop until @pid is gone or @seconds have passed, and
+ * returns how long that took in µs.
+ */
+static gint64
+wait_gone (gint   pid,
+           gfloat seconds)
+{
+  gint64 start = g_get_monotonic_time ();
+
+  while (process_alive (pid) &&
+         g_get_monotonic_time () - start < seconds * G_USEC_PER_SEC)
+    {
+      while (g_main_context_iteration (NULL, FALSE));
+      g_usleep (G_USEC_PER_SEC / 50);
+    }
+
+  return g_get_monotonic_time () - start;
+}
+
+static void
+fake_free (Fake *fake)
+{
+  if (process_alive (fake->child))
+    kill (fake->child, SIGKILL);
+
+  g_clear_pointer (&fake->group, gimp_agent_group_unref);
+  g_clear_object (&fake->process);
+  g_unlink (fake->pidfile);
+  g_rmdir (fake->dir);
+  g_free (fake->pidfile);
+  g_free (fake->dir);
+}
+
+#define CHILD_IGNORES_TERM \
+  "(trap '' TERM; exec sleep 60) >/dev/null 2>&1 </dev/null &\n" \
+  "echo $! > \"$1\"\n"
+
+/* The CLI exits on SIGTERM, what it started ignores it: one Stop still
+ * kills that, a second later.
+ */
+static void
+test_stop_leader_exits (void)
+{
+  Fake   fake;
+  gint64 took;
+
+  fake_spawn (&fake, CHILD_IGNORES_TERM "exec sleep 60");
+
+  gimp_agent_group_stop (fake.group);
+
+  took = wait_gone (fake.child, 4.0);
+  g_assert_false (process_alive (fake.child));
+  g_assert_cmpint (took, >=, G_USEC_PER_SEC / 2);
+  g_assert_cmpint (took, <, 3 * G_USEC_PER_SEC);
+  g_assert_true (gimp_agent_group_is_ended (fake.group));
+
+  fake_free (&fake);
+}
+
+/* Both ignore SIGTERM: a second Stop kills them all at once. */
+static void
+test_stop_twice (void)
+{
+  Fake   fake;
+  gint64 took;
+  gint   cli;
+
+  fake_spawn (&fake, "trap '' TERM\n" CHILD_IGNORES_TERM "sleep 60\n"
+                     "sleep 60");
+  cli = g_ascii_strtoll (g_subprocess_get_identifier (fake.process), NULL,
+                         10);
+
+  gimp_agent_group_stop (fake.group);
+  g_usleep (G_USEC_PER_SEC / 10);
+  gimp_agent_group_stop (fake.group);
+  g_assert_true (gimp_agent_group_is_ended (fake.group));
+
+  took = wait_gone (fake.child, 2.0);
+  g_assert_false (process_alive (fake.child));
+  g_assert_cmpint (took, <, G_USEC_PER_SEC / 2);
+
+  /* The CLI too. */
+  wait_gone (cli, 2.0);
+  g_assert_false (process_alive (cli));
+
+  fake_free (&fake);
+}
+
+/* The CLI exits by itself and leaves a child running: stopping the
+ * group afterwards still reaches it.
+ */
+static void
+test_stop_after_exit (void)
+{
+  Fake   fake;
+  gint   tries;
+  gint64 took;
+
+  fake_spawn (&fake, CHILD_IGNORES_TERM "exit 0");
+
+  for (tries = 0; tries < 100 && g_subprocess_get_identifier (fake.process);
+       tries++)
+    {
+      while (g_main_context_iteration (NULL, FALSE));
+      g_usleep (G_USEC_PER_SEC / 20);
+    }
+  g_assert_null (g_subprocess_get_identifier (fake.process));
+  g_assert_true (process_alive (fake.child));
+  g_assert_false (gimp_agent_group_is_ended (fake.group));
+
+  gimp_agent_group_stop (fake.group);
+
+  took = wait_gone (fake.child, 4.0);
+  g_assert_false (process_alive (fake.child));
+  g_assert_cmpint (took, <, 3 * G_USEC_PER_SEC / 2);
+
+  fake_free (&fake);
+}
+
+/* Dropping the last reference kills what is left, at once. */
+static void
+test_stop_unref (void)
+{
+  Fake   fake;
+  gint64 took;
+
+  fake_spawn (&fake, CHILD_IGNORES_TERM "exit 0");
+
+  g_clear_pointer (&fake.group, gimp_agent_group_unref);
+
+  took = wait_gone (fake.child, 2.0);
+  g_assert_false (process_alive (fake.child));
+  g_assert_cmpint (took, <, G_USEC_PER_SEC / 2);
+
+  fake_free (&fake);
+}
+
+/* Quitting: no main loop, nothing left when it returns. */
+static void
+test_stop_terminate (void)
+{
+  Fake   fake;
+  gint64 start;
+  gint   cli;
+
+  fake_spawn (&fake, "trap '' TERM\n" CHILD_IGNORES_TERM "sleep 60\n"
+                     "sleep 60");
+  cli = g_ascii_strtoll (g_subprocess_get_identifier (fake.process), NULL,
+                         10);
+
+  start = g_get_monotonic_time ();
+  gimp_agent_group_terminate (fake.group, 1000);
+  g_assert_cmpint (g_get_monotonic_time () - start, <,
+                   3 * G_USEC_PER_SEC / 2);
+  g_assert_true (gimp_agent_group_is_ended (fake.group));
+
+  /* SIGKILL is delivered by the time kill() returns, but the processes
+   * may take a moment to go.
+   */
+  {
+    gint tries;
+
+    for (tries = 0;
+         tries < 50 && (process_alive (fake.child) || process_alive (cli));
+         tries++)
+      g_usleep (G_USEC_PER_SEC / 50);
+  }
+  g_assert_false (process_alive (fake.child));
+  g_assert_false (process_alive (cli));
+
+  fake_free (&fake);
 }
 #endif
 
@@ -854,6 +1122,14 @@ main (int    argc,
   g_test_add_func ("/gaimp/agent-assistant/prompt", test_prompt);
 #ifndef G_OS_WIN32
   g_test_add_func ("/gaimp/agent-assistant/stop", test_stop);
+  g_test_add_func ("/gaimp/agent-assistant/stop-leader-exits",
+                   test_stop_leader_exits);
+  g_test_add_func ("/gaimp/agent-assistant/stop-twice", test_stop_twice);
+  g_test_add_func ("/gaimp/agent-assistant/stop-after-exit",
+                   test_stop_after_exit);
+  g_test_add_func ("/gaimp/agent-assistant/stop-unref", test_stop_unref);
+  g_test_add_func ("/gaimp/agent-assistant/stop-terminate",
+                   test_stop_terminate);
 #endif
 
   return g_test_run ();

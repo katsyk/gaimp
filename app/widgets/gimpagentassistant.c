@@ -64,6 +64,10 @@
 #include "core/gimpundo.h"
 #include "core/gimpundostack.h"
 
+#include "tools/tools-types.h" /* FIXME: widgets should not use tools */
+#include "tools/gimptool.h"
+#include "tools/tool_manager.h"
+
 #include "gimpagentassistant.h"
 #include "gimpagentbridge.h"
 #include "gimpagentconnect.h"
@@ -137,7 +141,7 @@ struct _GimpAgentAssistantPrivate
 
   /* the run */
   GSubprocess          *process;
-  gint                  pgid;
+  GimpAgentGroup       *group;
   guint                 run_id;
   GimpAgentBackend      run_backend;
   GimpAgentStream      *stream;
@@ -154,6 +158,7 @@ struct _GimpAgentAssistantPrivate
   gint                  term_signal;
   guint                 timeout_id;
   guint                 grace_id;
+  gboolean              grace_stopped;
 
   GtkTreeIter           last_iter;
   gboolean              have_last;
@@ -465,9 +470,15 @@ gimp_agent_assistant_dispose (GObject *object)
 
   priv->disposed = TRUE;
 
-  /* Closing the dock ends the run. */
-  if (priv->process)
-    gimp_agent_process_stop (priv->process, &priv->pgid);
+  /* Closing the dock, or quitting GAIMP, ends the run here and now: a
+   * timer would never fire after quit.  SIGTERM, up to a second for the
+   * CLI to exit, then SIGKILL to everything it started.
+   */
+  if (priv->group)
+    {
+      gimp_agent_group_terminate (priv->group, 1000);
+      g_clear_pointer (&priv->group, gimp_agent_group_unref);
+    }
 
   if (priv->cancellable)
     g_cancellable_cancel (priv->cancellable);
@@ -650,9 +661,25 @@ gimp_agent_assistant_undo_clicked (GtkWidget          *button,
 {
   GimpImage *image = undo_target (assistant);
 
-  /* The image's own undo: an agent's tool call is one undo group. */
-  if (image && ! assistant->priv->process && gimp_image_undo (image))
-    gimp_image_flush (image);
+  if (image && ! assistant->priv->process)
+    {
+      Gimp        *gimp    = image->gimp;
+      GimpTool    *tool    = tool_manager_get_active (gimp);
+      GimpDisplay *display = tool ? gimp_tool_has_image (tool, image) : NULL;
+
+      /* Like Edit → Undo, do not undo the image underneath a tool that
+       * is still working on it (a live preview, say): commit the tool
+       * first.  Committing can add an undo step of its own, and then
+       * the agent's step is no longer the last one; leave it.
+       */
+      if (display)
+        tool_manager_control_active (gimp, GIMP_TOOL_ACTION_COMMIT,
+                                     display);
+
+      /* The image's own undo: an agent's tool call is one undo group. */
+      if (top_undo_is_agent (image) && gimp_image_undo (image))
+        gimp_image_flush (image);
+    }
 
   gimp_agent_assistant_update_undo (assistant);
 }
@@ -1084,7 +1111,7 @@ run_timeout (gpointer data)
     {
       priv->timed_out = TRUE;
       priv->stopping  = TRUE;
-      gimp_agent_process_stop (priv->process, &priv->pgid);
+      gimp_agent_group_stop (priv->group);
     }
 
   return G_SOURCE_REMOVE;
@@ -1098,9 +1125,26 @@ run_grace (gpointer data)
 
   priv->grace_id = 0;
 
-  /* Something the CLI started still holds its output open. */
-  if (priv->cancellable && ! (priv->out_done && priv->err_done))
-    g_cancellable_cancel (priv->cancellable);
+  if (! priv->cancellable || (priv->out_done && priv->err_done))
+    return G_SOURCE_REMOVE;
+
+  if (! priv->grace_stopped)
+    {
+      /* The CLI has exited, but something it started still holds its
+       * output open: stop the group (SIGTERM, SIGKILL a second later),
+       * which closes the output, and look again shortly.
+       */
+      priv->grace_stopped = TRUE;
+      gimp_agent_group_stop (priv->group);
+
+      priv->grace_id = g_timeout_add_seconds (GRACE_SECONDS, run_grace,
+                                              assistant);
+    }
+  else
+    {
+      /* Whatever holds it left the group; stop waiting for it. */
+      g_cancellable_cancel (priv->cancellable);
+    }
 
   return G_SOURCE_REMOVE;
 }
@@ -1308,12 +1352,18 @@ gimp_agent_assistant_check_done (GimpAgentAssistant *assistant)
       add_stderr_tail (assistant);
     }
 
+  /* The run is over: stop anything the CLI left running in the
+   * background (SIGTERM now, SIGKILL a second later; the pending kill
+   * keeps the group until then).
+   */
+  gimp_agent_group_stop (priv->group);
+  g_clear_pointer (&priv->group, gimp_agent_group_unref);
+
   g_clear_object (&priv->process);
   g_clear_object (&priv->cancellable);
   g_clear_pointer (&priv->stream, gimp_agent_stream_free);
   g_string_free (priv->stderr_text, TRUE);
   priv->stderr_text = NULL;
-  priv->pgid        = 0;
 
   gimp_agent_assistant_update (assistant);
 }
@@ -1386,13 +1436,14 @@ gimp_agent_assistant_send (GimpAgentAssistant *assistant)
   priv->exited      = FALSE;
   priv->exit_status = 0;
   priv->term_signal = 0;
+  priv->grace_stopped = FALSE;
 
   /* stdin is /dev/null: a CLI that asks a question cannot hang. */
   priv->process = gimp_agent_process_spawn ((const gchar * const *) argv,
                                             priv->env,
                                             G_SUBPROCESS_FLAGS_STDOUT_PIPE |
                                             G_SUBPROCESS_FLAGS_STDERR_PIPE,
-                                            cwd, &priv->pgid, &error);
+                                            cwd, &priv->group, &error);
   g_strfreev (argv);
   g_free (prompt);
   g_free (context);
@@ -1451,16 +1502,24 @@ gimp_agent_assistant_stop_clicked (GtkWidget          *button,
   if (! priv->process)
     return;
 
-  if (priv->wait_done)
-    {
-      /* The CLI is gone; stop reading what it left behind. */
-      g_cancellable_cancel (priv->cancellable);
-      return;
-    }
+  if (! priv->wait_done)
+    priv->stopping = TRUE;
 
-  /* A second click force-exits the CLI right away. */
-  priv->stopping = TRUE;
-  gimp_agent_process_stop (priv->process, &priv->pgid);
+  if (priv->group && ! gimp_agent_group_is_ended (priv->group))
+    {
+      /* SIGTERM to the CLI and everything it started, SIGKILL a second
+       * later; a second click sends SIGKILL right away.  This works the
+       * same once the CLI itself has exited.
+       */
+      gimp_agent_group_stop (priv->group);
+    }
+  else
+    {
+      /* All killed, yet something still holds the output open (it left
+       * the group): stop reading it.
+       */
+      g_cancellable_cancel (priv->cancellable);
+    }
 }
 
 static void
@@ -1531,10 +1590,22 @@ gimp_agent_assistant_set_prompt (GimpAgentAssistant *assistant,
   buffer = gtk_text_view_get_buffer (GTK_TEXT_VIEW (priv->prompt_view));
 
   if (! priv->process && text)
-    gtk_text_buffer_set_text (buffer, text, -1);
+    {
+      GtkTextIter start;
 
-  gtk_text_buffer_get_end_iter (buffer, &end);
-  gtk_text_buffer_place_cursor (buffer, &end);
+      /* Keep a draft that is already there: the prefix goes in front of
+       * it, and the cursor right after the prefix.
+       */
+      gtk_text_buffer_get_start_iter (buffer, &start);
+      gtk_text_buffer_insert (buffer, &start, text, -1);
+      gtk_text_buffer_place_cursor (buffer, &start);
+    }
+  else
+    {
+      gtk_text_buffer_get_end_iter (buffer, &end);
+      gtk_text_buffer_place_cursor (buffer, &end);
+    }
+
   gtk_widget_grab_focus (priv->prompt_view);
 }
 
