@@ -24,7 +24,9 @@ unrelated changes; the identity rename is tracked as its own change.
   rebase. Otherwise upstream's history is not an ancestor of `master` and
   every later sync conflicts. If a sync PR was squashed or rebased by
   mistake, the next sync run reopens a sync PR from the same `upstream-sync`
-  branch; merge that PR with a merge commit and history is repaired.
+  branch; merge that PR with a merge commit and history is repaired (as long as the
+  `upstream-sync` branch was not deleted; otherwise the next run starts fresh
+  from master).
   Deleting the `upstream-sync` branch resets the flow: the next run starts
   a fresh sync branch from `master`.
 - To pause syncing, disable the "Upstream sync" workflow (Actions tab, or
