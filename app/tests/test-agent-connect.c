@@ -1132,6 +1132,37 @@ test_file_apply (Home          *h,
   g_assert_null (backup);
   gimp_agent_config_change_free (change);
 
+  /* Disconnecting makes a new .bak and keeps the first as .bak.1. */
+  {
+    gchar *connected = read_file (path);
+    gchar *older     = g_strconcat (bak, ".1", NULL);
+
+    change = gimp_agent_config_change_plan (GIMP_AGENT_CLIENT_CODEX, h->env,
+                                            FALSE, &error);
+    g_assert_no_error (error);
+    g_assert_true (change->changed);
+    g_assert_true (gimp_agent_config_change_apply (change, &backup, &error));
+    g_assert_no_error (error);
+    gimp_agent_config_change_free (change);
+
+    text = read_file (bak);
+    g_assert_cmpstr (text, ==, connected);
+    g_free (text);
+    text = read_file (older);
+    g_assert_cmpstr (text, ==, orig);
+    g_free (text);
+    text = read_file (path);
+    g_assert_cmpstr (text, ==, orig);
+    g_free (text);
+
+    /* Back to the connected state for the checks below. */
+    write_file (path, connected, 0644);
+    g_unlink (older);
+    g_clear_pointer (&backup, g_free);
+    g_free (older);
+    g_free (connected);
+  }
+
   /* A file changed after planning is not overwritten. */
   change = gimp_agent_config_change_plan (GIMP_AGENT_CLIENT_CODEX, h->env,
                                           FALSE, &error);

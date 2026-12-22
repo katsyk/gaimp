@@ -3321,8 +3321,11 @@ gimp_agent_config_change_apply (GimpAgentConfigChange  *change,
       if (g_stat (change->path, &st) == 0)
         mode = st.st_mode & 0777;
 
-      /* The copy may hold secrets of other servers: 0600. */
-      if (! write_atomic (bak, change->old_text, 0600, error))
+      /* The copy may hold secrets of other servers: 0600.  An older
+       * copy is kept as .bak.1.
+       */
+      if (! gimp_agent_backup_rotate (bak, error) ||
+          ! write_atomic (bak, change->old_text, 0600, error))
         {
           g_free (bak);
           g_free (dir);
