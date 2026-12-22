@@ -31,6 +31,7 @@
 
 #include "menus/menus.h"
 
+#include "widgets/gimpagentactivity.h"
 #include "widgets/gimpbrusheditor.h"
 #include "widgets/gimpbrushfactoryview.h"
 #include "widgets/gimpbufferview.h"
@@ -368,6 +369,15 @@ dialogs_error_console_new (GimpDialogFactory *factory,
 {
   return gimp_error_console_new (context->gimp,
                                  menus_get_global_menu_factory (context->gimp));
+}
+
+GtkWidget *
+dialogs_agent_activity_new (GimpDialogFactory *factory,
+                            GimpContext       *context,
+                            GimpUIManager     *ui_manager,
+                            gint               view_size)
+{
+  return gimp_agent_activity_new (context->gimp);
 }
 
 GtkWidget *

@@ -1,0 +1,310 @@
+{
+ "comment": "Shared by app/tests/test-agent-bridge.c and plug-ins/gaimp-mcp/tests/test_server.py: both readers of settings.json must agree. valid=true: enabled, read-only. valid=false: the bridge stays off. Generated; b64 holds bytes that are not text.",
+ "cases": [
+  {
+   "name": "plain",
+   "valid": true,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\"}"
+  },
+  {
+   "name": "extra whitespace",
+   "valid": true,
+   "text": " \t\r\n{ \n\"enabled\" :true ,\r\n \"permission\":\"read-only\"\t} \n"
+  },
+  {
+   "name": "escaped hyphen",
+   "valid": true,
+   "text": "{\"enabled\": true, \"permission\": \"read\\u002donly\"}"
+  },
+  {
+   "name": "valid surrogate pair",
+   "valid": true,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"note\": \"\\ud83d\\ude00\"}"
+  },
+  {
+   "name": "raw non-ASCII",
+   "valid": true,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"export_dirs\": [\"/home/\u00e9l\u00e8ve/Pictures\"]}"
+  },
+  {
+   "name": "standard escapes",
+   "valid": true,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"note\": \"\\\"\\\\\\/\\b\\f\\n\\r\\t\"}"
+  },
+  {
+   "name": "numbers",
+   "valid": true,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"x\": [0, -0, 1.5, -2e10, 3E-5, 1e308, 1e-400]}"
+  },
+  {
+   "name": "unknown nested keys depth 100",
+   "valid": true,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"deep\": [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}"
+  },
+  {
+   "name": "depth 512",
+   "valid": true,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"deep\": [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}"
+  },
+  {
+   "name": "empty unknown containers",
+   "valid": true,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"a\": {}, \"b\": []}"
+  },
+  {
+   "name": "byte order mark",
+   "valid": false,
+   "b64": "77u/eyJlbmFibGVkIjogdHJ1ZSwgInBlcm1pc3Npb24iOiAicmVhZC1vbmx5In0="
+  },
+  {
+   "name": "line comment",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\"} // note"
+  },
+  {
+   "name": "block comment",
+   "valid": false,
+   "text": "{/* c */\"enabled\": true, \"permission\": \"read-only\"}"
+  },
+  {
+   "name": "single-quoted string",
+   "valid": false,
+   "text": "{'enabled': true, \"permission\": \"read-only\"}"
+  },
+  {
+   "name": "raw control character in string",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"note\": \"a\tb\"}"
+  },
+  {
+   "name": "raw newline in string",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"note\": \"a\nb\"}"
+  },
+  {
+   "name": "NaN",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"x\": NaN}"
+  },
+  {
+   "name": "Infinity",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"x\": Infinity}"
+  },
+  {
+   "name": "-Infinity",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"x\": -Infinity}"
+  },
+  {
+   "name": "float overflow",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"x\": 1e400}"
+  },
+  {
+   "name": "integer overflowing a double",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"x\": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}"
+  },
+  {
+   "name": "lone high surrogate",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"note\": \"\\ud800\"}"
+  },
+  {
+   "name": "lone low surrogate",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"note\": \"\\udc00x\"}"
+  },
+  {
+   "name": "reversed surrogate pair",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"note\": \"\\ude00\\ud83d\"}"
+  },
+  {
+   "name": "escaped NUL",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"note\": \"a\\u0000b\"}"
+  },
+  {
+   "name": "escaped NUL in key",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"a\\u0000\": 1}"
+  },
+  {
+   "name": "raw NUL",
+   "valid": false,
+   "b64": "eyJlbmFibGVkIjogdHJ1ZSwgInBlcm1pc3Npb24iOiAicmVhZC1vbmx5IiwgIm5vdGUiOiAiYQBiIn0="
+  },
+  {
+   "name": "invalid UTF-8",
+   "valid": false,
+   "b64": "eyJlbmFibGVkIjogdHJ1ZSwgInBlcm1pc3Npb24iOiAicmVhZC1vbmx5IiwgIm5vdGUiOiAi/yJ9"
+  },
+  {
+   "name": "encoded surrogate in UTF-8",
+   "valid": false,
+   "b64": "eyJlbmFibGVkIjogdHJ1ZSwgInBlcm1pc3Npb24iOiAicmVhZC1vbmx5IiwgIm5vdGUiOiAi7aCAIn0="
+  },
+  {
+   "name": "overlong UTF-8",
+   "valid": false,
+   "b64": "eyJlbmFibGVkIjogdHJ1ZSwgInBlcm1pc3Npb24iOiAicmVhZC1vbmx5IiwgIm5vdGUiOiAiwK8ifQ=="
+  },
+  {
+   "name": "two values",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\"}{\"b\": 2}"
+  },
+  {
+   "name": "trailing garbage",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\"} x"
+  },
+  {
+   "name": "trailing comma in object",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\",}"
+  },
+  {
+   "name": "trailing comma in array",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"x\": [1,]}"
+  },
+  {
+   "name": "unquoted key",
+   "valid": false,
+   "text": "{enabled: true, \"permission\": \"read-only\"}"
+  },
+  {
+   "name": "hex number",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"x\": 0x1}"
+  },
+  {
+   "name": "leading zero",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"x\": 01}"
+  },
+  {
+   "name": "leading plus",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"x\": +1}"
+  },
+  {
+   "name": "bare dot",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"x\": .5}"
+  },
+  {
+   "name": "trailing dot",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"x\": 1.}"
+  },
+  {
+   "name": "x escape",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"note\": \"\\x41\"}"
+  },
+  {
+   "name": "bad u escape",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"note\": \"\\u12g4\"}"
+  },
+  {
+   "name": "empty input",
+   "valid": false,
+   "text": ""
+  },
+  {
+   "name": "whitespace only",
+   "valid": false,
+   "text": " \n"
+  },
+  {
+   "name": "top-level array",
+   "valid": false,
+   "text": "[{\"enabled\": true, \"permission\": \"read-only\"}]"
+  },
+  {
+   "name": "top-level string",
+   "valid": false,
+   "text": "\"x\""
+  },
+  {
+   "name": "vertical tab whitespace",
+   "valid": false,
+   "text": "{\u000b\"enabled\": true, \"permission\": \"read-only\"}"
+  },
+  {
+   "name": "form feed whitespace",
+   "valid": false,
+   "text": "{\f\"enabled\": true, \"permission\": \"read-only\"}"
+  },
+  {
+   "name": "non-breaking space whitespace",
+   "valid": false,
+   "text": "{\u00a0\"enabled\": true, \"permission\": \"read-only\"}"
+  },
+  {
+   "name": "depth 513",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"deep\": [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}"
+  },
+  {
+   "name": "depth 600",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"deep\": [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}"
+  },
+  {
+   "name": "duplicate key",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"enabled\": true}"
+  },
+  {
+   "name": "duplicate key after escape",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"en\\u0061bled\": true}"
+  },
+  {
+   "name": "truncated",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\""
+  },
+  {
+   "name": "capitalised literal",
+   "valid": false,
+   "text": "{\"enabled\": True, \"permission\": \"read-only\"}"
+  },
+  {
+   "name": "unknown permission",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"root\"}"
+  },
+  {
+   "name": "port out of range",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"port\": 70000}"
+  },
+  {
+   "name": "port as float",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"port\": 39217.0}"
+  },
+  {
+   "name": "enabled as int",
+   "valid": false,
+   "text": "{\"enabled\": 1, \"permission\": \"read-only\"}"
+  },
+  {
+   "name": "folder list with a number",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"export_dirs\": [\"/a\", 2]}"
+  },
+  {
+   "name": "call_timeout zero",
+   "valid": false,
+   "text": "{\"enabled\": true, \"permission\": \"read-only\", \"call_timeout\": 0}"
+  }
+ ]
+}

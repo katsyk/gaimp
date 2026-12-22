@@ -34,6 +34,8 @@ libappwidgets_sources = [
   'gimpactiongroup.c',
   'gimpactionimpl.c',
   'gimpactionview.c',
+  'gimpagentactivity.c',
+  'gimpagentbridge.c',
   'gimpblobeditor.c',
   'gimpbrusheditor.c',
   'gimpbrushfactoryview.c',
@@ -288,6 +290,6 @@ libappwidgets = static_library('appwidgets',
   include_directories: [ rootInclude, rootAppInclude, ],
   c_args: '-DG_LOG_DOMAIN="Gimp-Widgets"',
   dependencies: [
-    gegl, gtk3, gexiv2, fribidi,
+    gegl, gtk3, gexiv2, fribidi, json_glib,
   ],
 )

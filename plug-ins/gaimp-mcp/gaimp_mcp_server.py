@@ -33,7 +33,9 @@ import hmac
 import http.server
 import ipaddress
 import json
+import math
 import os
+import re
 import secrets
 import socket
 import socketserver
@@ -120,17 +122,91 @@ def ensure_dir(path):
         pass
 
 
-def read_or_create_token(directory):
+# Asking for a new token: Preferences > AI Agents creates this (empty)
+# file; the next bridge start replaces the token and removes it.  The
+# running bridge keeps the token it started with, so connected clients
+# keep working until GAIMP restarts.
+TOKEN_REGENERATE = 'token.regenerate'
+
+
+def _pid_alive(pid):
+    if not isinstance(pid, int) or isinstance(pid, bool) or pid <= 0:
+        return False
+    if pid == os.getpid():
+        return False
+    if os.name != 'posix':
+        # No signal-0 probe here; server.json is removed on a clean exit,
+        # so a leftover one is most likely stale.
+        return False
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+    return True
+
+
+def other_bridge_running(directory):
+    """True if server.json names another live GAIMP bridge process."""
+    try:
+        with open(os.path.join(directory, 'server.json'), 'r', encoding='utf-8') as f:
+            info = json.load(f)
+    except (OSError, ValueError):
+        return False
+    return isinstance(info, dict) and _pid_alive(info.get('pid'))
+
+
+def _regenerate_token_if_asked(directory, path, warnings):
+    marker = os.path.join(directory, TOKEN_REGENERATE)
+    if not os.path.lexists(marker):
+        return
+    if other_bridge_running(directory):
+        # Another GAIMP is serving with the current token; replacing it
+        # now would lock its clients out.  Keep the request for later.
+        warnings.append('a new token was requested but another GAIMP is running; '
+                        'it will be replaced when that one has quit')
+        return
+    # Claim the request atomically, so concurrent starts replace the
+    # token at most once.
+    claimed = '%s.%d' % (marker, os.getpid())
+    try:
+        os.rename(marker, claimed)
+    except OSError:
+        return
+    try:
+        tmp = path + '.%d.tmp' % os.getpid()
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | _O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, 'w', encoding='ascii') as f:
+            f.write(secrets.token_urlsafe(32) + '\n')
+        os.replace(tmp, path)
+        warnings.append('the access token was replaced as requested; '
+                        'clients must read the new token file')
+    except OSError as e:
+        warnings.append('could not replace the access token (%s); keeping the old one'
+                        % (e.strerror or e))
+    finally:
+        try:
+            os.unlink(claimed)
+        except OSError:
+            pass
+
+
+def read_or_create_token(directory, warnings=None):
     """Return the bearer token, creating a 0600 token file on first start.
 
     Creation is atomic (O_CREAT | O_EXCL): when several GAIMP instances
     start at once exactly one of them writes the token and the others read
     the winner's file, so every client ends up with the token the running
     bridge accepts.  An existing token file with looser permissions than
-    0600 is tightened.
+    0600 is tightened.  A pending TOKEN_REGENERATE request is honoured
+    first, unless another bridge is still running.
     """
     ensure_dir(directory)
     path = os.path.join(directory, 'token')
+    _regenerate_token_if_asked(directory, path, [] if warnings is None else warnings)
     # A file another GAIMP is writing right now is waited for; an empty or
     # garbage file is replaced once it is older than _STALE_TOKEN seconds,
     # which the deadline leaves room for.
@@ -222,6 +298,93 @@ def write_json_atomic(path, obj):
     os.replace(tmp, path)
 
 
+# Nesting deeper than this is refused, by both readers of the bridge files
+# (app/widgets/gimpagentbridge.c has the same limit).
+JSON_MAX_DEPTH = 512
+
+
+def _refuse_constant(name):
+    raise ValueError('%s is not JSON' % name)
+
+
+def _strict_float(text):
+    value = float(text)
+    if value != value or value in (float('inf'), float('-inf')):
+        raise ValueError('number out of range: %s' % text[:32])
+    return value
+
+
+def _strict_int(text):
+    # The C reader converts every number to a double; refuse what it would.
+    if float(text) in (float('inf'), float('-inf')):
+        raise ValueError('number out of range: %s...' % text[:32])
+    return int(text)
+
+
+def _no_duplicates(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError('duplicate key %r' % key)
+        obj[key] = value
+    return obj
+
+
+def _check_strings(value):
+    # Iterative: a deep document must not hit the recursion limit here.
+    stack = [(value, 1)]
+    while stack:
+        value, depth = stack.pop()
+        if isinstance(value, (dict, list)):
+            if depth > JSON_MAX_DEPTH:
+                raise ValueError('nested too deeply')
+            items = value.items() if isinstance(value, dict) else ((None, v) for v in value)
+            for key, item in items:
+                if key is not None:
+                    _check_string(key)
+                stack.append((item, depth + 1))
+        elif isinstance(value, str):
+            _check_string(value)
+
+
+_SURROGATE = re.compile('[\ud800-\udfff]')
+
+
+def _check_string(text):
+    if '\x00' in text:
+        raise ValueError('NUL character in a string')
+    if _SURROGATE.search(text):
+        raise ValueError('lone surrogate in a string')
+
+
+def strict_json_loads(data):
+    """Parse @data (bytes) as strict JSON, the way gimpagentbridge.c does.
+
+    The Preferences page and the bridge must agree on what a valid
+    settings.json is, so both refuse: a byte order mark, bytes that are not
+    UTF-8, NaN and Infinity, numbers too big for a double, lone surrogates
+    and U+0000, duplicate keys, nesting deeper than JSON_MAX_DEPTH, and
+    everything json.loads() already refuses (comments, single quotes, raw
+    control characters, trailing commas, several values).  Raises
+    ValueError for all of it.
+    """
+    if isinstance(data, str):
+        data = data.encode('utf-8', 'surrogatepass')
+    if data.startswith(b'\xef\xbb\xbf'):
+        raise ValueError('byte order mark')
+    try:
+        text = data.decode('utf-8')
+        value = json.loads(text, parse_constant=_refuse_constant,
+                           parse_float=_strict_float, parse_int=_strict_int,
+                           object_pairs_hook=_no_duplicates)
+        _check_strings(value)
+    except ValueError:
+        raise
+    except Exception as e:  # UnicodeDecodeError is a ValueError; RecursionError, ...
+        raise ValueError('not valid JSON: %s' % e.__class__.__name__) from None
+    return value
+
+
 def is_loopback_host(host):
     if host in ('localhost', 'localhost.'):
         return True
@@ -247,44 +410,68 @@ class Settings:
         self._load()
 
     def _load(self):
-        try:
-            mtime = os.stat(self.path).st_mtime_ns
-        except OSError:
-            mtime = None
+        """Read and validate settings.json.
+
+        No file: the defaults (the bridge is on, at 'edit').  A file that
+        is there but cannot be used as a whole (unreadable, not strict JSON,
+        or any known key with a bad value) FAILS CLOSED: the bridge stays
+        off, because the user may have written it to turn the bridge off or
+        down, and guessing otherwise would turn it back on.
+        """
         values = dict(DEFAULT_SETTINGS)
         warnings = []
-        if mtime is not None:
+        self.invalid = False
+        try:
+            with open(self.path, 'rb') as f:
+                data = f.read()
+        except FileNotFoundError:
+            data = None
+        except Exception as e:
+            data = None
+            warnings.append('could not read %s: %s' % (self.path, e))
+            self.invalid = True
+        if data is not None:
             try:
-                with open(self.path, 'r', encoding='utf-8') as f:
-                    data = json.load(f)
-                if not isinstance(data, dict):
+                obj = strict_json_loads(data)
+                if not isinstance(obj, dict):
                     raise ValueError('top level must be an object')
-                for key, value in data.items():
+                for key, value in obj.items():
                     if key not in DEFAULT_SETTINGS:
                         continue
-                    default = DEFAULT_SETTINGS[key]
-                    if isinstance(default, bool):
-                        ok = isinstance(value, bool)
-                    elif isinstance(default, int):
-                        ok = isinstance(value, int) and not isinstance(value, bool)
-                    elif isinstance(default, list):
-                        ok = isinstance(value, list) and all(isinstance(v, str) for v in value)
-                    else:
-                        ok = isinstance(value, str)
-                    if key == 'permission' and value not in PERMISSION_LEVELS:
-                        ok = False
-                    if key == 'port' and ok and not (0 <= value <= 65535):
-                        ok = False
-                    if key == 'call_timeout' and ok and not (1 <= value <= 3600):
-                        ok = False
-                    if ok:
+                    if self._valid(key, value):
                         values[key] = value
                     else:
-                        warnings.append('ignoring invalid setting %s=%r' % (key, value))
-            except (OSError, ValueError) as e:
+                        warnings.append('invalid setting %s=%s' % (key, ascii(value)[:80]))
+                        self.invalid = True
+            except Exception as e:
                 warnings.append('could not read %s: %s' % (self.path, e))
+                self.invalid = True
+        if self.invalid:
+            values = dict(DEFAULT_SETTINGS)
+            values['enabled'] = False
+            warnings.append('settings.json is not valid: the bridge stays OFF until it is '
+                            'fixed (Preferences > AI Agents writes a valid file)')
         self._values = values
         self.warnings = warnings
+
+    @staticmethod
+    def _valid(key, value):
+        default = DEFAULT_SETTINGS[key]
+        if isinstance(default, bool):
+            ok = isinstance(value, bool)
+        elif isinstance(default, int):
+            ok = isinstance(value, int) and not isinstance(value, bool)
+        elif isinstance(default, list):
+            ok = isinstance(value, list) and all(isinstance(v, str) for v in value)
+        else:
+            ok = isinstance(value, str)
+        if key == 'permission' and value not in PERMISSION_LEVELS:
+            ok = False
+        if key == 'port' and ok and not (0 <= value <= 65535):
+            ok = False
+        if key == 'call_timeout' and ok and not (1 <= value <= 3600):
+            ok = False
+        return ok
 
     def get(self, key):
         value = self._values[key]
@@ -304,16 +491,74 @@ class ActivityLog:
         self._lock = threading.Lock()
 
     def write(self, record):
-        line = json.dumps(record, ensure_ascii=False, default=str) + '\n'
+        """Append one record.  Never raises: a call is always logged, if
+        need be as a minimal row saying its details could not be logged.
+        """
+        try:
+            line = self._encode(record)
+        except Exception as e:  # noqa: BLE001 - logging must not fail the call
+            sys.stderr.write('gaimp-mcp: cannot encode activity record: %s\n' % ascii(e))
+            line = self._encode_fallback(record)
         with self._lock:
             try:
                 if os.path.exists(self.path) and os.path.getsize(self.path) > self.MAX_BYTES:
                     os.replace(self.path, self.path + '.1')
                 fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
-                with os.fdopen(fd, 'a', encoding='utf-8') as f:
+                with os.fdopen(fd, 'a', encoding='ascii') as f:
                     f.write(line)
-            except OSError as e:
-                sys.stderr.write('gaimp-mcp: cannot write activity log: %s\n' % e)
+            except Exception as e:  # noqa: BLE001
+                sys.stderr.write('gaimp-mcp: cannot write activity log: %s\n' % ascii(e))
+
+    @staticmethod
+    def _encode(record):
+        # ASCII-only and strict: lone surrogates and NaN cannot reach the
+        # file, so the dock's strict parser accepts every line we write.
+        return json.dumps(_json_safe(record), ensure_ascii=True, allow_nan=False) + '\n'
+
+    @staticmethod
+    def _encode_fallback(record):
+        def text(key):
+            try:
+                value = record.get(key)
+                return None if value is None else _safe_text(str(value))[:200]
+            except Exception:  # noqa: BLE001
+                return None
+        minimal = {'ts': text('ts') or time.strftime('%Y-%m-%dT%H:%M:%S%z'),
+                   'client': text('client'), 'tool': text('tool'),
+                   'permission': text('permission'), 'ok': record.get('ok') is True,
+                   'args': '<unloggable arguments>'}
+        if not minimal['ok']:
+            minimal['error'] = text('error') or 'unloggable record'
+        return json.dumps(minimal, ensure_ascii=True, allow_nan=False) + '\n'
+
+
+def _safe_text(value):
+    """Replace lone surrogates (which cannot be encoded) with U+FFFD."""
+    return _SURROGATE.sub('\ufffd', value)
+
+
+def _json_safe(value, depth=0):
+    """A copy of value that strict JSON can encode: lone surrogates become
+    U+FFFD, non-finite numbers become strings, unknown types become str().
+    """
+    if depth > 16:
+        return '...'
+    if value is None or isinstance(value, bool):
+        return value
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        return value if math.isfinite(value) else repr(value)
+    if isinstance(value, str):
+        return _safe_text(value)
+    if isinstance(value, dict):
+        return {_safe_text(str(k)): _json_safe(v, depth + 1) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(v, depth + 1) for v in value]
+    try:
+        return _safe_text(str(value))
+    except Exception:  # noqa: BLE001
+        return '<unprintable>'
 
 
 def summarize_args(value, depth=0):
@@ -480,12 +725,16 @@ class McpCore:
         settings = self.settings.snapshot()
         client = session.client_name if session else 'unknown'
         started = time.monotonic()
+        try:
+            logged_args = summarize_args(args)
+        except Exception:  # noqa: BLE001 - never skip the log row
+            logged_args = '<unloggable arguments>'
         record = {
             'ts': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
             'client': client,
             'session': session.id[:8] if session else None,
             'tool': name,
-            'args': summarize_args(args),
+            'args': logged_args,
             'permission': settings['permission'],
         }
         try:
@@ -841,7 +1090,9 @@ class BridgeServer:
         ensure_dir(self.directory)
         self.settings = Settings(self.directory)
         self.log = ActivityLog(self.directory)
-        self.token, self.token_path = read_or_create_token(self.directory)
+        self._token_warnings = []
+        self.token, self.token_path = read_or_create_token(self.directory,
+                                                           self._token_warnings)
         self.backend = backend
         self.core = McpCore(backend, self.settings, self.log)
         self.server_json = os.path.join(self.directory, 'server.json')
@@ -902,6 +1153,7 @@ class BridgeServer:
 
     def start(self):
         self.warnings.extend(self.settings.warnings)
+        self.warnings.extend(self._token_warnings)
         host, port, remote = self._choose_bind()
         try:
             self.httpd = _HttpServer((host, port), _Handler, self)

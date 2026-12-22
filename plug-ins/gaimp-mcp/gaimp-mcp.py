@@ -90,9 +90,17 @@ class GaimpMcp(Gimp.PlugIn):
         directory = gaimp_mcp_server.config_dir(Gimp.directory())
         if not disabled:
             try:
-                disabled = not gaimp_mcp_server.Settings(directory).get('enabled')
-            except Exception:
-                disabled = False
+                settings = gaimp_mcp_server.Settings(directory)
+                if settings.invalid:
+                    # Say loudly why the bridge is off.
+                    for warning in settings.warnings:
+                        sys.stderr.write('gaimp-mcp: %s\n' % warning)
+                disabled = not settings.get('enabled')
+            except Exception as e:
+                # Fail closed, like an unreadable settings.json.
+                sys.stderr.write('gaimp-mcp: cannot read the settings (%s); '
+                                 'keeping the bridge off\n' % e)
+                disabled = True
         if disabled:
             sys.stderr.write('gaimp-mcp: bridge disabled (GAIMP_MCP_DISABLE or settings.json)\n')
             procedure.persistent_ready()

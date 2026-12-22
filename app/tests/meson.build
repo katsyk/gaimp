@@ -75,6 +75,26 @@ foreach test_name : app_tests
 
 endforeach
 
+# GAIMP: parsing and validation of the gaimp-mcp bridge files, on their
+# own (no GTK, no core).
+test_agent_bridge = executable('test-agent-bridge',
+  'test-agent-bridge.c',
+  files('../widgets/gimpagentbridge.c'),
+  dependencies: [ glib, gio, json_glib ],
+  include_directories: [ rootInclude, rootAppInclude ],
+  c_args: '-DG_LOG_DOMAIN="Gimp-Tests"',
+)
+
+test('agent-bridge',
+  test_agent_bridge,
+  env: [
+    'GAIMP_STRICT_JSON_CORPUS=' + meson.project_source_root() / 'plug-ins'
+      / 'gaimp-mcp' / 'tests' / 'strict-json-corpus.json',
+  ],
+  suite: [ 'app', 'gaimp' ],
+  timeout: 60,
+)
+
 ## Newer Tests using GIMP directly ##
 
 if not meson.can_run_host_binaries()

@@ -160,8 +160,8 @@ config dir):
 
 | File | Purpose |
 | --- | --- |
-| `settings.json` | Optional settings, written by you. Read once when the bridge starts; changes take effect after restarting GAIMP. |
-| `token` | Bearer token, created with `secrets` on first start, mode `0600`. Delete it to rotate. |
+| `settings.json` | Optional settings, written by you or by **Edit → Preferences → AI Agents** (atomically, mode `0600`). Read once when the bridge starts; changes take effect after restarting GAIMP. |
+| `token` | Bearer token, created with `secrets` on first start, mode `0600`. To rotate it, use **Regenerate Token** in Preferences → AI Agents (or create an empty `token.regenerate`, or delete `token`); the new token is made at the next start. A `token.regenerate` marker is left alone while another GAIMP's bridge is still running, so a second instance cannot pull the token from under it. |
 | `server.json` | Written at start (`0600`), removed on exit: `url`, `port`, `host`, `pid`, `token_file`, protocol version. Clients and the shim read it. |
 | `activity.jsonl` | One JSON line per tool call (see below). |
 | `headless.log` | Output of a GAIMP the shim started. |
@@ -181,6 +181,31 @@ config dir):
 | `export_dirs` | `[]` | Absolute folders (and their subfolders) where `edit` may write files and open images, besides the folder the user opened an image from. |
 | `open_dirs` | `[]` | Extra absolute folders (and their subfolders) `open_image` may read from at `edit`. Nothing can be written there unless it is also in `export_dirs`. |
 | `call_timeout` | `60` | Seconds a tool call may take (1–3600). |
+
+With no `settings.json` the defaults above apply. **A `settings.json` that
+exists but cannot be used fails closed:** if it cannot be read, is not
+strict JSON (below), or has any known key with an invalid value, the bridge
+does not start, and GAIMP's output says why. It does not fall back to the
+defaults, because the file may have been written to turn the bridge off or
+down. Preferences → AI Agents shows the same warning; pressing OK there
+writes a valid file (still with the bridge off) that you can then change.
+
+Strict JSON means RFC 8259 and UTF-8, with nothing more. Both the bridge and
+the Preferences page refuse:
+
+* a byte order mark, bytes that are not UTF-8, NUL, and whitespace other
+  than space, tab, LF and CR;
+* comments, single-quoted strings, trailing commas, and more than one value
+  (`{"a": 1}{"b": 2}`);
+* raw control characters in strings, escapes other than the standard ones,
+  lone or reversed UTF-16 surrogates and `\u0000`;
+* `NaN`, `Infinity` and numbers too large for a double (`1e400`);
+* duplicate keys, nesting deeper than 512, and a top level that is not an
+  object.
+
+`plug-ins/gaimp-mcp/tests/strict-json-corpus.json` lists accepted and
+refused files. The Python tests and the C tests (`app/tests/test-agent-bridge.c`)
+both run it, so the two parsers cannot drift apart.
 
 Environment variables:
 
@@ -296,8 +321,11 @@ Environment variables:
   steps alike. `render_view` takes no undo step and leaves the image clean.
 * **Activity log.** `activity.jsonl` gets one line per call: time, client
   name/version (from `initialize`), session, tool, a size-bounded summary of
-  the arguments, `ok`/error, the undo step label and duration. Phase 1b's
-  Agent Activity dock will read it.
+  the arguments, `ok`/error, the undo step label and duration. The Agent
+  Activity dock shows it (see below). Lines are ASCII-only strict JSON:
+  lone surrogates become U+FFFD and non-finite numbers become strings. If
+  the arguments or the whole record cannot be logged, the call still gets a
+  row, with `<unloggable arguments>` in place of the arguments.
 
 ## Tools
 
@@ -340,6 +368,16 @@ absolute paths; arrays of ints, floats, colours or items as JSON arrays.
 `run-mode` defaults to non-interactive. Return values come back the same way
 (items as `{"id", "type", "name"}`).
 
+**Colours are sRGB.** Every colour an agent passes to a tool or to
+`pdb_call`, and every colour the bridge returns, is sRGB-encoded
+(non-linear), the way CSS, colour pickers and HTML hex codes are: `"#ff6600"`,
+`{"r": 255, "g": 102, "b": 0}` and `{"r": 1, "g": 0.4, "b": 0}` are all the
+same orange, and filling an 8-bit sRGB image with it stores the pixel
+(255, 102, 0). Returned colours are `{"hex": "#rrggbbaa", "r", "g", "b",
+"a"}`, with the components also sRGB-encoded, in 0–1. Components are never
+linear light. (Before this was fixed, the bridge read them as linear, so
+`#ff6600` came out as about `#ffaa00`.)
+
 ## Protocol
 
 * MCP over Streamable HTTP, POST `/mcp`, JSON responses (no SSE stream;
@@ -369,6 +407,66 @@ absolute paths; arrays of ints, floats, colours or items as JSON arrays.
   connection becoming ready for it, so neither a stalled client nor one
   trickling a byte at a time can hold a worker forever.
 
+## In GAIMP
+
+### Agent Activity dock
+
+**Windows → Dockable Dialogs → Agent Activity** lists the calls agents make,
+newest at the top: time, client, tool, a short form of the arguments, the
+result or error, and the undo step label. It tails `activity.jsonl` with a
+file monitor (plus a slow poll while it is visible, for file systems without
+change notification) and reads only what was appended, in a worker thread,
+so a busy log never blocks the UI. It follows the bridge's rotation to
+`activity.jsonl.1` and copes with the file being truncated or removed. On
+first open it reads at most the last 1 MiB of the log, and it keeps at most
+the last 1000 rows.
+
+Hover over a row for its full details, including the undo step, since the
+Undo column is easily cut off in a narrow dock.
+
+A line that is not a valid record shows as an **unreadable entry** row (with
+the start of the line), and a line over 256 KiB as **entry too long**, so a
+damaged or hostile log cannot hide calls. Every shown field (time, client,
+tool, arguments, result, undo step and the tooltip) is cleaned first:
+control characters become spaces, and bidirectional controls (U+202A–202E,
+U+2066–2069, U+200E/F, U+061C), zero-width characters (U+200B–200D, U+FEFF)
+and DEL/C1 controls (U+007F–009F) become U+FFFD, so a client name or
+argument cannot reorder or hide text in the dock.
+
+* **Clear view** empties the list. The log file is not touched.
+* **Open log folder** opens `<GAIMP config dir>/gaimp-mcp/` in the file
+  manager.
+* The status line shows whether the bridge is running (from `server.json`
+  and a check that its process still exists), its port and permission level,
+  and whether it accepts remote connections.
+
+### Preferences → AI Agents
+
+A page for `settings.json`: whether the bridge starts, its permission level,
+the port, the export and open folders, and remote access with its allowed
+host names. It uses the same keys and the same strict JSON parser and
+validation as the bridge. If the existing file cannot be used, the page says
+so and shows the bridge as off, which is what the bridge does (see
+Configuration). Keys the page does not edit (`bind`, `allowed_origins`,
+`call_timeout`, unknown keys) are written back unchanged. Folders the
+bridge would ignore (relative ones, or ones inside the GAIMP configuration
+folder) are marked. Choosing `full` or allowing remote connections shows a
+warning. Folder and host names must be valid UTF-8 (a folder whose name is
+not is refused with a message). The file is written when something changed,
+or when the existing file is unusable, atomically (the folder is synced
+after the rename on POSIX) and with mode `0600`.
+
+The bridge reads its settings only at startup, on purpose, so the page
+always says that changes take effect after restarting GAIMP. Nothing is
+reloaded live.
+
+* **Copy Connection Info** copies the bridge URL, the path of the token file
+  and a Claude Code example to the clipboard. It never copies the token
+  itself.
+* **Regenerate Token…** asks for confirmation, then creates
+  `token.regenerate`. The running bridge keeps the old token. The new one is
+  made the next time GAIMP starts, and clients must then read it again.
+
 ## The shim
 
 * It finds the bridge through `server.json`. If none answers, it takes
@@ -389,10 +487,19 @@ absolute paths; arrays of ints, floats, colours or items as JSON arrays.
   sends with `id: null` are returned to the client under the id of the
   request that caused them.
 
-## Limitations (Phase 1a)
+## Limitations
 
-* Settings are a JSON file; the Preferences page and the Agent Activity dock
-  are Phase 1b.
+* Settings and a regenerated token take effect only after restarting GAIMP.
+* The `token.regenerate` marker is checked when the bridge starts. If two
+  GAIMPs start at the same moment, both may see no running bridge and the
+  token can be replaced while the other one is starting; the slower one then
+  serves a token that is no longer in the file until it is restarted.
+* Allowing remote connections in Preferences only sets `allow_remote` and
+  `allowed_hosts`. The listen address (`bind`) must still be changed in
+  `settings.json` by hand, and the page does not check that the host names
+  match a tunnel or address that actually reaches this machine.
+* The Agent Activity dock shows the log; it cannot undo a call or stop an
+  agent (use Edit → Undo, or turn the bridge off and restart).
 * No server-to-client notifications, progress or cancellation; a timed-out
   call keeps running in GAIMP until it finishes (and the bridge is "busy"
   meanwhile).

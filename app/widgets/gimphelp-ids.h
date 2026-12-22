@@ -660,6 +660,7 @@
 #define GIMP_HELP_TOOL_OPTIONS_RESET              "gimp-tool-options-reset"
 
 #define GIMP_HELP_ERRORS_DIALOG                   "gimp-errors-dialog"
+#define GIMP_HELP_AGENT_ACTIVITY_DIALOG           "gimp-agent-activity-dialog"
 #define GIMP_HELP_ERRORS_HIGHLIGHT                "gimp-errors-highlight"
 #define GIMP_HELP_ERRORS_CLEAR                    "gimp-errors-clear"
 #define GIMP_HELP_ERRORS_SAVE                     "gimp-errors-save"
@@ -671,6 +672,7 @@
 #define GIMP_HELP_PREFS_COLOR_MANAGEMENT          "gimp-prefs-color-management"
 #define GIMP_HELP_PREFS_IMPORT_EXPORT             "gimp-prefs-import-export"
 #define GIMP_HELP_PREFS_PLAYGROUND                "gimp-prefs-playground"
+#define GIMP_HELP_PREFS_AGENTS                    "gimp-prefs-agents"
 #define GIMP_HELP_PREFS_TOOL_OPTIONS              "gimp-prefs-tool-options"
 #define GIMP_HELP_PREFS_NEW_IMAGE                 "gimp-prefs-new-image"
 #define GIMP_HELP_PREFS_DEFAULT_GRID              "gimp-prefs-default-grid"
