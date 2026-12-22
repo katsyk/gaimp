@@ -12,9 +12,14 @@ C (plus Python 3 and Script-Fu plug-ins), built with Meson, and uses GTK 3,
 GEGL and babl. GAIMP welcomes AI-assisted contributions; see
 `CONTRIBUTING.md`.
 
-Internal names are still GIMP's (binary `gimp-3.3`, app ID `org.gimp.GIMP`,
-config dir `~/.config/GIMP/3.3`, `gimp_*` symbols). Do not rename them in
-unrelated changes; the identity rename is tracked as its own change.
+User-visible names are GAIMP's: binaries `gaimp-3.3` and `gaimp-console-3.3`,
+app ID `io.github.katsyk.GAIMP`, config dir `~/.config/GAIMP/3.3` (on first
+run GAIMP imports settings from an earlier GAIMP version or an installed
+GIMP, see `app/core/gimp-user-install.c`). Internal identifiers and the
+plug-in API keep GIMP's names (`gimp_*`, `Gimp*`, `GIMP_*`, libgimp, the
+Python `Gimp` module, Script-Fu `gimp-*` procedures). Do not rename them:
+plug-ins and scripts written for GIMP must keep working, and every renamed
+identifier makes upstream syncs conflict.
 
 ## Upstream rule
 
@@ -43,6 +48,21 @@ unrelated changes; the identity rename is tracked as its own change.
   to `gh pr create` (or run `gh repo set-default katsyk/gaimp` once per
   clone), and check the base repository on GitHub's compare page. Do not
   use GitHub's "Sync fork" button; it bypasses the sync PR flow.
+- After each sync merge, re-run the rebrand of inherited translations in
+  `build/gaimp/` (see `build/gaimp/README.md`) and commit the result:
+
+  ```sh
+  python3 build/gaimp/rebrand-strings.py           # rewrite po*/*.po
+  python3 build/gaimp/rebrand-strings.py --check   # exit 0: nothing stale
+  ```
+
+  Then generate the `.pot` templates (the `*-pot` ninja targets listed in
+  `build/gaimp/README.md`) and run
+  `python3 build/gaimp/rebrand-strings.py --report .`; it lists new
+  upstream msgids that name GIMP and exits 0 when there are none; add each to `rebrand-strings.json` (rename
+  or keep) and re-run. New user-visible strings that upstream adds in C or
+  data files also need checking by hand: they should say GAIMP, while
+  credits, history and the plug-in API keep GIMP.
 - To keep syncs cheap, prefer adding GAIMP code in new files over editing
   upstream files, and keep edits to upstream files small and local.
 - `.gitlab/` and `.gitlab-ci.yml` belong to upstream and do not run here.
@@ -107,18 +127,18 @@ export XDG_DATA_DIRS=$PREFIX/share:/usr/share
 meson setup _build -Dprefix=$PREFIX -Dgi-docgen=disabled
 ninja -C _build
 meson test -C _build --print-errorlogs
-ninja -C _build install          # then run $PREFIX/bin/gimp-3.3
+ninja -C _build install          # then run $PREFIX/bin/gaimp-3.3
 ```
 
 - Unit tests live in `app/tests/`, `libgimp/tests/` (C and Python plug-in
   tests; see `libgimp/tests/README.md`), `app/config/` and `desktop/`.
   UI-dependent tests run under `xvfb-run` + `dbus-run-session` through
   `tools/run_test_env.sh` when `-Dheadless-tests` finds them.
-- `app/tests/uitests/` drives a real GIMP under headless mutter with
+- `app/tests/uitests/` drives a real GAIMP under headless mutter with
   dogtail; it disables itself unless mutter, dbus-run-session and dogtail
   are available.
-- Headless batch mode: `gimp-console-3.3 -i --batch-interpreter
-  python-fu-eval -b - --quit`. Without `--quit` GIMP keeps running after
+- Headless batch mode: `gaimp-console-3.3 -i --batch-interpreter
+  python-fu-eval -b - --quit`. Without `--quit` GAIMP keeps running after
   the batch commands until Ctrl-C (`app/app.c`). See `app/main.c` for all
   options.
 - Useful build options (`meson_options.txt`): `-Dgi-docgen=disabled`,
@@ -187,10 +207,11 @@ call into the core.
 | `extensions/` | Example extension (`goat-exercises/`) and interpreter files. |
 | `modules/` | Loadable color selectors, display filters and controllers. |
 | `po*/` | Translations: `po/` core, `po-libgimp/`, `po-plug-ins/`, `po-python/`, `po-script-fu/`, `po-tags/`, `po-tips/`, `po-windows-installer/`. |
+| `build/gaimp/` | GAIMP's rebrand tooling for inherited translations (`rebrand-strings.py`, `rebrand-strings.json`); re-run after each upstream sync. |
 | `build/` | Packaging scripts: `linux/` (AppImage, Flatpak, Snap), `windows/` (MSYS2 `.ps1` scripts, installer, store), `macos/` (MacPorts, DMG). |
 | `devel-docs/` | Module overview, OS support policy, API reference generation. |
 | `data/`, `gimp-data/`, `themes/`, `menus/`, `desktop/`, `etc/` | Data files, themes, menu XML, desktop integration, default config. |
-| `tools/` | Developer tools (in-build GIMP wrapper, test env, perf log tools). |
+| `tools/` | Developer tools (in-build GAIMP wrapper, test env, perf log tools). |
 | `.github/` | GAIMP CI (`workflows/`, `ci/linux.sh`). |
 
 ## Commits and disclosure

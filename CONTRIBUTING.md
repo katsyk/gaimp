@@ -65,6 +65,10 @@ project.
 - Keep each pull request focused on one change.
 - Prefer new files over large edits to upstream files; it keeps upstream
   syncs easy.
+- User-visible text says GAIMP, but internal identifiers and the plug-in
+  API keep GIMP's names (`gimp_*`, `Gimp*`, libgimp, Script-Fu `gimp-*`).
+  Do not rename them; see `AGENTS.md`. Credits, license headers and release
+  history keep naming GIMP.
 - CI (`.github/workflows/build.yml`) builds GAIMP and runs `meson test`; it
   must pass before merging.
 

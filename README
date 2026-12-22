@@ -13,6 +13,13 @@ and questions belong on GAIMP's GitHub repository
   - Contributing (including AI-assisted work): CONTRIBUTING.md
   - Instructions for AI coding agents:         AGENTS.md
 
+GAIMP installs as `gaimp-3.3` (and `gaimp-console-3.3` without a GUI) and
+keeps its settings in its own folder (`~/.config/GAIMP/3.3` on Linux), so
+it can be installed next to GIMP. On first start it imports the
+settings of an earlier GAIMP version or of an installed GIMP. Plug-ins and
+scripts written for GIMP keep working: the plug-in API (libgimp, the Python
+`Gimp` module, Script-Fu's `gimp-*` procedures) keeps GIMP's names.
+
 GIMP itself does not accept AI-generated contributions or reports (see the
 Contributing section of the GIMP README below). Please respect that, and
 never send GAIMP work, bug reports or patches to the GIMP project.
