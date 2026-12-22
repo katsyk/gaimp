@@ -1478,8 +1478,9 @@ toml_drop_gaimp (TomlDoc *doc)
 }
 
 /* Merges GIMP3_DIRECTORY into the inline table @value, keeping the other
- * keys as they are written.  Returns @value itself (copied) if it already
- * has that directory, NULL if it is not an inline table of strings.
+ * keys as they are written; a NULL @directory removes it.  Returns @value
+ * itself (copied) if nothing changes, NULL if it is not an inline table
+ * of strings.
  */
 static gchar *
 toml_env_merge (const gchar *value,
@@ -1530,7 +1531,7 @@ toml_env_merge (const gchar *value,
               }
 
             found = pairs->len;
-            same  = (strcmp (str, directory) == 0);
+            same  = (g_strcmp0 (str, directory) == 0);
           }
 
         g_ptr_array_add (pairs, g_strndup (start, p - start));
@@ -1554,10 +1555,24 @@ toml_env_merge (const gchar *value,
   if (*skip_ws (p + 1) != '\0')
     goto fail;
 
-  if (same)
+  if (same || (! directory && found < 0))
     {
       g_ptr_array_unref (pairs);
       return g_strdup (value);
+    }
+
+  if (! directory)
+    {
+      g_ptr_array_remove_index (pairs, found);
+      g_ptr_array_add (pairs, NULL);
+
+      joined = g_strjoinv (", ", (gchar **) pairs->pdata);
+      result = *joined ? g_strdup_printf ("{ %s }", joined) : g_strdup ("{}");
+
+      g_free (joined);
+      g_ptr_array_unref (pairs);
+
+      return result;
     }
 
   quoted = toml_quote (directory);
@@ -1589,6 +1604,101 @@ toml_env_merge (const gchar *value,
   g_ptr_array_unref (pairs);
 
   return NULL;
+}
+
+/* Sets (or, for a NULL @directory, removes) GIMP3_DIRECTORY in the
+ * [mcp_servers.gaimp.env] table whose header is at @env_header, adding
+ * the edits to @edits.  The table's other variables are kept.  FALSE if
+ * the variable is written in a form GAIMP does not edit.
+ */
+static gboolean
+toml_env_table_merge (TomlDoc     *doc,
+                      gint         env_header,
+                      const gchar *directory,
+                      GArray      *edits,
+                      GError     **error)
+{
+  gint     insert = env_header;
+  gint     found  = -1;
+  gint     i;
+  TomlEdit edit;
+
+  for (i = env_header + 1; i < doc->n_lines; i++)
+    {
+      TomlLine *l = &doc->lines[i];
+
+      if (l->kind == TOML_HEADER)
+        break;
+
+      if (l->kind != TOML_KEY)
+        continue;
+
+      insert = l->end;
+
+      if (strcmp (l->path[0], "GIMP3_DIRECTORY") == 0)
+        {
+          if (l->path[1] || found >= 0)
+            {
+              g_propagate_error (error, toml_unsupported (i));
+              return FALSE;
+            }
+
+          found = i;
+        }
+    }
+
+  if (found >= 0)
+    {
+      const gchar *p   = doc->lines[found].value;
+      gchar       *str = p ? toml_parse_string (&p) : NULL;
+
+      if (! str || *skip_ws (p) != '\0')
+        {
+          g_free (str);
+          g_propagate_error (error, toml_unsupported (found));
+          return FALSE;
+        }
+
+      if (g_strcmp0 (str, directory) == 0)
+        {
+          g_free (str);
+          return TRUE;
+        }
+
+      g_free (str);
+    }
+  else if (! directory)
+    {
+      return TRUE;
+    }
+
+  if (found >= 0)
+    {
+      edit.start = found;
+      edit.end   = doc->lines[found].end;
+    }
+  else
+    {
+      /* After the table's last key: an insertion. */
+      edit.start = insert + 1;
+      edit.end   = insert;
+    }
+
+  if (directory)
+    {
+      gchar *quoted = toml_quote (directory);
+
+      edit.text = g_strdup_printf ("GIMP3_DIRECTORY = %s", quoted);
+      g_free (quoted);
+    }
+  else
+    {
+      edit.text = NULL;
+    }
+
+  g_array_append_val (edits, edit);
+
+  return TRUE;
 }
 
 gchar *
@@ -1731,8 +1841,10 @@ gimp_agent_toml_merge_full (const gchar         *text,
                                   GIMP_AGENT_CONNECT_SERVER_NAME,
                                   "env", NULL };
       GArray      *replace = g_array_new (FALSE, FALSE, sizeof (TomlEdit));
+      GArray      *below   = g_array_new (FALSE, FALSE, sizeof (TomlEdit));
       GPtrArray   *append  = g_ptr_array_new ();
       gint         insert  = header + 1;
+      gint         env_header = -1;
       gint         i;
       guint        k;
       gboolean     failed  = FALSE;
@@ -1746,28 +1858,61 @@ gimp_agent_toml_merge_full (const gchar         *text,
             insert = doc->lines[i].end + 1;
         }
 
-      /* An [mcp_servers.gaimp.env] table cannot take an env key too. */
-      if (env)
-        for (i = header + 1; i < doc->n_lines; i++)
-          if (doc->lines[i].kind == TOML_HEADER &&
-              path_equal (doc->lines[i].path, env_path))
-            {
-              g_propagate_error (error, toml_unsupported (i));
-              failed = TRUE;
-              break;
-            }
+      /* The variables may be in an [mcp_servers.gaimp.env] table of
+       * their own (as older GAIMP-like setups and hand edits write
+       * them); GIMP3_DIRECTORY is then merged there.
+       */
+      for (i = header + 1; i < doc->n_lines; i++)
+        if (doc->lines[i].kind == TOML_HEADER &&
+            path_equal (doc->lines[i].path, env_path))
+          {
+            env_header = i;
+            break;
+          }
 
       for (k = 0; k < G_N_ELEMENTS (keys) && ! failed; k++)
         {
           gboolean dotted;
           gint     line;
+          gboolean is_env = strcmp (keys[k].name, "env") == 0;
 
-          if (! keys[k].value)
+          if (is_env && env_header >= 0)
+            {
+              line = toml_find_key (doc, header, "env", &dotted);
+
+              /* env = ... as well as [mcp_servers.gaimp.env]. */
+              if (line >= 0 || dotted)
+                {
+                  g_propagate_error (error, toml_unsupported (env_header));
+                  failed = TRUE;
+                }
+              else if (! toml_env_table_merge (doc, env_header,
+                                               gimp3_directory, below,
+                                               error))
+                {
+                  failed = TRUE;
+                }
+
+              continue;
+            }
+
+          /* Without a directory an existing env still loses a stale
+           * GIMP3_DIRECTORY; none is added.
+           */
+          if (! keys[k].value && ! is_env)
             continue;
 
           line = toml_find_key (doc, header, keys[k].name, &dotted);
 
-          if (dotted)
+          if (is_env && ! keys[k].value && line < 0)
+            continue;
+
+          if (dotted && is_env && ! keys[k].value)
+            {
+              /* env.X = "..." without a directory to set: left alone. */
+              continue;
+            }
+          else if (dotted)
             {
               /* e.g. env.GIMP3_DIRECTORY = "..." */
               g_propagate_error (error, toml_unsupported (header));
@@ -1780,7 +1925,7 @@ gimp_agent_toml_merge_full (const gchar         *text,
               if (keys[k].when == IF_MISSING)
                 continue;
 
-              if (strcmp (keys[k].name, "env") == 0)
+              if (is_env)
                 {
                   /* The user's own variables are kept. */
                   gchar *merged = NULL;
@@ -1820,11 +1965,15 @@ gimp_agent_toml_merge_full (const gchar         *text,
       for (k = 0; k < G_N_ELEMENTS (keys); k++)
         g_free (keys[k].value);
 
-      if (! failed && (replace->len > 0 || append->len > 0))
+      if (! failed && (replace->len > 0 || append->len > 0 || below->len > 0))
         {
-          /* The insertion point is below every replaced line, so insert
-           * first; then replace bottom up.
+          /* Edits in [mcp_servers.gaimp.env] are below the main table:
+           * first.  The insertion point is below every replaced line of
+           * the main table, so insert next; then replace bottom up.
            */
+          toml_apply_edits (doc, below);
+          g_array_set_size (below, 0);
+
           for (k = append->len; k > 0; k--)
             g_ptr_array_insert (doc->text, insert,
                                 g_ptr_array_index (append, k - 1));
@@ -1838,6 +1987,9 @@ gimp_agent_toml_merge_full (const gchar         *text,
 
       for (k = 0; k < replace->len; k++)
         g_free (g_array_index (replace, TomlEdit, k).text);
+      for (k = 0; k < below->len; k++)
+        g_free (g_array_index (below, TomlEdit, k).text);
+      g_array_free (below, TRUE);
       for (k = 0; k < append->len; k++)
         g_free (g_ptr_array_index (append, k));
 

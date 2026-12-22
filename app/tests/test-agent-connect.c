@@ -431,6 +431,119 @@ test_toml_owned (void)
   g_free (merged);
 }
 
+/* An entry GAIMP wrote long ago, or one edited by hand, may keep its
+ * variables in an [mcp_servers.gaimp.env] table.  Connect edits that
+ * table, as the status promises, instead of refusing it.
+ */
+static void
+test_toml_env_table (void)
+{
+  const gchar *orig =
+    "[mcp_servers.gaimp]\n"
+    "command = \"" SHIM "\"\n"
+    "enabled = false\n"
+    "\n"
+    "[mcp_servers.gaimp.env]\n"
+    "FOO = \"bar\"\n"
+    "\n"
+    "[other]\n"
+    "x = 1\n";
+  gchar       *merged;
+  gchar       *again;
+  gchar       *cleared;
+  gboolean     changed;
+  GError      *error = NULL;
+
+  merged = gimp_agent_toml_merge (orig, SHIM, "/new", &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (changed);
+  g_assert_true (contains (merged,
+                           "[mcp_servers.gaimp.env]\n"
+                           "FOO = \"bar\"\n"
+                           "GIMP3_DIRECTORY = \"/new\"\n"));
+  g_assert_true (contains (merged, "enabled = true\n"));
+  g_assert_false (contains (merged, "env = {"));
+  g_assert_true (contains (merged, "[other]\nx = 1\n"));
+
+  again = gimp_agent_toml_merge (merged, SHIM, "/new", &changed, &error);
+  g_assert_no_error (error);
+  g_assert_false (changed);
+  g_assert_cmpstr (again, ==, merged);
+  g_free (again);
+
+  /* A new directory replaces the old one in place. */
+  again = gimp_agent_toml_merge (merged, SHIM, "/newer", &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (changed);
+  g_assert_true (contains (again, "GIMP3_DIRECTORY = \"/newer\"\n"));
+  g_assert_cmpint (count (again, "GIMP3_DIRECTORY"), ==, 1);
+  g_free (again);
+
+  /* No directory: the stale one goes, the user's variables stay. */
+  cleared = gimp_agent_toml_merge (merged, SHIM, NULL, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (changed);
+  g_assert_false (contains (cleared, "GIMP3_DIRECTORY"));
+  g_assert_true (contains (cleared,
+                           "[mcp_servers.gaimp.env]\nFOO = \"bar\"\n"));
+  g_free (cleared);
+  g_free (merged);
+
+  /* Status and Connect agree: the switched-off entry is GAIMP's. */
+  {
+    gchar *command = gimp_agent_toml_get_command (orig, &error);
+
+    g_assert_no_error (error);
+    g_assert_cmpstr (command, ==, SHIM);
+    g_free (command);
+  }
+
+  /* env = { ... } as well as the table is ambiguous: refused. */
+  merged = gimp_agent_toml_merge ("[mcp_servers.gaimp]\n"
+                                  "command = \"" SHIM "\"\n"
+                                  "env = { A = \"1\" }\n"
+                                  "[mcp_servers.gaimp.env]\n"
+                                  "B = \"2\"\n",
+                                  SHIM, "/d", &changed, &error);
+  g_assert_null (merged);
+  g_assert_nonnull (error);
+  g_clear_error (&error);
+
+  /* A non-string GIMP3_DIRECTORY is not guessed at. */
+  merged = gimp_agent_toml_merge ("[mcp_servers.gaimp]\n"
+                                  "command = \"" SHIM "\"\n"
+                                  "[mcp_servers.gaimp.env]\n"
+                                  "GIMP3_DIRECTORY = 3\n",
+                                  SHIM, "/d", &changed, &error);
+  g_assert_null (merged);
+  g_assert_nonnull (error);
+  g_clear_error (&error);
+
+  /* An inline env also loses a stale GIMP3_DIRECTORY. */
+  merged = gimp_agent_toml_merge ("[mcp_servers.gaimp]\n"
+                                  "command = \"" SHIM "\"\n"
+                                  "env = { FOO = \"bar\", "
+                                  "GIMP3_DIRECTORY = \"/old\" }\n",
+                                  SHIM, NULL, &changed, &error);
+  g_assert_no_error (error);
+  g_assert_true (changed);
+  g_assert_false (contains (merged, "GIMP3_DIRECTORY"));
+  g_assert_true (contains (merged, "FOO = \"bar\""));
+  g_free (merged);
+
+  /* Someone else's entry with an env table is rebuilt without it. */
+  merged = gimp_agent_toml_merge ("[mcp_servers.gaimp]\n"
+                                  "command = \"/usr/bin/other\"\n"
+                                  "[mcp_servers.gaimp.env]\n"
+                                  "B = \"2\"\n",
+                                  SHIM, "/d", &changed, &error);
+  g_assert_no_error (error);
+  g_assert_false (contains (merged, "[mcp_servers.gaimp.env]"));
+  g_assert_false (contains (merged, "B = "));
+  g_assert_true (contains (merged, "GIMP3_DIRECTORY = \"/d\""));
+  g_free (merged);
+}
+
 #define BOM "\xEF\xBB\xBF"
 
 static void
@@ -1769,6 +1882,7 @@ main (gint   argc,
   g_test_add_func ("/gaimp/agent-connect/json/merge-gemini",
                    test_json_merge_gemini);
   g_test_add_func ("/gaimp/agent-connect/toml/foreign", test_toml_foreign);
+  g_test_add_func ("/gaimp/agent-connect/toml/env-table", test_toml_env_table);
   g_test_add_func ("/gaimp/agent-connect/toml/owned", test_toml_owned);
   g_test_add_func ("/gaimp/agent-connect/bom", test_bom);
   g_test_add_func ("/gaimp/agent-connect/json/splice", test_json_splice);

@@ -1036,6 +1036,27 @@ prefs_agents_text_dialog (PrefsAgents *agents,
   return response;
 }
 
+/* Says that changing @client's configuration failed, in a dialog
+ * titled like the confirmation that came before it.
+ */
+static void
+prefs_agents_error (PrefsAgents     *agents,
+                    GimpAgentClient  client,
+                    gboolean         connect,
+                    const GError    *error)
+{
+  gchar *primary = g_strdup_printf (_("Could not change %s"),
+                                    gimp_agent_client_name (client));
+
+  prefs_agents_text_dialog (agents,
+                            connect ?
+                            _("Connect an Agent") :
+                            _("Disconnect an Agent"),
+                            GIMP_ICON_DIALOG_ERROR,
+                            primary, error->message, NULL, NULL);
+  g_free (primary);
+}
+
 static void
 prefs_agents_setup_clicked (GtkWidget         *button,
                             PrefsAgentsClient *row)
@@ -1111,16 +1132,11 @@ prefs_agents_run_done (GObject      *source,
     }
   else
     {
-      gchar *msg = g_strdup_printf (_("Could not change %s: %s"),
-                                    gimp_agent_client_name (row->client),
-                                    error->message);
-
       prefs_agents_set_connect_label (row->agents,
                                       g_error_matches (error, G_IO_ERROR,
                                                        G_IO_ERROR_TIMED_OUT) ?
                                       _("Timed out.") : NULL);
-      prefs_message (row->agents->dialog, GTK_MESSAGE_ERROR, FALSE, msg);
-      g_free (msg);
+      prefs_agents_error (row->agents, row->client, run->connect, error);
     }
 
   prefs_agents_update_clients (row->agents);
@@ -1212,12 +1228,7 @@ prefs_agents_change_file (PrefsAgentsClient *row,
 
   if (! change)
     {
-      gchar *msg = g_strdup_printf (_("Could not change %s: %s"),
-                                    gimp_agent_client_name (row->client),
-                                    error->message);
-
-      prefs_message (agents->dialog, GTK_MESSAGE_ERROR, FALSE, msg);
-      g_free (msg);
+      prefs_agents_error (agents, row->client, connect, error);
       g_clear_error (&error);
       prefs_agents_update_clients (agents);
       return;
@@ -1292,12 +1303,7 @@ prefs_agents_change_file (PrefsAgentsClient *row,
         }
       else
         {
-          gchar *msg = g_strdup_printf (_("Could not change %s: %s"),
-                                        gimp_agent_client_name (row->client),
-                                        error->message);
-
-          prefs_message (agents->dialog, GTK_MESSAGE_ERROR, FALSE, msg);
-          g_free (msg);
+          prefs_agents_error (agents, row->client, connect, error);
           g_clear_error (&error);
         }
 
