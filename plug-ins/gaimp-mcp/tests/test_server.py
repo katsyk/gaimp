@@ -259,6 +259,54 @@ class SettingsTokenTests(unittest.TestCase):
             with open(os.path.join(d, 'token'), 'rb') as f:
                 self.assertEqual(f.read().strip(), tokens.pop())
 
+    def test_token_regenerate_request(self):
+        token, path = srv.read_or_create_token(self.dir)
+        marker = os.path.join(self.dir, srv.TOKEN_REGENERATE)
+        open(marker, 'w').close()
+        warnings = []
+        new, path2 = srv.read_or_create_token(self.dir, warnings)
+        self.assertEqual(path, path2)
+        self.assertNotEqual(new, token)
+        self.assertGreaterEqual(len(new), 32)
+        self.assertEqual(stat.S_IMODE(os.stat(path).st_mode), 0o600)
+        with open(path) as f:
+            self.assertEqual(f.read().strip(), new)
+        self.assertFalse(os.path.lexists(marker))
+        self.assertTrue(any('replaced' in w for w in warnings), warnings)
+        # Only once: the next start keeps the new token.
+        again, _ = srv.read_or_create_token(self.dir)
+        self.assertEqual(again, new)
+        self.assertEqual([n for n in os.listdir(self.dir) if n.startswith('token.')], [])
+
+    def test_token_regenerate_waits_for_running_bridge(self):
+        # Another live GAIMP still serves with the old token: replacing it
+        # would lock that GAIMP's clients out, so the request waits.
+        token, path = srv.read_or_create_token(self.dir)
+        marker = os.path.join(self.dir, srv.TOKEN_REGENERATE)
+        open(marker, 'w').close()
+        other = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])
+        try:
+            srv.write_json_atomic(os.path.join(self.dir, 'server.json'), {'pid': other.pid})
+            warnings = []
+            same, _ = srv.read_or_create_token(self.dir, warnings)
+            self.assertEqual(same, token)
+            self.assertTrue(os.path.lexists(marker))
+            self.assertTrue(any('another GAIMP' in w for w in warnings), warnings)
+        finally:
+            other.kill()
+            other.wait()
+        # Once it has quit (stale server.json), the request is honoured.
+        new, _ = srv.read_or_create_token(self.dir)
+        self.assertNotEqual(new, token)
+        self.assertFalse(os.path.lexists(marker))
+
+    def test_token_regenerate_ignores_own_pid(self):
+        token, _ = srv.read_or_create_token(self.dir)
+        srv.write_json_atomic(os.path.join(self.dir, 'server.json'), {'pid': os.getpid()})
+        open(os.path.join(self.dir, srv.TOKEN_REGENERATE), 'w').close()
+        new, _ = srv.read_or_create_token(self.dir)
+        self.assertNotEqual(new, token)
+
     def test_loopback_detection(self):
         for host in ('127.0.0.1', '::1', 'localhost'):
             self.assertTrue(srv.is_loopback_host(host), host)

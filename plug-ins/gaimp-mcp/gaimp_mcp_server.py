@@ -120,17 +120,91 @@ def ensure_dir(path):
         pass
 
 
-def read_or_create_token(directory):
+# Asking for a new token: Preferences > AI Agents creates this (empty)
+# file; the next bridge start replaces the token and removes it.  The
+# running bridge keeps the token it started with, so connected clients
+# keep working until GAIMP restarts.
+TOKEN_REGENERATE = 'token.regenerate'
+
+
+def _pid_alive(pid):
+    if not isinstance(pid, int) or isinstance(pid, bool) or pid <= 0:
+        return False
+    if pid == os.getpid():
+        return False
+    if os.name != 'posix':
+        # No signal-0 probe here; server.json is removed on a clean exit,
+        # so a leftover one is most likely stale.
+        return False
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+    return True
+
+
+def other_bridge_running(directory):
+    """True if server.json names another live GAIMP bridge process."""
+    try:
+        with open(os.path.join(directory, 'server.json'), 'r', encoding='utf-8') as f:
+            info = json.load(f)
+    except (OSError, ValueError):
+        return False
+    return isinstance(info, dict) and _pid_alive(info.get('pid'))
+
+
+def _regenerate_token_if_asked(directory, path, warnings):
+    marker = os.path.join(directory, TOKEN_REGENERATE)
+    if not os.path.lexists(marker):
+        return
+    if other_bridge_running(directory):
+        # Another GAIMP is serving with the current token; replacing it
+        # now would lock its clients out.  Keep the request for later.
+        warnings.append('a new token was requested but another GAIMP is running; '
+                        'it will be replaced when that one has quit')
+        return
+    # Claim the request atomically, so concurrent starts replace the
+    # token at most once.
+    claimed = '%s.%d' % (marker, os.getpid())
+    try:
+        os.rename(marker, claimed)
+    except OSError:
+        return
+    try:
+        tmp = path + '.%d.tmp' % os.getpid()
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | _O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, 'w', encoding='ascii') as f:
+            f.write(secrets.token_urlsafe(32) + '\n')
+        os.replace(tmp, path)
+        warnings.append('the access token was replaced as requested; '
+                        'clients must read the new token file')
+    except OSError as e:
+        warnings.append('could not replace the access token (%s); keeping the old one'
+                        % (e.strerror or e))
+    finally:
+        try:
+            os.unlink(claimed)
+        except OSError:
+            pass
+
+
+def read_or_create_token(directory, warnings=None):
     """Return the bearer token, creating a 0600 token file on first start.
 
     Creation is atomic (O_CREAT | O_EXCL): when several GAIMP instances
     start at once exactly one of them writes the token and the others read
     the winner's file, so every client ends up with the token the running
     bridge accepts.  An existing token file with looser permissions than
-    0600 is tightened.
+    0600 is tightened.  A pending TOKEN_REGENERATE request is honoured
+    first, unless another bridge is still running.
     """
     ensure_dir(directory)
     path = os.path.join(directory, 'token')
+    _regenerate_token_if_asked(directory, path, [] if warnings is None else warnings)
     # A file another GAIMP is writing right now is waited for; an empty or
     # garbage file is replaced once it is older than _STALE_TOKEN seconds,
     # which the deadline leaves room for.
@@ -841,7 +915,9 @@ class BridgeServer:
         ensure_dir(self.directory)
         self.settings = Settings(self.directory)
         self.log = ActivityLog(self.directory)
-        self.token, self.token_path = read_or_create_token(self.directory)
+        self._token_warnings = []
+        self.token, self.token_path = read_or_create_token(self.directory,
+                                                           self._token_warnings)
         self.backend = backend
         self.core = McpCore(backend, self.settings, self.log)
         self.server_json = os.path.join(self.directory, 'server.json')
@@ -902,6 +978,7 @@ class BridgeServer:
 
     def start(self):
         self.warnings.extend(self.settings.warnings)
+        self.warnings.extend(self._token_warnings)
         host, port, remote = self._choose_bind()
         try:
             self.httpd = _HttpServer((host, port), _Handler, self)
