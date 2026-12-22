@@ -1659,6 +1659,9 @@ gimp_agent_backup_rotate (const gchar  *backup,
       older = g_strconcat (backup, ".1", NULL);
       if (g_rename (backup, older) != 0)
         err = errno;
+      /* A copy made by an older build may be readable by others. */
+      else if ((st.st_mode & 0077) && g_chmod (older, 0600) != 0)
+        err = errno;
       g_free (older);
     }
   else if (g_unlink (backup) != 0 && errno != ENOENT)

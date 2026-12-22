@@ -1322,6 +1322,18 @@ test_settings_backup (Fixture       *f,
       g_assert_cmpstr (text, ==, "first");
       g_clear_pointer (&text, g_free);
 
+      /* A world-readable .bak left by an older build is made 0600. */
+      {
+        GStatBuf st;
+
+        g_assert_cmpint (g_chmod (backup, 0644), ==, 0);
+        g_assert_true (g_file_set_contents (path, "third", -1, &error));
+        g_assert_true (gimp_agent_settings_backup (f->dir, &error));
+        g_assert_no_error (error);
+        g_assert_cmpint (g_stat (older, &st), ==, 0);
+        g_assert_cmpint (st.st_mode & 0777, ==, 0600);
+      }
+
       g_unlink (older);
       g_unlink (backup);
       g_unlink (path);

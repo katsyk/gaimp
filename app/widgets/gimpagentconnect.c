@@ -2087,7 +2087,13 @@ json_parse_config (const gchar  *text,
   GError     *strict = NULL;
 
   if (strspn (text, " \t\r\n") == strlen (text))
-    return json_node_init_object (json_node_alloc (), json_object_new ());
+    {
+      /* json_node_take_object(), so the node holds the only ref. */
+      root = json_node_alloc ();
+      json_node_init (root, JSON_NODE_OBJECT);
+      json_node_take_object (root, json_object_new ());
+      return root;
+    }
 
   if (! gimp_agent_json_check (text, -1, &strict))
     {

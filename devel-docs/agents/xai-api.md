@@ -45,7 +45,7 @@ print(chat.sample().content)
 ```
 
 with `GAIMP_TOKEN_FILE=<GAIMP config folder>/gaimp-mcp/token`. Use
-`allowed_tools` to limit which GAIMP tools the model may call.
+`allowed_tool_names` to limit which GAIMP tools the model may call.
 
 ## Verify
 
