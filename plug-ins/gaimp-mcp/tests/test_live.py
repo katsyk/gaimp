@@ -321,13 +321,17 @@ class LiveEditTests(unittest.TestCase):
         self.assertEqual((info['width'], info['height']), (7, 9))
         # Color + drawable arguments.
         layer_id = g.call_ok('image_info', {'image_id': image_id})['layers'][0]['id']
-        g.call_ok('pdb_call', {'name': 'gimp-context-set-foreground', 'args': {'foreground': '#00ff00'}})
+        # (Context settings last for one call only -- see test_28 -- so the
+        # fill uses whatever foreground the fresh context starts with.)
+        res = g.call_ok('pdb_call', {'name': 'gimp-context-set-foreground', 'args': {'foreground': '#00ff00'}})
+        self.assertEqual(res['status'], 'success')
         res = g.call_ok('pdb_call', {'name': 'gimp-context-get-foreground'})
-        self.assertEqual(res['values']['foreground']['hex'][:7].lower(), '#00ff00')
+        fg = res['values']['foreground']['hex'][:7].lower()
+        self.assertNotEqual(fg, '#00ff00')
         g.call_ok('pdb_call', {'name': 'gimp-drawable-edit-fill',
                                'args': {'drawable': layer_id, 'fill-type': 'foreground'}})
         view = H.decode_image_content(g.call('render_view', {'image_id': image_id}))
-        self.assertEqual(rgb(view, 5, 5), (0, 255, 0))
+        self.assertEqual(rgb(view, 5, 5), tuple(int(fg[i:i + 2], 16) for i in (1, 3, 5)))
         g.call_ok('undo', {'image_id': image_id})
         view = H.decode_image_content(g.call('render_view', {'image_id': image_id}))
         self.assertTrue(is_white(rgb(view, 5, 5)))
@@ -395,13 +399,14 @@ class LiveEditTests(unittest.TestCase):
             # export_dirs is fine.
             first = os.path.join(self.out, 'first.png')
             g.call_ok('export_image', {'image_id': image_id, 'path': first})
-            # An image opened from "other" may write next to its source.
+            # At "edit" the agent cannot open an image from "other" (outside
+            # export_dirs/open_dirs), so it cannot earn a folder there either.
+            # Human-opened images are covered by LiveOriginTests.
             src = os.path.join(other, 'src.png')
             shutil.copy(first, src)
-            opened = g.call_ok('open_image', {'path': src})['id']
-            g.call_ok('export_image', {'image_id': opened, 'path': os.path.join(other, 'out.png')})
-            self.assertTrue(os.path.isfile(os.path.join(other, 'out.png')))
-            # ... but not the image created from scratch.
+            res = g.call('open_image', {'path': src})
+            self.assertTrue(res['isError'])
+            self.assertIn('open_dirs', H._text(res))
             res = g.call('export_image', {'image_id': image_id,
                                           'path': os.path.join(other, 'out2.png')})
             self.assertTrue(res['isError'])
@@ -531,6 +536,27 @@ class LiveEditTests(unittest.TestCase):
 
     # -- HTTP-level security ----------------------------------------------
 
+    def test_28_context_isolated_per_call(self):
+        # Every tool call runs on its own pushed PDB context: a context
+        # setter in one call must not leak into the next call (nor into the
+        # user's tool options).
+        g = self.g
+        before = g.call_ok('pdb_call', {'name': 'gimp-context-get-brush-size'})['values']['size']
+        new = 77.0 if abs(before - 77.0) > 1e-6 else 55.0
+        res = g.call_ok('pdb_call', {'name': 'gimp-context-set-brush-size', 'args': {'size': new}})
+        self.assertEqual(res['status'], 'success')
+        after = g.call_ok('pdb_call', {'name': 'gimp-context-get-brush-size'})['values']['size']
+        self.assertAlmostEqual(after, before)
+        fg = g.call_ok('pdb_call', {'name': 'gimp-context-get-foreground'})['values']
+        g.call_ok('pdb_call', {'name': 'gimp-context-set-foreground', 'args': {'foreground': '#123456'}})
+        self.assertEqual(g.call_ok('pdb_call', {'name': 'gimp-context-get-foreground'})['values'], fg)
+        # The agent cannot unbalance the stack (pop the bridge's context and
+        # then write to the shared one) at "edit".
+        for name in ('gimp-context-push', 'gimp-context-pop'):
+            res = g.call('pdb_call', {'name': name})
+            self.assertTrue(res['isError'], name)
+            self.assertIn('full', H._text(res))
+
     def test_30_auth(self):
         g = self.g
         r = g.rpc('ping', token=None)
@@ -632,6 +658,104 @@ class LiveReadOnlyTests(unittest.TestCase):
         self.assertEqual(res['status'], 'success')
         res = g.call_ok('pdb_call', {'name': 'gimp-get-images'})
         self.assertEqual(res['status'], 'success')
+
+
+def _write_png(path, w=6, h=6, color=(0, 0, 255)):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'wb') as f:
+        f.write(png.encode(w, h, 3, bytes(color) * (w * h)))
+
+
+@unittest.skipUnless(H.available(), 'no GAIMP binary')
+class LiveOriginTests(unittest.TestCase):
+    """Which folders an image earns at "edit".
+
+    The human's image is passed on the command line, so it is already open
+    when the agent first looks.  Only that image earns its folder, and only
+    that exact folder (no subfolders).  Images the agent opens earn nothing,
+    and at "edit" the agent can only open from export_dirs/open_dirs.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.root = os.path.realpath(tempfile.mkdtemp(prefix='gaimp-mcp-origin-'))
+        cls.out = os.path.join(cls.root, 'out')
+        cls.victim = os.path.join(cls.root, 'victim')
+        cls.library = os.path.join(cls.root, 'library')
+        os.makedirs(cls.out)
+        cls.avatar = os.path.join(cls.victim, 'avatar.png')
+        cls.scan = os.path.join(cls.victim, 'deep', 'scan.png')
+        cls.lib = os.path.join(cls.library, 'lib.png')
+        for p in (cls.avatar, cls.scan, cls.lib):
+            _write_png(p)
+        with open(cls.scan, 'rb') as f:
+            cls.scan_bytes = f.read()
+        cls.g = H.GaimpInstance(settings={'permission': 'edit', 'export_dirs': [cls.out],
+                                          'open_dirs': [cls.library]},
+                                files=[cls.avatar])
+        try:
+            cls.g.start()
+        except Exception:
+            sys.stderr.write(cls.g.log_tail())
+            cls.g.cleanup()
+            raise
+        cls.g.initialize()
+        cls.human = None
+        deadline = time.time() + 30
+        while cls.human is None and time.time() < deadline:
+            for img in cls.g.call_ok('list_images')['images']:
+                info = cls.g.call_ok('image_info', {'image_id': img['id']})
+                if os.path.realpath(info.get('file') or info.get('imported_file') or '') == cls.avatar:
+                    cls.human = img['id']
+            if cls.human is None:
+                time.sleep(0.5)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.g.cleanup()
+        shutil.rmtree(cls.root, ignore_errors=True)
+
+    def test_human_opened_image_writes_next_to_it(self):
+        self.assertIsNotNone(self.human, 'command-line image not loaded')
+        target = os.path.join(self.victim, 'avatar-edit.png')
+        self.g.call_ok('export_image', {'image_id': self.human, 'path': target})
+        self.assertTrue(os.path.isfile(target))
+
+    def test_subfolder_of_origin_refused(self):
+        self.assertIsNotNone(self.human, 'command-line image not loaded')
+        g = self.g
+        target = os.path.join(self.victim, 'deep', 'new.png')
+        res = g.call('export_image', {'image_id': self.human, 'path': target})
+        self.assertTrue(res['isError'])
+        self.assertFalse(os.path.exists(target))
+        res = g.call('export_image', {'image_id': self.human, 'path': self.scan, 'overwrite': True})
+        self.assertTrue(res['isError'])
+        with open(self.scan, 'rb') as f:
+            self.assertEqual(f.read(), self.scan_bytes)
+        # The same through a raw PDB exporter.
+        res = g.call('pdb_call', {'name': 'file-png-export',
+                                  'args': {'image': self.human, 'file': target}})
+        self.assertTrue(res['isError'])
+        self.assertFalse(os.path.exists(target))
+
+    def test_open_outside_open_dirs_refused(self):
+        res = self.g.call('open_image', {'path': self.scan})
+        self.assertTrue(res['isError'])
+        self.assertIn('open_dirs', H._text(res))
+        # gimp-file-load is a file-reading procedure too.
+        res = self.g.call('pdb_call', {'name': 'gimp-file-load', 'args': {'file': self.scan}})
+        self.assertTrue(res['isError'])
+
+    def test_agent_opened_image_earns_no_folder(self):
+        g = self.g
+        opened = g.call_ok('open_image', {'path': self.lib})['id']
+        target = os.path.join(self.library, 'out.png')
+        res = g.call('export_image', {'image_id': opened, 'path': target})
+        self.assertTrue(res['isError'])
+        self.assertFalse(os.path.exists(target))
+        res = g.call('export_image', {'image_id': opened, 'path': self.lib, 'overwrite': True})
+        self.assertTrue(res['isError'])
+        g.call_ok('export_image', {'image_id': opened, 'path': os.path.join(self.out, 'lib.png')})
 
 
 @unittest.skipUnless(H.available(), 'no GAIMP binary')

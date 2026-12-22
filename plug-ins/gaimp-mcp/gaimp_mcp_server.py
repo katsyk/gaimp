@@ -35,6 +35,7 @@ import ipaddress
 import json
 import os
 import secrets
+import socket
 import socketserver
 import sys
 import threading
@@ -65,6 +66,7 @@ DEFAULT_SETTINGS = {
     'allowed_origins': [],
     'permission': 'edit',
     'export_dirs': [],
+    'open_dirs': [],
     'allowed_hosts': [],
     'call_timeout': 60,
 }
@@ -73,6 +75,11 @@ DEFAULT_SETTINGS = {
 MAX_CONNECTIONS = 32
 # Per-connection socket timeout (seconds) against slow or stalled clients.
 SOCKET_TIMEOUT = 30
+# Total time (seconds) a client gets to send one whole request (request
+# line, headers and body), counted from the first byte it may send.  The
+# socket timeout alone only bounds each recv(): a client trickling one byte
+# every SOCKET_TIMEOUT - 1 seconds would hold its slot for ever.
+REQUEST_DEADLINE = 30
 
 # JSON-RPC error codes
 PARSE_ERROR = -32700
@@ -124,21 +131,25 @@ def read_or_create_token(directory):
     """
     ensure_dir(directory)
     path = os.path.join(directory, 'token')
-    for _attempt in range(50):
+    # A file another GAIMP is writing right now is waited for; an empty or
+    # garbage file is replaced once it is older than _STALE_TOKEN seconds,
+    # which the deadline leaves room for.
+    deadline = time.monotonic() + _STALE_TOKEN + 3.0
+    while time.monotonic() < deadline:
         try:
             fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | _O_NOFOLLOW, 0o600)
         except FileExistsError:
             token = _read_token(path)
             if token is not None:
                 return token, path
-            if token is None and _token_is_stale(path):
+            if _token_is_stale(path):
                 # Empty or garbage and not being written: replace it.
                 try:
                     os.unlink(path)
                 except FileNotFoundError:
                     pass
                 continue
-            time.sleep(0.02)  # another process is writing it right now
+            time.sleep(0.05)  # another process is writing it right now
             continue
         token = secrets.token_urlsafe(32)
         with os.fdopen(fd, 'w', encoding='ascii') as f:
@@ -155,26 +166,44 @@ except AttributeError:  # pragma: no cover - Windows
 
 def _read_token(path):
     try:
-        st = os.lstat(path)
-        if not stat_is_regular(st):
-            # A symlink or other planted object is never trusted or
-            # followed: remove it so a fresh token is created.
-            os.unlink(path)
-            return None
-        if os.name == 'posix' and (st.st_mode & 0o077):
-            os.chmod(path, 0o600)
-        with open(path, 'r', encoding='ascii') as f:
-            token = f.read().strip()
+        # O_NONBLOCK: a planted FIFO must not hang startup in open().
+        fd = os.open(path, os.O_RDONLY | _O_NOFOLLOW | getattr(os, 'O_NONBLOCK', 0))
     except FileNotFoundError:
         return None
-    except UnicodeDecodeError:
+    except OSError:
+        # ELOOP: a symlink (never trusted or followed).  Remove it so a
+        # fresh token is created.
+        try:
+            if not stat_is_regular(os.lstat(path)):
+                os.unlink(path)
+        except OSError:
+            pass
         return None
+    with os.fdopen(fd, 'r', encoding='ascii') as f:
+        st = os.fstat(f.fileno())
+        if not stat_is_regular(st):
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
+            return None
+        # Tighten the permissions of the file we actually opened (no
+        # lstat-then-chmod race on the path).
+        if os.name == 'posix' and (st.st_mode & 0o077):
+            os.fchmod(f.fileno(), 0o600)
+        try:
+            token = f.read().strip()
+        except UnicodeDecodeError:
+            return None
     return token if len(token) >= 32 else None
+
+
+_STALE_TOKEN = 2.0
 
 
 def _token_is_stale(path):
     try:
-        return time.time() - os.lstat(path).st_mtime > 2.0
+        return time.time() - os.lstat(path).st_mtime > _STALE_TOKEN
     except OSError:
         return True
 
@@ -573,6 +602,48 @@ class _Handler(http.server.BaseHTTPRequestHandler):
     def bridge(self):
         return self.server.bridge
 
+    # Per-request read deadline ---------------------------------------------
+
+    def _arm_deadline(self):
+        self._disarm_deadline()
+        timer = threading.Timer(REQUEST_DEADLINE, self._deadline_hit)
+        timer.daemon = True
+        self._deadline = timer
+        timer.start()
+
+    def _disarm_deadline(self):
+        timer = getattr(self, '_deadline', None)
+        if timer is not None:
+            timer.cancel()
+            self._deadline = None
+
+    def _deadline_hit(self):
+        # Wakes the handler thread blocked in recv() with EOF/an error, so
+        # the connection is closed and its slot released.
+        self.close_connection = True
+        try:
+            self.connection.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
+
+    def handle_one_request(self):
+        # The deadline covers reading the request line, the headers and the
+        # body (do_POST disarms it once the body is in); it is armed again for
+        # the next request on a keep-alive connection.
+        self._arm_deadline()
+        try:
+            super().handle_one_request()
+        except OSError:
+            self.close_connection = True
+        finally:
+            self._disarm_deadline()
+
+    def parse_request(self):
+        ok = super().parse_request()
+        if ok and self.command != 'POST':
+            self._disarm_deadline()   # no body to wait for
+        return ok
+
     def _send(self, status, body=None, headers=None):
         data = b''
         ctype = None
@@ -674,6 +745,10 @@ class _Handler(http.server.BaseHTTPRequestHandler):
             self._send_error(413, INVALID_REQUEST, 'Request body too large')
             return
         raw = self.rfile.read(length)
+        self._disarm_deadline()
+        if len(raw) < length:
+            self.close_connection = True
+            return
         try:
             msg = json.loads(raw.decode('utf-8'))
         except (UnicodeDecodeError, ValueError):
@@ -724,7 +799,6 @@ class _HttpServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
         self.bridge = bridge
         self._slots = threading.BoundedSemaphore(max_connections or MAX_CONNECTIONS)
         if ':' in addr[0]:
-            import socket
             self.address_family = socket.AF_INET6
         super().__init__(addr, handler)
 

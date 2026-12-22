@@ -95,7 +95,7 @@ def shim_path():
 class GaimpInstance:
     """One headless GAIMP with the bridge running."""
 
-    def __init__(self, settings=None, env=None):
+    def __init__(self, settings=None, env=None, files=()):
         self.binary, self.in_build = _gaimp_binary()
         if not self.binary:
             raise RuntimeError('no GAIMP binary: set GAIMP_MCP_TEST_GAIMP or run via meson test')
@@ -113,6 +113,8 @@ class GaimpInstance:
         self.protocol = None
         self._next_id = 0
         self.log_path = os.path.join(self.tmp, 'gaimp.log')
+        # Opened on GAIMP's command line, i.e. by the human, not the agent.
+        self.files = list(files)
 
     def make_env(self, extra=None):
         env = dict(os.environ)
@@ -137,6 +139,11 @@ class GaimpInstance:
                 if os.path.isfile(exe):
                     os.makedirs(os.path.join(plugdir, plug))
                     shutil.copy(exe, os.path.join(plugdir, plug, plug))
+            self._add_script_fu(plugdir, root, env['GIMP_GLOBAL_SOURCE_ROOT'])
+            # The script-fu binary links libgimp-scriptfu from the build tree.
+            libsf = os.path.join(root, 'plug-ins', 'script-fu', 'libscriptfu')
+            env['LD_LIBRARY_PATH'] = os.pathsep.join(
+                [libsf] + [p for p in env.get('LD_LIBRARY_PATH', '').split(os.pathsep) if p])
             env['GIMP_TESTING_PLUGINDIRS'] = plugdir
             env.pop('GIMP_TESTING_PLUG_INS', None)
         if extra:
@@ -147,6 +154,32 @@ class GaimpInstance:
                     env[k] = v
         return env
 
+    def _add_script_fu(self, plugdir, build_root, source_root):
+        """Script-Fu (extension-script-fu) with the palette exporters, so the
+        tests of string folder/file arguments (SF-DIRNAME) run in the build
+        tree too.  The scripts dir mirrors the installed layout: scripts at
+        the top, init scripts in scriptfu-init/."""
+        exe = os.path.join(build_root, 'plug-ins', 'script-fu', 'script-fu')
+        src = os.path.join(source_root, 'plug-ins', 'script-fu', 'scripts')
+        if not os.path.isfile(exe):
+            raise RuntimeError('script-fu not built at %s' % exe)
+        os.makedirs(os.path.join(plugdir, 'script-fu'))
+        shutil.copy(exe, os.path.join(plugdir, 'script-fu', 'script-fu'))
+        scripts = os.path.join(self.tmp, 'scripts')
+        os.makedirs(os.path.join(scripts, 'scriptfu-init'))
+        shutil.copy(os.path.join(src, 'palette-export.scm'), scripts)
+        init = os.path.join(src, 'init')
+        for name in os.listdir(init):
+            if name.endswith('.scm'):
+                shutil.copy(os.path.join(init, name), os.path.join(scripts, 'scriptfu-init'))
+        # Script-Fu takes the second search-path entry as the system
+        # scripts folder (script_fu_sys_init_directory), so give it a user
+        # folder first, as the default ${gimp_dir}:${gimp_data_dir} does.
+        user = os.path.join(self.tmp, 'user-scripts')
+        os.makedirs(user)
+        with open(os.path.join(self.gimpdir, 'gimprc'), 'a') as f:
+            f.write('(script-fu-path "%s%s%s")\n' % (user, os.pathsep, scripts))
+
     @property
     def config(self):
         return os.path.join(self.gimpdir, 'gaimp-mcp')
@@ -155,7 +188,7 @@ class GaimpInstance:
 
     def start(self):
         self.logf = open(self.log_path, 'wb')
-        self.proc = subprocess.Popen([self.binary, '-i'], env=self.env, cwd=self.tmp,
+        self.proc = subprocess.Popen([self.binary, '-i'] + self.files, env=self.env, cwd=self.tmp,
                                      stdin=subprocess.DEVNULL, stdout=self.logf,
                                      stderr=subprocess.STDOUT, start_new_session=True)
         self.info = wait_for_server(self.config, START_TIMEOUT, self.proc, self.log_path)

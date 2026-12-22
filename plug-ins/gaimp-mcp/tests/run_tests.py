@@ -26,4 +26,13 @@ sys.dont_write_bytecode = True
 here = os.path.dirname(os.path.abspath(__file__))
 suite = unittest.defaultTestLoader.discover(here, pattern='test_*.py', top_level_dir=here)
 result = unittest.TextTestRunner(verbosity=2).run(suite)
+# A skipped security test is a test that did not run: under meson (and so
+# in CI) every test must run.  Set GAIMP_MCP_TEST_ALLOW_SKIPS=1 to accept
+# skips, e.g. on a machine without a usable GAIMP build.
+if result.skipped and not os.environ.get('GAIMP_MCP_TEST_ALLOW_SKIPS'):
+    for test, reason in result.skipped:
+        sys.stderr.write('SKIPPED (not allowed): %s: %s\n' % (test.id(), reason))
+    sys.stderr.write('%d test(s) skipped; set GAIMP_MCP_TEST_ALLOW_SKIPS=1 to allow\n'
+                     % len(result.skipped))
+    sys.exit(1)
 sys.exit(0 if result.wasSuccessful() else 1)

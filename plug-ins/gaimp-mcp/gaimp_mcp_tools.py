@@ -656,9 +656,14 @@ def value_to_json(value, depth=0):
 #              procedures are denied by default.
 #   full:      anything except the bridge's own procedures.
 #
-# gimp-context-* procedures only change the PDB context GAIMP created for
-# this plug-in (app/pdb/gimppdbcontext.c: all properties defined locally,
-# the user's context is only the parent), not the user's tool options.
+# gimp-context-* procedures: every tool call runs on a context the bridge
+# pushes (Gimp.context_push) and pops afterwards.  The plug-in's base
+# context is created with set_parent TRUE and shares the user's paint
+# options (app/pdb/gimppdbcontext.c), a pushed one is created with FALSE
+# and duplicates them (app/plug-in/gimpplugin-context.c), so these setters
+# never reach the user's tool options and last for one call only.
+# gimp-context-push/pop themselves need "full" so a call cannot pop the
+# bridge's context off the stack.
 EDIT_FAMILIES = (
     'gimp-image-', 'gimp-layer-', 'gimp-drawable-', 'gimp-item-', 'gimp-channel-',
     'gimp-selection-', 'gimp-path-', 'gimp-text-layer-', 'gimp-text-', 'gimp-group-layer-',
@@ -675,6 +680,7 @@ EDIT_DENY = frozenset((
     'gimp-image-import-paths-from-file', 'gimp-image-export-path-to-file',
     'gimp-image-set-color-profile-from-file', 'gimp-image-set-simulation-profile-from-file',
     'gimp-image-convert-color-profile-from-file',
+    'gimp-context-push', 'gimp-context-pop',
 ))
 
 # Never callable through pdb_call, at any level.
@@ -819,11 +825,14 @@ GEGL filter (e.g. "gegl:gaussian-blur" with {"std-dev-x": 4}); \
 list_filters(query) finds operation names.
 * Exports never overwrite an existing file unless you pass \
 overwrite: true. At the "edit" level files can only be written to the \
-folder the image was opened from or to a folder listed in export_dirs; \
+folder the user opened the image from or to a folder listed in \
+export_dirs, and open_image only reads from export_dirs/open_dirs; \
 nothing can ever be written into GAIMP's configuration folder.
 * pdb_call at "edit" covers image/layer/selection/path/text/context \
 procedures without file arguments; plug-ins, file procedures and \
-global settings need "full" (pdb_describe shows min_level).
+global settings need "full" (pdb_describe shows min_level). \
+gimp-context-set-* (colours, brush, ...) only lasts for the call it is \
+made in, so pass colours to the curated tools (fill_selection, ...).
 * The user picks the permission level (read-only, edit, full); a refused \
 call says which level it needs. Do not try to work around refusals.
 * Calls are logged in GAIMP's agent activity log.
@@ -878,11 +887,22 @@ class Backend:
         ctx = {'settings': settings, 'level': level, 'tool': tool}
 
         def work():
-            self._note_images()
+            # Images that exist before the call were opened by the human
+            # (or by an earlier call, already noted); images that appear
+            # during it were created by the agent and earn no origin.
+            self._note_images(earn_origin=True)
+            # Run the tool on a pushed PDB context: the bridge's base
+            # context shares the user's paint options, a pushed one gets
+            # its own copy (app/plug-in/gimpplugin-context.c), so
+            # gimp-context-* changes never reach the user's tool options
+            # and never outlive the call.
+            pushed = Gimp.context_push()
             try:
                 return tool.handler(args, ctx)
             finally:
-                self._note_images()
+                if pushed:
+                    Gimp.context_pop()
+                self._note_images(earn_origin=False)
 
         try:
             result = self.runner.run(work, settings['call_timeout'])
@@ -958,14 +978,18 @@ class Backend:
     def _in_forbidden(self, path):
         return any(self._inside(path, r) for r in self.forbidden_roots())
 
-    def _note_images(self):
+    def _note_images(self, earn_origin):
         """Remember each image's load folder the first time the bridge sees
-        it.  Later agent-settable state (gimp-image-set-file, exports) never
-        changes what counts as "the image's folder"."""
+        it.  Only images that already existed when an agent call started
+        (opened by the human) earn one; images that appear during a call
+        were created or opened by the agent and get none.  Later
+        agent-settable state (gimp-image-set-file, exports) never changes
+        what counts as "the image's folder"."""
         for image in Gimp.get_images():
             iid = image.get_id()
             if iid not in self.origin_dirs:
-                self.origin_dirs[iid] = frozenset(image_dirs(image, include_exported=False))
+                dirs = image_dirs(image, include_exported=False) if earn_origin else ()
+                self.origin_dirs[iid] = frozenset(dirs)
 
     def _check_write(self, ctx, path, image, overwrite, sidecars=()):
         """Validate a file the bridge is about to write; return the path to use.
@@ -996,16 +1020,18 @@ class Backend:
         if not os.path.isdir(parent):
             raise ToolError('folder does not exist: %s' % os.path.dirname(path))
         if level != 'full':
-            allowed = set(self.origin_dirs.get(image.get_id(), ())) if image is not None else set()
-            allowed.update(os.path.realpath(d) for d in ctx['settings']['export_dirs']
-                           if os.path.isabs(d))
-            allowed = {d for d in allowed if not self._in_forbidden(d)}
-            if not any(self._inside(parent, d) for d in allowed):
+            # The image's own folder: that exact folder only, not below it.
+            origins = set(self.origin_dirs.get(image.get_id(), ())) if image is not None else set()
+            ok = any(os.path.normcase(parent) == os.path.normcase(d) for d in origins
+                     if not self._in_forbidden(d))
+            # export_dirs: the folder and everything below it.
+            ok = ok or any(self._inside(parent, d) for d in self._setting_dirs(ctx, 'export_dirs'))
+            if not ok:
                 raise ToolError(
                     'permission denied: at level "edit" files can only be written to the folder '
-                    'the image was opened from or to a folder listed in "export_dirs" in the '
-                    'gaimp-mcp settings.json (none matches %s). Ask the user to add an export '
-                    'folder, or to switch to level "full".' % os.path.dirname(path))
+                    'the user opened the image from, or to a folder listed in "export_dirs" in '
+                    'the gaimp-mcp settings.json (none matches %s). Ask the user to add an '
+                    'export folder, or to switch to level "full".' % os.path.dirname(path))
         for target in [real] + [real + sfx for sfx in sidecars]:
             if os.path.islink(target):
                 raise ToolError('refusing to write through a symbolic link: %s' % target)
@@ -1016,6 +1042,12 @@ class Backend:
                     raise ToolError('refusing to overwrite existing file %s (pass overwrite: true)'
                                     % target)
         return real
+
+    def _setting_dirs(self, ctx, key):
+        """Resolved absolute folders from a list setting, minus any inside
+        the configuration folders."""
+        dirs = {os.path.realpath(d) for d in ctx['settings'].get(key, ()) if os.path.isabs(d)}
+        return {d for d in dirs if not self._in_forbidden(d)}
 
     def _check_folder(self, ctx, path):
         """Validate a folder a procedure will write into (Script-Fu
@@ -1278,10 +1310,22 @@ class Backend:
         # The token lives in the config folder; never read from there.
         self._check_string_arg('path', real)
         self._check_string_arg('path', path)
+        if ctx['level'] != 'full':
+            # Otherwise open_image + render_view would read any image the
+            # user can read.
+            roots = self._setting_dirs(ctx, 'export_dirs') | self._setting_dirs(ctx, 'open_dirs')
+            if not any(self._inside(os.path.dirname(real), d) for d in roots):
+                raise ToolError(
+                    'permission denied: at level "edit" images can only be opened from a folder '
+                    'listed in "export_dirs" or "open_dirs" in the gaimp-mcp settings.json (none '
+                    'matches %s). Ask the user to open it in GAIMP, to add the folder, or to '
+                    'switch to level "full".' % os.path.dirname(path))
         image = Gimp.file_load(Gimp.RunMode.NONINTERACTIVE, Gio.File.new_for_path(real))
         if image is None:
             raise ToolError('GAIMP could not open %s' % path)
-        self.origin_dirs[image.get_id()] = frozenset([os.path.dirname(real)])
+        # Agent-opened images earn no write folder of their own: writes go
+        # to export_dirs (at "edit") like any image the agent created.
+        self.origin_dirs[image.get_id()] = frozenset()
         self.plugin.show_image(image)
         return image_full_info(image)
 

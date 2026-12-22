@@ -227,6 +227,24 @@ class SettingsTokenTests(unittest.TestCase):
         with open(target) as f:
             self.assertEqual(f.read(), 'x' * 64)
 
+    def test_young_garbage_token_replaced(self):
+        # A fresh but unusable token file (e.g. left by a crash mid-write)
+        # must not make startup fail: it is replaced once it is stale.
+        path = os.path.join(self.dir, 'token')
+        with open(path, 'w') as f:
+            f.write('junk')
+        token, _ = srv.read_or_create_token(self.dir)
+        self.assertGreaterEqual(len(token), 32)
+        with open(path) as f:
+            self.assertEqual(f.read().strip(), token)
+
+    def test_token_fifo_does_not_hang(self):
+        path = os.path.join(self.dir, 'token')
+        os.mkfifo(path)
+        token, _ = srv.read_or_create_token(self.dir)
+        self.assertGreaterEqual(len(token), 32)
+        self.assertTrue(os.path.isfile(path))
+
     def test_token_creation_race(self):
         # Review finding 3: concurrent first starts must agree on one token.
         script = ('import sys; sys.path.insert(0, %r); import gaimp_mcp_server as s; '
@@ -338,6 +356,39 @@ class HttpTests(unittest.TestCase):
             s.close()
         finally:
             srv._Handler.timeout = old
+
+    def test_trickle_request_deadline(self):
+        # One byte every 0.5 s never trips the (2 s) per-recv timeout, but the
+        # whole request must arrive within REQUEST_DEADLINE (here 2 s).
+        old = (srv._Handler.timeout, srv.REQUEST_DEADLINE)
+        srv._Handler.timeout = 2
+        srv.REQUEST_DEADLINE = 2
+        try:
+            s = socket.create_connection(('127.0.0.1', self.info['port']), 5)
+            s.settimeout(0.5)
+            t0 = time.monotonic()
+            request = b'POST /mcp HTTP/1.1\r\nHost: 127.0.0.1\r\n' + b'X-Pad: ' + b'a' * 200
+            closed = False
+            for byte in request:
+                try:
+                    s.sendall(bytes([byte]))
+                except OSError:
+                    closed = True
+                    break
+                try:
+                    if s.recv(100) == b'':
+                        closed = True
+                        break
+                except socket.timeout:
+                    pass
+                if time.monotonic() - t0 > 15:
+                    break
+            elapsed = time.monotonic() - t0
+            s.close()
+            self.assertTrue(closed, 'trickling client was never disconnected')
+            self.assertLess(elapsed, 8)
+        finally:
+            srv._Handler.timeout, srv.REQUEST_DEADLINE = old
 
     def test_connection_cap(self):
         d = tempfile.mkdtemp(prefix='gaimp-mcp-unit-')

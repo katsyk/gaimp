@@ -178,7 +178,8 @@ config dir):
 | `allowed_hosts` | `[]` | With `allow_remote`: extra `Host` header values to accept (`name`, `name:port`, IPv6 literals), for example a tunnel's host name. The loopback names and the bound address are always accepted. |
 | `allowed_origins` | `[]` | Extra `Origin` values (for example a local web client) to accept besides `localhost`/`127.0.0.1`/`[::1]`. |
 | `permission` | `"edit"` | `"read-only"`, `"edit"` or `"full"`, see below. |
-| `export_dirs` | `[]` | Absolute folders where `edit` may write files (besides the folder an image was opened from). |
+| `export_dirs` | `[]` | Absolute folders (and their subfolders) where `edit` may write files and open images, besides the folder the user opened an image from. |
+| `open_dirs` | `[]` | Extra absolute folders (and their subfolders) `open_image` may read from at `edit`. Nothing can be written there unless it is also in `export_dirs`. |
 | `call_timeout` | `60` | Seconds a tool call may take (1–3600). |
 
 Environment variables:
@@ -200,7 +201,10 @@ Environment variables:
   missing or wrong tokens get HTTP 401. The token is created atomically
   (`O_EXCL`, so two GAIMPs starting at once agree on one token). The token
   file and `server.json` are `0600`, and an existing token file with wider
-  permissions is reset to `0600`, so other local users cannot read them.
+  permissions is reset to `0600` (with `fchmod` on the opened file, never by
+  name), so other local users cannot read them. A token file that is not a
+  regular file is removed and a new token is made; a garbage file left by a
+  writer that died half-way is replaced once it is more than 2 seconds old.
 * **DNS-rebinding protection.** As the MCP transport spec requires, a request
   with an `Origin` header that is not a local origin (or listed in
   `allowed_origins`) gets 403. The `Host` header is always checked: it must
@@ -239,8 +243,13 @@ Environment variables:
     Python-Fu), every file load/save procedure, preferences (`gimprc`),
     the PDB itself, global resources (brushes, palettes, fonts, ...),
     clipboard buffers, displays, help and quit need `full`; anything not
-    covered by the allowlist is denied. `gimp-context-*` only changes the
-    PDB context GAIMP gives the bridge, not the user's tool options.
+    covered by the allowlist is denied. Every tool call runs on a PDB
+    context the bridge pushes before and pops after the call. A pushed
+    context gets its own copy of the paint options (the bridge's base
+    context shares the user's), so `gimp-context-*` setters (brush size,
+    colours, ...) never change the user's tool options and last for that
+    one call only. `gimp-context-push`/`gimp-context-pop` themselves need
+    `full`.
     `gimp-drawable-filter-new` at `edit` only accepts operations that
     `Gimp.DrawableFilter.operation_get_available()` lists (so not
     `gegl:save` and other file-writing GEGL operations).
@@ -253,12 +262,20 @@ Environment variables:
     refused. An existing file, or sidecar, is never replaced unless the call
     passes `overwrite: true`.
   * At `edit`, writes (new files too) must land in a folder listed in
-    `export_dirs`, or in the folder the image was first seen to come from
-    (where `open_image` loaded it, or the image's file when the bridge first
-    saw it). That folder is remembered when the bridge first sees the image.
-    Later changes to the image's file name (`gimp-image-set-file`, which
-    needs `full` anyway, or an export) never widen it. New images have no
-    such folder and can only be exported to `export_dirs` at `edit`.
+    `export_dirs` (or a subfolder of one), or in the exact folder (not a
+    subfolder) the user opened the image from.
+  * Only images that were already open when an agent call started (opened
+    by the user) earn such a folder. It is taken from the image's file when
+    the bridge first sees the image, and later changes to the image's file
+    name (`gimp-image-set-file`, which needs `full` anyway, or an export)
+    never widen it. Images the agent creates or opens (`new_image`,
+    `open_image`, any image that appears during an agent call) have no such
+    folder and can only be exported to `export_dirs` at `edit`.
+  * At `edit`, `open_image` only reads from `export_dirs` and `open_dirs`
+    (and their subfolders); otherwise `open_image` plus `render_view`
+    would let an agent read any image the user can read. At `full` it opens
+    any file outside the configuration folders. Images the user opened
+    are always readable through `render_view`.
   * At `full`, writes may go anywhere outside the configuration folders.
     PDB arguments that name a folder to write into (Script-Fu
     `SF-DIRNAME`) need `full`.
@@ -346,9 +363,11 @@ absolute paths; arrays of ints, floats, colours or items as JSON arrays.
   `call_timeout` returns a "timed out" error; GAIMP cannot interrupt it, so
   until it finishes every new call gets a "busy" error instead of queueing
   behind it.
-* At most 32 connections are served at once (more get 503), and each
-  connection has a 30-second socket timeout, so a stalled client cannot hold
-  a worker forever.
+* At most 32 connections are served at once (more get 503). Each
+  connection has a 30-second socket timeout, and each request must arrive
+  whole (request line, headers and body) within 30 seconds of the
+  connection becoming ready for it, so neither a stalled client nor one
+  trickling a byte at a time can hold a worker forever.
 
 ## The shim
 
