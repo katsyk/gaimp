@@ -896,13 +896,20 @@ class Backend:
             # its own copy (app/plug-in/gimpplugin-context.c), so
             # gimp-context-* changes never reach the user's tool options
             # and never outlive the call.
-            pushed = Gimp.context_push()
+            # Without a pushed context the call would run on the shared
+            # one, so refuse it instead.
+            if not Gimp.context_push():
+                raise ToolError('%s refused: GAIMP could not give the call its own '
+                                'PDB context; nothing was run' % name)
             try:
-                return tool.handler(args, ctx)
+                try:
+                    return tool.handler(args, ctx)
+                finally:
+                    # Note the images the call created while its context
+                    # is still pushed, and even if the pop fails.
+                    self._note_images(earn_origin=False)
             finally:
-                if pushed:
-                    Gimp.context_pop()
-                self._note_images(earn_origin=False)
+                Gimp.context_pop()
 
         try:
             result = self.runner.run(work, settings['call_timeout'])

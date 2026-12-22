@@ -732,11 +732,9 @@ class LiveOriginTests(unittest.TestCase):
         self.assertTrue(res['isError'])
         with open(self.scan, 'rb') as f:
             self.assertEqual(f.read(), self.scan_bytes)
-        # The same through a raw PDB exporter.
-        res = g.call('pdb_call', {'name': 'file-png-export',
-                                  'args': {'image': self.human, 'file': target}})
-        self.assertTrue(res['isError'])
-        self.assertFalse(os.path.exists(target))
+        # No raw-PDB variant here: at "edit" pdb_call file-png-export is
+        # refused for needing "full" before any folder check runs, and at
+        # "full" origin folders do not restrict writes at all.
 
     def test_open_outside_open_dirs_refused(self):
         res = self.g.call('open_image', {'path': self.scan})
