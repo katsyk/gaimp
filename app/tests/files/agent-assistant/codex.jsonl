@@ -1,0 +1,11 @@
+{"type":"thread.started","thread_id":"0199a213-81c0-7800-8aa1-bbab2a035a53"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"reasoning","text":"**Creating the image**"}}
+{"type":"item.started","item":{"id":"item_1","type":"mcp_tool_call","server":"gaimp","tool":"new_image","arguments":{"width":100,"height":100},"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"mcp_tool_call","server":"gaimp","tool":"new_image","arguments":{"width":100,"height":100},"result":{"content":[{"type":"text","text":"{\"id\":1,\"width\":100,\"height\":100}"}]},"status":"completed"}}
+{"type":"item.started","item":{"id":"item_2","type":"mcp_tool_call","server":"gaimp","tool":"fill_selection","arguments":{"image_id":1,"color":"#ff0000"},"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_2","type":"mcp_tool_call","server":"gaimp","tool":"fill_selection","arguments":{"image_id":1,"color":"#ff0000"},"error":{"message":"user cancelled MCP tool call"},"status":"failed"}}
+{"type":"item.started","item":{"id":"item_3","type":"command_execution","command":"bash -lc ls","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_3","type":"command_execution","command":"bash -lc ls","aggregated_output":"notes.txt\n","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_4","type":"agent_message","text":"I made a 100x100 image, but filling it was refused."}}
+{"type":"turn.completed","usage":{"input_tokens":24763,"cached_input_tokens":24448,"output_tokens":122}}
