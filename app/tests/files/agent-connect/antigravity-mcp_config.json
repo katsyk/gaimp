@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ghcr.io/github/github-mcp-server"],
+      "env": { "GITHUB_TOOLSETS": "repos" }
+    },
+    "gaimp": {
+      "serverUrl": "http://127.0.0.1:39217/mcp",
+      "disabled": false
+    }
+  }
+}

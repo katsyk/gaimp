@@ -35,6 +35,7 @@
 #include "core/gimp.h"
 
 #include "widgets/gimpagentbridge.h"
+#include "widgets/gimpagentconnect.h"
 #include "widgets/gimphelp-ids.h"
 #include "widgets/gimpmessagebox.h"
 #include "widgets/gimpmessagedialog.h"
@@ -70,8 +71,18 @@ enum
   N_COLUMNS
 };
 
-typedef struct _PrefsAgents     PrefsAgents;
-typedef struct _PrefsAgentsList PrefsAgentsList;
+typedef struct _PrefsAgents       PrefsAgents;
+typedef struct _PrefsAgentsList   PrefsAgentsList;
+typedef struct _PrefsAgentsClient PrefsAgentsClient;
+
+struct _PrefsAgentsClient
+{
+  PrefsAgents     *agents;
+  GimpAgentClient  client;
+  GtkWidget       *status_label;
+  GtkWidget       *connect;
+  GtkWidget       *disconnect;
+};
 
 struct _PrefsAgentsList
 {
@@ -106,6 +117,12 @@ struct _PrefsAgents
 
   PrefsAgentsList    lists[N_LISTS];
 
+  GimpAgentConnectEnv *connect_env;
+  GCancellable        *connect_cancellable; /* cancelled when freed     */
+  PrefsAgentsClient    clients[GIMP_AGENT_N_CLIENTS];
+  GtkWidget           *connect_label;
+  gboolean             connect_busy;
+
   gboolean           updating;
   gboolean           shown;    /* the page was mapped at least once      */
   gboolean           touched;  /* the user changed or reset something    */
@@ -137,6 +154,15 @@ prefs_agents_free (PrefsAgents *agents)
 
   for (i = 0; i < N_LISTS; i++)
     g_clear_object (&agents->lists[i].store);
+
+  /* A client command still running must not call back into us. */
+  if (agents->connect_cancellable)
+    {
+      g_cancellable_cancel (agents->connect_cancellable);
+      g_clear_object (&agents->connect_cancellable);
+    }
+
+  g_clear_pointer (&agents->connect_env, gimp_agent_connect_env_free);
 
   gimp_agent_settings_free (agents->orig);
   gimp_agent_settings_free (agents->edited);
@@ -668,7 +694,7 @@ prefs_agents_copy_clicked (GtkWidget   *button,
   g_string_append (string,
                    _("Clients that run the gaimp-mcp command find the URL "
                      "and the token themselves, for example:"));
-  g_string_append (string, "\n  claude mcp add --transport stdio gaimp -- gaimp-mcp\n");
+  g_string_append (string, "\n  claude mcp add --scope user gaimp -- gaimp-mcp\n");
 
   clipboard = gtk_clipboard_get_for_display (gtk_widget_get_display (button),
                                              GDK_SELECTION_CLIPBOARD);
@@ -749,6 +775,664 @@ prefs_agents_reset_clicked (GtkWidget   *button,
                             PrefsAgents *agents)
 {
   prefs_agents_reset (agents->dialog);
+}
+
+
+/*  Connect an agent  */
+
+typedef struct
+{
+  PrefsAgentsClient *row;
+  GCancellable      *cancellable;
+  gboolean           connect;
+} PrefsAgentsRun;
+
+static gchar *
+prefs_agents_find_shim (void)
+{
+  GFile *file;
+  gchar *path;
+
+  file = gimp_installation_directory_file ("bin", "gaimp-mcp", NULL);
+  path = file ? g_file_get_path (file) : NULL;
+  g_clear_object (&file);
+
+  if (path && g_file_test (path, G_FILE_TEST_IS_EXECUTABLE))
+    return path;
+
+  g_free (path);
+
+  return g_find_program_in_path ("gaimp-mcp");
+}
+
+static gchar *
+prefs_agents_bridge_url (PrefsAgents *agents)
+{
+  GimpAgentServerInfo *info;
+  gchar               *url;
+
+  info = gimp_agent_server_info_load (agents->bridge_dir);
+
+  if (info && info->running && info->url)
+    url = g_strdup (info->url);
+  else
+    url = g_strdup_printf ("http://127.0.0.1:%d/mcp", agents->orig->port);
+
+  gimp_agent_server_info_free (info);
+
+  return url;
+}
+
+static gchar *
+prefs_agents_status_text (GimpAgentClientStatus *status)
+{
+  const gchar *program = gimp_agent_client_program_name (status->client);
+
+  switch (status->state)
+    {
+    case GIMP_AGENT_CLIENT_NOT_FOUND:
+      if (gimp_agent_client_method (status->client) == GIMP_AGENT_CONNECT_FILE &&
+          status->config)
+        return g_strdup_printf (_("Not found: neither the %s command nor %s "
+                                  "exists."),
+                                program, status->config);
+      return g_strdup_printf (_("Not found: the %s command is not installed."),
+                              program);
+
+    case GIMP_AGENT_CLIENT_AVAILABLE:
+      if (status->program)
+        return g_strdup_printf (_("Not connected.  Found %s."),
+                                status->program);
+      if (status->config &&
+          g_file_test (status->config, G_FILE_TEST_EXISTS))
+        return g_strdup_printf (_("Not connected.  Found %s."),
+                                status->config);
+      return g_strdup_printf (_("Not connected.  Found its settings folder; "
+                                "Connect creates %s."),
+                              status->config ? status->config : "?");
+
+    case GIMP_AGENT_CLIENT_CONNECTED:
+      if (status->config)
+        return g_strdup_printf (_("Connected: \"gaimp\" in %s runs this "
+                                  "gaimp-mcp."),
+                                status->config);
+      return g_strdup (_("Connected: its \"gaimp\" server runs this "
+                         "gaimp-mcp."));
+
+    case GIMP_AGENT_CLIENT_OTHER:
+      return g_strdup_printf (_("It has a \"gaimp\" server that runs "
+                                "something else: %s.  Connect replaces it."),
+                              status->command ? status->command : "?");
+
+    case GIMP_AGENT_CLIENT_UNREADABLE:
+      return g_strdup_printf (_("GAIMP cannot edit this: %s  Use Show Setup "
+                                "and set it up by hand."),
+                              status->problem ? status->problem : "?");
+
+    case GIMP_AGENT_CLIENT_REMOTE_ONLY:
+      return g_strdup (_("Remote only: it needs remote connections and a "
+                         "public HTTPS tunnel.  GAIMP never sets this up "
+                         "for you; see Show Setup."));
+    }
+
+  return NULL;
+}
+
+static void
+prefs_agents_update_client (PrefsAgentsClient *row)
+{
+  PrefsAgents           *agents = row->agents;
+  GimpAgentClientStatus *status;
+  gchar                 *text;
+  gboolean               can_connect;
+  gboolean               can_disconnect;
+
+  status = gimp_agent_client_status (row->client, agents->connect_env);
+  text   = prefs_agents_status_text (status);
+
+  gtk_label_set_text (GTK_LABEL (row->status_label), text);
+
+  can_connect    = (status->state == GIMP_AGENT_CLIENT_AVAILABLE ||
+                    status->state == GIMP_AGENT_CLIENT_OTHER);
+  can_disconnect = (status->state == GIMP_AGENT_CLIENT_CONNECTED ||
+                    status->state == GIMP_AGENT_CLIENT_OTHER);
+
+  if (! agents->connect_env->shim)
+    can_connect = FALSE;
+
+  if (row->connect)
+    gtk_widget_set_sensitive (row->connect,
+                              can_connect && ! agents->connect_busy);
+  if (row->disconnect)
+    gtk_widget_set_sensitive (row->disconnect,
+                              can_disconnect && ! agents->connect_busy);
+
+  g_free (text);
+  gimp_agent_client_status_free (status);
+}
+
+static void
+prefs_agents_update_clients (PrefsAgents *agents)
+{
+  gint i;
+
+  for (i = 0; i < GIMP_AGENT_N_CLIENTS; i++)
+    prefs_agents_update_client (&agents->clients[i]);
+}
+
+static void
+prefs_agents_set_connect_label (PrefsAgents *agents,
+                                const gchar *text)
+{
+  gtk_label_set_text (GTK_LABEL (agents->connect_label), text ? text : "");
+  gtk_widget_set_visible (agents->connect_label, text != NULL);
+}
+
+static GtkWidget *
+prefs_agents_text_view_new (const gchar *text)
+{
+  GtkWidget     *scrolled;
+  GtkWidget     *view;
+  GtkTextBuffer *buffer;
+
+  buffer = gtk_text_buffer_new (NULL);
+  gtk_text_buffer_set_text (buffer, text, -1);
+
+  view = gtk_text_view_new_with_buffer (buffer);
+  g_object_unref (buffer);
+
+  gtk_text_view_set_editable (GTK_TEXT_VIEW (view), FALSE);
+  gtk_text_view_set_monospace (GTK_TEXT_VIEW (view), TRUE);
+  gtk_text_view_set_wrap_mode (GTK_TEXT_VIEW (view), GTK_WRAP_CHAR);
+  gtk_text_view_set_left_margin (GTK_TEXT_VIEW (view), 6);
+  gtk_text_view_set_right_margin (GTK_TEXT_VIEW (view), 6);
+  gtk_widget_set_visible (view, TRUE);
+
+  scrolled = gtk_scrolled_window_new (NULL, NULL);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled),
+                                  GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (scrolled),
+                                       GTK_SHADOW_IN);
+  gtk_widget_set_size_request (scrolled, 560, 220);
+  gtk_container_add (GTK_CONTAINER (scrolled), view);
+  gtk_widget_set_visible (scrolled, TRUE);
+
+  return scrolled;
+}
+
+/* A modal dialog with a monospace text.  With @ok_label NULL it only
+ * has Close and returns GTK_RESPONSE_CLOSE.
+ */
+static gint
+prefs_agents_text_dialog (PrefsAgents *agents,
+                          const gchar *title,
+                          const gchar *icon_name,
+                          const gchar *primary,
+                          const gchar *secondary,
+                          const gchar *text,
+                          const gchar *ok_label)
+{
+  GtkWidget *dialog;
+  gint       response;
+
+  if (ok_label)
+    {
+      dialog = gimp_message_dialog_new (title, icon_name,
+                                        agents->dialog,
+                                        GTK_DIALOG_MODAL |
+                                        GTK_DIALOG_DESTROY_WITH_PARENT,
+                                        gimp_standard_help_func, NULL,
+
+                                        _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                        ok_label,     GTK_RESPONSE_OK,
+
+                                        NULL);
+
+      gimp_dialog_set_alternative_button_order (GTK_DIALOG (dialog),
+                                                GTK_RESPONSE_OK,
+                                                GTK_RESPONSE_CANCEL,
+                                                -1);
+    }
+  else
+    {
+      dialog = gimp_message_dialog_new (title, icon_name,
+                                        agents->dialog,
+                                        GTK_DIALOG_MODAL |
+                                        GTK_DIALOG_DESTROY_WITH_PARENT,
+                                        gimp_standard_help_func, NULL,
+
+                                        _("_Close"), GTK_RESPONSE_CLOSE,
+
+                                        NULL);
+    }
+
+  gimp_message_box_set_primary_text (GIMP_MESSAGE_DIALOG (dialog)->box,
+                                     "%s", primary);
+  if (secondary)
+    gimp_message_box_set_text (GIMP_MESSAGE_DIALOG (dialog)->box,
+                               "%s", secondary);
+
+  if (text)
+    gtk_box_pack_start (GTK_BOX (GIMP_MESSAGE_DIALOG (dialog)->box),
+                        prefs_agents_text_view_new (text), TRUE, TRUE, 0);
+
+  response = gimp_dialog_run (GIMP_DIALOG (dialog));
+  gtk_widget_destroy (dialog);
+
+  return response;
+}
+
+static void
+prefs_agents_setup_clicked (GtkWidget         *button,
+                            PrefsAgentsClient *row)
+{
+  PrefsAgents         *agents = row->agents;
+  GimpAgentServerInfo *info;
+  gchar               *url;
+  gchar               *token_file;
+  gchar               *text;
+  gchar               *primary;
+  gchar               *secondary;
+
+  info       = gimp_agent_server_info_load (agents->bridge_dir);
+  token_file = prefs_agents_token_file (agents, info);
+  url        = prefs_agents_bridge_url (agents);
+  text       = gimp_agent_client_setup_text (row->client, agents->connect_env,
+                                             url, token_file);
+
+  primary   = g_strdup_printf (_("Connect %s to GAIMP"),
+                               gimp_agent_client_name (row->client));
+  /* The page is shipped in the GAIMP sources. */
+  secondary = g_strdup_printf (_("More help: %s in the GAIMP sources.  "
+                                 "The access token is never shown here, "
+                                 "only the file it is stored in."),
+                               gimp_agent_client_doc (row->client));
+
+  prefs_agents_text_dialog (agents, _("Agent Setup"),
+                            GIMP_ICON_DIALOG_INFORMATION,
+                            primary, secondary, text, NULL);
+
+  g_free (secondary);
+  g_free (primary);
+  g_free (text);
+  g_free (url);
+  g_free (token_file);
+  gimp_agent_server_info_free (info);
+}
+
+static void
+prefs_agents_run_done (GObject      *source,
+                       GAsyncResult *result,
+                       gpointer      user_data)
+{
+  PrefsAgentsRun    *run    = user_data;
+  PrefsAgentsClient *row    = run->row;
+  GError            *error  = NULL;
+  gchar             *output = NULL;
+  gboolean           success;
+
+  success = gimp_agent_connect_run_finish (result, &output, &error);
+
+  /* The Preferences dialog is gone: @row was freed with it. */
+  if (g_cancellable_is_cancelled (run->cancellable))
+    goto out;
+
+  row->agents->connect_busy = FALSE;
+
+  if (success)
+    {
+      gchar *msg;
+
+      if (run->connect)
+        msg = g_strdup_printf (_("%s is connected.  Check it with: %s mcp "
+                                 "list"),
+                               gimp_agent_client_name (row->client),
+                               gimp_agent_client_program_name (row->client));
+      else
+        msg = g_strdup_printf (_("%s is disconnected."),
+                               gimp_agent_client_name (row->client));
+
+      prefs_agents_set_connect_label (row->agents, msg);
+      g_free (msg);
+    }
+  else
+    {
+      gchar *msg = g_strdup_printf (_("Could not change %s: %s"),
+                                    gimp_agent_client_name (row->client),
+                                    error->message);
+
+      prefs_agents_set_connect_label (row->agents, NULL);
+      prefs_message (row->agents->dialog, GTK_MESSAGE_ERROR, FALSE, msg);
+      g_free (msg);
+    }
+
+  prefs_agents_update_clients (row->agents);
+
+ out:
+  g_clear_error (&error);
+  g_free (output);
+  g_object_unref (run->cancellable);
+  g_slice_free (PrefsAgentsRun, run);
+}
+
+static void
+prefs_agents_change_command (PrefsAgentsClient *row,
+                             gboolean           connect)
+{
+  PrefsAgents           *agents = row->agents;
+  GimpAgentClientStatus *status;
+  gchar               ***commands;
+  gchar                 *display;
+  gchar                 *primary;
+  PrefsAgentsRun        *run;
+
+  status   = gimp_agent_client_status (row->client, agents->connect_env);
+  commands = gimp_agent_connect_commands (status, agents->connect_env,
+                                          connect);
+  gimp_agent_client_status_free (status);
+
+  if (! commands[0])
+    {
+      prefs_agents_set_connect_label (agents, _("Nothing to change."));
+      gimp_agent_connect_commands_free (commands);
+      prefs_agents_update_clients (agents);
+      return;
+    }
+
+  display = gimp_agent_connect_commands_display (commands);
+  primary = g_strdup_printf (connect ?
+                             _("Connect %s to GAIMP?") :
+                             _("Disconnect %s from GAIMP?"),
+                             gimp_agent_client_name (row->client));
+
+  if (prefs_agents_text_dialog (agents,
+                                connect ?
+                                _("Connect an Agent") :
+                                _("Disconnect an Agent"),
+                                GIMP_ICON_DIALOG_QUESTION,
+                                primary,
+                                _("GAIMP will run these commands, without a "
+                                  "shell.  No access token is passed to "
+                                  "them."),
+                                display,
+                                connect ?
+                                _("C_onnect") : _("_Disconnect")) ==
+      GTK_RESPONSE_OK)
+    {
+      run              = g_slice_new0 (PrefsAgentsRun);
+      run->row         = row;
+      run->connect     = connect;
+      run->cancellable = g_object_ref (agents->connect_cancellable);
+
+      agents->connect_busy = TRUE;
+      prefs_agents_set_connect_label (agents, _("Running…"));
+      prefs_agents_update_clients (agents);
+
+      gimp_agent_connect_run_async (commands, agents->connect_env,
+                                    GIMP_AGENT_CONNECT_TIMEOUT,
+                                    agents->connect_cancellable,
+                                    prefs_agents_run_done, run);
+    }
+
+  g_free (primary);
+  g_free (display);
+  gimp_agent_connect_commands_free (commands);
+}
+
+static void
+prefs_agents_change_file (PrefsAgentsClient *row,
+                          gboolean           connect)
+{
+  PrefsAgents           *agents = row->agents;
+  GimpAgentConfigChange *change;
+  GError                *error  = NULL;
+  gchar                 *diff;
+  gchar                 *primary;
+  gchar                 *secondary;
+
+  change = gimp_agent_config_change_plan (row->client, agents->connect_env,
+                                          connect, &error);
+
+  if (! change)
+    {
+      gchar *msg = g_strdup_printf (_("Could not change %s: %s"),
+                                    gimp_agent_client_name (row->client),
+                                    error->message);
+
+      prefs_message (agents->dialog, GTK_MESSAGE_ERROR, FALSE, msg);
+      g_free (msg);
+      g_clear_error (&error);
+      prefs_agents_update_clients (agents);
+      return;
+    }
+
+  if (! change->changed)
+    {
+      prefs_agents_set_connect_label (agents,
+                                      connect ?
+                                      _("Already connected; nothing to "
+                                        "change.") :
+                                      _("Not connected; nothing to "
+                                        "change."));
+      gimp_agent_config_change_free (change);
+      prefs_agents_update_clients (agents);
+      return;
+    }
+
+  diff    = gimp_agent_text_diff (change->old_text, change->new_text);
+  primary = g_strdup_printf (connect ?
+                             _("Connect %s to GAIMP?") :
+                             _("Disconnect %s from GAIMP?"),
+                             gimp_agent_client_name (row->client));
+
+  if (change->old_text)
+    secondary = g_strdup_printf (_("GAIMP will make these changes to %s and "
+                                   "keep the old file as %s%s.  Other "
+                                   "entries are kept.  No access token is "
+                                   "written."),
+                                 change->path, change->path,
+                                 GIMP_AGENT_CONNECT_BACKUP_SUFFIX);
+  else
+    secondary = g_strdup_printf (_("GAIMP will create %s with this content.  "
+                                   "No access token is written."),
+                                 change->path);
+
+  if (prefs_agents_text_dialog (agents,
+                                connect ?
+                                _("Connect an Agent") :
+                                _("Disconnect an Agent"),
+                                GIMP_ICON_DIALOG_QUESTION,
+                                primary, secondary, diff,
+                                connect ?
+                                _("C_onnect") : _("_Disconnect")) ==
+      GTK_RESPONSE_OK)
+    {
+      gchar *backup = NULL;
+
+      if (gimp_agent_config_change_apply (change, &backup, &error))
+        {
+          GString *msg = g_string_new (NULL);
+
+          if (connect)
+            g_string_append_printf (msg,
+                                    _("%s is connected.  Check it with: "
+                                      "%s mcp list"),
+                                    gimp_agent_client_name (row->client),
+                                    gimp_agent_client_program_name (row->client));
+          else
+            g_string_append_printf (msg, _("%s is disconnected."),
+                                    gimp_agent_client_name (row->client));
+
+          if (backup)
+            {
+              g_string_append (msg, "  ");
+              g_string_append_printf (msg, _("The old file is kept as %s."),
+                                      backup);
+            }
+
+          prefs_agents_set_connect_label (agents, msg->str);
+          g_string_free (msg, TRUE);
+        }
+      else
+        {
+          gchar *msg = g_strdup_printf (_("Could not change %s: %s"),
+                                        gimp_agent_client_name (row->client),
+                                        error->message);
+
+          prefs_message (agents->dialog, GTK_MESSAGE_ERROR, FALSE, msg);
+          g_free (msg);
+          g_clear_error (&error);
+        }
+
+      g_free (backup);
+    }
+
+  g_free (secondary);
+  g_free (primary);
+  g_free (diff);
+  gimp_agent_config_change_free (change);
+
+  prefs_agents_update_clients (agents);
+}
+
+static void
+prefs_agents_connect_clicked (GtkWidget         *button,
+                              PrefsAgentsClient *row)
+{
+  gboolean connect = (button == row->connect);
+
+  if (row->agents->connect_busy)
+    return;
+
+  if (gimp_agent_client_method (row->client) == GIMP_AGENT_CONNECT_COMMAND)
+    prefs_agents_change_command (row, connect);
+  else
+    prefs_agents_change_file (row, connect);
+}
+
+static void
+prefs_agents_refresh_clicked (GtkWidget   *button,
+                              PrefsAgents *agents)
+{
+  prefs_agents_set_connect_label (agents, NULL);
+  prefs_agents_update_clients (agents);
+}
+
+static void
+prefs_agents_connect_frame_new (PrefsAgents *agents,
+                                GtkWidget   *vbox)
+{
+  GtkWidget *vbox2;
+  GtkWidget *grid;
+  GtkWidget *widget;
+  GtkWidget *hbox;
+  GtkWidget *button;
+  gchar     *shim;
+  gint       i;
+
+  shim = prefs_agents_find_shim ();
+  agents->connect_env         = gimp_agent_connect_env_new (shim);
+  agents->connect_cancellable = g_cancellable_new ();
+  g_free (shim);
+
+  vbox2 = prefs_frame_new (_("Connect an Agent"), GTK_CONTAINER (vbox), FALSE);
+
+  widget = prefs_hint_box_new (GIMP_ICON_DIALOG_INFORMATION,
+                               _("Connect adds a \"gaimp\" server to the "
+                                 "agent's own settings that runs the "
+                                 "gaimp-mcp command, which finds the bridge "
+                                 "and its access token itself.  GAIMP never "
+                                 "writes the token into an agent's settings "
+                                 "and shows every change before making "
+                                 "it.  Changes are made right away, not when "
+                                 "you press OK."));
+  gtk_box_pack_start (GTK_BOX (vbox2), widget, FALSE, FALSE, 0);
+
+  if (! agents->connect_env->shim)
+    {
+      widget = prefs_hint_box_new (GIMP_ICON_DIALOG_WARNING,
+                                   _("The gaimp-mcp command was not found, "
+                                     "so GAIMP cannot connect agents.  "
+                                     "Show Setup still explains what to set "
+                                     "up by hand."));
+      gtk_box_pack_start (GTK_BOX (vbox2), widget, FALSE, FALSE, 0);
+    }
+
+  grid = gtk_grid_new ();
+  gtk_grid_set_row_spacing (GTK_GRID (grid), 6);
+  gtk_grid_set_column_spacing (GTK_GRID (grid), 6);
+  gtk_box_pack_start (GTK_BOX (vbox2), grid, FALSE, FALSE, 0);
+  gtk_widget_set_visible (grid, TRUE);
+
+  for (i = 0; i < GIMP_AGENT_N_CLIENTS; i++)
+    {
+      PrefsAgentsClient *row = &agents->clients[i];
+      GtkWidget         *labels;
+
+      row->agents = agents;
+      row->client = i;
+
+      labels = gtk_box_new (GTK_ORIENTATION_VERTICAL, 2);
+      gtk_widget_set_hexpand (labels, TRUE);
+      gtk_grid_attach (GTK_GRID (grid), labels, 0, i, 1, 1);
+      gtk_widget_set_visible (labels, TRUE);
+
+      widget = prefs_agents_label_new (gimp_agent_client_name (i), FALSE);
+      gtk_label_set_selectable (GTK_LABEL (widget), FALSE);
+      gimp_label_set_attributes (GTK_LABEL (widget),
+                                 PANGO_ATTR_WEIGHT, PANGO_WEIGHT_BOLD,
+                                 -1);
+      gtk_box_pack_start (GTK_BOX (labels), widget, FALSE, FALSE, 0);
+
+      row->status_label = prefs_agents_label_new (NULL, TRUE);
+      gtk_label_set_max_width_chars (GTK_LABEL (row->status_label), 50);
+      gtk_box_pack_start (GTK_BOX (labels), row->status_label,
+                          FALSE, FALSE, 0);
+
+      hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 4);
+      gtk_widget_set_valign (hbox, GTK_ALIGN_CENTER);
+      gtk_grid_attach (GTK_GRID (grid), hbox, 1, i, 1, 1);
+      gtk_widget_set_visible (hbox, TRUE);
+
+      if (gimp_agent_client_method (i) != GIMP_AGENT_CONNECT_SNIPPET)
+        {
+          row->connect = gtk_button_new_with_mnemonic (_("Connect"));
+          gtk_box_pack_start (GTK_BOX (hbox), row->connect, FALSE, FALSE, 0);
+          gtk_widget_set_visible (row->connect, TRUE);
+          g_signal_connect (row->connect, "clicked",
+                            G_CALLBACK (prefs_agents_connect_clicked), row);
+
+          row->disconnect = gtk_button_new_with_mnemonic (_("Disconnect"));
+          gtk_box_pack_start (GTK_BOX (hbox), row->disconnect,
+                              FALSE, FALSE, 0);
+          gtk_widget_set_visible (row->disconnect, TRUE);
+          g_signal_connect (row->disconnect, "clicked",
+                            G_CALLBACK (prefs_agents_connect_clicked), row);
+        }
+
+      button = gtk_button_new_with_mnemonic (_("Show Setup…"));
+      gtk_box_pack_end (GTK_BOX (hbox), button, FALSE, FALSE, 0);
+      gtk_widget_set_visible (button, TRUE);
+      g_signal_connect (button, "clicked",
+                        G_CALLBACK (prefs_agents_setup_clicked), row);
+    }
+
+  hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
+  gtk_box_pack_start (GTK_BOX (vbox2), hbox, FALSE, FALSE, 0);
+  gtk_widget_set_visible (hbox, TRUE);
+
+  button = gimp_icon_button_new (GIMP_ICON_VIEW_REFRESH, GTK_ICON_SIZE_BUTTON,
+                                 _("Check _Again"));
+  gtk_box_pack_start (GTK_BOX (hbox), button, FALSE, FALSE, 0);
+  gtk_widget_set_visible (button, TRUE);
+  g_signal_connect (button, "clicked",
+                    G_CALLBACK (prefs_agents_refresh_clicked), agents);
+
+  agents->connect_label = prefs_agents_label_new (NULL, TRUE);
+  gtk_box_pack_start (GTK_BOX (vbox2), agents->connect_label, FALSE, FALSE, 0);
+  gtk_widget_set_visible (agents->connect_label, FALSE);
+
+  prefs_agents_update_clients (agents);
 }
 
 
@@ -982,6 +1666,9 @@ prefs_agents_page_add (Gimp         *gimp,
   agents->copy_label = prefs_agents_label_new (NULL, TRUE);
   gtk_box_pack_start (GTK_BOX (vbox2), agents->copy_label, FALSE, FALSE, 0);
   gtk_widget_set_visible (agents->copy_label, FALSE);
+
+  /*  Connect an Agent  */
+  prefs_agents_connect_frame_new (agents, vbox);
 
   prefs_agents_update_widgets (agents);
   prefs_agents_update_server (agents);

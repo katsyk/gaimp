@@ -46,8 +46,22 @@ expand variables; edit `command` there, or put the shim on `PATH`.
 
 ## Client setup
 
-All snippets launch the shim over stdio. The repository's copies are at the
-repo root.
+The easiest way to connect an installed agent is **Edit → Preferences → AI
+Agents → Connect an Agent** in GAIMP (see below). Each client also has its
+own page with setup, verification and troubleshooting:
+
+| Client | Page | What Connect does |
+| --- | --- | --- |
+| Claude Code | [claude-code.md](claude-code.md) | runs `claude mcp add --scope user gaimp -- <shim>` |
+| Codex | [codex.md](codex.md) | merges `[mcp_servers.gaimp]` into `~/.codex/config.toml` |
+| Grok Build | [grok-build.md](grok-build.md) | merges `[mcp_servers.gaimp]` into `~/.grok/config.toml` |
+| Antigravity | [antigravity.md](antigravity.md) | merges into `~/.gemini/config/mcp_config.json` |
+| Gemini CLI | [gemini-cli.md](gemini-cli.md) | merges into `~/.gemini/settings.json` |
+| Grok (app) | [grok-bot.md](grok-bot.md) | nothing; shows a remote-only snippet |
+| xAI API | [xai-api.md](xai-api.md) | nothing; shows a remote-only snippet |
+
+The snippets below launch the shim over stdio. The repository's copies are
+at the repo root and are for working on GAIMP itself.
 
 ### Claude Code
 
@@ -477,6 +491,45 @@ reloaded live.
 * **Regenerate Token…** asks for confirmation, then creates
   `token.regenerate`. The running bridge keeps the old token. The new one is
   made the next time GAIMP starts, and clients must then read it again.
+
+#### Connect an Agent
+
+One row per client (Claude Code, Codex, Grok Build, Antigravity, Gemini
+CLI, Grok app, xAI API). Each row says whether the client was found (its
+command on `PATH`, or its settings folder) and whether it already has a
+`gaimp` server, and whether that server runs this install's shim. Unlike
+the rest of the page, these buttons act right away, not on OK.
+
+* **Connect** adds a `gaimp` server that runs the `gaimp-mcp` stdio shim
+  (with `GIMP3_DIRECTORY` set when GAIMP uses a non-default config folder).
+  The shim finds the bridge and reads the token itself, so **the token is
+  never written into any client's settings**.
+  * Claude Code: GAIMP shows the `claude mcp add --scope user …` command,
+    then runs it directly with an argument list (no shell) and a 30-second
+    timeout; on failure it shows the command's error output. A `gaimp`
+    entry that runs something else is removed first (`claude mcp remove`).
+  * Codex, Grok Build, Antigravity, Gemini CLI: GAIMP edits the config file
+    as text, changing only the `gaimp` entry and keeping every other entry
+    and comment. It shows a diff first; on confirmation it copies the
+    original to `<file>.bak` (mode `0600`) and writes the new file
+    atomically. In an existing `gaimp` entry only `command`, `args` and
+    `env` are changed. Connecting again when nothing would change does
+    nothing. A file GAIMP cannot edit with certainty (a symbolic link, JSON
+    with comments, `gaimp` defined as an inline or dotted TOML table or
+    twice, ...) is left alone; the row says why and **Show Setup…** has the
+    snippet to add by hand.
+* **Disconnect** removes only the `gaimp` entry, the same way (`claude mcp
+  remove --scope user gaimp` for Claude Code).
+* **Show Setup…** shows the command or snippet to do it by hand. For the
+  Grok app and the xAI API this is the only button: they run in the cloud
+  and need **Accept remote connections** plus a public HTTPS tunnel, which
+  GAIMP never turns on by itself. The token is never shown, only the path
+  of its file.
+* **Check Again** re-reads every client's status.
+
+The logic lives in `app/widgets/gimpagentconnect.c`, tested by
+`app/tests/test-agent-connect.c` against the fixtures in
+`app/tests/files/agent-connect/` with a temporary `HOME`.
 
 ## The shim
 
