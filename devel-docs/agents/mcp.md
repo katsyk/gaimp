@@ -224,7 +224,9 @@ Environment variables:
   files.
 * **Undo.** Each editing call is a single undo group named
   `Agent: <tool>` (for example `Agent: fill_selection`) in the Undo History,
-  so the user can review and revert any agent step. `undo`/`redo` are tools
+  so the user can review and revert any agent step. `pdb_call` is grouped
+  the same way when one of its arguments is an image or item; `run_python`
+  is not grouped (its code may touch any image). `undo`/`redo` are tools
   too and step through agent and human steps alike.
 * **Activity log.** `activity.jsonl` gets one line per call: time, client
   name/version (from `initialize`), session, tool, a size-bounded summary of
@@ -237,12 +239,12 @@ Environment variables:
 | --- | --- | --- |
 | `list_images` | read-only | Open images with ids, names, files, sizes. |
 | `image_info(image_id)` | read-only | Size, mode, precision, resolution, layer tree (ids, names, visibility, opacity, offsets, filters), selection bounds, dirty flag. |
-| `render_view(image_id, layer_id?, max_size=1024)` | read-only | PNG of the composite (or one layer) as MCP `image` content. Works on a duplicate; the image and its undo history are untouched. |
+| `render_view(image_id, layer_id?, max_size=1024)` | read-only | PNG of the composite (or one layer) as MCP `image` content, from the core's projection (`gimp_image_get_thumbnail_data`, at most 1024 px). The image, its undo history and dirty flag are untouched. |
 | `list_filters(query?)` | read-only | GEGL operation names for `apply_filter`; with one match, its parameters. |
 | `pdb_search(query, limit?)` | read-only | Search procedure names and blurbs. |
 | `pdb_describe(name)` | read-only | Arguments and return values with types, defaults, ranges and choices. |
 | `pdb_call(name, args, overwrite?)` | read-only for queries, else edit/full | Call any PDB procedure (see conversions below). |
-| `new_image(width, height, mode?, fill?, name?)` | edit | New image with one background layer (no display is opened; it appears in `list_images`). |
+| `new_image(width, height, mode?, fill?, name?)` | edit | New image with one background layer; opened in a view when GAIMP has a user interface. |
 | `open_image(path)` | edit | Load a file. |
 | `add_layer(image_id, ...)` | edit | New raster layer (size, offsets, fill, opacity, mode, parent group, position). |
 | `delete_layer(layer_id)` | edit | Remove a layer. |
