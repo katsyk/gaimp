@@ -85,6 +85,13 @@ MAX_ERROR_BODY = 64 * 1024
 # The dock reads lines of at most 1 MiB: what one event shows is capped.
 MAX_EMIT_TEXT = 100 * 1024
 MAX_EMIT_ARGS = 16 * 1024
+# The dock reads output lines of at most 1 MiB.  No line the helper
+# writes may be longer than this, counted in UTF-8 bytes after JSON
+# escaping and redaction; each text block on its own is held to
+# EMIT_BLOCK_BUDGET.
+LINE_BUDGET = 900 * 1024
+EMIT_BLOCK_BUDGET = 800 * 1024
+MAX_EMIT_ID = 256
 MAX_TOOL_CALLS = 32
 ANTHROPIC_MAX_TOKENS = 16384
 TOOL_TIMEOUT = 900
@@ -119,8 +126,40 @@ def redact(text):
     return text
 
 
+def scrub_tail(head):
+    """`head` is the start of a longer, already redacted text.  When the
+    cut went through a secret, the part of it before the cut no longer
+    matches the whole secret, so redact any 8 or more characters at the
+    end that begin a secret."""
+    for secret in _SECRETS:
+        for k in range(min(len(secret) - 1, len(head)), 7, -1):
+            if head.endswith(secret[:k]):
+                return head[:-k] + '[redacted]'
+    return head
+
+
+def cut(text, limit):
+    """Redact, then shorten to `limit` characters.  Always in this order:
+    cutting first could leave a partial secret that redact() no longer
+    recognises."""
+    text = redact(text)
+    if len(text) <= limit:
+        return text
+    return scrub_tail(text[:limit])
+
+
+def json_bytes(value):
+    return len(json.dumps(value, ensure_ascii=False).encode('utf-8'))
+
+
 def emit(event):
     line = redact(json.dumps(event, ensure_ascii=False))
+    if len(line.encode('utf-8')) > LINE_BUDGET:
+        # Backstop: the event builders below keep under the budget; if one
+        # ever does not, say so instead of writing a line the dock drops.
+        line = json.dumps({'type': 'system', 'subtype': 'notice',
+                           'message': 'GAIMP left out an event too large to show '
+                                      '(%d bytes).' % len(line.encode('utf-8'))})
     sys.stdout.write(line + '\n')
     sys.stdout.flush()
 
@@ -145,7 +184,7 @@ def provider_timeout(value):
         t = None
     if t is None or not math.isfinite(t) or t <= 0:
         log('ignoring GAIMP_ASSISTANT_TIMEOUT=%r: not a positive number of seconds; '
-            'using %d' % (value[:40], DEFAULT_PROVIDER_TIMEOUT))
+            'using %d' % (cut(value, 40), DEFAULT_PROVIDER_TIMEOUT))
         return DEFAULT_PROVIDER_TIMEOUT
     return min(t, 3600.0)
 
@@ -220,7 +259,7 @@ class SecretToolKeyring:
     def _fail(self, p):
         err = p.stderr.decode('utf-8', 'replace').strip()
         raise KeyringUnavailable(NO_KEYRING % ('The keyring answered: %s'
-                                               % (err[:300] or 'status %d' % p.returncode)))
+                                               % (cut(err, 300) or 'status %d' % p.returncode)))
 
     def get(self, provider):
         p = self._run(['lookup'] + self._attrs(provider))
@@ -266,7 +305,7 @@ class MacKeyring:
     def _fail(self, p):
         err = (p.stderr or p.stdout).decode('utf-8', 'replace').strip()
         raise KeyringUnavailable(NO_KEYRING % ('The Keychain answered: %s'
-                                               % (err[:300] or 'status %d' % p.returncode)))
+                                               % (cut(err, 300) or 'status %d' % p.returncode)))
 
     def get(self, provider):
         p = self._run(['find-generic-password', '-s', SERVICE, '-a', provider, '-w'])
@@ -295,9 +334,14 @@ class MacKeyring:
         # show up later as a confusing "rejected the API key".
         stored = self.get(provider)
         if stored != key:
-            raise KeyringUnavailable(NO_KEYRING % (
-                'The Keychain did not store the key as given (reading it back gave %s).'
-                % ('nothing' if stored is None else 'a different value')))
+            # Do not leave a wrong key behind for the next run to send.
+            try:
+                self.delete(provider)
+            except Failure:
+                pass
+            raise Failure('The Keychain did not store the key as given (reading it '
+                          'back gave %s), so GAIMP removed it again.  Nothing was saved.'
+                          % ('nothing' if stored is None else 'a different value'))
 
     def delete(self, provider):
         p = self._run(['delete-generic-password', '-s', SERVICE, '-a', provider])
@@ -451,7 +495,7 @@ def _error_detail(data):
         msg = err.get('message') or err.get('type') or ''
     else:
         msg = err if isinstance(err, str) else ''
-    return msg[:300] if isinstance(msg, str) else ''
+    return cut(msg, 300) if isinstance(msg, str) else ''
 
 
 def read_capped(resp, limit, what):
@@ -478,20 +522,32 @@ def _error_code(data):
                     if isinstance(err.get(k), (str, int))).lower()
 
 
-_MODEL_MISSING = re.compile(r'\bmodel\b.*\b(not found|does not exist|not exist|'
-                            r'not available|unavailable|not supported|unknown|invalid)'
-                            r'|\b(unknown|invalid) model\b', re.I | re.S)
+# "The model `x` does not exist", "model 'x' not found", "models/x is not
+# found", "Unknown model: x", "model: claude-nope" (Anthropic's 404).  Kept
+# narrow: "The model produced invalid content" is not about the name.
+_MODEL_MISSING = re.compile(
+    r'\bmodels?\b[^.\n]{0,120}?\b(not found|does not exist|do not exist|'
+    r'doesn\'t exist|is not available|not supported)\b'
+    r'|\b(unknown|invalid|unsupported|no such) model\b'
+    r'|^\s*model:\s*\S+\s*$', re.I)
+_MODEL_CODES = ('model_not_found', 'model_not_available', 'invalid_model',
+                'unknown_model', 'model_not_supported')
+
+
+def model_named(raw):
+    """Does the error body itself say "no such model" (code or message)?"""
+    kind = _error_code(raw[:MAX_ERROR_BODY])
+    if any(c in kind for c in _MODEL_CODES):
+        return True
+    return bool(_MODEL_MISSING.search(_error_detail(raw[:MAX_ERROR_BODY])))
 
 
 def model_missing(code, raw):
-    """Does this error mean "no such model"?"""
-    kind = _error_code(raw[:MAX_ERROR_BODY])
-    if 'model_not_found' in kind:
-        return True
-    detail = _error_detail(raw[:MAX_ERROR_BODY])
-    if code == 404:
-        return True
-    return code == 400 and bool(_MODEL_MISSING.search(detail))
+    """Does this error mean "no such model"?  Any 404 of a model request
+    may; a 400 only when the body says so."""
+    return code == 404 or (code == 400 and model_named(raw)) or (
+        code not in (401, 403, 429) and code < 500 and
+        any(c in _error_code(raw[:MAX_ERROR_BODY]) for c in _MODEL_CODES))
 
 
 def http_json(label, method, url, headers, body=None, timeout=None, model=None):
@@ -550,8 +606,10 @@ def http_error(label, code, raw, headers, model=None):
                'Wait a little and try again.' % (label, suffix))
     elif model and model_missing(code, raw):
         msg = ("Model '%s' isn't available from %s; choose another in Provider… "
-               "(HTTP %d)%s." % (model[:100], label, code, suffix))
-        if code == 404 and not detail:
+               "(HTTP %d)%s." % (cut(model, 100), label, code, suffix))
+        if not model_named(raw):
+            # A bare 404 ("Unexpected endpoint or method", "404 page not
+            # found"): as likely a wrong base URL as a wrong model.
             msg += ' If the model name is right, check the base URL.'
     elif code == 404:
         msg = ('%s answered "not found" (HTTP 404)%s. Check the model name and the '
@@ -566,15 +624,21 @@ def http_error(label, code, raw, headers, model=None):
 # GAIMP MCP bridge ------------------------------------------------------------
 
 def pid_dead(pid):
-    """True only when `pid` is known not to be running.  POSIX checks with
-    signal 0; elsewhere (Windows) there is no cheap check and the answer is
-    "not known dead"."""
-    if os.name != 'posix' or isinstance(pid, bool) or not isinstance(pid, int) or pid <= 0:
+    """True when `pid` (from server.json) cannot be a running bridge.  POSIX
+    checks with signal 0; a pid that is missing, not a positive int or too
+    big for the system counts as not running, as in the bridge's own check,
+    so no token is sent.  Elsewhere (Windows) there is no cheap check and
+    the answer is "not known dead"."""
+    if os.name != 'posix':
         return False
+    if isinstance(pid, bool) or not isinstance(pid, int) or pid <= 0:
+        return True
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
         return True
+    except (OverflowError, ValueError, TypeError):
+        return True                         # no process can have that pid
     except (PermissionError, OSError):
         return False
     return False
@@ -721,7 +785,7 @@ def split_content(content):
             texts.append(r.get('text') or '[resource %s]' % r.get('uri', ''))
     text = '\n'.join(texts)
     if len(text) > MAX_TOOL_TEXT:
-        text = text[:MAX_TOOL_TEXT] + '\n[truncated]'
+        text = cut(text, MAX_TOOL_TEXT) + '\n[truncated]'
     return text, images
 
 
@@ -760,7 +824,7 @@ def stop_notice(label, field, value, normal, truncating):
     if value in truncating:
         return ('The answer from %s was cut off at the output limit (%s: %s).'
                 % (label, field, value)), True
-    return ('%s stopped the answer early (%s: %s).' % (label, field, value[:60])), False
+    return ('%s stopped the answer early (%s: %s).' % (label, field, cut(value, 60))), False
 
 
 def check_base_url(base, label, with_key):
@@ -924,18 +988,37 @@ class OpenAIChat(Provider):
             if not isinstance(args, dict):
                 args = {'_unparsed_arguments': raw if isinstance(raw, str) else ''}
             calls.append((str(tc.get('id') or 'call_%d' % i), str(fn.get('name') or ''), args))
-        keep = {'role': 'assistant', 'content': msg.get('content') or ''}
-        if msg.get('tool_calls'):
-            keep['tool_calls'] = msg['tool_calls']
         usage = obj.get('usage') if isinstance(obj.get('usage'), dict) else {}
         notice, truncated = stop_notice(self.label, 'finish_reason', choice.get('finish_reason'),
                                         ('stop', 'tool_calls', 'function_call'), ('length',))
+        keep = {'role': 'assistant', 'content': msg.get('content') or ''}
+        if msg.get('tool_calls'):
+            keep['tool_calls'] = [self._history_call(tc, truncated) for tc in msg['tool_calls']]
         if not notice and isinstance(msg.get('refusal'), str) and msg['refusal']:
-            notice = '%s declined: %s' % (self.label, msg['refusal'][:300])
+            notice = '%s declined: %s' % (self.label, cut(msg['refusal'], 300))
         return {'texts': texts, 'calls': calls, 'message': keep,
                 'tokens_in': usage.get('prompt_tokens') or 0,
                 'tokens_out': usage.get('completion_tokens') or 0,
                 'notice': notice, 'truncated': truncated}
+
+    @staticmethod
+    def _history_call(tc, truncated):
+        """The call as it goes back in the history.  Arguments that were cut
+        off, or are not a JSON object, go back as "{}": strict servers parse
+        the history again and refuse partial JSON.  The call itself is not
+        run either way."""
+        if not isinstance(tc, dict) or not isinstance(tc.get('function'), dict):
+            return tc
+        raw = tc['function'].get('arguments')
+        ok = not truncated and isinstance(raw, str)
+        if ok:
+            try:
+                ok = isinstance(json.loads(raw), dict)
+            except ValueError:
+                ok = False
+        if ok:
+            return tc
+        return dict(tc, function=dict(tc['function'], arguments='{}'))
 
     def results(self, results):
         out, pictures = [], []
@@ -1189,7 +1272,7 @@ def provider_for(req, keyring_needed=True):
     name = req.get('provider')
     cls = PROVIDERS.get(name)
     if cls is None:
-        raise Failure('Unknown provider "%s".' % str(name)[:40])
+        raise Failure('Unknown provider "%s".' % cut(str(name), 40))
     key = None
     if keyring_needed:
         key = open_keyring().get(name)
@@ -1208,7 +1291,7 @@ def mode_keys(req):
         raise Failure('No provider given.')
     for name in providers:
         if name not in PROVIDERS:
-            raise Failure('Unknown provider "%s".' % str(name)[:40])
+            raise Failure('Unknown provider "%s".' % cut(str(name), 40))
     if mode == 'set-key':
         key = valid_key(req.get('key'))
         add_secret(key)
@@ -1235,46 +1318,71 @@ def mode_test(req):
     emit({'type': 'test', 'ok': True, 'message': msg})
 
 
-def clip(text, limit=MAX_EMIT_TEXT):
-    """What the dock shows of one text: the dock reads lines of at most
-    1 MiB, so a huge answer or tool output is cut, not dropped."""
-    if not isinstance(text, str) or len(text) <= limit:
+def clip(text, limit=MAX_EMIT_TEXT, budget=EMIT_BLOCK_BUDGET):
+    """What the dock shows of one text: at most `limit` characters and
+    `budget` bytes once JSON-escaped (a character can take up to 6), so a
+    huge answer or tool output is cut, not dropped.  Redacts first."""
+    if not isinstance(text, str):
         return text
-    return text[:limit] + '\n[truncated: %d more characters not shown]' % (len(text) - limit)
+    text = redact(text)
+    if len(text) <= limit and json_bytes(text) <= budget:
+        return text
+    n = min(len(text), limit)
+    if json_bytes(text[:n]) > budget:
+        lo, hi = 0, n                       # largest n that fits
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if json_bytes(text[:mid]) <= budget:
+                lo = mid
+            else:
+                hi = mid - 1
+        n = lo
+    return scrub_tail(text[:n]) + '\n[truncated: %d more characters not shown]' % (len(text) - n)
 
 
 def shown_args(args):
-    size = len(json.dumps(args))
+    # ensure_ascii=True is never shorter than the UTF-8 form the line uses.
+    size = len(redact(json.dumps(args)))
     if size <= MAX_EMIT_ARGS:
         return args
     return {'_not_shown': 'arguments too large to show (%d bytes)' % size}
+
+
+def shown_id(value):
+    return cut(value, MAX_EMIT_ID) if isinstance(value, str) else value
 
 
 def emit_notice(message):
     emit({'type': 'system', 'subtype': 'notice', 'message': clip(message, 2000)})
 
 
+# One block per event: a turn can have up to MAX_TOOL_CALLS calls or results
+# of up to EMIT_BLOCK_BUDGET each, which would not fit in one line.  The dock
+# handles every event on its own, so the rows are the same.
+
 def emit_assistant(texts, calls):
-    content = [{'type': 'text', 'text': clip(t)} for t in texts if t]
-    content += [{'type': 'tool_use', 'id': cid, 'name': n, 'input': shown_args(a)}
-                for cid, n, a in calls]
-    if content:
-        emit({'type': 'assistant', 'message': {'role': 'assistant', 'content': content}})
+    for t in texts:
+        if t:
+            emit({'type': 'assistant', 'message': {
+                'role': 'assistant', 'content': [{'type': 'text', 'text': clip(t)}]}})
+    for cid, n, a in calls:
+        emit({'type': 'assistant', 'message': {'role': 'assistant', 'content': [
+            {'type': 'tool_use', 'id': shown_id(cid), 'name': shown_id(n),
+             'input': shown_args(a)}]}})
 
 
 def emit_results(results):
-    content = []
     for call_id, _name, text, images, is_error in results:
         blocks = [{'type': 'text', 'text': clip(text)}] if text else []
         blocks += [{'type': 'image'} for _ in images]
-        content.append({'type': 'tool_result', 'tool_use_id': call_id,
-                        'content': blocks, 'is_error': is_error})
-    emit({'type': 'user', 'message': {'role': 'user', 'content': content}})
+        emit({'type': 'user', 'message': {'role': 'user', 'content': [
+            {'type': 'tool_result', 'tool_use_id': shown_id(call_id),
+             'content': blocks, 'is_error': is_error}]}})
 
 
 def run_tool(bridge, name, args, allowed, vision):
     if name not in allowed:
-        return 'There is no tool named "%s".' % name[:80], [], True
+        return 'There is no tool named "%s".' % cut(name, 80), [], True
     if '_unparsed_arguments' in args:
         return 'The tool arguments were not valid JSON.', [], True
     # A secret the helper holds never goes into a tool call either, so it
@@ -1293,7 +1401,7 @@ def run_tool(bridge, name, args, allowed, vision):
 def mode_run(req, gimpdir):
     started = time.monotonic()
     if req.get('provider') not in PROVIDERS:
-        raise Failure('Unknown provider "%s".' % str(req.get('provider'))[:40])
+        raise Failure('Unknown provider "%s".' % cut(str(req.get('provider')), 40))
     prompt = req.get('prompt')
     if not isinstance(prompt, str) or not prompt.strip():
         raise Failure('The prompt is empty.')
@@ -1440,7 +1548,7 @@ def main():
         elif mode in ('has-key', 'set-key', 'clear-key'):
             mode_keys(req)
         else:
-            raise Failure('Unknown mode "%s".' % str(mode)[:40])
+            raise Failure('Unknown mode "%s".' % cut(str(mode), 40))
     except Failure as e:
         emit({'type': 'error', 'message': str(e)})
         return 0
@@ -1450,7 +1558,7 @@ def main():
         return 0
     except Exception as e:  # a bug: report it without a traceback full of data
         emit({'type': 'error', 'message': 'gaimp-assistant failed: %s: %s'
-                                          % (type(e).__name__, str(e)[:300])})
+                                          % (type(e).__name__, cut(str(e), 300))})
         return 1
     return 0
 

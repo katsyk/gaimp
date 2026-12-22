@@ -103,6 +103,9 @@ be used.
   calls, none of them run (their arguments may be incomplete). Each gets
   an error result so the conversation stays valid, and the run ends with
   "The run failed (error_truncated)". Send another message to continue.
+  In the saved history, an OpenAI-style tool call that was cut off, or
+  whose arguments are not a JSON object, goes back with arguments `{}`,
+  because strict servers refuse partial JSON there.
 * `render_view` images go back to the model as image content (Anthropic,
   OpenAI, xAI, Gemini, and the OpenAI-compatible server with **Send
   images** on). For other models the tool result gets a note in place
@@ -117,11 +120,17 @@ be used.
   of a conversation.
 * The helper writes the same JSON-lines events as Claude Code's
   `stream-json` output, so the dock shows the run with the same rows:
-  text, tool calls, tool results, errors and a summary with tokens. What
-  one event shows is capped: a text longer than 100 KiB is cut with a
-  "[truncated: N more characters not shown]" line, and tool arguments
-  over 16 KiB are shown as "arguments too large to show". The model and
-  the tools still get the full text and arguments.
+  text, tool calls, tool results, errors and a summary with tokens. Each
+  text block, tool call and tool result is its own event (its own line),
+  so 32 big tool results never share one line. What one event shows is
+  capped: a text longer than 100 KiB, or longer than 800 KB once
+  JSON-escaped and UTF-8 encoded, is cut with a "[truncated: N more
+  characters not shown]" line, and tool arguments over 16 KiB are shown
+  as "arguments too large to show". As a last guard, a line that would
+  still be over 900 KiB is replaced by a notice ("GAIMP left out an event
+  too large to show"), so no line reaches the dock's 1 MiB limit. The
+  model and the tools still get the full text and arguments (a tool
+  result is capped at 100 KiB of text for the model, as before).
 * **Conversations:** the next Send continues the conversation until **New
   conversation**. The helper keeps the history (text and tool calls only,
   no images, no keys) in
@@ -140,7 +149,7 @@ Only in the system keyring:
 | System | Keyring | How the helper uses it |
 | --- | --- | --- |
 | Linux and other freedesktop systems | Secret Service (GNOME Keyring, KWallet and others) through libsecret | the `secret-tool` program (package `libsecret-tools` on Debian and Ubuntu), attributes `service gaimp-assistant` and `provider <ID>`; the key is written to `secret-tool store` on stdin |
-| macOS | the login Keychain | `/usr/bin/security`; service `gaimp-assistant`, account `<ID>`. The key is stored through `security -i` with the command on stdin, so it is never on a command line. Then the helper reads it back (`find-generic-password -w`) and compares it in memory; if the Keychain stored something else, Save Key fails with a message |
+| macOS | the login Keychain | `/usr/bin/security`; service `gaimp-assistant`, account `<ID>`. The key is stored through `security -i` with the command on stdin, so it is never on a command line. Then the helper reads it back (`find-generic-password -w`) and compares it in memory; if the Keychain stored something else, the helper deletes that entry again and Save Key fails with "The Keychain did not store the key as given … Nothing was saved." |
 | Windows | Credential Manager | `CredReadW`, `CredWriteW` and `CredDeleteW` through ctypes, generic credential `gaimp-assistant/<ID>` for the current user |
 
 If there is no keyring (no `secret-tool`, no Secret Service running, a
@@ -159,7 +168,11 @@ itself. GAIMP never has it again after Save Key. The key is never:
   body it sends to the provider, is passed through a filter that replaces
   the key and the bridge token with `[redacted]`. The filter knows each
   secret both as it is and as it looks inside a JSON string. So a tool
-  result that happened to contain one would not leak it.
+  result that happened to contain one would not leak it. Text is always
+  redacted before it is shortened (error details, model names, refusals,
+  tool output), so a cut can never leave a partial secret the filter no
+  longer recognises; and if a cut ends in 8 or more characters that begin
+  a secret, those are replaced with `[redacted]` too.
 
 GAIMP wipes its own copies of the request with zeros when it is done with
 them. It cannot wipe the text GTK keeps for the entry field or the copies
@@ -178,7 +191,9 @@ On Linux and macOS the helper also checks that the process named by the
 `pid` in `server.json` is still running before it sends the token. A
 `server.json` left behind by a GAIMP that has quit gives "The GAIMP MCP
 bridge is not running (it was left over from a GAIMP that has quit)", and
-whatever listens on that port now gets nothing. On Windows this check is
+whatever listens on that port now gets nothing. A `pid` that is missing,
+not a positive whole number, or too large for the system (for example
+2^40) counts as not running as well. On Windows this check is
 not made (there is no cheap way to make it without extra code there).
 
 ## Network rules
@@ -212,8 +227,14 @@ The dock shows a provider error as one error row, for example:
   …"
 * "… had a server error (HTTP 503) … Try again later."
 * "Model 'gpt-x' isn't available from OpenAI; choose another in
-  Provider… (HTTP 404) (…)." for a 404, an error code `model_not_found`,
-  or a 400 whose message says the model does not exist or is unknown
+  Provider… (HTTP 404) (…)." for a 404, an error code such as
+  `model_not_found`, or a 400 whose message says the model does not
+  exist, is not found or is unknown. Other 400s ("The model produced
+  invalid content", "max_tokens is too large for this model") stay plain
+  HTTP 400 errors. When a 404 does not mention a model (for example LM
+  Studio's "Unexpected endpoint or method" or a bare "404 page not
+  found"), the message adds "If the model name is right, check the base
+  URL."
 * "… answered "not found" (HTTP 404) …" for a 404 that is not about a
   model (Test connection)
 * "… sent an answer that is not valid JSON."

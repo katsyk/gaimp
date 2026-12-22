@@ -25,7 +25,9 @@ that holds only the fakes, and with no D-Bus session address.
 """
 
 import base64
+import contextlib
 import http.server
+import io
 import importlib.machinery
 import importlib.util
 import json
@@ -389,11 +391,15 @@ class ProviderLoopTests(Base):
         p, out, err, ev = self.run_req('anthropic')
         self.assertEqual(p.returncode, 0, err)
         types = [x['type'] for x in ev]
-        self.assertEqual(types, ['system', 'assistant', 'user', 'assistant', 'result'], out)
+        # One event per content block: the text, then the tool call.
+        self.assertEqual(types, ['system', 'assistant', 'assistant', 'user', 'assistant',
+                                 'result'], out)
         self.assertEqual(ev[0]['model'], 'Anthropic · claude-sonnet-5-6')
-        self.assertEqual(ev[1]['message']['content'][1],
-                         {'type': 'tool_use', 'id': 'tu_1', 'name': 'echo', 'input': {'a': 1}})
-        res = ev[2]['message']['content'][0]
+        self.assertEqual(ev[1]['message']['content'],
+                         [{'type': 'text', 'text': 'Working.'}])
+        self.assertEqual(ev[2]['message']['content'],
+                         [{'type': 'tool_use', 'id': 'tu_1', 'name': 'echo', 'input': {'a': 1}}])
+        res = ev[3]['message']['content'][0]
         self.assertEqual(res['tool_use_id'], 'tu_1')
         self.assertEqual(json.loads(res['content'][0]['text']), {'a': 1})
         self.assertFalse(res['is_error'])
@@ -734,9 +740,9 @@ class ReviewFixTests(Base):
         self.assertEqual(ev[-1]['subtype'], 'success', out[-500:])
         for line in out.splitlines():
             self.assertLess(len(line.encode()), 1024 * 1024)
-        first = ev[1]['message']['content']
-        self.assertIn('[truncated: 297600 more characters not shown]', first[0]['text'])
-        self.assertIn('_not_shown', first[1]['input'])
+        self.assertIn('[truncated: 297600 more characters not shown]',
+                      ev[1]['message']['content'][0]['text'])
+        self.assertIn('_not_shown', ev[2]['message']['content'][0]['input'])
         last = ev[-2]['message']['content'][0]['text']
         self.assertTrue(last.endswith('[truncated: %d more characters not shown]'
                                       % (2000000 - 100 * 1024)), last[-80:])
@@ -892,6 +898,221 @@ class ReviewFixTests(Base):
         contents = self.e.provider.requests[-1]['json']['contents']
         self.assertEqual(contents[1], {'role': 'model', 'parts': [{'text': '(no answer)'}]})
         self.assertNotIn({'text': ''}, [p for c in contents for p in c['parts']])
+
+class ReviewTwoTests(Base):
+    """One test (or more) per item of the second PR #10 review."""
+
+    run_req = ReviewFixTests.run_req
+    notices = ReviewFixTests.notices
+
+    # 1. every emitted line stays under the dock's 1 MiB limit ------------------
+
+    def assert_lines_fit(self, out):
+        lines = out.splitlines()
+        self.assertTrue(lines)
+        for line in lines:
+            self.assertLess(len(line.encode('utf-8')), 1024 * 1024, line[:200])
+            json.loads(line)
+
+    def test_every_line_fits_big_results(self):
+        self.e.set_key('anthropic')
+
+        def big(name, args, settings, record=None):
+            # 100 KiB characters (all the model gets of one result), about
+            # 250 KB once escaped; 32 of them used to share one line.
+            return [{'type': 'text', 'text': '\u00e9"\\\U0001F600' * 25000}], None
+        self.e.backend.call_tool = big
+        self.e.provider.script = [anthropic_many_calls(32), anthropic_text('\U0001F600' * 300000)]
+        p, out, err, ev = self.run_req()
+        self.assertEqual(ev[-1]['subtype'], 'success', out[-500:])
+        self.assert_lines_fit(out)
+        self.assertNotIn('left out an event too large', out)
+        # One user event per tool result, and all 32 are shown.
+        results = [b for x in ev if x['type'] == 'user' for b in x['message']['content']]
+        self.assertEqual(len(results), 32)
+        # The model still got every result in full.
+        sent = self.e.provider.requests[1]['json']['messages'][-1]['content']
+        self.assertEqual(len(sent), 32)
+        for b in sent:
+            self.assertEqual(b['content'][0]['text'], '\u00e9"\\\U0001F600' * 25000)
+
+    def test_every_line_fits_big_assistant_turn(self):
+        self.e.set_key('openai')
+        text = '\U0001F600"' * 120000
+        tcs = [{'id': 'call_%d' % i, 'type': 'function', 'function': {
+            'name': 'echo', 'arguments': json.dumps({'a': i, 'pad': '\u00e9\\' * 9000})}}
+            for i in range(32)]
+        self.e.provider.script = [
+            (200, {'choices': [{'finish_reason': 'tool_calls', 'message': {
+                'role': 'assistant', 'content': text, 'tool_calls': tcs}}]}),
+            openai_text('ok')]
+        p, out, err, ev = self.run_req('openai')
+        self.assertEqual(ev[-1]['subtype'], 'success', out[-500:])
+        self.assert_lines_fit(out)
+        self.assertEqual(len(self.e.backend.calls), 32)
+        self.assertEqual(len(self.e.backend.calls[5][1]['pad']), 18000)
+
+    def test_emit_backstop(self):
+        mod = load_helper()
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            mod.emit({'type': 'assistant', 'message': {'content': [
+                {'type': 'text', 'text': 'x' * (2 * 1024 * 1024)}]}})
+        line = buf.getvalue()
+        self.assertLess(len(line.encode()), 1024)
+        self.assertIn('left out an event too large', line)
+
+    def test_clip_counts_escaped_bytes(self):
+        mod = load_helper()
+        for ch in ('\U0001F600', '"', '\\', '\x01', '\u00e9'):
+            shown = mod.clip(ch * 300000)
+            self.assertLessEqual(len(json.dumps(shown, ensure_ascii=False).encode()),
+                                 mod.EMIT_BLOCK_BUDGET + 200, repr(ch))
+            self.assertIn('[truncated:', shown)
+
+    # 2. redact before truncating ------------------------------------------------
+
+    def test_key_near_error_cut_does_not_leak(self):
+        self.e.set_key('openai')
+        msg = 'x' * (300 - len(KEY) + 3) + KEY
+        self.e.provider.script = [(401, {'error': {'message': msg}})]
+        p, out, err, ev = self.run_req('openai')
+        self.assertEqual(ev[-1]['type'], 'error', out)
+        self.assertIn('rejected the API key', ev[-1]['message'])
+        for k in range(8, len(KEY) + 1):
+            self.assertNotIn(KEY[:k], out + err, k)
+        self.assert_no_secrets(out, err)
+
+    def test_token_straddling_clip_does_not_leak(self):
+        self.e.set_key('anthropic')
+        tok = self.e.bridge.token
+
+        def tokecho(name, args, settings, record=None):
+            return [{'type': 'text', 'text': 'z' * (100 * 1024 - len(tok) + 4) + tok}], None
+        self.e.backend.call_tool = tokecho
+        self.e.provider.script = [anthropic_tool_use('tu_1', 'echo', {'a': 1}),
+                                  anthropic_text('ok')]
+        p, out, err, ev = self.run_req()
+        self.assertEqual(ev[-1]['subtype'], 'success', out[-500:])
+        for k in range(8, len(tok) + 1):
+            self.assertNotIn(tok[:k], out + err, k)
+        self.assert_no_secrets(out, err)
+
+    def test_cut_and_scrub_tail(self):
+        mod = load_helper()
+        secret = 'abcdefghijklmnopqrstuvwxyz0123'
+        mod.add_secret(secret)
+        # Whole secret across the limit: redacted first, then cut.
+        self.assertNotIn('abcdefgh', mod.cut('x' * 10 + secret, 20))
+        # Only a prefix of the secret in the input at the cut boundary.
+        self.assertEqual(mod.cut('x' * 10 + secret[:15], 20), 'x' * 10 + '[redacted]')
+        self.assertEqual(mod.scrub_tail('hello ' + secret[:8]), 'hello [redacted]')
+        # Short shared prefixes (under 8 characters) are left alone.
+        self.assertEqual(mod.scrub_tail('hello abcdefg'), 'hello abcdefg')
+        self.assertEqual(mod.cut('short', 300), 'short')
+        shown = mod.clip('q' * (100 * 1024 - 10) + secret[:20], 100 * 1024)
+        self.assertNotIn('abcdefgh', shown)
+        self.assertIn('[redacted]', shown)
+
+    # 3. huge pid -------------------------------------------------------------------
+
+    def test_huge_pid_gets_no_token(self):
+        if os.name != 'posix':
+            self.skipTest('pid check is POSIX only')
+        self.e.set_key('anthropic')
+        path = os.path.join(self.e.gimpdir, 'gaimp-mcp', 'server.json')
+        with open(path) as f:
+            info = json.load(f)
+        for bad in (2 ** 40, 2 ** 31, 1.5, 'garbage', 0, None):
+            info['pid'] = bad
+            with open(path, 'w') as f:
+                json.dump(info, f)
+            p, out, err, ev = self.run_req()
+            self.assertNotIn('Traceback', err)
+            self.assertEqual(ev[-1]['type'], 'error', (bad, out))
+            self.assertIn('left over from a GAIMP that has quit', ev[-1]['message'])
+            self.assertEqual(self.e.provider.requests, [])
+            self.assertEqual(self.e.backend.calls, [])
+
+    # 4. error mapping -------------------------------------------------------------
+
+    def final_message(self, ev):
+        return ev[-1].get('message') or ev[-1].get('result') or ''
+
+    def test_404_keeps_base_url_hint(self):
+        for body in ({'error': 'Unexpected endpoint or method. (POST /chat/completions)'},
+                     b'404 page not found', {'detail': 'Not Found'}):
+            self.e.provider.script = [(404, body)]
+            ev = self.run_req('openai-compatible', model='m-1')[3]
+            msg = self.final_message(ev)
+            self.assertIn('m-1', msg, body)
+            self.assertIn('check the base URL', msg, body)
+
+    def test_404_naming_model_drops_hint(self):
+        self.e.set_key('openai')
+        self.e.provider.script = [(404, {'error': {
+            'message': 'The model `m-1` does not exist', 'code': 'model_not_found'}})]
+        msg = self.final_message(self.run_req('openai', model='m-1')[3])
+        self.assertIn('m-1', msg)
+        self.assertNotIn('check the base URL', msg)
+
+    def test_400_not_about_missing_model(self):
+        self.e.set_key('openai')
+        for text in ('The model produced invalid content. Consider modifying your prompt.',
+                     'max_tokens is too large for this model',
+                     'Invalid value for temperature: the model supports 0 to 2'):
+            self.e.provider.script = [(400, {'error': {'message': text}})]
+            msg = self.final_message(self.run_req('openai', model='m-1')[3])
+            self.assertNotIn("isn't available", msg, text)
+            self.assertIn('HTTP 400', msg, text)
+
+    def test_model_named_unit(self):
+        mod = load_helper()
+        m = mod.model_missing
+        yes = (b'{"error": {"message": "The model grok-nope does not exist"}}',
+               b'{"error": {"message": "model \\"x\\" not found"}}',
+               b'{"error": {"message": "Unknown model: x"}}',
+               b'{"error": {"code": "model_not_found", "message": "nope"}}')
+        no = (b'{"error": {"message": "The model produced invalid content."}}',
+              b'{"error": {"message": "max_tokens too large for model"}}',
+              b'{"error": {"message": "This model is overloaded, not found a slot"}}',
+              b'not json at all')
+        for raw in yes:
+            self.assertTrue(m(400, raw), raw)
+        for raw in no[:2] + no[3:]:
+            self.assertFalse(m(400, raw), raw)
+        self.assertTrue(m(404, b''))
+        self.assertFalse(mod.model_named(b'{"error": "Unexpected endpoint or method."}'))
+        self.assertTrue(mod.model_named(b'{"error": {"code": "model_not_found"}}'))
+
+    # 5. truncated OpenAI tool calls go back with "{}" -----------------------------
+
+    def test_openai_truncated_history_has_empty_arguments(self):
+        self.e.set_key('openai')
+        item = (200, {'choices': [{'finish_reason': 'length', 'message': {
+            'role': 'assistant', 'content': None, 'tool_calls': [
+                {'id': 'call_t', 'type': 'function',
+                 'function': {'name': 'echo', 'arguments': '{"a": 1, "pad": "unfinis'}}]}}]})
+        self.e.provider.script = [item]
+        ev = self.run_req('openai')[3]
+        self.assertEqual(self.e.backend.calls, [])
+        sid = ev[-1]['session_id']
+        self.e.provider.script = [openai_text('ok')]
+        self.run_req('openai', session_id=sid, prompt='again')
+        msgs = self.e.provider.requests[-1]['json']['messages']
+        calls = [tc for x in msgs for tc in x.get('tool_calls') or []]
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0]['function']['arguments'], '{}')
+        self.assertNotIn('unfinis', self.e.provider.requests[-1]['raw'].decode())
+
+    def test_openai_complete_arguments_kept_in_history(self):
+        self.e.set_key('openai')
+        self.e.provider.script = [openai_tool_call('call_1', 'echo', '{"a": 1}'), openai_text('ok')]
+        self.run_req('openai')
+        msgs = self.e.provider.requests[-1]['json']['messages']
+        calls = [tc for x in msgs for tc in x.get('tool_calls') or []]
+        self.assertEqual(calls[0]['function']['arguments'], '{"a": 1}')
+
 
 
 class ErrorTests(Base):
@@ -1199,6 +1420,13 @@ class MacKeyringTests(SecretToolKeyringTests):
             log = f.read()
         self.assertIn('find-generic-password', log)
         self.assertNotIn(KEY, log)
+        # The bad entry is removed again, and the message does not claim
+        # there is no keyring.
+        self.assertFalse(ev[0]['message'].startswith('No system keyring'), ev[0]['message'])
+        self.assertIn('removed it again', ev[0]['message'])
+        self.assertIn('delete-generic-password', log)
+        with open(self.e.store) as f:
+            self.assertEqual([k for k in json.load(f) if 'openai' in k], [])
 
     def test_broken_keyring_refuses(self):
         os.unlink(os.path.join(self.e.bindir, 'security'))
@@ -1344,8 +1572,10 @@ class UnitTests(unittest.TestCase):
     def test_pid_dead(self):
         d = self.mod.pid_dead
         self.assertFalse(d(os.getpid()))
-        for odd in (None, True, 'x', 0, -1):
-            self.assertFalse(d(odd), odd)
+        # Missing, not a positive int, or too big for the OS: treated as gone
+        # (no token sent), never an exception.
+        for odd in (None, True, 'x', 0, -1, 1.5, 2 ** 31, 2 ** 40, 2 ** 64, 10 ** 30):
+            self.assertEqual(d(odd), os.name == 'posix', odd)
         if os.name == 'posix':
             p = subprocess.Popen([sys.executable, '-c', 'pass'])
             p.wait()
